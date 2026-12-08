@@ -1553,8 +1553,8 @@ body[data-view="graphinline"] #ice-mn,body[data-view="graphinline"] #ice-rd{disp
   </div>
   <div class="chips" id="chips-mn"></div>
   <p class="count"><span id="count-mn"></span><span id="range-mn"></span></p>
-  <div id="ice-mn"></div>
   <div class="dmode-slot" data-slot="a-a2"></div>
+  <div id="ice-mn"></div>
   <div class="gslot" id="graph-a2"></div>
   <div class="list" id="list-mn"></div>
   <details class="foot"><summary>출처 · 판본</summary><ul id="foot-mn"></ul></details>
@@ -1590,8 +1590,8 @@ body[data-view="graphinline"] #ice-mn,body[data-view="graphinline"] #ice-rd{disp
   </div>
   <div class="chips" id="chips-rd"></div>
   <p class="count"><span id="count-rd"></span><span id="range-rd"></span></p>
-  <div id="ice-rd"></div>
   <div class="dmode-slot" data-slot="a-a3"></div>
+  <div id="ice-rd"></div>
   <div class="gslot" id="graph-a3"></div>
   <div class="list" id="list-rd"></div>
   <details class="foot"><summary>출처 · 판본</summary><ul id="foot-rd"></ul></details>
@@ -2493,7 +2493,9 @@ function setGMode(m){ GMODE=(m==='turn'||m==='ratio')? m : ''; }
 function gPickSegs(r){
   var m=gModeOn(), segs=(m==='turn')? r.turn : r.ratio;
   if(segs && segs.length) return {segs:segs, plain:false};
-  if(r.segs && r.segs.length) return {segs:r.segs, plain:false};   /* 판본 표의 첫10턴/후반 */
+  /* 판본 표의 `첫 10턴 / 후반`(r.segs)은 **턴 구간**이다 — `턴당 데미지` 모드에서만 폴백으로 쓴다.
+     2026-12-08 부민님 보고: 레이드 DPR 의 `데미지 비율` 모드에서 이 폴백을 타서 턴 구간 막대가 섞여 나왔다. */
+  if(m==='turn' && r.segs && r.segs.length) return {segs:r.segs, plain:false};
   return {segs:[{v:r.total||0, lab:'총 피해', c:GPLAIN, lt:false}], plain:true};
 }
 function gApplyMode(rows){
