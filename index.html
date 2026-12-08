@@ -2982,7 +2982,7 @@ function graphSpec(){
     return raidCharSpec();
   }
   if(CURTAB==='o') return {none:{title:'보유 캐릭터는 그래프 탭이 없습니다', body:'05 보유 캐릭터는 카드 목록과 사진 저장으로 확인해 주세요. 파티 DPR·레이드 탭에서 그래프를 볼 수 있습니다.'}};
-  if(CURTAB==='x') return {none:{title:'부록 탭은 목록으로만 봅니다', body:'4인 고정 파티 순위(1,000점 만점)가 있습니다. 파티 DPR·레이드 탭에서 그래프를 볼 수 있습니다.'}};
+  if(CURTAB==='x') return {none:{title:'부록 탭은 순위표로만 봅니다', body:'4인 고정 파티 MMR(분야별 · 1,000점 출발)이 있습니다. 사진으로 저장하면 총점·분야 MMR·초상화 배지까지 한 장에 담깁니다.'}};
   return {none:{title:'이 탭에는 그래프 자료가 없습니다', body:'비교·용어 탭은 표와 설명만 있습니다. 파티 DPR·레이드 탭에서 그래프를 볼 수 있습니다.'}};
 }
 /* 축소/100% — 폰에서 행이 많을 때 한 화면에 더 담는다 (화면·사진 모두 같은 값) */
@@ -5434,7 +5434,7 @@ function affIcon(a){
    메인 4인 칸의 왼쪽 위 모서리는 **세트 번호 배지** 자리로 쓴다(다중 세트일 때만).
    (고정 자리인지 아닌지는 그 자리의 파츠 후보가 하나뿐인지로 이미 드러난다.) */
 function partyDefs(){
-  /* 부록 탭의 가중치로 매긴 종합 점수 순서(#7348 · #7359) — 가중치를 바꾸면 카드 순서도 바로 바뀐다. */
+  /* 부록(07)의 총점 MMR 순서 — 05 카드도 같은 점수를 쓴다(#7348 · #7359 · #9050). */
   var arr=(D.parties||[]).filter(function(p){ return p && p.core && p.slots; });
   var out=arr.map(function(p){
     var r=apScoreOf(p), q={}, k;
