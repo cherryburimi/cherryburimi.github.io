@@ -553,6 +553,8 @@ img{display:block;max-width:100%}
   background:rgba(11,14,20,.92);position:absolute;z-index:4}
 .aplf .gface .geuph{right:-4px;top:-9px}
 .aplf .gface .gcmb{left:-4px;bottom:-9px}
+.aplf .apeuph{font-style:normal;align-self:center;margin-left:2px;padding:0 3px;border:1px solid rgba(201,168,108,.45);
+  border-radius:5px;font-family:var(--f-mono);font-size:7.5px;line-height:1.5;color:var(--gold-hi);white-space:nowrap}
 .apls{grid-column:3;grid-row:1;display:flex;align-items:baseline;justify-content:flex-end;gap:4px;min-width:0}
 .apls b{font-family:var(--f-mono);font-size:17px;font-weight:400;color:var(--gold-hi);letter-spacing:-.03em;line-height:1}
 .apls em{font-style:normal;font-family:var(--f-mono);font-size:8px;color:var(--tx-faint);margin-right:1px}
@@ -7537,7 +7539,10 @@ function apRowHTML(r,i){
   var p=r.p, fs=apFields(), h='';
   h+='<div class="apl'+(i<3? ' data-top="1"':'')+'">';
   h+='<span class="aplr">'+(i+1)+'</span>';
-  h+='<span class="aplf">'+gFacesHTML(p.members||[])+'</span>';
+  h+='<span class="aplf">'+gFacesHTML(p.members||[])
+    /* 2026-12-08 — 같은 4인이라도 광상 판본이 다르면 다른 파티다(이름에 `(광상)`).
+       부록 줄에는 이름이 없어 초상화만으로 구분되지 않으므로 작은 표시를 붙인다. */
+    +(p.euph? '<i class="apeuph" title="광상 판본">광상</i>' : '')+'</span>';
   h+='<span class="apls"><b>'+apFmt(r.mmr)+'</b><em>MMR</em>'
     +(r.grade? '<i class="pg" data-g="'+esc(r.grade)+'">'+esc(r.grade)+'</i>' : '')+'</span>';
   h+='<span class="apw7">';
