@@ -1513,7 +1513,7 @@ body[data-view="graphinline"] .iceswitch{display:none}
     <circle cx="20" cy="20" r="1.4" fill="currentColor"/>
   </svg>
   <h1>파티별 <em>DPR</em> · 레이드</h1>
-  <p class="sub">10턴 수동 · 일반 DPR · 레이드 DPR / 15턴 자동 · 풀형상 DPR · 레이드 랭킹</p>
+  <p class="sub">수동일반 · 수동레이드 · 자동(폭우과산일기) / 아이스후드 일반·레이드 DPR · 풀형상 DPR · 레이드 랭킹</p>
   <svg class="orn" viewBox="0 0 132 9" aria-hidden="true" fill="none" stroke="currentColor" stroke-width=".8">
     <line x1="0" y1="4.5" x2="52" y2="4.5"/><line x1="80" y1="4.5" x2="132" y2="4.5"/>
     <path d="M66 1 L70 4.5 L66 8 L62 4.5 Z"/><circle cx="56" cy="4.5" r="1"/><circle cx="76" cy="4.5" r="1"/>
@@ -3390,7 +3390,8 @@ var BMAN={};
 function bManMode(sub){ return (sub==='br')? 'raid' : 'gen'; }
 function bManTurns(mode){ return (mode==='raid')? 15 : 10; }
 function bManLabel(mode){ return (mode==='raid')? '수동레이드' : '수동일반'; }
-function bManUnit(mode){ return (mode==='raid')? '만 · 레이드 15턴 총 피해' : '만 · 일반 10턴 총 피해'; }
+/* 카드 폭이 좁아 단위는 짧게 — 어느 환경인지는 하위 탭·기준 줄·아래 DPR 줄이 알려 준다. */
+function bManUnit(mode){ return (mode==='raid')? '만 · 15턴 총 피해' : '만 · 10턴 총 피해'; }
 function bManTeams(mode){
   if(BMAN[mode]) return BMAN[mode];
   var arr=(D.envA.teams||[]).slice().sort(function(a,b){
