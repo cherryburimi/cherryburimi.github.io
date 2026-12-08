@@ -2527,6 +2527,7 @@ function photoFaceBadges(g, name, x, y, size, FONT, MONO, party){
   if(!eu && !cm) return;
   var fs=Math.max(8, Math.round(size*0.19));   /* 44px 초상화에서 8~9px — 화면 배지와 같은 비율 */
   function chip(txt, right, top, col, bd){
+    if(!txt) return;   /* 빈 배지 방어선 — 4px 테두리 흔적이 남던 원인 */
     g.font='700 '+fs+'px '+MONO;
     var tw=(g.measureText? g.measureText(txt).width : fs*1.6);
     var bw=Math.round(tw+4), bh=Math.round(fs*1.35);
@@ -2538,8 +2539,8 @@ function photoFaceBadges(g, name, x, y, size, FONT, MONO, party){
     g.fillText(txt, bx+bw/2, by+bh/2+Math.round(fs*0.36));
     g.textAlign='left';
   }
-  chip(eu, true, true, '#e9cd93', 'rgba(201,168,108,.55)');
-  chip(cm, false, false, '#9fd4f5', 'rgba(120,180,230,.6)');
+  if(eu) chip(eu, true, true, '#e9cd93', 'rgba(201,168,108,.55)');
+  if(cm) chip(cm, false, false, '#9fd4f5', 'rgba(120,180,230,.6)');
 }
 /* 그래프 초상화 배경 — 칸을 **픽셀 단위**로 정확히 집는다.
    %(background-position)는 소수 픽셀로 반올림되면서 옆 칸이 1px 새어 나와
