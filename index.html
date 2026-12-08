@@ -1212,8 +1212,11 @@ body[data-view="graph"] #graph-view{display:block}
 /* 2026-12-08 부민님 지시 — `광상` 배지가 얼굴을 가리지 않게.
    초상화 래퍼는 position:relative · overflow:visible로 두고(배경 그림은 border-radius로 잘린다),
    배지는 **얼굴 바깥** 위·아래 모서리로 빼서 이목구비를 덮지 않게 한다 (#9045). */
-.gface{width:24px;height:24px;flex:none;border-radius:3px;position:relative;
-  border:1px solid var(--line-soft);background-repeat:no-repeat;background-color:var(--panel2)}
+.gface{width:24px;height:24px;flex:none;border-radius:3px;position:relative;--fs:24px;
+  --fc:0;--fr:0;--fco:1;--fro:1;
+  border:1px solid var(--line-soft);background-repeat:no-repeat;background-color:var(--panel2);
+  background-size:calc(var(--fs)*var(--fco,1)) calc(var(--fs)*var(--fro,1));
+  background-position:calc(var(--fs)*var(--fc,0)*-1) calc(var(--fs)*var(--fr,0)*-1)}
 .gface.unk{display:flex;align-items:center;justify-content:center;font-size:8px;color:var(--tx-faint);border-style:dashed}
 .gbars{position:relative;min-width:0}
 .glines{position:absolute;top:0;bottom:0;left:0;right:0;pointer-events:none}
@@ -1234,7 +1237,7 @@ body[data-view="graph"] #graph-view{display:block}
 .gwrap.compact .gmain{grid-template-columns:87px 42px 1fr}
 .gwrap.compact .gaxis{grid-template-columns:134px 1fr}
 .gwrap.compact .growlab,.gwrap.compact .growb,.gwrap.compact .gtot{height:32px}
-.gwrap.compact .gface{width:20px;height:20px}
+.gwrap.compact .gface{width:20px;height:20px;--fs:20px}
 .gface .geuph,.gface .gcmb{
   position:absolute;z-index:3;font-style:normal;font-family:var(--f-mono);
   padding:0 3px;line-height:1.2;border-radius:6px;letter-spacing:-.02em;white-space:nowrap;pointer-events:none;
@@ -1835,7 +1838,7 @@ body[data-view="graph"] #graph-view{display:block}
       <span class="photopagenote">쪽마다 따로 저장하세요</span>
     </div>
     <div class="photofoot">
-      <a class="photodl" id="photo-dl" href="#" download="리버스1999_보유캐릭터.png">📥 사진 저장 (피클 앱)</a>
+      <a class="photodl" id="photo-dl" href="#" download="리버스1999_보유캐릭터.png">📥 사진 저장</a>
       <span class="photohint photohint-app"><b>피클 앱</b> — 위 버튼을 누르면 저장·공유 화면이 열립니다.</span>
       <span class="photohint photohint-browser"><b>일반 브라우저</b> — 이미지를 꾹 눌러서 저장하세요. 카카오톡(나에게 보내기)·드라이브에 보관할 수 있어요.</span>
       <button class="photoshare" id="photo-close2" type="button">닫기</button>
@@ -2538,11 +2541,20 @@ function photoFaceBadges(g, name, x, y, size, FONT, MONO, party){
   chip(eu, true, true, '#e9cd93', 'rgba(201,168,108,.55)');
   chip(cm, false, false, '#9fd4f5', 'rgba(120,180,230,.6)');
 }
+/* 그래프 초상화 배경 — 칸을 **픽셀 단위**로 정확히 집는다.
+   %(background-position)는 소수 픽셀로 반올림되면서 옆 칸이 1px 새어 나와
+   초상화 좌하단이 지저분해 보였다(2026-12-08 부민님 지시). */
+function faceBgPx(name){
+  var f=faceKey(name);
+  if(!f) return null;
+  return '--fc:'+(f.c||0)+';--fr:'+(f.r||0)+';--fco:'+(f.cols||1)+';--fro:'+(f.rows||1)
+    +';background-image:url(portraits/p'+f.s+'.webp);';
+}
 function gFacesHTML(names){
   var arr=(names||[]).filter(function(n){ return !!n; }).slice(0,4);
   if(!arr.length) return '<span class="gface unk">?</span>';
   return arr.map(function(n){
-    var bg=faceBg(n);
+    var bg=faceBgPx(n);
     var eu=faceEuphText(n), cm=faceContractText(n, arr);
     var mark=(eu? '<i class="geuph">'+esc(eu)+'</i>' : '')+(cm? '<i class="gcmb">'+esc(cm)+'</i>' : '');
     var title=(eu? esc(eu):'')+(cm? (eu?' · ':'')+'계약 대상':'');   /* 이름은 넣지 않는다 (#7068) */
@@ -6533,12 +6545,26 @@ function ownPhotoCanvas(opts, page){
   var ROWS_PER=Math.max(1, Math.floor((PHOTO_PAGE_H-PAD-HD-FOOT)/Math.max(1,_cell0)));
   var _nPartyPages=PB.length? Math.ceil(PB.length/PARTY_PER) : 0;
   var _nGridPages=rest.length? Math.ceil(rest.length/ROWS_PER) : 0;
-  var _pages=Math.max(1, _nPartyPages+_nGridPages);
+  var _one=false;
+  (function(){
+    /* 2026-12-08 부민님 지시 — 파티 블록 + 보유 그리드가 **한 쪽에 다 들어가면 1장(1/1)**.
+       예전에는 파티 쪽 + 그리드 쪽을 무조건 따로 세어 2쪽이 됐다(사진이 짧은데도 넘어감). */
+    var f=1;
+    var pw=Math.max(56,Math.round(PW0*f));
+    var cellH=pw+Math.round(pw*0.18)+Math.round(pw*0.12)+(PT.on?4:14);
+    var pf=Math.max(PCOL>1? 40:48,Math.round(PF0*f));
+    var block=pf+Math.round(pf*0.34)+Math.round(pf*0.19)+4;
+    var _prows=Math.max(1,Math.ceil(PB.length/PCOL));
+    var partyH=PB.length? (24+_prows*block+(rest.length?54:16)) : 0;
+    var rows=rest.length? Math.ceil(rest.length/COLS) : 1;
+    _one = (PAD+HD+partyH+rows*cellH+FOOT) <= MAXH;
+  })();
+  var _pages=_one? 1 : Math.max(1, _nPartyPages+_nGridPages);
   page=Math.min(Math.max(0, page|0), _pages-1);
   PHOTO_PAGES=_pages;
-  var PBp = page<_nPartyPages ? PB.slice(page*PARTY_PER, (page+1)*PARTY_PER) : [];
-  var _gridPage = page-_nPartyPages;
-  var restP = _gridPage>=0 ? rest.slice(_gridPage*ROWS_PER, (_gridPage+1)*ROWS_PER) : [];
+  var PBp = _one? PB : (page<_nPartyPages ? PB.slice(page*PARTY_PER, (page+1)*PARTY_PER) : []);
+  var _gridPage = _one? 0 : page-_nPartyPages;
+  var restP = _one? rest : (_gridPage>=0 ? rest.slice(_gridPage*ROWS_PER, (_gridPage+1)*ROWS_PER) : []);
   /* 한 장에 담기게 높이를 재고, 넘치면 칸·파티 초상화를 같이 줄인다 */
   function geo(f){
     var pw=Math.max(56,Math.round(PW0*f));
