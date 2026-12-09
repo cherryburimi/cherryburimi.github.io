@@ -1370,6 +1370,13 @@ body[data-view="graph"] #graph-view{display:block}
   font-family:var(--f-mono);white-space:nowrap;line-height:1.12;min-width:0;overflow:hidden}
 .gtot i{font-style:normal;font-size:8px;color:var(--tx-faint);letter-spacing:.02em}
 .gtot b{font-size:10.5px;font-weight:700;color:var(--gold-hi)}
+/* 2026-12-09 (01 그래프 색 회의 결론) — 01 레이드 그래프의 총 피해 숫자도 표와 같은
+   색+굵기+괄호+점선 4중 부호화. `.gtot b`(0,1,1)보다 특이도를 올려 !important 없이 이긴다.
+   `g01` 은 레이드 그래프에만 붙으므로 02/03/04 그래프의 금색 숫자는 그대로다. */
+.gwrap.g01 .gtot b[data-kind="real"]{color:var(--clr-raid);font-weight:700}
+.gwrap.g01 .gtot b[data-kind="virt"]{color:var(--clr-raid-virt);font-weight:500;
+  text-decoration:underline;text-decoration-style:dotted;text-decoration-thickness:1px;text-underline-offset:3px}
+.gwrap.compact.g01 .gtot b[data-kind="virt"]{text-underline-offset:2px}
 /* 폰에서 한눈에 — `축소` 보기(#7177): 초상화·행 높이·글자를 한 단계 더 줄인다 */
 .gwrap.compact .gmain{grid-template-columns:87px 42px 1fr}
 .gwrap.compact .gaxis{grid-template-columns:134px 1fr}
@@ -2850,7 +2857,7 @@ function gChartHTML(spec){
   var max=gMaxOfL(rows);
   if(!(max>0)) return '<div class="gwrap gnone"><b>수치가 없습니다</b><p>이 자료에는 그래프로 그릴 구간 수치가 없습니다.</p></div>';
   var ticks=[0,0.25,0.5,0.75,1];
-  var h='<div class="gwrap">';
+  var h='<div class="gwrap'+(spec.c01? ' g01':'')+'">';
   h+='<div class="gwhead">'
     +(spec.img? '<img class="gwboss" src="'+esc(spec.img)+'" alt="'+esc(spec.boss||spec.title||'')+'">' : '')
     +'<b>'+esc(spec.title||'')+'</b><span>'+esc(spec.sub||'')+' · '+rows.length+'파티</span>'
@@ -2864,7 +2871,9 @@ function gChartHTML(spec){
   h+='<div class="glabels">'+rows.map(function(r){ return '<div class="growlab">'+gFacesHTML(r.faces,{ver:r.ver, euphState:r.euphState, np:r.np, roles:r.roles, names:!!spec.iceNames})+'</div>'; }).join('')+'</div>';
   h+='<div class="gtots">'+rows.map(function(r,ri){
     var rk=(r.rank? (r.rank+'위') : ((ri+1)+'위'));
-    return '<div class="gtot"><i>'+esc(rk)+(r.plain? ' · 일반':'')+(r.virt? ' · 가상':'')+'</i><b'+(r.virt? ' class="apmark"':'')+'>'+(r.virt? '('+fmt(r.total)+')' : fmt(r.total))+'</b></div>';
+    /* 2026-12-09 — 01 그래프는 실측/가상을 `data-kind` 로 실어 CSS 가 색·굵기를 가른다(회의 결론). */
+    var _dk=spec.c01? (r.virt? ' data-kind="virt"' : ' data-kind="real"') : '';
+    return '<div class="gtot"><i>'+esc(rk)+(r.plain? ' · 일반':'')+(r.virt? ' · 가상':'')+'</i><b'+_dk+(r.virt? ' class="apmark"':'')+'>'+(r.virt? '('+fmt(r.total)+')' : fmt(r.total))+'</b></div>';
   }).join('')+'</div>';
   var _grid=ticks.map(function(f){ return '<i style="left:'+(f*100)+'%"></i>'; }).join('');
   if(spec.grid1000){
@@ -3187,7 +3196,7 @@ function raidBossSpec(v,k,opt){
     img:(b&&b.image)||'', boss:bossName(b),
     /* #8041 — 사진 헤더에 보스 일러스트를 넣는다(훨씬 크게) */
     bosses:[{no:i+1, name:bossName(b), img:(b&&b.image)||''}],
-    note:'이 보스(방) 기록의 파티 점수입니다.', rows:rows};
+    note:'이 보스(방) 기록의 파티 점수입니다.', c01:true, rows:rows};
 }
 function raidSumSpec(){
   var list=entries().filter(raidTagHit).filter(function(e){ return entryOwn(e,'r').ok; })
@@ -3203,7 +3212,7 @@ function raidSumSpec(){
     kind:'방별 총 피해 그래프 (1·2·3번방 누적)',
     hdr:{mode:(RV.mode==='manual'?'레이드 수동':'레이드 자동'), ctx:RV.ver+'버전 합산'},
     bosses:bs,
-    note:'한 줄 = 한 파티의 3개 방 합산입니다.',
+    note:'한 줄 = 한 파티의 3개 방 합산입니다.', c01:true,
     rows:(function(){
       /* 2026-12-09 (MMR v5 · 주제 3) — 화면 표와 같은 통합 목록·같은 순위(1..N). */
       var M=raidRowsSum(RV.ver);
@@ -3243,7 +3252,7 @@ function raidCharSpec(){
     sub:'방별 점수 누적',
     kind:'방별 점수 누적 그래프 (캐릭터별)',
     hdr:{mode:(RV.mode==='manual'?'레이드 수동':'레이드 자동'), ctx:RV.ver+'버전 캐릭터별'},
-    note:'고른 캐릭터가 든 파티만, 방이 여러 개면 그 방들만 쌓습니다.', rows:out};
+    note:'고른 캐릭터가 든 파티만, 방이 여러 개면 그 방들만 쌓습니다.', c01:true, rows:out};
 }
 function graphSpec(){
   var modeLab=(gModeOn()==='turn')? '턴당 데미지 누적' : '데미지 비율 누적';
@@ -9759,7 +9768,7 @@ function graphPhotoCanvas(spec, withArt, page){
     g.fillText((r.rank? (r.rank+'위') : ((i+1)+'위')) + (r.virt? ' · 가상':''), TOTX+TOTW, cy-(COMP?7:8));
     /* 2026-12-09 (MMR v5 · UI 주제 1) — 가상 행은 화면(gtot)과 같이 회색·굵기 500·괄호·점선 */
     var _vlab=(r.virt? ('('+fmt(r.total)+')') : fmt(r.total));
-    g.fillStyle=(r.virt? P.raidVirt : GOLDHI); g.font=(r.virt? '500 ':'700 ')+(COMP?15:18)+'px '+MONO;
+    g.fillStyle=(r.virt? P.raidVirt : (spec.c01? P.raidReal : GOLDHI)); g.font=(r.virt? '500 ':'700 ')+(COMP?15:18)+'px '+MONO;
     g.fillText(_vlab, TOTX+TOTW, cy+(COMP?9:12));
     if(r.virt){
       var _vlw=(g.measureText? g.measureText(_vlab).width : 40);
