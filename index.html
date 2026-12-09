@@ -1024,6 +1024,19 @@ label.search:not(.fsearch), button.onlyfav, button.star{display:none !important}
 .palt .pset[data-set="2"]{background:#5fd0c0}
 .palt .pset[data-set="3"]{background:#b79cff}
 .palt .pset[data-set="4"]{background:#e98a6a}
+/* 2026-12-09 (MMR v5 · 주제 4) — 여러 세트에 걸친 부품의 **다중 배지**(`2 3 4`).
+   한 줄로 늘어놓고, 작은 대체 칸(24px)에서는 두 줄로 접어 옆 얼굴을 덮지 않게 한다. */
+.psets{position:absolute;top:-5px;right:-6px;z-index:5;display:flex;flex-wrap:wrap-reverse;
+  gap:1px;justify-content:flex-end;max-width:56px;pointer-events:none}
+.psets .pset{position:static;min-width:11px;height:11px;padding:0 2px;border-radius:3px;
+  font-style:normal;font-family:var(--f-mono);font-size:7.5px;font-weight:700;line-height:11px;
+  text-align:center;color:#0b0e14;background:#c9a86c;opacity:.82}
+.psets .pset[data-set="2"]{background:#5fd0c0}
+.psets .pset[data-set="3"]{background:#b79cff}
+.psets .pset[data-set="4"]{background:#e98a6a}
+.psets .pset.on{opacity:1;box-shadow:0 0 0 1px #e9cd93 inset}
+.pmain .psets{top:-5px;right:-6px;max-width:56px}
+.palt .psets{top:-6px;right:-8px;max-width:24px}   /* 24px 칸 — 두 줄 wrap */
 .pcard-h .pver{flex:none;font-family:var(--f-mono);font-size:8px;line-height:1.7;padding:0 5px;
   border:1px solid var(--line-soft);border-radius:3px;color:var(--tx-faint)}
 .pvar{margin-left:2px;padding:0 6px;border:1px solid var(--line);border-radius:9px;
@@ -3127,14 +3140,15 @@ function gRowsBoss(v,i,opt){
 }
 function raidBossSpec(v,k,opt){
   var i=ROOMS.indexOf(k), b=bossAt(v,i);
-  var rows=gRowsBoss(v,i,opt);
-  /* 2026-12-09 (MMR v4 · 1-2) — '가상값 데이터 포함' 이면 그래프에도 가상 행(괄호)을 붙인다 */
-  if(rvVirtual()){
-    raidVirtualBoss(v, i).forEach(function(x){
-      rows.push({faces:x.p.members, segs:[{v:x.sc, lab:roomLabel(x.i), c:GCOL.room[0], lt:false}],
-        total:x.sc, rank:null, ver:v, np:false, virt:true});
-    });
-  }
+  /* 2026-12-09 (MMR v5 · 주제 3) — 화면 표와 **같은 통합 목록**·같은 순위(1..N)를 쓴다. */
+  var rows=raidRowsBoss(v,i,opt).map(function(r){
+    if(r.kind==='virt'){
+      return {faces:r.p.members, segs:[{v:r.sc, lab:roomLabel(r.i), c:GCOL.room[0], lt:false}],
+        total:r.sc, rank:r.rank, ver:v, np:false, virt:true};
+    }
+    return {faces:r.tm, segs:[{v:r.sc, lab:roomLabel(r.i), c:GCOL.room[0], lt:false}], total:r.sc,
+      rank:r.rank, origRank:(r.e&&r.e.rank)||null, ver:r.v, np:false};
+  });
   var md=(RV.mode==='manual'?'레이드 수동':'레이드 자동');
   /* 2026-12-08 부민님 지시 — 사진 머리글 3줄: 리버스1999 / 레이드 자동 / 4.1 1번방 보스명 */
   return {title:'레이드 · '+bossName(b)+' · '+roomLabel(i),
@@ -3162,16 +3176,23 @@ function raidSumSpec(){
     bosses:bs,
     note:'한 줄 = 한 파티의 3개 방 합산입니다.',
     rows:(function(){
-      var _r=gRowsRooms(list, headFaces, RV.ver);
-      /* 2026-12-09 (MMR v4 · 1-2) — '가상값 데이터 포함' 이면 그래프에도 가상 행(괄호)을 붙인다 */
-      if(rvVirtual()){
-        raidVirtualSum(RV.ver).forEach(function(x){
-          _r.push({faces:x.p.members, segs:x.rooms.map(function(rr){
+      /* 2026-12-09 (MMR v5 · 주제 3) — 화면 표와 같은 통합 목록·같은 순위(1..N). */
+      var M=raidRowsSum(RV.ver);
+      return M.rows.map(function(r){
+        if(r.kind==='virt'){
+          return {faces:r.p.members, segs:r.rooms.map(function(rr){
             return {v:rr.sc, lab:roomLabel(rr.i), c:GCOL.room[rr.i], lt:false};
-          }), total:x.total, rank:null, ver:RV.ver, np:false, virt:true});
+          }), total:r.total, rank:r.rank, ver:RV.ver, np:false, virt:true};
+        }
+        var e=r.e, segs=[], total=0;
+        ROOMS.forEach(function(k,i){
+          var sc=(e.scores||{})[k];
+          segs.push({v:sc||0, lab:(i+1)+'번방', c:GCOL.room[i], lt:false});
+          total+=(sc||0);
         });
-      }
-      return _r;
+        return {faces:headFaces(e), segs:segs, total:total, rank:r.rank, origRank:e.rank||null,
+                ver:RV.ver, np:false};
+      }).filter(function(x){ return x.total>0; });
     })()};
 }
 function raidCharSpec(){
@@ -5119,6 +5140,72 @@ function raidVirtualSum(v){
   out.sort(function(a, b){ return b.total - a.total; });
   return out;
 }
+/* ══════════════════════════════════════════════════════════════════
+   2026-12-09 (MMR v5 · 주제 3) — 01 '가상값 데이터 포함' **통합 목록**
+     · 실측·가상을 **한 배열**로 합쳐 한 번만 정렬하고 순위를 1..N 으로 다시 매긴다.
+       (예전에는 실측 34개를 1~34로 매긴 뒤 가상 64개를 별도 구역에 1~64로 또 매겼다.)
+     · 중복 제거: 같은 4인은 **실측 우선**(가상 행을 버린다).
+     · 정렬: 값 내림차순 → 같은 값이면 실측 먼저 → 최신 버전 먼저 → 구성키.
+   ══════════════════════════════════════════════════════════════════ */
+function rowVal(r){ return (r.sc != null) ? r.sc : (r.total || 0); }
+function rowTeamKey(r){
+  if(r.kind === 'real'){
+    if(r.tm) return bossTeamKey(r.tm);                          /* 보스별 — 그 방의 4인 */
+    var t = r.e.teams || {};                                     /* 합산 — 3방을 합친 키 */
+    return ['b1','b2','b3'].map(function(k){ return bossTeamKey(t[k] || []); }).join('/');
+  }
+  return bossTeamKey(r.p.members);
+}
+function raidRowsMerge(rows){
+  var realKeys = {};
+  rows.forEach(function(r){ if(r.kind === 'real'){ var k = rowTeamKey(r); if(k) realKeys[k] = 1; } });
+  var out = rows.filter(function(r){ return r.kind === 'real' || !realKeys[rowTeamKey(r)]; });
+  out.sort(function(a, b){
+    var d = rowVal(b) - rowVal(a);
+    if(d) return d;
+    var kr = ((a.kind === 'real')? 0 : 1) - ((b.kind === 'real')? 0 : 1);
+    if(kr) return kr;
+    var va = VERS.indexOf(a.v), vb = VERS.indexOf(b.v);
+    if(va !== vb) return va - vb;                                /* 최신 버전 먼저 */
+    var ka = rowTeamKey(a), kb = rowTeamKey(b);
+    return ka < kb ? -1 : (ka > kb ? 1 : 0);
+  });
+  out.forEach(function(r, i){ r.rank = i + 1; });
+  return out;
+}
+/* 01 보스 한 방의 통합 목록 */
+function raidRowsBoss(v, i, opt){
+  var rows = bossRowList(v, i, opt).map(function(r){
+    return { kind:'real', v:r.v, i:r.i, k:r.k, sc:r.sc, tm:r.tm, e:r.e, base:r.base, same:r.same || [] };
+  });
+  if(rvVirtual()){
+    raidVirtualBoss(v, i).forEach(function(x){
+      rows.push({ kind:'virt', v:v, i:x.i, k:x.k, sc:x.sc, tm:x.p.members, p:x.p, act:x.act });
+    });
+  }
+  return raidRowsMerge(rows);
+}
+/* 01 버전 합산의 통합 목록 — 태그 필터는 실측·가상 모두에 같은 술어로 건다 */
+function raidRowsSum(v){
+  var all = entries().filter(raidTagHit).slice().sort(function(a, b){ return (a.rank || 999) - (b.rank || 999); });
+  var list = all.filter(function(e){ return entryOwn(e, 'r').ok; });
+  var rows = list.map(function(e){
+    return { kind:'real', v:v, total:e.total, e:e, tm:(e.teams && e.teams.b1) || [] };
+  });
+  var nVirt = 0;
+  if(rvVirtual()){
+    raidVirtualSum(v).forEach(function(x){
+      rows.push({ kind:'virt', v:v, total:x.total, p:x.p, rooms:x.rooms });
+      nVirt++;
+    });
+  }
+  return { rows: raidRowsMerge(rows), nReal: list.length, nVirt: nVirt, nAll: all.length };
+}
+function raidRowsNoteHTML(){
+  return '<p class="sechint vsnote">01 원본 표에 없는 4인 조합을 <b>가상값</b>으로 함께 넣었습니다. '
+    + '값은 부록 MMR의 그 보스 칸(합산은 3보스 합)이고, <b>괄호</b> = 01 실측이 없는 칸입니다.</p>';
+}
+
 /* 가상 행 목록 — 보스별 */
 function virtualBossHTML(v, i){
   if(!rvVirtual()) return '';
@@ -5217,19 +5304,36 @@ function bossRankView(v, k, opt) {
   var merge = opt.merge !== false;
   var i = ROOMS.indexOf(k), b = bossAt(v, i);
   var h = bossInfoHtml(v, i);
-  var rows = bossRowList(v, i, { merge: merge });
+  /* 2026-12-09 (MMR v5 · 주제 3) — 실측·가상이 섞인 **한 목록**(순위 1..N). */
+  var rows = raidRowsBoss(v, i, { merge: merge });
+  var nReal = 0, nVirt = 0;
+  rows.forEach(function(r){ if(r.kind === 'virt') nVirt++; else nReal++; });
   var byV = {}, srcV = [];
-  rows.forEach(function (r) { if (!byV[r.v]) { byV[r.v] = 0; } byV[r.v]++; });
+  rows.forEach(function (r) { if(r.kind !== 'real') return; if (!byV[r.v]) { byV[r.v] = 0; } byV[r.v]++; });
   if (merge) bossSrcList(v, i).forEach(function (s) { if (!s.base) srcV.push(s.v); });
-  h += '<p class="count"><span>' + esc(bossName(b)) + ' · ' + esc(v) + ' · ' + rows.length + '개 파티</span><span>' + (RV.mode === 'manual' ? '수동' : '자동') + '</span></p>';
+  h += '<p class="count"><span>' + esc(bossName(b)) + ' · ' + esc(v) + ' · '
+    + (rvVirtual() && nVirt ? (nReal + '개 + 가상 ' + nVirt + '개 = ' + rows.length + '개 파티') : (rows.length + '개 파티'))
+    + '</span><span>' + (RV.mode === 'manual' ? '수동' : '자동') + '</span></p>';
   if (srcV.length) {
     h += '<p class="mergebar">이전 버전 기록 합산 — ' + esc(v) + ' <b>' + (byV[v] || 0) + '</b>파티'
       + srcV.map(function (sv) { return ' · ' + esc(sv) + ' <b>' + (byV[sv] || 0) + '</b>파티'; }).join('')
       + '<br>같은 파티·같은 배치의 이전 버전 점수는 그 카드 안에 작은 글씨로, 다른 파티은 따로 보여 줍니다.' + '</p>';
   }
   if (!rows.length) return h + '<p class="empty-note">이 보스의 기록이 아직 없습니다.</p>';
+  if (rvVirtual() && nVirt) h += raidRowsNoteHTML();
   h += '<div class="mini">';
-  rows.forEach(function (r, idx) {
+  rows.forEach(function (r) {
+    if (r.kind === 'virt') {
+      var vp = r.p;
+      h += '<article class="card teamcard" data-virt="1" data-mem="' + esc((vp.members || []).map(lovIdOfAny).join(',')) + '">'
+        + '<div class="trow-head"><span class="trank">' + r.rank + '</span>'
+        + '<span class="tmeta">' + vbadge(r.v) + '<span class="trankv">가상</span></span>'
+        + '<span class="score" style="width:62px"><b class="num v-raid" style="font-size:15px">' + raidVMark(fmt(r.sc), !r.act) + '</b><span class="unit">만</span></span></div>'
+        + teamFaces(vp.members, vp.sr || '', r.v)
+        + '<p class="pname">' + esc(vp.name) + raidVGBadge() + '</p>'
+        + '</article>';
+      return;
+    }
     var tm = r.tm, nm = bossName(bossAt(r.v, r.i));
     var badge = '';
     if (!r.base) {
@@ -5248,7 +5352,7 @@ function bossRankView(v, k, opt) {
       }).join('') + '</p>';
     }
     h += '<article class="card teamcard" data-mem="' + esc((tm || []).map(lovIdOfAny).join(',')) + '"' + (r.base ? '' : ' data-src="' + esc(r.v) + '"') + (r.same && r.same.length ? ' data-same="' + r.same.length + '"' : '') + '>'
-      + '<div class="trow-head"><span class="trank">' + (idx + 1) + '</span>'
+      + '<div class="trow-head"><span class="trank">' + r.rank + '</span>'
       + '<span class="tmeta">' + vbadge(r.v) + '<span class="trankv">' + (r.e.rank ? '원본 ' + r.e.rank + '위' : '') + '</span></span>'
       + '<span class="score" style="width:62px"><b class="num v-raid" style="font-size:15px">' + fmt(r.sc) + '</b><span class="unit">만</span></span></div>'
       + teamFaces(tm, ((r.e.rooms_meta||{})[r.k]||{}).tags? ((r.e.rooms_meta||{})[r.k].tags[0]) : '', r.v)
@@ -5266,7 +5370,7 @@ function bossRankView(v, k, opt) {
       + '</article>';
   });
   h += '</div>';
-  return h + virtualBossHTML(v, i);
+  return h;
 }
 function bossTilesInner(list, picked, opt) {
   opt = opt || {};
@@ -5429,18 +5533,38 @@ function roomsDetail(e) {
 function sumView() {
   var all = entries().filter(raidTagHit).slice().sort(function (a, b) { return (a.rank || 999) - (b.rank || 999); });
   var list = all.filter(function (e) { return entryOwn(e, 'r').ok; });
-  var h = '<p class="count"><span>' + esc(RV.ver) + ' · ' + list.length + '개 조합 · 합산'
+  /* 2026-12-09 (MMR v5 · 주제 3) — 실측·가상을 **한 목록**으로 합쳐 한 번만 정렬·순위. */
+  var M = raidRowsSum(RV.ver);
+  var h = '<p class="count"><span>' + esc(RV.ver) + ' · '
+    + (rvVirtual() && M.nVirt ? (M.nReal + '개 조합 + 가상 ' + M.nVirt + '개 = ' + M.rows.length + '개 · 합산') : (list.length + '개 조합 · 합산'))
     + (oOn('r') ? (' · 보유 기준' + (oBorrow('r') ? ' · 대여 1명까지' : '')) : '') + '</span><span>' + (RV.mode === 'manual' ? '수동' : '자동') + '</span></p>';
   if (!all.length) return h + '<p class="empty-note">이 버전·모드 기록이 없습니다.</p>';
   if (!list.length) return h + '<p class="empty-note">보유 캐릭터로 구성할 수 있는 조합이 없습니다.<br>「친구 대여 포함」을 켜거나 보유 캐릭터를 늘려 보세요.</p>';
+  if (rvVirtual() && M.nVirt) h += raidRowsNoteHTML();
   h += '<div class="mini">';
-  list.forEach(function (e) {
-    var om = entryOwn(e, 'r');
+  M.rows.forEach(function (r) {
+    if (r.kind === 'virt') {
+      var vp = r.p, rooms = r.rooms.map(function (x) {
+        return roomLabel(x.i) + ' ' + raidVMark(fmt(x.sc), !x.act);
+      }).join(' · ');
+      h += '<article class="card" data-virt="1">';
+      h += '<button class="card-head" aria-expanded="false" style="padding:9px 10px">';
+      h += '<span class="rank" style="width:28px;height:28px;font-size:12px">' + r.rank + '</span>';
+      h += '<span class="who"><span class="tname" style="font-size:12.5px">' + esc(vp.name) + raidVGBadge() + '</span>'
+        + '<span class="tsub">' + esc((vp.partyVer || vp.ver || '') + ' · ' + (vp.sr || '') + ' · 가상') + '</span>'
+        + facesRow(vp.members) + '</span>';
+      h += '<span class="score" style="width:64px"><b class="num v-raid" style="font-size:17px">' + fmt(r.total) + '</b><span class="unit">만 · 3보스 합산</span>' + CARET + '</span>';
+      h += '</button>';
+      h += '<p class="sechint" style="margin:4px 10px 8px">' + rooms + '</p>';
+      h += '</article>';
+      return;
+    }
+    var e = r.e, om = entryOwn(e, 'r');
     h += '<article class="card" data-open="0">';
     h += '<button class="card-head" aria-expanded="false" style="padding:9px 10px">';
-    h += '<span class="rank" style="width:28px;height:28px;font-size:12px">' + (e.rank || '') + '</span>';
+    h += '<span class="rank" style="width:28px;height:28px;font-size:12px">' + r.rank + '</span>';
     h += '<span class="who"><span class="tname" style="font-size:12.5px">' + esc(e.pname || koName(e.comp_ko || e.comp_zh)) + '</span>'
-      + '<span class="tsub">' + esc(koName(e.comp_ko || '')) + ' · 원문 ' + esc(e.comp_zh || '') + '</span>'
+      + '<span class="tsub">' + esc(koName(e.comp_ko || '')) + ' · 원문 ' + esc(e.comp_zh || '') + (e.rank ? ' · 원본 ' + e.rank + '위' : '') + '</span>'
       + facesRow(headFaces(e)) + '</span>';
     h += '<span class="score" style="width:64px"><b class="num v-raid" style="font-size:17px">' + fmt(e.total) + '</b><span class="unit">만 · 합산</span>' + CARET + '</span>';
     h += '</button>';
@@ -5451,7 +5575,7 @@ function sumView() {
     h += '</article>';
   });
   h += '</div>';
-  return h + virtualSumHTML(RV.ver);
+  return h;
 }
 function verBossView() {
   var list = [0, 1, 2].map(function (i) { return { v: RV.ver, i: i, id: RV.ver + ':' + ROOMS[i] }; });
@@ -6344,7 +6468,18 @@ function partyPickOf(p){
 }
 /* 슬롯 옵션은 이름 문자열이거나 {name, set} — 둘 다 받는다 (#8952) */
 function partyOptName(o){ return (o && typeof o==='object')? String(o.name||'') : String(o==null? '': o); }
-function partyOptSet(o){ return (o && typeof o==='object' && Number(o.set)>0)? Number(o.set) : 1; }
+/* 슬롯 옵션의 세트 번호 — 2026-12-09 (MMR v5 · 주제 4) `sets` 배열이 있으면 가장 빠른 번호.
+   `set`(단수)은 하위 호환(= sets[0]). */
+function partyOptSets(o){
+  if(o && typeof o==='object' && o.sets && o.sets.length){
+    return o.sets.map(function(n){ return Number(n)||1; }).slice();
+  }
+  return [(o && typeof o==='object' && Number(o.set)>0)? Number(o.set) : 1];
+}
+function partyOptSet(o){
+  var s=partyOptSets(o);
+  return s.length? Math.min.apply(null, s) : 1;
+}
 /* #9020 — 한 파츠(캐릭터)의 세트 번호. 메인·서브 파츠 모두 이 번호를 쓴다.
    여러 세트에 걸친 파츠는 **가장 빠른 번호(1번 우선)** — 고정(코어) 자리는 모든 세트에 있으니 1번이다. */
 function partyPartSet(b, name){
@@ -6418,9 +6553,14 @@ function partyBuild(p){
     if(r.indexOf('딜러')>=0) return '딜러';           /* 복수 역할이면 딜러를 대표로 */
     return r.length? r[0] : (fallback||'서폿');
   }
+  /* 2026-12-09 (MMR v5 · 주제 4) — core 는 [이름, 역할] 배열(기존) 또는 {name, role} 객체 둘 다,
+     세트 번호는 `coreSets[i]`(새 묶음) 가 있으면 그것, 없으면 [1]. */
   var core=(p.core||[]).map(function(c,i){
-    var n=c[0], id=ownIdOf(n);
-    return {name:n, disp:partyName(n), role:pRole(n,c[1]), defRole:c[1]||'', owned:!!(id && ownOn(id)), id:id||''};
+    var n=Array.isArray(c)? c[0] : ((c&&c.name)||'');
+    var rl=Array.isArray(c)? c[1] : ((c&&c.role)||'');
+    var id=ownIdOf(n);
+    var csets=((p.coreSets||[])[i]||[1]).slice();
+    return {name:n, disp:partyName(n), role:pRole(n, rl), defRole:rl||'', owned:!!(id && ownOn(id)), id:id||'', sets:csets};
   });
   var tag0=(p.tags||[])[0]||'';
   var slots=(p.slots||[]).map(function(s,si){
@@ -6435,9 +6575,9 @@ function partyBuild(p){
       if(_f.length) _opts0=_f;
     }
     var opts=_opts0.map(function(o,oi){
-      var n=partyOptName(o), set=partyOptSet(o);
+      var n=partyOptName(o), sets=partyOptSets(o), set=partyOptSet(o);
       var id=ownIdOf(n);
-      return {name:n, disp:partyName(n), owned:!!(id && ownOn(id)), id:id||'', set:set};
+      return {name:n, disp:partyName(n), owned:!!(id && ownOn(id)), id:id||'', set:set, sets:sets};
     });
     var pick=partySlotPick(p,si);
     /* 같은 캐릭터가 두 자리에 들어가지 않게 — 코어·앞 자리에서 이미 쓴 이름은 건너뛴다 */
@@ -6481,8 +6621,21 @@ function partyBuild(p){
   });
   var size=core.length+slots.length;
   var have=core.filter(function(c){ return c.owned; }).length + slots.filter(function(s){ return s.filled; }).length;
+  /* 2026-12-09 (MMR v5 · 주제 4) — 지금 고른 구성이 실제로 어느 세트인지 계산한다.
+     (같은 캐릭터가 두 자리에 걸친 묶음에서 한 자리를 바꾸면 다른 자리가 되돌아가므로,
+      배지 하이라이트는 픽이 끝난 **뒤**에 다시 계산해야 맞다.) */
+  var _setLists=[];
+  core.forEach(function(c){ if(c.name) _setLists.push(c.sets||[1]); });
+  slots.forEach(function(sl){ var o=sl.opts[sl.pick]; if(o) _setLists.push(o.sets||[1]); });
+  var _common=null;
+  _setLists.forEach(function(arr, i){
+    if(i===0){ _common=arr.slice(); return; }
+    _common=_common.filter(function(n){ return arr.indexOf(n)>=0; });
+  });
+  var activeSet=(_common && _common.length)? _common[0] : 0;
   return {p:p, core:core, slots:slots, size:size, have:have, complete:(have>=size), miss:Math.max(0,size-have),
           order:order, posNote:posNote, lineMiss:missUsed, dispName:partyDispName(p, core),
+          activeSet:activeSet, totalSets:Math.max(1, Number(p.totalSets)||1),
           variants:Math.max(1, Number(p.vsets)||1)};
 }
 /* 보유 3명 이상 모인 파티만 — 코어·변동 어느 자리든 보유면 센다 */
@@ -6737,78 +6890,82 @@ function partyGroupOk(g){
    그래서 세트(묶음)마다 카르테시안 곱을 하나씩 풀어 **완전한 4인 라인업**으로 만들고,
    라인업 하나가 세트 하나(1·2·3·4)가 된다. 한 자리에는 라인업마다 1명씩만 들어간다. */
 var PSET_MAX = 4;                                     /* 색·숫자 배지 1~4 */
+/* 2026-12-09 (MMR v5 · 주제 4) — **슬롯 0..3 카르테시안 탐색 · 점수 내림차순**으로 재설계.
+   기존에는 집합 단위 라운드로빈으로 세트 번호를 매게 점수 2위 조합이 4번째로 밀렸고,
+   `fresh` 필터가 새 부품이 없는 조합을 통째로 버렸다. 지금은:
+     ① 한 묶음(또는 그 안의 집합)마다 네 자리 옵션의 카르테시안 곱을 풀어 **실존 조합만** 모은다.
+        (데이터 존재 · 지역(한섭) · 광상 · 친구 대여 1명 조건)
+     ② 정렬 = 부록 MMR 점수 내림차순 → 바뀜 자리 수 → 첫 바뀜 자리 → 구성키.
+     ③ 상위 `cap`(4)개에 세트 번호 1..4. 넘는 조합은 배지로 표현할 수 없어 자른다.
+   반환형이 배열 → **{lineups, totalSets}** 로 바뀐다(`totalSets` = 자르기 전 개수, `변형 4세트 외 n`).
+   호출처는 `partyGroupToDef()` 한 곳뿐이다. */
 function partyGroupLineups(g, maxSets){
   var cap = maxSets || PSET_MAX;
-  var srcs = (g.sets && g.sets.length) ? g.sets : [g];
-  var out = [], seen = {};
-  function add(lu){
-    var k = lu.map(partyBaseKey).join('|');
-    if (seen[k]) return false;
-    /* 2026-12-08 부민님 지시 — 한섭(4.0)에서는 대체 파츠도 4.0 기준으로만.
-       라인업(세트) 단위로 4.1 신규 캐릭터·4.1 전용 광상을 먼저 걸러 낸 뒤 세트로 센다. */
-    if(!partyRegionOk(lu)) return false;
-    if(!partyEuphOk(lu, (g.tags || [])[0])) return false;
-    seen[k] = 1; out.push(lu); return true;
+  var base = (g.members || []).slice(0, 4);            /* 0..3 자리 순서의 기준 라인업 */
+  var srcs = (g.sets && g.sets.length) ? g.sets : [g];  /* 묶음 안의 집합들(집합끼리 섮지 않는다) */
+  var seen = {}, out = [];
+  function consider(members, roles){
+    if(!members || members.length !== 4) return;
+    var k = partyMemberKey(members);
+    if(seen[k]) return;                                /* 같은 4인 중복 제거 */
+    var p = partyAllIndex()[k]; if(!p) return;         /* 실존 조합만 */
+    if(!partyRegionOk(members)) return;                /* 한섭(4.0) 규칙 */
+    if(!partyEuphOk(members, (g.tags || [])[0])) return;  /* 4.1 전용 광상 */
+    var miss = 0;
+    members.forEach(function(n){ var id=ownIdOf(n); if(!(id && ownOn(id))) miss++; });
+    if(miss > 1) return;                               /* 친구 대여 1명까지 */
+    var diff = [];
+    for(var i=0;i<4;i++){ if(partyBaseKey(members[i]) !== partyBaseKey(base[i])) diff.push(i); }
+    seen[k] = 1;
+    out.push({ members: members.slice(), roles: (roles || g.roles || []).slice(0, 4),
+               diff: diff, score: apScoreOf(p).score, p: p });
   }
-  var combos = srcs.map(function (sx) {
+  /* ① 자리(0..3) 순서로 각 집합의 카르테시안 곱을 훑어 한 자리만 바뀐 조합이 먼저 발견되게 */
+  srcs.forEach(function(sx){
     var arr = [''];
-    for (var i = 0; i < 4; i++) {
-      var names = (sx.opts[i] || []).slice(), next = [];
-      arr.forEach(function (pre) { names.forEach(function (nm) { next.push(pre ? pre + '\u0001' + nm : nm); }); });
+    for(var i=0;i<4;i++){
+      var next = [];
+      arr.forEach(function(pre){ (sx.opts[i] || []).forEach(function(nm){ next.push(pre ? pre+'\u0001'+nm : nm); }); });
       arr = next;
     }
-    return arr.map(function (c) { return c.split('\u0001'); });
+    arr.forEach(function(c){ consider(c.split('\u0001'), sx.roles || g.roles); });
   });
-  /* ① 세트마다 대표 조합(첫 조합) 먼저 — 세트 번호 순서 그대로 */
-  combos.forEach(function (list) { if (out.length < cap && list.length) add(list[0]); });
-  /* ② 같은 세트의 나머지 조합 — 세트 번호 순으로, 최대 세트 수까지 */
-  for (var r = 1; out.length < cap; r++) {
-    var added = false;
-    for (var s = 0; s < combos.length && out.length < cap; s++) {
-      if (combos[s][r] && add(combos[s][r])) added = true;
-    }
-    if (!added) break;
-  }
-  return out.slice(0, cap);
+  /* ② 점수 내림차순 → 바뀐 자리 수 → 첫 바뀐 자리 → 구성키 */
+  out.sort(function(a,b){
+    return (b.score - a.score)
+        || (a.diff.length - b.diff.length)
+        || (((a.diff[0]==null)? 9 : a.diff[0]) - ((b.diff[0]==null)? 9 : b.diff[0]))
+        || (partyMemberKey(a.members) < partyMemberKey(b.members) ? -1 : 1);
+  });
+  /* ③ 상위 cap 개에 세트 번호 1..cap — 점수 정렬이 끝난 뒤에 자른다 */
+  var lineups = out.slice(0, cap).map(function(x, i){ x.set = i + 1; return x; });
+  return { lineups: lineups, totalSets: out.length };
 }
 function partyGroupToDef(g){
-  var core = [], slots = [];
-  var multiSets = !!(g.sets && g.sets.length>1);
-  var lineups = multiSets ? partyGroupLineups(g, PSET_MAX) : null;
-  var perSlot = null, vsets = 1;
-  if (lineups && lineups.length > 1) {
-    /* 라인업(세트)마다 자리당 1명 — 자리별 옵션에 **서로 다른 번호**를 붙인다.
-       새 인원이 하나도 없는(이미 다른 세트 인원으로 짜인) 라인업은 세트로 세지 않는다. */
-    perSlot = [[], [], [], []];
-    var map = [{}, {}, {}, {}], n = 0;
-    lineups.forEach(function (lu) {
-      var fresh = false, key, k;
-      for (k = 0; k < 4; k++) {
-        key = partyBaseKey(lu[k] || '');
-        if (lu[k] && map[k][key] === undefined) fresh = true;
-      }
-      if (!fresh && n > 0) return;
-      n++;
-      for (k = 0; k < 4; k++) {
-        var nm = lu[k];
-        if (!nm) continue;
-        key = partyBaseKey(nm);
-        if (map[k][key] === undefined) { map[k][key] = perSlot[k].length; perSlot[k].push({ name: nm, set: n }); }
-      }
-    });
-    vsets = Math.max(1, n);
-    if (vsets < 2) perSlot = null;                 /* 한 세트로 접히면 단일 세트 카드 */
-  }
-  for (var i = 0; i < 4; i++) {
-    var opts = [];
-    if (perSlot) {
-      perSlot[i].forEach(function (o) { opts.push({ name: o.name, set: o.set }); });
-    } else {
-      (g.opts[i] || []).forEach(function (nm) { opts.push({ name: nm, set: 1 }); });
+  var core = [], coreSets = [], slots = [];
+  /* 2026-12-09 (MMR v5 · 주제 4) — 세트 번호는 **점수 내림차순 라인업**이 정한다.
+     `fresh` 필터를 없애 2위 조합이 통째로 사라지는 일을 막고, 부품마다 `sets` 목록을 준다. */
+  var LU = partyGroupLineups(g, PSET_MAX);
+  var lineups = LU.lineups, vsets = Math.max(1, lineups.length);
+  var bySlot = [[], [], [], []], at = [{}, {}, {}, {}];
+  lineups.forEach(function(lu){
+    for(var i=0;i<4;i++){
+      var nm = lu.members[i]; if(!nm) continue;
+      var key = partyBaseKey(nm);
+      if(at[i][key] === undefined){ at[i][key] = bySlot[i].length; bySlot[i].push({ name: nm, sets: [] }); }
+      bySlot[i][at[i][key]].sets.push(lu.set);
     }
-    if (!opts.length) continue;
-    if (opts.length > 1) slots.push({ role: g.roles[i] || '', no: i + 1, opts: opts });
-    else core.push([opts[0].name, g.roles[i] || '']);
+  });
+  for(var i=0;i<4;i++){
+    var opts = bySlot[i].slice().sort(function(a,b){ return a.sets[0]-b.sets[0]; });   /* 1번 세트 부품이 대표 */
+    if(!opts.length) continue;
+    if(opts.length > 1){
+      slots.push({ role: g.roles[i] || '', no: i + 1,
+                   opts: opts.map(function(o){ return { name: o.name, sets: o.sets.slice(), set: o.sets[0] }; }) });
+    } else {
+      core.push([opts[0].name, g.roles[i] || '']);
+      coreSets.push(opts[0].sets.slice());
+    }
   }
   var tag = (g.tags || [])[0] || '';
   var di = (g.roles || []).indexOf('딜러');
@@ -6825,7 +6982,9 @@ function partyGroupToDef(g){
   return {
     id: 'g' + partyMemberKey(g.members), name: name, tags: g.tags.slice(0, 2), members: g.members.slice(),
     ver: (_bp && _bp.ver) || '', partyVer: (_bp && _bp.partyVer) || '',
-    roles: g.roles.slice(), core: core, slots: slots, pcts: src.pcts || {}, score: src.score,
+    roles: g.roles.slice(), core: core, coreSets: coreSets, slots: slots,
+    lineups: lineups, totalSets: LU.totalSets,
+    pcts: src.pcts || {}, score: src.score,
     cover: src.cover, grade: src.grade, noTank: src.noTank, rank: src.rank, rankSrc: src.rankSrc,
     auto: src.auto, manual: src.manual, src: g.count, vsets: vsets
   };
@@ -7022,7 +7181,8 @@ function partyPickedId(b){
 function partyPhotoOrder(b){
   var items=[];
   b.core.slice().sort(function(x,y){ return (x.no||9)-(y.no||9); }).forEach(function(c){
-    items.push({n:c.name, keyName:c.name, disp:c.disp, role:c.role, owned:c.owned, alt:false, slot:-1, set:partyPartSet(b, c.name)});
+    items.push({n:c.name, keyName:c.name, disp:c.disp, role:c.role, owned:c.owned, alt:false, slot:-1,
+                sets:(c.sets||[partyPartSet(b, c.name)])});
   });
   b.slots.map(function(sv,svi){ return {s:sv, si:svi}; }).sort(function(x,y){ return (x.s.no||9)-(y.s.no||9); }).forEach(function(pair){
     var sl=pair.s, sxi=pair.si;
@@ -7033,7 +7193,7 @@ function partyPhotoOrder(b){
       if(!o) return;
       if(k>0 && !o.owned && b.lineMiss>0) return;   /* #8086·#8097 — 대여 1명 초과 금지 */
       items.push({n:o.name, keyName:keyName, disp:o.disp, role:sl.roleReal||sl.role,
-                  owned:o.owned, alt:(k>0), slot:sxi, set:(o.set||1)});
+                  owned:o.owned, alt:(k>0), slot:sxi, sets:(o.sets||[o.set||1])});
     });
   });
   items.forEach(function(it,i){ it.seq=i; });
@@ -7079,17 +7239,29 @@ function partyHTML(){
     h+='<div class="pcard-h">'
       +'<b class="pname">'+esc(b.dispName||p.name)+'</b>'
       + (b.cycle? '<span class="pcyc" title="'+esc((b.cycleTag||'')+' 계열 '+(b.cycle)+'번째 파티')+'">'+b.cycle+'사이클</span>' : '')
-      + ((b.variants>1)? '<span class="pvar" title="같은 파티의 실존 변형 '+b.variants+'세트 — 숫자 배지가 같은 것끼리 한 조합(자리마다 번호 하나)">변형 '+b.variants+'세트</span>' : '')
+      + ((b.variants>1)? '<span class="pvar" title="같은 파티의 실존 변형 '+b.variants+'세트 — 숫자 배지가 같은 것끼리 한 조합(자리마다 번호 하나)">변형 '+b.variants+'세트'+(b.totalSets>b.variants? ' 외 '+(b.totalSets-b.variants):'')+'</span>' : '')
       + (p.partyVer||p.ver? '<span class="pver" title="구성 기준 버전 · 판본 '+esc(p.ver||'')+'">'+esc(p.partyVer||p.ver)+'</span>' : '')
       + '<span class="pstat" data-miss="'+b.miss+'">'+b.have+'/'+b.size+(b.complete? ' 완성' : ' · '+b.miss+'자리 부족')+'</span>'
       + '</div>';
     /* 한 줄 4인 편성 — 사진 저장 화면과 같은 밀도 (#7767).
        자리(1~4번) 순서를 지킨다. 다중 세트면 왼쪽 위 모서리에 세트 번호 배지(#9020). */
     var multi=((b.variants||1)>1);
-    /* 고정(코어) 자리는 여러 세트에 걸쳐 있으니 **가장 빠른 번호(1번)** — 변동 자리는 그 옵션의 세트 번호. */
-    function partSet(name, own){ return own? (Number(own)||1) : partyPartSet(b, name); }
-    function setAttr(name, own){ return multi? ' data-set="'+partSet(name, own)+'"' : ''; }
-    function setBadgeHTML(name, own){ var n=partSet(name, own); return multi? '<i class="pset" data-set="'+n+'">'+n+'</i>' : ''; }
+    /* 2026-12-09 (MMR v5 · 주제 4) — 부품의 세트 **목록**을 그린다. 모든 세트에 들어가는 부품은
+       배지를 생략(잡음 제거). 숫자 배지가 같은 것끼리 한 조합이고, 지금 고른 픽이 속한 세트는 `on`.
+       PSET_MAX(4)를 넘는 묶음은 자르기 전 개수로 `변형 4세트 외 n` 을 적는다. */
+    function partSets(sets, name){
+      if(sets && sets.length) return sets;
+      var n=partyPartSet(b, name); return [n];
+    }
+    function setAttr(sets){ return multi? ' data-set="'+(Math.min.apply(null, sets)||1)+'"' : ''; }
+    function setsHTML(sets){
+      if(!multi || !sets || !sets.length) return '';
+      if(sets.length >= b.variants) return '';        /* 네 세트 전부 = 단서가 없어도 된다 */
+      return '<span class="psets">' + sets.map(function(n){
+        return '<i class="pset' + (n===b.activeSet? ' on':'') + '" data-set="' + n + '">' + n + '</i>';
+      }).join('') + '</span>';
+    }
+    function setTitle(sets){ return '세트 ' + (sets||[]).join('·'); }
     var groups=[];
     function groupOf(no){
       no=no||9;
@@ -7098,10 +7270,11 @@ function partyHTML(){
       return g;
     }
     b.core.forEach(function(c){
+      var _cs=partSets(c.sets, c.name);
       groupOf(c.no).cells.push(
-        '<span class="popt pmain core" data-owned="'+(c.owned?'1':'0')+'" data-core="'+esc(c.id||c.name)+'"'+setAttr(c.name, 0)+
-        ' aria-pressed="'+(c.owned?'true':'false')+'" title="'+esc(c.disp+' · '+c.no+'번 '+c.role+(c.owned?'':' · 미보유'))+'">'
-        + setBadgeHTML(c.name, 0)+pmFace(c.name, p)+euphBadge(c.name, (p.tags||[])[0], null)
+        '<span class="popt pmain core" data-owned="'+(c.owned?'1':'0')+'" data-core="'+esc(c.id||c.name)+'"'+setAttr(_cs)+
+        ' aria-pressed="'+(c.owned?'true':'false')+'" title="'+esc(c.disp+' · '+c.no+'번 '+c.role+(c.owned?'':' · 미보유'))+(multi? ' · '+setTitle(_cs):'')+'">'
+        + setsHTML(_cs)+pmFace(c.name, p)+euphBadge(c.name, (p.tags||[])[0], null)
         + '<span class="pnm">'+esc(c.disp)+'</span><span class="prole">'+c.no+'번 '+esc(c.role)+(c.owned?'':' · 미보유')+'</span></span>');
     });
     b.slots.forEach(function(s,si){
@@ -7114,13 +7287,15 @@ function partyHTML(){
            본편이 전부 보유일 때만 미보유 파츠를 한 명까지 고를 수 있다(둘이 되면 렌더에서 빠진다). */
         if(alt && !o.owned && b.lineMiss>0) return;
         if(alt){
-          g.alts.push('<span class="palt" data-owned="'+(o.owned?'1':'0')+'" data-set="'+(o.set||1)+'" title="'+esc(o.disp+' · '+s.role+(o.owned?'':' · 미보유'))+'">'
-            + ((b.variants>1)? '<i class="pset" data-set="'+(o.set||1)+'">'+(o.set||1)+'</i>' : '')
+          var _as=partSets(o.sets, o.name);
+          g.alts.push('<span class="palt" data-owned="'+(o.owned?'1':'0')+'" data-set="'+(Math.min.apply(null, _as)||1)+'" title="'+esc(o.disp+' · '+s.role+(o.owned?'':' · 미보유'))+(multi? ' · '+setTitle(_as):'')+'">'
+            + setsHTML(_as)
             + partyFaceHTML(o.name)+'</span>');
           return;
         }
-        g.cells.push('<button type="button" class="popt pmain" data-party="'+esc(p.id||p.name)+'" data-slot="'+si+'" data-opt="'+oi+'" data-owned="'+(o.owned?'1':'0')+'" data-alt="0" aria-pressed="'+(on?'true':'false')+'"'+setAttr(o.name, o.set)+' title="'+esc(tip)+'">'
-          + setBadgeHTML(o.name, o.set)+pmFace(o.name, p)+euphBadge(o.name, (p.tags||[])[0], null)
+        var _ms=partSets(o.sets, o.name);
+        g.cells.push('<button type="button" class="popt pmain" data-party="'+esc(p.id||p.name)+'" data-slot="'+si+'" data-opt="'+oi+'" data-owned="'+(o.owned?'1':'0')+'" data-alt="0" aria-pressed="'+(on?'true':'false')+'"'+setAttr(_ms)+' title="'+esc(tip)+(multi? ' · '+setTitle(_ms):'')+'">'
+          + setsHTML(_ms)+pmFace(o.name, p)+euphBadge(o.name, (p.tags||[])[0], null)
           + '<span class="pnm">'+esc(o.disp)+'</span><span class="prole">'+s.no+'번 '+esc(s.roleReal||s.role)+(o.owned?'':' · 미보유')+'</span></button>');
       });
     });
@@ -7136,7 +7311,8 @@ function partyHTML(){
     if(missCore.length) note.push('미보유 <b>'+missCore.map(esc).join(' · ')+'</b>');
     if(missSlot.length) note.push('<b>'+missSlot.map(esc).join(' · ')+'</b> 자리 보유 후보 없음 — 가진 캐릭터로 대체');
     if(b.posNote) note.push(esc(b.posNote));
-    if(b.variants>1) note.push('대체 파츠의 <b>숫자 배지</b>는 <b>같은 번호끼리 한 조합</b>입니다 · 한 자리에 같은 번호는 하나뿐');
+    if(b.variants>1) note.push('부품의 <b>숫자 배지</b>는 <b>같은 번호끼리 한 조합</b>입니다 · 한 자리에 같은 번호는 하나뿐');
+    if(b.variants>1) note.push('같은 캐릭터가 두 자리에 걸친 세트는 한 번에 하나만 고를 수 있습니다');
     if(note.length) h+='<p class="pnote">'+note.join(' · ')+'</p>';
     h+='</article>';
   });
@@ -7749,18 +7925,46 @@ function ownPhotoCanvas(opts, page){
     /* #8426 — 칸 위에는 `광상` 표시만 (자리 글자는 아래 이름줄에 붙인다) */
     euphChip(photoEuph(m.n), x, y, size, size);
   }
-  /* 변형 세트 숫자 배지 — 화면 카드와 같은 규칙 (#8952) */
+  /* 변형 세트 숫자 배지 — 화면 카드와 같은 규칙 (#8952)
+     2026-12-09 (MMR v5 · 주제 4) — 부품이 여러 세트에 걸치면 배지를 **한 줄로 이어** 그린다.
+     작은 칸(≤30px)은 2개씩 묶어 칸 안에서 두 줄로 — 3개를 한 줄로 늘어놓으면 24px 칸을
+     넘어 옆 얼굴을 덮는다(24px 칸 기준 3개 ≈ 29px). 모든 세트에 들어가는 부품은 그리지 않는다. */
+  function setBadgeAt(n, x, y, bw, fs){
+    var txt=String(n||1), bh=Math.round(fs*1.45);
+    g.font='700 '+fs+'px '+MONO;
+    ownPhotoRR(g, x, y, bw, bh, 2);
+    g.fillStyle=partySetColor(n); g.fill();
+    g.fillStyle='#0b0e14'; g.textAlign='center';
+    g.fillText(txt, x+bw/2, y+bh/2+Math.round(fs*0.36));
+    g.textAlign='left';
+  }
   function setBadge(n, x, y, size){
     var txt=String(n||1);
     var fs=Math.round(Math.min(18, Math.max(8, size*0.24)));
     g.font='700 '+fs+'px '+MONO;
     var tw=(g.measureText? g.measureText(txt).width : fs*0.7);
-    var bw=Math.round(tw+8), bh=Math.round(fs*1.45);
-    ownPhotoRR(g, x+1, y+1, bw, bh, 2);
+    var bw=Math.round(tw+8);
+    ownPhotoRR(g, x+1, y+1, bw, Math.round(fs*1.45), 2);
     g.fillStyle=partySetColor(n); g.fill();
     g.fillStyle='#0b0e14'; g.textAlign='center';
-    g.fillText(txt, x+1+bw/2, y+1+bh/2+Math.round(fs*0.36));
+    g.fillText(txt, x+1+bw/2, y+1+Math.round(fs*1.45)/2+Math.round(fs*0.36));
     g.textAlign='left';
+  }
+  function setBadgeRow(sets, x, y, size, N){
+    if(!sets || !sets.length || (N && sets.length >= N)) return;
+    if(size > 30){                                /* 대표 칸(≈40px) — 한 줄로 옆으로 */
+      var bw=Math.round(Math.max(9, size*0.20)), gap=1;
+      sets.forEach(function(n, i){ setBadge(n, x + i*(bw+gap), y, size); });
+      return;
+    }
+    var cbw=9, gap=1, fs=Math.max(6, Math.min(7.5, Math.round(size*0.26*10)/10));
+    var cols=2, rows=Math.ceil(sets.length/cols);
+    var bh=Math.round(fs*1.45), totalH=rows*bh+(rows-1)*gap;
+    var by0=y + Math.max(0, Math.round((size-totalH)/2));   /* 칸 안 세로 가운데 — 옆 칸을 덮지 않게 */
+    sets.forEach(function(n, i){
+      var r=Math.floor(i/cols), c=i%cols;
+      setBadgeAt(n, x + 1 + c*(cbw+gap), by0 + r*(bh+gap), cbw, fs);
+    });
   }
   if(PBp.length){
     var py0=PAD+HD+Math.round(6*G.f);
@@ -7808,9 +8012,9 @@ function ownPhotoCanvas(opts, page){
         var oy=y0+Math.round((pf-pf2)/2)+(m.alt? Math.round((pf2-sm2)*0.30) : 0);
         /* #9020 — 다중 세트면 메인·교체 파츠 모두 왼쪽 위 모서리에 세트 번호 배지 + 세트 색 테두리 */
         var multi=((b.variants||1)>1);
-        var ring=multi? partySetColor(m.set||1) : '';
+        var ring=multi? partySetColor((m.sets&&m.sets[0])||m.set||1) : '';
         drawFaceMini(m, x, oy, w, 2, false, ring);
-        if(multi) setBadge(m.set||1, x, oy, w);
+        if(multi) setBadgeRow(m.sets, x, oy, w, b.variants);
         /* #9020 — 자리 글자(ㄱ/A/a)·`코어`/`변동` 없이 이름만 적는다 */
         var nmTxt=m.disp;
         if(!m.alt){
