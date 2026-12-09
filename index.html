@@ -2080,11 +2080,22 @@ function fmt(v){
   if(Math.abs(r-Math.round(r))<0.05) return Math.round(r).toLocaleString('ko-KR');
   return r.toLocaleString('ko-KR',{minimumFractionDigits:1,maximumFractionDigits:1});
 }
+/* 2026-12-09 (반올림 허용 · 제미나이 회의) — **가상값은 정수로 반올림해 표시**한다.
+   괄호 2자가 만드는 초과 폭을 먼저 줄이고, 그래도 실측 폭을 넘을 때만 폰트를 줄인다.
+   반올림은 표시 문자열에만 적용한다(데이터·MMR 값은 그대로, 실측 표시도 그대로). */
+function fmtV(v){
+  if(v==null||isNaN(v)) return '—';
+  return Math.round(v).toLocaleString('ko-KR');
+}
+/* 가상 여부에 따라 표시 문자열을 고른다 */
+function fmtKind(v, virt){ return virt? fmtV(v) : fmt(v); }
 /* ══════════════════════════════════════════════════════════════════
    2026-12-09 (숫자 폭 설계 · 제미나이 회의) — 가상값(괄호 포함) 폭 ≤ 실측 폭
    · 기준 폭 Wref = 그 칸(열)에서 '괄호 없이' 표시했을 때의 최대 폭.
      실측 행은 그 값 그대로, 가상 행은 같은 값을 괄호 없이 표시한 폭을 쓴다.
      (그래서 필터로 실측 행이 줄어도 기준이 흔들리지 않는다.)
+   · 가상값은 fmtV() 로 정수 반올림해 표시하므로, 폭도 반올림 문자열로 잰다
+     (그래서 괄호 2자만큼만 넘고, 남는 1~2px 차이만 폰트 축소로 흡수된다).
    · 괄호 포함 가상 문자열의 최대 폭 Wvirt 가 Wref 를 넘으면, 그 칸의 가상 숫자만
      k = Wref / Wvirt 비율로 줄인다. 글자 크기를 줄이면 레이아웃 폭도 함께 줄어
      잘림이 없다(scaleX 단독은 페인트만 줄어 레이아웃 폭이 남는다 — 회의 지적).
@@ -2117,7 +2128,7 @@ function nwRule(vals,basePx,opt){
   var paren=(opt.paren==null?1:opt.paren), gap=(opt.gap==null?0:opt.gap);
   var wRef=0, wVirt=0;
   (vals||[]).forEach(function(x){
-    var t=fmt(x.v), rw=nwW(t,basePx,wR,font);
+    var t=fmtKind(x.v,x.virt), rw=nwW(t,basePx,wR,font);
     if(rw>wRef) wRef=rw;
     if(x.virt){ var vw=nwVirtW(t,basePx,wV,paren,gap,font); if(vw>wVirt) wVirt=vw; }
   });
@@ -2127,7 +2138,7 @@ function nwRule(vals,basePx,opt){
   var px=Math.round(basePx*k*100)/100;
   for(var i=0;i<6;i++){
     var w2=0;
-    (vals||[]).forEach(function(x){ if(!x.virt) return; var vw=nwVirtW(fmt(x.v),px,wV,paren,gap,font); if(vw>w2) w2=vw; });
+    (vals||[]).forEach(function(x){ if(!x.virt) return; var vw=nwVirtW(fmtV(x.v),px,wV,paren,gap,font); if(vw>w2) w2=vw; });
     if(!(w2>wRef)) break;
     px=Math.round(px*(wRef/w2)*1000)/1000;
     if(px<1) break;
@@ -2945,7 +2956,7 @@ function gChartHTML(spec){
     var rk=(r.rank? (r.rank+'위') : ((ri+1)+'위'));
     /* 2026-12-09 — 01 그래프는 실측/가상을 `data-kind` 로 실어 CSS 가 색·굵기를 가른다(회의 결론). */
     var _dk=spec.c01? (r.virt? ' data-kind="virt"' : ' data-kind="real"') : '';
-    return '<div class="gtot"><i>'+esc(rk)+(r.plain? ' · 일반':'')+(r.virt? ' · 가상':'')+'</i><b'+_dk+(r.virt? ' class="apmark"':'')+'>'+(r.virt? '('+fmt(r.total)+')' : fmt(r.total))+'</b></div>';
+    return '<div class="gtot"><i>'+esc(rk)+(r.plain? ' · 일반':'')+(r.virt? ' · 가상':'')+'</i><b'+_dk+(r.virt? ' class="apmark"':'')+'>'+(r.virt? '('+fmtV(r.total)+')' : fmt(r.total))+'</b></div>';
   }).join('')+'</div>';
   var _grid=ticks.map(function(f){ return '<i style="left:'+(f*100)+'%"></i>'; }).join('');
   if(spec.grid1000){
@@ -5313,7 +5324,8 @@ function raidRowsSum(v){
 }
 function raidRowsNoteHTML(){
   return '<p class="sechint vsnote">01 원본 표에 없는 4인 조합을 <b>가상값</b>으로 함께 넣었습니다. '
-    + '값은 부록 MMR의 그 보스 칸(합산은 3보스 합)이고, <b>괄호</b> = 01 실측이 없는 칸입니다.</p>';
+    + '값은 부록 MMR의 그 보스 칸(합산은 3보스 합)이고, <b>괄호</b> = 01 실측이 없는 칸입니다.'
+    + ' 가상값은 소수점을 반올림한 정수로 적습니다.</p>';
 }
 
 /* 가상 행 목록 — 보스별 */
@@ -5328,7 +5340,7 @@ function virtualBossHTML(v, i){
     h += '<article class="card teamcard" data-mem="' + esc((p.members || []).map(lovIdOfAny).join(',')) + '">'
       + '<div class="trow-head"><span class="trank">' + (idx + 1) + '</span>'
       + '<span class="tmeta">' + vbadge(v) + '<span class="trankv">가상</span></span>'
-      + '<span class="score" style="width:62px"><b class="num v-raid" style="font-size:15px">' + raidVMark(fmt(r.sc), !r.act) + '</b><span class="unit">만</span></span></div>'
+      + '<span class="score" style="width:62px"><b class="num v-raid" style="font-size:15px">' + raidVMark(fmtKind(r.sc, !r.act), !r.act) + '</b><span class="unit">만</span></span></div>'
       + teamFaces(p.members, p.sr || '', v)
       + '<p class="pname">' + esc(p.name) + raidVGBadge() + '</p>'
       + '</article>';
@@ -5344,7 +5356,7 @@ function virtualSumHTML(v){
     + '<p class="sechint">01 원본 표에 없는 4인 조합입니다. 값은 부록 MMR의 ' + esc(v) + ' 보스 칸 3개 합이고, 괄호 = 01 실측이 없는 가상값입니다.</p><div class="mini">';
   rows.forEach(function(r, idx){
     var p = r.p, rooms = r.rooms.map(function(x){
-      return roomLabel(x.i) + ' ' + raidVMark(fmt(x.sc), !x.act);
+      return roomLabel(x.i) + ' ' + raidVMark(fmtKind(x.sc, !x.act), !x.act);
     }).join(' · ');
     h += '<article class="card">'
       + '<button class="card-head" aria-expanded="false" style="padding:9px 10px">'
@@ -5443,7 +5455,7 @@ function bossRankView(v, k, opt) {
       h += '<article class="card teamcard" data-virt="1" data-mem="' + esc((vp.members || []).map(lovIdOfAny).join(',')) + '">'
         + '<div class="trow-head"><span class="trank">' + r.rank + '</span>'
         + '<span class="tmeta">' + vbadge(r.v) + '<span class="trankv">가상</span></span>'
-        + '<span class="score" style="width:62px"><b class="num v-raid" data-kind="virt" style="font-size:' + _nw.px + 'px;width:' + _nwBox + 'px">' + fmt(r.sc) + '</b><span class="unit">만</span></span></div>'
+        + '<span class="score" style="width:62px"><b class="num v-raid" data-kind="virt" style="font-size:' + _nw.px + 'px;width:' + _nwBox + 'px">' + fmtV(r.sc) + '</b><span class="unit">만</span></span></div>'
         + teamFaces(vp.members, vp.sr || '', r.v)
         + '<p class="pname">' + esc(vp.name) + raidVGBadge() + '</p>'
         + '</article>';
@@ -5634,7 +5646,7 @@ function roomsDetail(e) {
     var _vc = _pp ? ((_pp[_cb.book] || {})[_bid]) : null;
     /* 2026-12-09 (MMR v4 · 1-2) — 01 실측이 없는 방은 부록 MMR의 그 보스 칸 값을 괄호·배지로 */
     var _show = (_sc != null) ? fmt(_sc)
-      : ((_vc != null) ? ('<i class="apmark">(' + fmt(_vc) + ')</i>' + raidVGBadge()) : '—');
+      : ((_vc != null) ? ('<i class="apmark">(' + fmtV(_vc) + ')</i>' + raidVGBadge()) : '—');
     h += '<div class="roomblock"><div class="rh">'
       + (b.image ? '<span class="rbi"><img src="' + esc(b.image) + '" alt="' + esc(bossName(b)) + '"></span>' : '')
       + '<span class="rn">' + roomLabel(i) + '</span><b>' + esc(bossName(b)) + '</b>'
@@ -5664,7 +5676,7 @@ function sumView() {
   M.rows.forEach(function (r) {
     if (r.kind === 'virt') {
       var vp = r.p, rooms = r.rooms.map(function (x) {
-        return roomLabel(x.i) + ' ' + raidVMark(fmt(x.sc), !x.act);
+        return roomLabel(x.i) + ' ' + raidVMark(fmtKind(x.sc, !x.act), !x.act);
       }).join(' · ');
       h += '<article class="card" data-virt="1">';
       h += '<button class="card-head" aria-expanded="false" style="padding:9px 10px">';
@@ -5672,7 +5684,7 @@ function sumView() {
       h += '<span class="who"><span class="tname" style="font-size:12.5px">' + esc(vp.name) + raidVGBadge() + '</span>'
         + '<span class="tsub">' + esc((vp.partyVer || vp.ver || '') + ' · ' + (vp.sr || '') + ' · 가상') + '</span>'
         + facesRow(vp.members) + '</span>';
-      h += '<span class="score" style="width:64px"><b class="num v-raid" data-kind="virt" style="font-size:' + _nwS.px + 'px;width:' + _nwBoxS + 'px">' + fmt(r.total) + '</b><span class="unit">만 · 3보스 합산</span>' + CARET + '</span>';
+      h += '<span class="score" style="width:64px"><b class="num v-raid" data-kind="virt" style="font-size:' + _nwS.px + 'px;width:' + _nwBoxS + 'px">' + fmtV(r.total) + '</b><span class="unit">만 · 3보스 합산</span>' + CARET + '</span>';
       h += '</button>';
       h += '<p class="sechint" style="margin:4px 10px 8px">' + rooms + '</p>';
       h += '</article>';
@@ -9121,7 +9133,7 @@ function tabPhotoRows(){
         var vp=r.p;
         return {name:vp.name, sub:(vp.sr||'')+' · 가상', score:r.total, unit:'만 · 3보스 합산', share:null, rounds:null,
           rooms:null, t:vp, mem:vp.members||[], ver:RV.ver, np:!!vp.un, virt:true, scoreKind:'virt',
-          nums:(r.rooms||[]).map(function(x){ return roomLabel(x.i)+' '+fmt(x.sc); })};
+          nums:(r.rooms||[]).map(function(x){ return roomLabel(x.i)+' '+fmtKind(x.sc, !x.act); })};
       }
       var e=r.e;
       return {name:pngMainName(e), sub:((e.tags||[]).join('·')), score:e.total, unit:'만 · 합산', share:null, rounds:null,
@@ -9466,11 +9478,11 @@ function tabPhotoCanvas(page){
     /* 수치 — 오른쪽. 01 은 실측/가상 색·괄호·점선까지 화면과 같은 부호로 그린다. */
     g.textAlign='right';
     var _kind=(r.scoreKind==='virt')? 'virt' : (r.scoreKind==='real'? 'real' : '');
-    var _lab=(_kind==='virt')? ('('+fmt(r.score)+')') : fmt(r.score);
+    var _lab=(_kind==='virt')? ('('+fmtV(r.score)+')') : fmt(r.score);
     var _px=32, _sx=1;
     if(_kind==='virt'){
       /* 2026-12-09 (숫자 폭) — 캔버스도 같은 규칙: 이 칸의 축소율 · 12px 하한 · 남는 차이는 가로 압축 */
-      var _fit=nwFitPhoto(_nw32, fmt(r.score), 32, 12, '500');
+      var _fit=nwFitPhoto(_nw32, fmtV(r.score), 32, 12, '500');
       _px=_fit.px; _sx=_fit.sx;
     }
     g.fillStyle=(_kind==='virt')? P.raidVirt : ((_kind==='real')? P.raidReal : TX);
@@ -9860,11 +9872,11 @@ function graphPhotoCanvas(spec, withArt, page){
     g.fillStyle=FAINT; g.font='400 12px '+MONO;
     g.fillText((r.rank? (r.rank+'위') : ((i+1)+'위')) + (r.virt? ' · 가상':''), TOTX+TOTW, cy-(COMP?7:8));
     /* 2026-12-09 (MMR v5 · UI 주제 1) — 가상 행은 화면(gtot)과 같이 회색·굵기 500·괄호·점선 */
-    var _vlab=(r.virt? ('('+fmt(r.total)+')') : fmt(r.total));
+    var _vlab=(r.virt? ('('+fmtV(r.total)+')') : fmt(r.total));
     var _gpx=(COMP?15:18), _gsx=1;
     if(r.virt && _nwG){
       /* 2026-12-09 (숫자 폭) — 그래프 사진도 같은 규칙(12px 하한 · 남는 차이는 가로 압축) */
-      var _gfit=nwFitPhoto(_nwG, fmt(r.total), _gpx, 12, '500');
+      var _gfit=nwFitPhoto(_nwG, fmtV(r.total), _gpx, 12, '500');
       _gpx=_gfit.px; _gsx=_gfit.sx;
     }
     g.fillStyle=(r.virt? P.raidVirt : (spec.c01? P.raidReal : GOLDHI)); g.font=(r.virt? '500 ':'700 ')+_gpx+'px '+MONO;
