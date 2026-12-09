@@ -657,7 +657,7 @@ label.search:not(.fsearch), button.onlyfav, button.star{display:none !important}
   font-variant-numeric:tabular-nums;white-space:nowrap}
 .num.v-raid[data-kind="real"]{color:var(--clr-raid)!important;font-weight:700}
 .num.v-raid[data-kind="virt"]{color:var(--clr-raid-virt)!important;font-weight:500;
-  border-bottom:1px dotted currentColor;padding-bottom:1px}
+  text-decoration:underline;text-decoration-style:dotted;text-decoration-thickness:1px;text-underline-offset:3px}
 .num.v-raid[data-kind="virt"]::before,
 .num.v-raid[data-kind="virt"]::after{font-size:.75em;font-weight:500;opacity:.9}
 .num.v-raid[data-kind="virt"]::before{content:"(";margin-right:1px}
@@ -1377,6 +1377,12 @@ body[data-view="graph"] #graph-view{display:block}
 .gwrap.g01 .gtot b[data-kind="virt"]{color:var(--clr-raid-virt);font-weight:500;
   text-decoration:underline;text-decoration-style:dotted;text-decoration-thickness:1px;text-underline-offset:3px}
 .gwrap.compact.g01 .gtot b[data-kind="virt"]{text-underline-offset:2px}
+/* 2026-12-09 (숫자 폭 설계 · 제미나이 회의) — 그 칸에서 계산한 축소율(--nw-k)만큼
+   가상 숫자의 글자 크기를 줄인다. 글자 크기가 곧 레이아웃 폭이라 잘림이 없다.
+   축소 보기(.compact)에서도 같은 비율을 쓴다(k 는 비율이라 기준 px 과 무관). */
+.gwrap.g01{--nw-k:1}
+.gwrap.g01 .gtot b[data-kind="virt"]{font-size:calc(10.5px * var(--nw-k,1))}
+.gwrap.compact.g01 .gtot b[data-kind="virt"]{font-size:calc(9.5px * var(--nw-k,1))}
 /* 폰에서 한눈에 — `축소` 보기(#7177): 초상화·행 높이·글자를 한 단계 더 줄인다 */
 .gwrap.compact .gmain{grid-template-columns:87px 42px 1fr}
 .gwrap.compact .gaxis{grid-template-columns:134px 1fr}
@@ -2073,6 +2079,70 @@ function fmt(v){
   var r=Math.round(v*10)/10;
   if(Math.abs(r-Math.round(r))<0.05) return Math.round(r).toLocaleString('ko-KR');
   return r.toLocaleString('ko-KR',{minimumFractionDigits:1,maximumFractionDigits:1});
+}
+/* ══════════════════════════════════════════════════════════════════
+   2026-12-09 (숫자 폭 설계 · 제미나이 회의) — 가상값(괄호 포함) 폭 ≤ 실측 폭
+   · 기준 폭 Wref = 그 칸(열)에서 '괄호 없이' 표시했을 때의 최대 폭.
+     실측 행은 그 값 그대로, 가상 행은 같은 값을 괄호 없이 표시한 폭을 쓴다.
+     (그래서 필터로 실측 행이 줄어도 기준이 흔들리지 않는다.)
+   · 괄호 포함 가상 문자열의 최대 폭 Wvirt 가 Wref 를 넘으면, 그 칸의 가상 숫자만
+     k = Wref / Wvirt 비율로 줄인다. 글자 크기를 줄이면 레이아웃 폭도 함께 줄어
+     잘림이 없다(scaleX 단독은 페인트만 줄어 레이아웃 폭이 남는다 — 회의 지적).
+   · 폭은 실제 모노 폰트로 canvas measureText 하므로 기기·폰트가 달라도 성립한다.
+   ══════════════════════════════════════════════════════════════════ */
+var NW_FONT="'JetBrains Mono',ui-monospace,'SFMono-Regular',monospace";
+/* 목록 카드 숫자는 .score .num{font-family:var(--f-disp)} 를 쓴다 — 그 스택으로 재야 한다 */
+var NW_FONT_DISP="'Bodoni Moda','Pretendard',serif";
+var NW_CACHE={}, NW_CTX=null;
+function nwW(str,px,weight,font){
+  font=font||NW_FONT;
+  var key=font+'|'+weight+'|'+px+'|'+String(str), v=NW_CACHE[key];
+  if(v!=null) return v;
+  var w;
+  if(NW_CTX===null){ try{ NW_CTX=document.createElement('canvas').getContext('2d'); }catch(e){ NW_CTX=false; } }
+  if(NW_CTX&&NW_CTX.measureText){ NW_CTX.font=weight+' '+px+'px '+font; w=NW_CTX.measureText(String(str)).width; }
+  else w=String(str).length*0.6*px;
+  NW_CACHE[key]=w; return w;
+}
+/* 괄호 포함 가상 문자열 폭 — paren: 괄호 글자 배율(목록 .75 / 그래프·사진 1), gap: 괄호 좌우 여백 px */
+function nwVirtW(inner,px,weight,paren,gap,font){
+  var ps=(paren==null?1:paren), gs=(gap==null?0:gap);
+  var p=nwW('(',px*ps,weight,font);
+  return p+gs+nwW(String(inner),px,weight,font)+gs+p;
+}
+/* vals: [{v:값, virt:bool}] — 그 칸의 모든 행. basePx: 그 자리 기준 글자 크기 */
+function nwRule(vals,basePx,opt){
+  opt=opt||{};
+  var wR=opt.wReal||'700', wV=opt.wVirt||'500', font=opt.font;
+  var paren=(opt.paren==null?1:opt.paren), gap=(opt.gap==null?0:opt.gap);
+  var wRef=0, wVirt=0;
+  (vals||[]).forEach(function(x){
+    var t=fmt(x.v), rw=nwW(t,basePx,wR,font);
+    if(rw>wRef) wRef=rw;
+    if(x.virt){ var vw=nwVirtW(t,basePx,wV,paren,gap,font); if(vw>wVirt) wVirt=vw; }
+  });
+  var k=(wVirt>0&&wRef>0)? Math.min(1,wRef/wVirt):1;
+  if(k>=1) return {k:1, wRef:wRef, wVirt:wVirt, px:basePx};
+  /* k 는 15px 에서 잰 비율이라, 실제로 그린 px 에서 다시 재어 0.4px 같은 반올림 초과를 없앤다 */
+  var px=Math.round(basePx*k*100)/100;
+  for(var i=0;i<6;i++){
+    var w2=0;
+    (vals||[]).forEach(function(x){ if(!x.virt) return; var vw=nwVirtW(fmt(x.v),px,wV,paren,gap,font); if(vw>w2) w2=vw; });
+    if(!(w2>wRef)) break;
+    px=Math.round(px*(wRef/w2)*1000)/1000;
+    if(px<1) break;
+  }
+  k=Math.round((px/basePx)*1000)/1000;
+  return {k:k, wRef:wRef, wVirt:wVirt, px:Math.round(px*100)/100};
+}
+/* 사진 캔버스 — 12px 하한(#9041) 뒤 남는 폭 차이는 가로 압축(sx)으로 맞춘다 */
+function nwFitPhoto(rule,inner,basePx,minPx,weight,paren,gap){
+  var px=basePx*rule.k;
+  if(minPx&&px<minPx) px=minPx;
+  px=Math.round(px*100)/100;
+  var w=nwVirtW(inner,px,weight||'500',paren,gap);
+  var sx=(rule.wRef>0&&w>rule.wRef)? Math.max(0.5,rule.wRef/w):1;
+  return {px:px, sx:sx, w:w};
 }
 function norm(s){return String(s||'').toLowerCase().replace(/\s+/g,'');}
 var CARET='<span class="caret"><svg width="9" height="6" viewBox="0 0 9 6" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 1 L4.5 4.5 L8 1"/></svg></span>';
@@ -2857,7 +2927,9 @@ function gChartHTML(spec){
   var max=gMaxOfL(rows);
   if(!(max>0)) return '<div class="gwrap gnone"><b>수치가 없습니다</b><p>이 자료에는 그래프로 그릴 구간 수치가 없습니다.</p></div>';
   var ticks=[0,0.25,0.5,0.75,1];
-  var h='<div class="gwrap'+(spec.c01? ' g01':'')+'">';
+  /* 2026-12-09 (숫자 폭) — 이 칸(열)의 축소율: 괄호 포함 가상값이 실측 폭을 넘지 않게 */
+  var _nw=(spec.c01 && rows.length)? nwRule(rows.map(function(r){ return {v:(r.total||0), virt:!!r.virt}; }), 10.5) : null;
+  var h='<div class="gwrap'+(spec.c01? ' g01':'')+'"'+((_nw&&_nw.k<1)? ' style="--nw-k:'+_nw.k+'"':'')+'>';
   h+='<div class="gwhead">'
     +(spec.img? '<img class="gwboss" src="'+esc(spec.img)+'" alt="'+esc(spec.boss||spec.title||'')+'">' : '')
     +'<b>'+esc(spec.title||'')+'</b><span>'+esc(spec.sub||'')+' · '+rows.length+'파티</span>'
@@ -5359,6 +5431,11 @@ function bossRankView(v, k, opt) {
   }
   if (!rows.length) return h + '<p class="empty-note">이 보스의 기록이 아직 없습니다.</p>';
   if (rvVirtual() && nVirt) h += raidRowsNoteHTML();
+  /* 2026-12-09 (숫자 폭) — 이 목록의 축소율(15px 기준). 실측 칸 폭 5.3em=79.5px 는 그대로 두고
+     가상 숫자만 같은 비율로 줄여 오른쪽 끝을 실측과 맞춘다. */
+  var _nw = nwRule(rows.map(function(r){ return {v:rowVal(r), virt:(r.kind === 'virt')}; }),
+                   15, {paren:0.75, gap:1, font:NW_FONT_DISP});
+  var _nwBox = (5.3 * 15).toFixed(1);
   h += '<div class="mini">';
   rows.forEach(function (r) {
     if (r.kind === 'virt') {
@@ -5366,7 +5443,7 @@ function bossRankView(v, k, opt) {
       h += '<article class="card teamcard" data-virt="1" data-mem="' + esc((vp.members || []).map(lovIdOfAny).join(',')) + '">'
         + '<div class="trow-head"><span class="trank">' + r.rank + '</span>'
         + '<span class="tmeta">' + vbadge(r.v) + '<span class="trankv">가상</span></span>'
-        + '<span class="score" style="width:62px"><b class="num v-raid" data-kind="virt" style="font-size:15px">' + fmt(r.sc) + '</b><span class="unit">만</span></span></div>'
+        + '<span class="score" style="width:62px"><b class="num v-raid" data-kind="virt" style="font-size:' + _nw.px + 'px;width:' + _nwBox + 'px">' + fmt(r.sc) + '</b><span class="unit">만</span></span></div>'
         + teamFaces(vp.members, vp.sr || '', r.v)
         + '<p class="pname">' + esc(vp.name) + raidVGBadge() + '</p>'
         + '</article>';
@@ -5579,6 +5656,10 @@ function sumView() {
   if (!all.length) return h + '<p class="empty-note">이 버전·모드 기록이 없습니다.</p>';
   if (!list.length) return h + '<p class="empty-note">보유 캐릭터로 구성할 수 있는 조합이 없습니다.<br>「친구 대여 포함」을 켜거나 보유 캐릭터를 늘려 보세요.</p>';
   if (rvVirtual() && M.nVirt) h += raidRowsNoteHTML();
+  /* 2026-12-09 (숫자 폭) — 합산 목록의 축소율(17px 기준). 실측 칸 5.3em=90.1px 그대로. */
+  var _nwS = nwRule(M.rows.map(function(r){ return {v:(r.kind === 'virt' ? r.total : r.e.total), virt:(r.kind === 'virt')}; }),
+                    17, {paren:0.75, gap:1, font:NW_FONT_DISP});
+  var _nwBoxS = (5.3 * 17).toFixed(1);
   h += '<div class="mini">';
   M.rows.forEach(function (r) {
     if (r.kind === 'virt') {
@@ -5591,7 +5672,7 @@ function sumView() {
       h += '<span class="who"><span class="tname" style="font-size:12.5px">' + esc(vp.name) + raidVGBadge() + '</span>'
         + '<span class="tsub">' + esc((vp.partyVer || vp.ver || '') + ' · ' + (vp.sr || '') + ' · 가상') + '</span>'
         + facesRow(vp.members) + '</span>';
-      h += '<span class="score" style="width:64px"><b class="num v-raid" data-kind="virt" style="font-size:17px">' + fmt(r.total) + '</b><span class="unit">만 · 3보스 합산</span>' + CARET + '</span>';
+      h += '<span class="score" style="width:64px"><b class="num v-raid" data-kind="virt" style="font-size:' + _nwS.px + 'px;width:' + _nwBoxS + 'px">' + fmt(r.total) + '</b><span class="unit">만 · 3보스 합산</span>' + CARET + '</span>';
       h += '</button>';
       h += '<p class="sechint" style="margin:4px 10px 8px">' + rooms + '</p>';
       h += '</article>';
@@ -9313,6 +9394,8 @@ function tabPhotoCanvas(page){
   var LINE='rgba(206,176,118,.28)', LINE2='rgba(206,176,118,.14)';
   var FONT="Pretendard,'Apple SD Gothic Neo',system-ui,sans-serif", MONO="'JetBrains Mono',ui-monospace,monospace";
   var P=canvasPalette();          /* 01 실측/가상 숫자 색 — 화면과 같은 토큰 */
+  /* 2026-12-09 (숫자 폭) — 이 사진의 숫자 칸 축소율(32px 기준, 쪽 나눠도 같은 값) */
+  var _nw32=nwRule(_rows.map(function(r){ return {v:r.score, virt:(r.scoreKind==='virt')}; }), 32);
   var imgs={};
   try{ for(var si in OWN_PHOTO_IMGS){ if(OWN_PHOTO_IMGS.hasOwnProperty(si)) imgs[si]=OWN_PHOTO_IMGS[si].ready? OWN_PHOTO_IMGS[si].img : null; } }catch(e){}
   g.fillStyle=BG; g.fillRect(0,0,W,H);
@@ -9384,11 +9467,18 @@ function tabPhotoCanvas(page){
     g.textAlign='right';
     var _kind=(r.scoreKind==='virt')? 'virt' : (r.scoreKind==='real'? 'real' : '');
     var _lab=(_kind==='virt')? ('('+fmt(r.score)+')') : fmt(r.score);
-    g.fillStyle=(_kind==='virt')? P.raidVirt : ((_kind==='real')? P.raidReal : TX);
-    g.font=((_kind==='virt')? '500 ':'700 ')+'32px '+MONO;
-    g.fillText(_lab, W-PAD-18, y+50);
+    var _px=32, _sx=1;
     if(_kind==='virt'){
-      var _lw=(g.measureText? g.measureText(_lab).width : 60);
+      /* 2026-12-09 (숫자 폭) — 캔버스도 같은 규칙: 이 칸의 축소율 · 12px 하한 · 남는 차이는 가로 압축 */
+      var _fit=nwFitPhoto(_nw32, fmt(r.score), 32, 12, '500');
+      _px=_fit.px; _sx=_fit.sx;
+    }
+    g.fillStyle=(_kind==='virt')? P.raidVirt : ((_kind==='real')? P.raidReal : TX);
+    g.font=((_kind==='virt')? '500 ':'700 ')+_px+'px '+MONO;
+    if(_sx<1){ g.save(); g.translate(W-PAD-18,0); g.scale(_sx,1); g.fillText(_lab, 0, y+50); g.restore(); }
+    else g.fillText(_lab, W-PAD-18, y+50);
+    if(_kind==='virt'){
+      var _lw=(g.measureText? g.measureText(_lab).width : 60)*_sx;
       if(g.setLineDash){ try{ g.setLineDash([2,3]); }catch(e){} }
       g.strokeStyle=P.raidVirt; g.lineWidth=1;
       g.beginPath(); g.moveTo(W-PAD-18-_lw, y+56); g.lineTo(W-PAD-18, y+56); g.stroke();
@@ -9653,6 +9743,8 @@ function graphPhotoCanvas(spec, withArt, page){
   var PAGE_LABEL=photoPageLabel(page,_pages);
   var max=0; _all.forEach(function(r){ if((r.total||0)>max) max=r.total; });
   if(!(max>0)) return null;
+  /* 2026-12-09 (숫자 폭) — 이 그래프 사진의 숫자 칸 축소율(18/15px 기준) */
+  var _nwG=nwRule(_all.map(function(r){ return {v:(r.total||0), virt:!!r.virt}; }), (COMP?15:18));
   function fit(txt,size,weight,maxW){
     var s2=size, t=String(txt==null?'':txt);
     g.font=weight+' '+s2+'px '+FONT;
@@ -9769,10 +9861,17 @@ function graphPhotoCanvas(spec, withArt, page){
     g.fillText((r.rank? (r.rank+'위') : ((i+1)+'위')) + (r.virt? ' · 가상':''), TOTX+TOTW, cy-(COMP?7:8));
     /* 2026-12-09 (MMR v5 · UI 주제 1) — 가상 행은 화면(gtot)과 같이 회색·굵기 500·괄호·점선 */
     var _vlab=(r.virt? ('('+fmt(r.total)+')') : fmt(r.total));
-    g.fillStyle=(r.virt? P.raidVirt : (spec.c01? P.raidReal : GOLDHI)); g.font=(r.virt? '500 ':'700 ')+(COMP?15:18)+'px '+MONO;
-    g.fillText(_vlab, TOTX+TOTW, cy+(COMP?9:12));
+    var _gpx=(COMP?15:18), _gsx=1;
+    if(r.virt && _nwG){
+      /* 2026-12-09 (숫자 폭) — 그래프 사진도 같은 규칙(12px 하한 · 남는 차이는 가로 압축) */
+      var _gfit=nwFitPhoto(_nwG, fmt(r.total), _gpx, 12, '500');
+      _gpx=_gfit.px; _gsx=_gfit.sx;
+    }
+    g.fillStyle=(r.virt? P.raidVirt : (spec.c01? P.raidReal : GOLDHI)); g.font=(r.virt? '500 ':'700 ')+_gpx+'px '+MONO;
+    if(_gsx<1){ g.save(); g.translate(TOTX+TOTW,0); g.scale(_gsx,1); g.fillText(_vlab, 0, cy+(COMP?9:12)); g.restore(); }
+    else g.fillText(_vlab, TOTX+TOTW, cy+(COMP?9:12));
     if(r.virt){
-      var _vlw=(g.measureText? g.measureText(_vlab).width : 40);
+      var _vlw=(g.measureText? g.measureText(_vlab).width : 40)*_gsx;
       if(g.setLineDash){ try{ g.setLineDash([2,3]); }catch(e){} }
       g.strokeStyle=P.raidVirt; g.lineWidth=1;
       g.beginPath(); g.moveTo(TOTX+TOTW-_vlw, cy+(COMP?9:12)+4); g.lineTo(TOTX+TOTW, cy+(COMP?9:12)+4); g.stroke();
