@@ -9724,7 +9724,11 @@ function syncFBars(){
         b.setAttribute('aria-pressed', rvVirtual()?'true':'false');
         b.innerHTML=(rvVirtual()?'☑':'☐')+' 가상값 데이터 포함';
       } else if(f==='vt'){
-        var _vtb=virtTabOfBtn(id), _vtn=_vtb? virtRowsOf(_vtb).length : 0;
+        /* v7.4 [1] — 02 수동레이드는 순위 자료 없는 47행까지 목록에 넣으므로, 배지 수도 그 77행 전체를 센다. */
+        var _vtb=virtTabOfBtn(id);
+        var _vtn=_vtb? ((_vtb==='02raid')
+          ? (v7Virt(_vtb).rows||[]).filter(function(r){ return r.sourceType && r.sourceType!=='OBS'; }).length
+          : virtRowsOf(_vtb).length) : 0;
         b.setAttribute('aria-pressed', VT_ON?'true':'false');
         b.innerHTML=(VT_ON?'☑':'☐')+' 가상값 포함'+(_vtn? ' ('+_vtn+')' : '');
       }
