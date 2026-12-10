@@ -3781,7 +3781,7 @@ function bManDetail(row){
   if(row && row.virt) return bManVirtDetail(row);
   /* v7.2 F2 — 카드 total 은 Icehood 턴당×10(10턴 환산) 그대로 두고, 상세 요약만 두 줄로 바꿔 출처가 다름을 밝힌다.
      수동일반(mode normal)만 — 02 레이드 행은 라운드 자료가 없어 종전 표기를 쓴다. */
-  var _f2opt=(row.mode==='normal')? {sum12:'라운드 12행 합계(추가 피해 포함) · 다른 출처', sum10:'1~10턴 합계(추가 2행 제외)'} : null;
+  var _f2opt=(row.mode==='gen')? {sum12:'라운드 12행 합계(추가 피해 포함) · 다른 출처', sum10:'1~10턴 합계(추가 2행 제외)'} : null;
   var h=detailA(row.t, _f2opt);
   var what=(row.mode==='raid')? '레이드 15턴 총 피해' : '일반 10턴 총 피해';
   var line='<p class="kv bmanline">'
