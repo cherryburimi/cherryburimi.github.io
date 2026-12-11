@@ -7,6 +7,12 @@
 > 실제 배포는 `build2.py`가 `template2.html`에 데이터를 주입해 만든 `index.html`로 합니다(사본이 최신인지는
 > 배포 전에 template2.html과 대조).
 
+## 2026-12-11 v8.9 배포 — 탭 교환(01↔05)·전체선택/해제·07 실측 파티·02 구간 DPR·08 이미지 보기
+- 소스: `work/mmr-v7/v89_build/index.html` (md5 `ba6badbe84d30669db04937c5ef4a653`) → 배포본에서 헤더 판본 `2026.12.11`·JSON-LD `softwareVersion 8.9`만 갱신.
+- 배포 `index.html`: **3,015,867 B** · md5 `c8dfacf429c1ab07bead47cc80847001`. 직전 라이브(4,389,663 B · md5 `186a3c7aeb14943c880298ef06004ca9`)는 `work/mmr-v7/deploy_backup/v88_live_backup/`에 보관.
+- 초상화는 v8.9부터 `portraits/p1~p4.webp` 상대 경로(이전 판본은 페이지 안 base64 내장)라 `portraits/`·`images/`·`bosses/` 자산이 함께 있어야 한다. 데이터 양은 이전 라이브와 동일(파티 `pid` 1,293건).
+- 변경 요약: 01 보유 ↔ 05 명함 레이드 랭킹 탭 교환, 번호 지칭 24곳 교정, 01 전체 선택/전체 해제(2단계 확인·배포캐 2명 유지), 360px 탭 2줄 압축, 파티 자동완성 108px 규격, 06 실측 기반 07 추천 파티 42개(N≥5 토글 17개), 02 `구간 DPR (3.3·3.2)` 하위 탭 복원, 08 [이미지 보기] 체크박스.
+
 ## 다시 만들 때
 ```bash
 cd miniapps/_reverse1999-dpr-build/raid_ui
