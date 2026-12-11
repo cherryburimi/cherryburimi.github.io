@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://cherryburimi.github.io/reverse1999-dpr-Public-/sitemap.xml
+Sitemap: https://cherryburimi.github.io/sitemap.xml

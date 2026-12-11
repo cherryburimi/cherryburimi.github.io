@@ -2,16 +2,16 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>https://cherryburimi.github.io/reverse1999-dpr-Public-/</loc>
+    <loc>https://cherryburimi.github.io/</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
-      <image:loc>https://cherryburimi.github.io/reverse1999-dpr-Public-/images/og-cover.png</image:loc>
+      <image:loc>https://cherryburimi.github.io/images/og-cover.png</image:loc>
       <image:title>리버스 1999 파티 조합 추천</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://cherryburimi.github.io/reverse1999-dpr-Public-/images/party-crop-power-insight.webp</image:loc>
+      <image:loc>https://cherryburimi.github.io/images/party-crop-power-insight.webp</image:loc>
       <image:title>보유 캐릭터로 자동 완성된 리버스 1999 파티 조합</image:title>
     </image:image>
   </url>
