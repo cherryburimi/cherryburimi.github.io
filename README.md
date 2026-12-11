@@ -7,6 +7,14 @@
 > 실제 배포는 `build2.py`가 `template2.html`에 데이터를 주입해 만든 `index.html`로 합니다(사본이 최신인지는
 > 배포 전에 template2.html과 대조).
 
+## 2026-12-12 v9.0 배포 — 08 레이드 이미지 상시 표시(87행) · 01 최신순 카산드라·에지오 · 태그 필터 이유/초기화 · 06 레이드 인덱스·심상 뱃지
+- 소스: `work/mmr-v7/v90_build/index.html` (미수정 그대로 배포 — md5 `5f6bf22281471a31c34cc2cbf1384806`). 변경 상세는 `work/mmr-v7/v90_build/V90_CHANGES.md`·`V90_CHECK.md`·`V90_QA21.md`.
+- 배포 `index.html`: **3,267,571 B** · md5 `5f6bf22281471a31c34cc2cbf1384806`(직전 라이브 v8.9a 3,023,534 B · md5 `7c06f803aad540f3c7f3729c5777694e`, 백업 `work/mmr-v7/deploy_backup/v89a_miniapp_index_backup.html`).
+- 자산: `bosses/raid_*.webp` **20개 추가**(후지위키 보스 썸네일 80×80 · 합계 39,694 B) — `bosses/` 15 → 35장. `images/`·`portraits/`·`robots.txt`·`sitemap.xml` 무변경.
+- 변경 요약: ① 08 [이미지 보기] 체크박스 제거 · 레이드 87행 전 행 초상화/썸네일 상시 표시(83행 이미지, 4행은 `이미지 없음`) ② 01 최신순 카산드라→에지오(S01=3.005 → 26·27위) ③ 01 태그 필터 기준 안내·걸린 이유 표시·필터 초기화, 애정캐 섹션이 필터와 독립 ④ 06 접이식 「레이드 인덱스 · 4.1부터 일부 상시화(추정) · 30묶음」 ⑤ 06 행·07 42선 카드에 심상(광상) 뱃지 줄. ⑥ 07 실측 42선 MMR은 미구현(탐색·보고만, 각주 명시).
+- 검수: 412×900·1280×900 × 다크·라이트 × 01~08 전 탭 — 콘솔 오류 0 · HTTP 4xx/5xx 0 · 가로 넘침 0 · 깨진 이미지 0.
+- 참고: 페이지 JSON-LD `softwareVersion` 은 `8.9a` 그대로입니다(승인된 md5 보존을 위해 빌드본을 수정하지 않음).
+
 ## 2026-12-12 v8.9a 배포 — 갈라보나 2광상 1파티(02 4위·레이드 3위) · 08 광상 상세 접이식 블록
 - 소스: v8.9 라이브 사본 `work/mmr-v7/deploy_v89/index.html`(md5 `c8dfacf429c1ab07bead47cc80847001`)에 갈라보나 2광상 패치(`work/xhs_78gFG/patch_preview.py` 항목)만 이식 — 이식 스크립트 `work/mmr-v7/port_v89a.py`. v8.8 기반 `preview_build`는 덮어쓰지 않았다.
 - 배포 `index.html`: **2,524,309 B** · md5 `7c06f803aad540f3c7f3729c5777694e`. 헤더 판본 `2026.12.12` · JSON-LD `softwareVersion 8.9a`. 직전 라이브(v8.9 · 3,015,867 B · md5 `c8dfacf4…`)는 `work/mmr-v7/deploy_backup/v89_live_before_v89a/`에 보관.
