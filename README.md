@@ -7,6 +7,14 @@
 > 실제 배포는 `build2.py`가 `template2.html`에 데이터를 주입해 만든 `index.html`로 합니다(사본이 최신인지는
 > 배포 전에 template2.html과 대조).
 
+## 2026-12-12 v9.6 배포 — v9.5(06 1,064행) + v9.2 최적화 통합: −148KB · 02 57.8→21.7 ms · 07 27.9→22.8 ms
+- 소스: 라이브 v9.5(`0256b95` · 3,280,804 B · md5 `fe453e0f5114b793209cf827b9091c87`) 사본에 v9.2 최적화 패치(`work/mmr-v7/v92_apply.py` + `v92_strip.py`, `V92_VERSION=9.6`)를 그대로 적용 — 결과 `work/mmr-v7/v96_build/index.html`. 패치 단계 실패 0.
+- 배포 `index.html`: **3,132,386 B** · md5 `53575923d16c807b9b84a69d2aa39e1e` (**−148,418 B · −4.5%**). 직전 라이브 백업 `work/mmr-v7/deploy_backup/v95_live_backup.html`.
+- 데이터: 06 실측 표본 **1,064행**(중복 91행 제외 973) · 원천 **1,028건** · 3.7 자동 **60행** 그대로. `data`·`sampleData`·`v85data`·`cand07Data`·`noteData`·`raidIndexData` 모두 v9.5와 동일 — `data`는 미사용 키 4종(`envC`·`euphVer`·`labels`·`scoreModel`)만 제거.
+- 최적화 8건: ① `fmt`/`fmtV` 수동 숫자 그룹화(`grpKR`) ② 02 순위→행 인덱스(`BMAN_IX`) ③ 07 재렌더 캐시(`AP_SIG`) ④ 보스 이미지 `loading="lazy" decoding="async"` ⑤ JSON-LD `softwareVersion 9.6` · `dateModified 2026-12-12` ⑥ 미사용 데이터 키 4종 제거 ⑦ 가로 넘침 자동 감지 가드(`#ovf`·`ovfScan()`) ⑧ JS·CSS 주석 제거.
+- 화면: 헤더 판본 `2026.12.12` 유지. 412×900 다크 탭 전환 중앙값 02 57.8→**21.7 ms** · 07 27.9→**22.8 ms** · 03 13.8→9.4 · 04 11.2→7.7 · DCL 172.9→144.6 ms(3회 × 10반복).
+- 검수(샌드박스·라이브): 412×900·1280×900 × 다크·라이트 8탭 콘솔 오류 0 · HTTP 4xx/5xx 0 · 가로 넘침 0(`ovfScan()` 빈 배열) · 깨진 이미지 1(`#photo-img` 빈 src 자리, 종전과 동일). v9.5 대비 회귀 골든 16시나리오×4조합 패널·숫자·이미지 차이 0, 입력 15종 120패널 차이 0, 사진 저장(`1/1`)·즐겨찾기 저장·02 카드·07 후보 42개 정상.
+
 ## 2026-12-12 v9.0 배포 — 08 레이드 이미지 상시 표시(87행) · 01 최신순 카산드라·에지오 · 태그 필터 이유/초기화 · 06 레이드 인덱스·심상 뱃지
 - 소스: `work/mmr-v7/v90_build/index.html` (미수정 그대로 배포 — md5 `5f6bf22281471a31c34cc2cbf1384806`). 변경 상세는 `work/mmr-v7/v90_build/V90_CHANGES.md`·`V90_CHECK.md`·`V90_QA21.md`.
 - 배포 `index.html`: **3,267,571 B** · md5 `5f6bf22281471a31c34cc2cbf1384806`(직전 라이브 v8.9a 3,023,534 B · md5 `7c06f803aad540f3c7f3729c5777694e`, 백업 `work/mmr-v7/deploy_backup/v89a_miniapp_index_backup.html`).
