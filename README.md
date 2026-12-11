@@ -1138,7 +1138,7 @@ python3 ../../../work/reverse1999-v2-audit/render_tab_photo.py d detail   # 탭 
   `np` 억제·계약 배지 유지·p01/p16 표·합본·부록·레이드 3판본·사진(캔버스 글씨 수) 까지.
 - `test_dom.py` 는 이 환경에서 한 번에 300초를 넘겨 `SKIP_BROWSER=1` 로 본체를 돌리고 마지막 브라우저 검사는 `test_dmode_pos.py` 로 따로 돌렸다(기본 실행은 그대로 브라우저까지).
 - 배포: `mini-app update af31d5a7…` → `mini-app pull` 바이트 일치(sha256 `23a12e98e2642140548e5c1f9ab5fb16c7136fd57845c65796f6b2b4aa178b1d`, 2,084,262 B).
-  `work/gh-pages-reverse1999-dpr` 커밋 `3a71c8d` → push, GitHub Pages(https://cherryburimi.github.io/reverse1999-dpr-Public-/) 바이트 일치 확인.
+  `work/gh-pages-reverse1999-dpr` 커밋 `3a71c8d` → push, GitHub Pages(https://cherryburimi.github.io/) 바이트 일치 확인.
 
 ## 2026-12-08 (20차) — Icehood 전면 정규화 · 10턴 수동형 UI · 턴당 데미지 기준 · 판본 기록
 
