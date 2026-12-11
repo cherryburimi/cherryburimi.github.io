@@ -7,6 +7,13 @@
 > 실제 배포는 `build2.py`가 `template2.html`에 데이터를 주입해 만든 `index.html`로 합니다(사본이 최신인지는
 > 배포 전에 template2.html과 대조).
 
+## 2026-12-12 v8.9a 배포 — 갈라보나 2광상 1파티(02 4위·레이드 3위) · 08 광상 상세 접이식 블록
+- 소스: v8.9 라이브 사본 `work/mmr-v7/deploy_v89/index.html`(md5 `c8dfacf429c1ab07bead47cc80847001`)에 갈라보나 2광상 패치(`work/xhs_78gFG/patch_preview.py` 항목)만 이식 — 이식 스크립트 `work/mmr-v7/port_v89a.py`. v8.8 기반 `preview_build`는 덮어쓰지 않았다.
+- 배포 `index.html`: **2,524,309 B** · md5 `7c06f803aad540f3c7f3729c5777694e`. 헤더 판본 `2026.12.12` · JSON-LD `softwareVersion 8.9a`. 직전 라이브(v8.9 · 3,015,867 B · md5 `c8dfacf4…`)는 `work/mmr-v7/deploy_backup/v89_live_before_v89a/`에 보관.
+- 데이터: `envA.teams` 23 → 24행(갈라보나 마도구 파티 신규 — 평점 143 · 레이드 398만 · 일반 473만 · 턴 합 4,730.6만, 이하 rank +1), `envA.basis/foot/banner` 갱신 문구, `chars.갈라보나.euph` 2차(4.2), `euphVer.갈라보나["2"]="4.2"`, `partyReg` 125 → 126(`q124`). 그 밖의 데이터는 v8.9와 동일(JSON 재직렬화가 원문과 바이트 일치함을 확인 후 반영).
+- 화면: 02 수동일반 **4위 4,730만** · 수동레이드 **3위 5,970만**(398×15턴) · `2광상` 배지 · 4인 초상화(갈라보나·헤도네·코펠리아·에버에코) · 카드 합계 4,730.6만 · 08 하단 「광상 상세 — 갈라보나(2광상) · 마도구 파티」 접이식 블록(기본 접힘).
+- 검수: 412×900 다크·라이트 콘솔 오류 0 · 가로 스크롤 0 · v8.9 기능(01 전체선택/해제 79→2, 02 구간 DPR 3.3↔3.2 13팀, 05 레이드 10보스, 06 76행, 07 후보 42→N≥5 17, 08 이미지 60장) 회귀 없음.
+
 ## 2026-12-11 v8.9 배포 — 탭 교환(01↔05)·전체선택/해제·07 실측 파티·02 구간 DPR·08 이미지 보기
 - 소스: `work/mmr-v7/v89_build/index.html` (md5 `ba6badbe84d30669db04937c5ef4a653`) → 배포본에서 헤더 판본 `2026.12.11`·JSON-LD `softwareVersion 8.9`만 갱신.
 - 배포 `index.html`: **3,015,867 B** · md5 `c8dfacf429c1ab07bead47cc80847001`. 직전 라이브(4,389,663 B · md5 `186a3c7aeb14943c880298ef06004ca9`)는 `work/mmr-v7/deploy_backup/v88_live_backup/`에 보관.
