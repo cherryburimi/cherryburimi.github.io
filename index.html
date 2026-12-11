@@ -1277,6 +1277,14 @@ body[data-vt="1"] .vsortbar{display:inline-flex}
    같은 값(.5)으로 맞춘다 — 화면·사진이 같은 기준을 쓴다. */
 .palt[data-owned="0"]{opacity:.5}
 .palt[data-owned="1"]{border-color:rgba(201,168,108,.5)}
+/* v8.4 (2026-12-11 제미나이 총괄 승인) — 본편 미보유로 편성이 제한되는 대체 칩도 삭제하지 않는다.
+   · is-over = 그 세트 라인업의 대여 인원이 2명 이상(편성 불가) → 회색조·점선·우상단 ✕
+   · 그 외 미보유 칩은 기존 규칙(.palt[data-owned="0"]{opacity:.5}) 그대로, 세트 배지는 유지 */
+.palt.is-over{filter:grayscale(1);opacity:.38;border-style:dashed;border-color:rgba(150,125,115,.55)}
+.palt.is-over .pset{opacity:.55}
+.palt.is-over::after{content:"✕";position:absolute;top:-5px;right:-5px;z-index:4;width:11px;height:11px;border-radius:50%;
+  background:rgba(20,18,16,.92);color:rgba(214,150,138,.95);font:700 8px/10px var(--f-mono);text-align:center;
+  border:1px solid rgba(214,150,138,.55);box-sizing:border-box}
 .palt:active{transform:translateY(1px)}
 .popt .pmiss{font-family:var(--f-mono);font-size:6.5px;letter-spacing:.04em;color:var(--clr-raid)}
 .pnote{margin:2px 0 0;font-size:8.5px;line-height:1.45;color:var(--tx-faint);word-break:keep-all}
@@ -8821,6 +8829,24 @@ function ownLockNotice(card){
     }
   }catch(e){}
 }
+/* v8.4 (2026-12-11 제미나이 총괄 확정) — 세트 n 라인업의 대여(미보유) 인원.
+   대체 칩의 `대여 1명 초과` 판정은 지금 고른 세트(b.lineMiss)가 아니라
+   **그 칩이 가리키는 세트의 라인업**으로 센다 — 세트를 바꾸면 라인업이 통째로 갈아끼워지기 때문. */
+function partySetMissOf(b, n){
+  var miss=0;
+  (b.core||[]).forEach(function(c){
+    var cs=(c.sets&&c.sets.length)? c.sets : [partyPartSet(b, c.name)];
+    if(cs.indexOf(n)>=0 && !c.owned) miss++;
+  });
+  (b.slots||[]).forEach(function(sl){
+    var opts=sl.opts||[];
+    for(var q=0;q<opts.length;q++){
+      var o=opts[q], os=(o.sets&&o.sets.length)? o.sets : [o.set||1];
+      if(os.indexOf(n)>=0){ if(!o.owned) miss++; break; }   /* 한 자리에는 세트당 멤버 하나 */
+    }
+  });
+  return miss;
+}
 /* 사진 저장 — 파티 한 줄의 그리기 순서 (#8941 · #8952)
    자리(1→2→3→4) 순서대로, 각 자리의 변동 대체 파츠는 **그 자리 바로 뒤에 작게**.
    같은 자리 안에서는 대표 → 대체 순서이고, 대체 파츠는 `set`(변형 세트 번호)을 달고 나온다. */
@@ -8839,9 +8865,17 @@ function partyPhotoOrder(b){
       var o=sl.opts[oi];
       if(!o) return;
       if(k>0 && _isLu) return;                       /* 편성 카드는 고른 세트 1조합만 그린다 */
-      if(k>0 && !o.owned && b.lineMiss>0) return;   /* #8086·#8097 — 대여 1명 초과 금지 */
+      /* v8.4 — 미보유 대체 파츠도 버리지 않는다. `대여 1명 초과`는 그 칩이 가리키는 세트의 라인업으로 판정. */
+      var _ovp=false;
+      if(k>0 && !o.owned){
+        var _ovs=(o.sets&&o.sets.length)? o.sets : [o.set||1], _play=0, _over=0;
+        if((b.variants||1)>1){
+          _ovs.forEach(function(nn){ if(partySetMissOf(b,nn)>=2) _over++; else _play++; });
+          _ovp=(_over>0 && !_play);
+        } else { _ovp=(b.lineMiss>0); }
+      }
       items.push({n:o.name, keyName:keyName, disp:o.disp, role:sl.roleReal||sl.role,
-                  owned:o.owned, alt:(k>0), slot:sxi, sets:(o.sets||[o.set||1])});
+                  owned:o.owned, alt:(k>0), over:_ovp, slot:sxi, sets:(o.sets||[o.set||1])});
     });
   });
   items.forEach(function(it,i){ it.seq=i; });
@@ -8989,7 +9023,7 @@ function partyHTML(){
       }).join('') + '</span>';
     }
     function setTitle(sets){ return '세트 ' + (sets||[]).join('·'); }
-    var groups=[];
+    var groups=[], hasOver=false;
     function groupOf(no){
       no=no||9;
       var g=groups.filter(function(x){ return x.no===no; })[0];
@@ -9011,15 +9045,27 @@ function partyHTML(){
       order.forEach(function(oi,k){
         var o=s.opts[oi], alt=(k>0), on=(k===0 && o.owned);
         var tip=o.disp+' · '+s.role+(o.owned?'':' · 미보유')+((alt&&o.owned)?' — 눌러서 이 캐릭터로 편성':'');
-        /* #8086·#8097 — 본편에 이미 미보유(대여 1명)가 있으면 교체 파츠는 보유 캐릭터만.
-           본편이 전부 보유일 때만 미보유 파츠를 한 명까지 고를 수 있다(둘이 되면 렌더에서 빠진다). */
-        if(alt && !o.owned && b.lineMiss>0) return;
+        /* v8.4 (2026-12-11 제미나이 총괄 확정) — 미보유 대체 파츠도 삭제하지 않는다.
+           · is-over = 이 칩이 가리키는 세트 라인업의 대여 인원 ≥ 2 (그 세트는 편성 불가)
+           · 그 외 미보유 칩은 반투명 + '미보유' + 세트 숫자 배지 유지(세트를 바꾸면 그 라인업으로 편성된다) */
         if(alt && o.id && OCC.indexOf(o.id) >= 0) return;   /* v7.3c — 편성 캐릭터는 대체 파츠로도 노출하지 않는다 */
         if(alt && isLineup) return;          /* v7.3 — 편성된 카드는 변동 파츠 추천을 숨긴다(1파티 고정) */
         if(alt && fixed) return;             /* v7.3b — 편성 카드는 변동 파츠 자체가 없다 */
         if(alt){
-          var _as=partSets(o.sets, o.name);
-          g.alts.push('<span class="palt" data-owned="'+(o.owned?'1':'0')+'" data-set="'+(Math.min.apply(null, _as)||1)+'" title="'+esc(o.disp+' · '+s.role+(o.owned?'':' · 미보유'))+(multi? ' · '+setTitle(_as):'')+'">'
+          var _as=partSets(o.sets, o.name), _ovAll=false, _ovPlay=[], _ovOver=[];
+          if(!o.owned){
+            if(multi){
+              _as.forEach(function(nn){ if(partySetMissOf(b,nn)>=2) _ovOver.push(nn); else _ovPlay.push(nn); });
+              _ovAll=(_ovOver.length>0 && !_ovPlay.length);
+            } else {
+              if(b.lineMiss>0){ _ovAll=true; _ovOver=_as.slice(); } else { _ovPlay=_as.slice(); }
+            }
+          }
+          var _ovTip=(_ovAll? ' · 대여 1명 초과 — 이 세트는 편성할 수 없습니다'
+                     : (_ovPlay.length? ' · 미보유 — 세트 '+_ovPlay.join('·')+'에서 이 캐릭터로 편성됩니다'
+                        + (_ovOver.length? ' (세트 '+_ovOver.join('·')+'는 대여 1명 초과)':'') : ''));
+          if(_ovAll) hasOver=true;
+          g.alts.push('<span class="palt'+(_ovAll?' is-over':'')+'"'+(alt&&_ovAll?' data-rent="over"':'')+' data-owned="'+(o.owned?'1':'0')+'" data-set="'+(Math.min.apply(null, _as)||1)+'" title="'+esc(o.disp+' · '+s.role+(o.owned?'':' · 미보유')+_ovTip)+(multi? ' · '+setTitle(_as):'')+'">'
             + setsHTML(_as)
             + partyFaceHTML(o.name)+'</span>');
           return;
@@ -9045,6 +9091,7 @@ function partyHTML(){
     if(b.posNote) note.push(esc(b.posNote));
     if(b.variants>1 && !fixed) note.push('부품의 <b>숫자 배지</b>는 <b>같은 번호끼리 한 조합</b>입니다 · 한 자리에 같은 번호는 하나뿐');
     if(b.variants>1 && !fixed) note.push('같은 캐릭터가 두 자리에 걸친 세트는 한 번에 하나만 고를 수 있습니다');
+    if(hasOver) note.push('<b>✕</b> 표시 칩은 <b>대여 1명 초과</b>로 편성할 수 없습니다');
     if(note.length) h+='<p class="pnote">'+note.join(' · ')+'</p>';
     h+='</article>';
   });
@@ -9664,7 +9711,23 @@ function ownPhotoCanvas(opts, page){
     g.restore();
     /* 테두리 — 보유는 금색, 미보유는 어두운 선, 변형 세트 대체 파츠는 세트 색 (#8952) */
     ownPhotoRR(g,x+0.5,y+0.5,size-1,size-1,radius);
-    g.strokeStyle=ring || (m.owned? GOLD : 'rgba(120,110,96,.55)'); g.lineWidth=(ring||m.owned)? 2 : 1.2; g.stroke();
+    /* v8.4 — 대여 1명 초과 대체 칸: 점선 테두리 + 우상단 ✕ (화면 .palt.is-over 와 같은 규칙) */
+    if(m.over){ g.save(); g.setLineDash([Math.max(2,Math.round(size*0.10)), Math.max(2,Math.round(size*0.07))]);
+      g.strokeStyle='rgba(150,125,115,.85)'; g.lineWidth=1.2; g.stroke(); g.restore(); }
+    else{
+      g.strokeStyle=ring || (m.owned? GOLD : 'rgba(120,110,96,.55)'); g.lineWidth=(ring||m.owned)? 2 : 1.2; g.stroke();
+    }
+    if(m.over){
+      var _mr=Math.max(6, Math.round(size*0.30));
+      var _mx=x+size-Math.round(_mr*0.30), _my=y+Math.round(_mr*0.30);
+      g.beginPath(); g.arc(_mx,_my,_mr/2,0,Math.PI*2);
+      g.fillStyle='rgba(16,14,12,.92)'; g.fill();
+      g.strokeStyle='rgba(214,150,138,.80)'; g.lineWidth=1; g.stroke();
+      var _q=_mr*0.22;
+      g.beginPath(); g.moveTo(_mx-_q,_my-_q); g.lineTo(_mx+_q,_my+_q);
+      g.moveTo(_mx+_q,_my-_q); g.lineTo(_mx-_q,_my+_q);
+      g.strokeStyle='rgba(232,170,156,.95)'; g.lineWidth=Math.max(1.2, Math.round(size*0.045)); g.stroke();
+    }
     /* #8426 — 칸 위에는 `광상` 표시만 (자리 글자는 아래 이름줄에 붙인다) */
     euphChip(photoEuph(m.n), x, y, size, size);
   }
