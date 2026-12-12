@@ -2061,7 +2061,7 @@ footer.pfoot .sig{margin:0}
       "description": "보유 캐릭터만으로 최강 파티를 자동완성하는 리버스 1999 파티 편성기. 레이드 보스별 추천 파티, 보유 캐릭터 인식, 파티별 DPR·딜량 순위를 한 번에 비교합니다.",
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
       "isAccessibleForFree": true,
-      "softwareVersion": "9.9b",
+      "softwareVersion": "9.9c",
       "dateModified": "2026-12-12",
       "image": "https://cherryburimi.github.io/images/og-cover.png",
       "screenshot": "https://cherryburimi.github.io/images/party-crop-power-insight.webp",
@@ -2328,7 +2328,7 @@ body[data-view="graphinline"] #v85-list,body[data-view="graphinline"] .v85auto,b
 </style>
 
 <style id="v99bcss">
-/* v9.9b (2026-12-12) — ① 01 배지 "적당한 겹침" ② 02 4인 파티 14행 그래프 ③ 긴 이름 별칭 표시 */
+/* v9.9b (2026-12-12) — ① 01 배지 "적당한 겹침" ② 02 4인 파티 14행 그래프 ③ (v9.9c) 별칭 원복 — 공식 명칭 표시 */
 /* ① 배지 기준을 카드 칸이 아니라 가운데 정렬된 초상화(50%)로 바꿔 모든 폭에서 같은 겹침 (총괄 승인값) */
 .pslot .pmain .euphb{right:auto;left:calc(50% - 26px);top:6px;bottom:auto;max-width:60px;line-height:1.35}
 .pmain .psets{top:6px;right:calc(50% - 26px);left:auto;bottom:auto}
@@ -2367,6 +2367,12 @@ body[data-view="graphinline"] #v85-list,body[data-view="graphinline"] .v85auto,b
   .gwrap.gb2 .gface{width:23px;height:23px;--fs:23px}
   .gwrap.gb2 .gmain{grid-template-columns:122px 54px minmax(0,1fr);column-gap:5px}
 }
+/* v9.9c — 라벨: 이름은 1줄 유지, `결손` 칩은 자리가 없으면 둘째 줄로 (412 라벨 열 122px 넘침 제거) */
+.gwrap.gb2 .gname{display:flex;flex-wrap:wrap;align-items:center;column-gap:3px;row-gap:1px;white-space:normal;line-height:1.25}
+.gwrap.gb2 .gname .gtx{flex:0 0 auto;min-width:0;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gwrap.gb2 .gname .gmiss-tag{margin-left:0}
+/* v9.9c — 판본 칩은 라벨이 아니라 합계 열 맨 위로 (1280 라벨 열 넘침 제거) */
+.gwrap.gb2 .gtot .gver{order:-1;margin:0 0 1px;flex:none}
 </style>
 </head>
 <body>
@@ -3024,8 +3030,7 @@ body[data-view="graphinline"] #v85-list,body[data-view="graphinline"] .v85auto,b
     <summary>공략 명칭·약어 대조표 <span class="glsub">한국어 · 보편/약칭 · 중국어(간체) · 영어 · 일본어 · 56개</span></summary>
     <p class="glnote">자료 검색·정리에 쓰는 명칭 표입니다. 원문(중국어) 자료와 인게임 한국어 표기를 나란히 두어, 같은 대상을 다른 이름으로 찾아도 이어지게 했습니다.
       출처 — 나무위키 「리버스: 1999/시스템」·「리버스: 1999/의지」, 글로벌 공식 용어(Mane's Bulletin·Euphoria·Psychube·Resonance·Insight·Portray), 캐릭터·보스 대조표(map_139·boss_list).
-      빈칸은 확인되지 않은 표기입니다. 리버스 1999에서 쓰지 않는 타 게임식 표현(예: 전0돌)은 넣지 않았습니다.<br>
-      긴 이름은 좁은 화면에서만 별칭으로 줄여 씁니다 — 사냥 서약의 마녀 릴리아 → 릴리아 · 로렌츠 버터플라이 → 로렌츠 · 에지오 아디토레 → 에지오 · 미스 스트레인저 → 스트레인저 · 네크롤로지스트 → 네크로 · 플러터 페이지 → 플러터 · 버디 페어차일드 → 버디 · 메스머 주니어 → 메스머 · 호숫가의 여인 → 호숫가 · 데저트 플란넬 → 플란넬 · 폴터가이스트 → 폴터 · 리사&amp;루이스 → 리사. 전체 이름은 마우스를 올린 툴팁과 상세 화면에 그대로 남습니다.</p>
+      빈칸은 확인되지 않은 표기입니다. 리버스 1999에서 쓰지 않는 타 게임식 표현(예: 전0돌)은 넣지 않았습니다.</p>
     <div class="glbar" id="glbar">
       <input id="glq" type="search" placeholder="용어·약칭·중국어·영어 검색 (예: 레이드, 鬃毛, P0)" autocomplete="off" aria-label="공략 명칭 검색">
       <button type="button" data-gcat="전체" aria-pressed="true">전체</button>
@@ -4111,14 +4116,14 @@ function gChartHTML(spec){
   h+='<div class="gmain">';
   h+='<div class="glabels">'+rows.map(function(r){
     return '<div class="growlab">'+gFacesHTML(r.faces,{ver:r.ver, euphState:r.euphState, np:r.np, roles:r.roles, names:!!spec.iceNames})
-      +(r.label? '<div class="gname" title="'+esc(r.labelTitle||r.label)+'">'+(r.ver? '<span class="gver">'+esc(r.ver)+'</span>':'')+esc(r.label)+(r.miss&&r.miss.length? '<span class="gmiss-tag">결손</span>':'')+'</div>' : (r.ev? '<div class="gev">'+esc(r.ev)+'</div>':''))
+      +(r.label? '<div class="gname" title="'+esc(r.labelTitle||r.label)+'"><span class="gtx">'+esc(r.label)+'</span>'+(r.miss&&r.miss.length? '<span class="gmiss-tag">결손</span>':'')+'</div>' : (r.ev? '<div class="gev">'+esc(r.ev)+'</div>':''))
       +((r.label && r.ev)? '<div class="gev">'+esc(r.ev)+'</div>':'')+'</div>'; }).join('')+'</div>';
   h+='<div class="gtots">'+rows.map(function(r,ri){
     var rk=(r.rank? (r.rank+'위') : ((ri+1)+'위'));
     
     var _dk=spec.c01? (r.virt? ' data-kind="virt"' : ' data-kind="real"')
       : (spec.gvirt? (r.virt? ' data-kind="virt"' : '') : '');
-    return '<div class="gtot"><i>'+esc(rk)+(r.plain? ' · 일반':'')+(r.virt? ' · 가상':'')+'</i><b'+_dk+(r.virt? ' class="apmark"':'')+'>'+(r.virt? '('+fmtV(r.total)+')' : fmt(r.total))+'</b>'
+    return '<div class="gtot">'+(r.ver? '<span class="gver">'+esc(r.ver)+'</span>':'')+'<i>'+esc(rk)+(r.plain? ' · 일반':'')+(r.virt? ' · 가상':'')+'</i><b'+_dk+(r.virt? ' class="apmark"':'')+'>'+(r.virt? '('+fmtV(r.total)+')' : fmt(r.total))+'</b>'
       +(r.totNote? '<u>'+esc(r.totNote)+'</u>':'')+'</div>';
   }).join('')+'</div>';
   var _grid=ticks.map(function(f){ return '<i style="left:'+(f*100)+'%"></i>'; }).join('');
@@ -9490,7 +9495,7 @@ function partyHTML(){
     h+='<article class="pcard'+(isLineup?' is-lineup':'')+((!isLineup && curConflict)?' is-blocked':'')+'" data-party="'+esc(pid)+'" data-cycle="'+(b.cycle||1)+'" data-done="'+(b.complete?'1':'0')+'" data-cycle-tag="'+esc(b.cycleTag||'')+'">';
     
     h+='<div class="pcard-h">'
-      +'<b class="pname" title="'+esc(b.dispName||p.name)+'">'+esc(narrowCard()? shortPartyName(b.dispName||p.name) : (b.dispName||p.name))+'</b>'
+      +'<b class="pname">'+esc(b.dispName||p.name)+'</b>'
       + (b.cycle? '<span class="pcyc" title="'+esc((b.cycleTag||'')+' 계열 '+(b.cycle)+'번째 파티')+'">'+b.cycle+'사이클</span>' : '')
       + ((!fixed && b.variants>1)? '<span class="pvar" title="같은 파티의 실존 변형 '+b.variants+'세트 — 숫자 배지가 같은 것끼리 한 조합(자리마다 번호 하나)">변형 '+b.variants+'세트'+(b.totalSets>b.variants? ' 외 '+(b.totalSets-b.variants):'')+'</span>' : '')
       + (p.partyVer||p.ver? '<span class="pver" title="구성 기준 버전 · 판본 '+esc(p.ver||'')+'">'+esc(verLab(p.partyVer||p.ver))+'</span>' : '')
@@ -9540,7 +9545,7 @@ function partyHTML(){
         ' aria-pressed="'+(c.owned?'true':'false')+'" title="'+esc(c.disp+' · '+c.no+'번 '+c.role+(c.owned?'':' · 미보유'))+(multi? ' · '+setTitle(_cs):'')+'">'
         + setsHTML(_cs)+pmFace(c.name, p)+euphBadge(c.name, (p.tags||[])[0], null)
         + ((c.id && occOthers.indexOf(c.id)>=0)? '<span class="pdup">편성중</span>':'')
-        + '<span class="pnm">'+esc(c.disp)+'</span><span class="prole">'+c.no+'번 '+esc(c.role)+(c.owned?'':' · 미보유')+'</span></span>');
+        + '<span class="pnm">'+esc(narrowName(c.disp))+'</span><span class="prole">'+c.no+'번 '+esc(c.role)+(c.owned?'':' · 미보유')+'</span></span>');
     });
     b.slots.forEach(function(s,si){
       var g=groupOf(s.no);
@@ -9575,7 +9580,7 @@ function partyHTML(){
         g.cells.push('<button type="button" class="popt pmain" data-party="'+esc(p.id||p.name)+'" data-slot="'+si+'" data-opt="'+oi+'" data-owned="'+(o.owned?'1':'0')+'" data-alt="0" aria-pressed="'+(on?'true':'false')+'"'+setAttr(_ms)+' title="'+esc(tip)+(multi? ' · '+setTitle(_ms):'')+'">'
           + setsHTML(_ms)+pmFace(o.name, p)+euphBadge(o.name, (p.tags||[])[0], null)
           + ((o.id && occOthers.indexOf(o.id)>=0)? '<span class="pdup">편성중</span>':'')
-          + '<span class="pnm">'+esc(o.disp)+'</span><span class="prole">'+s.no+'번 '+esc(s.roleReal||s.role)+(o.owned?'':' · 미보유')+'</span></button>');
+          + '<span class="pnm">'+esc(narrowName(o.disp))+'</span><span class="prole">'+s.no+'번 '+esc(s.roleReal||s.role)+(o.owned?'':' · 미보유')+'</span></button>');
       });
     });
     h+='<div class="pline">';
@@ -11711,37 +11716,16 @@ function v85wire(){
   }
 }
 
-/* v9.9b · 긴 이름 별칭 (제미나이 총괄 승인 2026-12-12) — 좁은 곳에서만 줄여 쓰고 전체 이름은 툴팁·상세에 남깁니다 */
-var SHORT_NAME={
-  '사냥 서약의 마녀 릴리아':'릴리아',
-  '로렌츠 버터플라이':'로렌츠',
-  '에지오 아디토레':'에지오',
-  '미스 스트레인저':'스트레인저',
-  '네크롤로지스트':'네크로',
-  '플러터 페이지':'플러터',
-  '버디 페어차일드':'버디',
-  '메스머 주니어':'메스머',
-  '호숫가의 여인':'호숫가',
-  '데저트 플란넬':'플란넬',
-  '폴터가이스트':'폴터',
-  '리사&루이스':'리사'
-};
-var SHORT_KEYS=Object.keys(SHORT_NAME).sort(function(a,b){ return b.length-a.length; });
-function shortName(n){
-  var s=String(n==null? '':n);
-  var m=s.match(/^(광상|변위)\s+/), pre=m? m[1]+' ' : '', core=m? s.slice(m[0].length) : s;
-  var star=/[*＊]$/.test(core); if(star) core=core.slice(0,-1);
-  return pre+(SHORT_NAME[core]||core)+(star?'*':'');
+/* v9.9c · 최소 별칭 3종 (사용자 확정 2026-12-12 16:34) — 좁은 자리에서만 줄여 쓰고 전체 이름은 title·상세에 남깁니다 */
+var MIN_ALIAS={'사냥 서약의 마녀 릴리아':'마녀 릴리아','에지오 아디토레':'에지오','로렌츠 버터플라이':'로렌츠'};
+function narrowName(n0){
+  var s=String(n0==null? '':n0), pre='', star=false;
+  var m=s.match(/^(광상|변위)\s+/); if(m){ pre=m[1]+' '; s=s.slice(m[0].length); }
+  if(/[*＊]$/.test(s)){ star=true; s=s.slice(0,-1); }
+  Object.keys(MIN_ALIAS).forEach(function(k){ s=s.split(k).join(MIN_ALIAS[k]); });
+  return pre+s+(star?'*':'');
 }
-function shortPartyName(name){
-  var s=String(name==null? '':name);
-  s=s.replace(/\s*\([0-9]+광상\)\s*$/,'').replace(/\s*\((?:2광상|1광상)\)\s*$/,'');
-  for(var i=0;i<SHORT_KEYS.length;i++){ s=s.split(SHORT_KEYS[i]).join(SHORT_NAME[SHORT_KEYS[i]]); }
-  return s;
-}
-function narrowCard(){ try{ return window.matchMedia('(max-width:520px)').matches; }catch(e){ return false; } }
-try{ window.SHORT_NAME=SHORT_NAME; window.shortName=shortName; window.shortPartyName=shortPartyName;
-  window.narrowCard=narrowCard; }catch(e){}
+try{ window.MIN_ALIAS=MIN_ALIAS; window.narrowName=narrowName; }catch(e){}
 
 /* 02 구간 DPR 그래프 — 행 = 4인 파티, 막대 = ×5(구간 5턴 환산) 또는 15턴 합산 */
 function v85GraphSpec(){
@@ -11773,7 +11757,7 @@ function v85GraphSpec(){
     if(key && miss.length) note='결손';
     rows.push({faces:(r.members||[]).map(function(m){ return m.img||m.name; }),
       segs:segs, total:total, rank:i+1, ver:(r.ver||''), np:false,
-      label:shortPartyName(r.name), labelTitle:r.name+' · '+(r.ver||'')+' · '+(r.members||[]).map(function(m){ return m.name; }).join(' '),
+      label:narrowName(r.name), labelTitle:r.name+' · '+(r.ver||'')+' · '+(r.members||[]).map(function(m){ return m.name; }).join(' '),
       miss:miss, totNote:note});
   });
   return {title:'02 구간 DPR · '+lab+' (4인 파티 기준)',
@@ -12997,15 +12981,6 @@ $$('.banner-btn').forEach(function(btn){
   });
 });
 
-try{
-  var _mqNarrow=window.matchMedia('(max-width:520px)');
-  var _onNarrow=function(){
-    try{ if(document.getElementById('own-parties') && !document.getElementById('own-parties').hidden) partyHTML(); }catch(e){}
-    try{ if(typeof syncGraph==='function') syncGraph(); }catch(e){}
-  };
-  if(_mqNarrow.addEventListener) _mqNarrow.addEventListener('change', _onNarrow);
-  else if(_mqNarrow.addListener) _mqNarrow.addListener(_onNarrow);
-}catch(e){}
 var tph=$('#tab-photo'); if(tph) tph.onclick=function(){ tabPhotoSave(); };
 $('#dmode').onclick=function(e){
   var b=e.target.closest('button'); if(!b) return;
@@ -13299,9 +13274,9 @@ function notePhotoCanvas(page) {
       return '<span class="pnm unk"><span class="tx">4인 미확인</span></span>';
     var k = partyKey(r);
     var n5 = names05()[k];
-    if (n5) return '<span class="pnm"><span class="tx" title="05·07 파티 이름 그대로: ' + esc(n5) + '">' + esc(shortPartyName(n5)) + '</span><span class="bd">05 등재</span></span>';
+    if (n5) return '<span class="pnm"><span class="tx" title="05·07 파티 이름 그대로">' + esc(n5) + '</span><span class="bd">05 등재</span></span>';
     var o = names156()[k];
-    if (o) return '<span class="pnm ' + esc(o.t || '') + '"><span class="tx" title="05에 없는 조합 — 대표 딜러 + 체계 템플릿: ' + esc(o.n) + '">' + esc(shortPartyName(o.n)) + '</span><span class="bd">' + (o.t === 'red' ? '딜러 미포함' : (o.t === 'yellow' ? '딜러 미확인' : '템플릿')) + '</span></span>';
+    if (o) return '<span class="pnm ' + esc(o.t || '') + '"><span class="tx" title="05에 없는 조합 — 대표 딜러 + 체계 템플릿">' + esc(o.n) + '</span><span class="bd">' + (o.t === 'red' ? '딜러 미포함' : (o.t === 'yellow' ? '딜러 미확인' : '템플릿')) + '</span></span>';
     return '<span class="pnm unk"><span class="tx">파티명 미확인</span></span>';
   }
   function rowHTML(r) {
