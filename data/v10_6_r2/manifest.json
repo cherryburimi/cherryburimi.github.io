@@ -1,0 +1,85 @@
+{
+ "dataset_version": "v10.6-r2",
+ "schema_version": "1.0.0",
+ "base_dataset_version": "v10.6",
+ "revision": "v10.6-r2",
+ "created_at": "2026-12-13T00:30:00+09:00",
+ "source_generated_at": "2026-12-12",
+ "snapshot": {
+  "immutable": true,
+  "snapshot_id": "05f1ff53b6f75b6e692a05259112e4bb",
+  "files": [
+   {
+    "path": "data/v10_6_r2/parties.json",
+    "bytes": 979562,
+    "md5": "546d2edaed4d96ca13977a67a3ea2355",
+    "sha256": "d6fe8756d195fa786e547a2ecfd1034d85683bdec1de104e9093be2e58bd7e4b"
+   },
+   {
+    "path": "data/v10_6_r2/specimens.json",
+    "bytes": 3603437,
+    "md5": "1f08a26e31efb2eb20e1d9467efe9438",
+    "sha256": "c5d43e44366114e311d43a97a352a7b615babbc2a9e6796d0ed4bd12d16af0b8"
+   },
+   {
+    "path": "data/v10_6_r2/tab08.json",
+    "bytes": 370738,
+    "md5": "d67394c20984c6d90329f5db67eeb2c9",
+    "sha256": "a1088f29ba6d0d775b791a00caca93568309a4255e1a019a2e2058bba8cd2152"
+   }
+  ]
+ },
+ "loader": "data/v10_6_r2/dataset.js",
+ "counts": {
+  "parties": 298,
+  "specimens": 1598,
+  "characters": 142,
+  "bosses": 29,
+  "unregistered_characters": 4
+ },
+ "specimen_numbering": {
+  "pattern": "SMP-####",
+  "first": "SMP-0001",
+  "last": "SMP-1598",
+  "next": "SMP-1599",
+  "reuse_forbidden": true,
+  "renumber_forbidden": true
+ },
+ "policies": {
+  "delete": {
+   "mode": "logical",
+   "flag": "deleted",
+   "value": true
+  },
+  "merge": {
+   "field": "merged_into",
+   "target": "party_id or sample_id"
+  },
+  "order": "신규 표본은 next 번호부터 순차 부여, 기존 번호 변경·재사용 금지"
+ },
+ "verification_summary": {
+  "checked_at": "2026-12-13T00:30:00+09:00",
+  "total_parties_checked": 298,
+  "total_specimens_checked": 1598,
+  "total_characters_checked": 142,
+  "total_bosses_checked": 29,
+  "duplicate_specimen_nos": 0,
+  "missing_specimen_nos": 0,
+  "orphan_sample_ids": 0,
+  "zero_dealer_parties": 0,
+  "bidirectional_link_mismatches": 0,
+  "duplicate_party_ids": 0,
+  "next_specimen_no": "SMP-1599",
+  "snapshot_files_md5_ok": true,
+  "counts_match": true,
+  "numbering_match": true,
+  "links_match": true,
+  "logical_deleted": {
+   "parties": [],
+   "specimens": []
+  },
+  "merged_into_invalid": 0,
+  "verification_passed": true,
+  "failures": []
+ }
+}
