@@ -2395,24 +2395,12 @@ body[data-view="graphinline"] #v85-list,body[data-view="graphinline"] .v85auto,b
     <circle cx="20" cy="20" r="1.4" fill="currentColor"/>
   </svg>
   <h1>리버스 1999 파티 조합 추천 · <em>자동완성</em></h1>
-  <p class="sub">수동일반 · 수동레이드 · 자동(폭우과산일기) / 아이스후드 일반·레이드 DPR · 풀형상 DPR · 레이드 랭킹</p>
+  <p class="sub">보유 캐릭터로 찾는 추천 파티 · DPR과 레이드 랭킹 한눈에</p>
   <p class="hero-intro">보유 캐릭터를 등록하면 애정캐가 든 최고 점수 파티를 자동으로 완성해 드립니다. 레이드 보스별 추천 파티와 DPR·딜량 순위까지 함께 비교할 수 있는 리버스 1999 파티 편성기입니다.</p>
-  <p class="hero-facts" aria-label="사이트 특징">
-    <span>무료 · 설치 없음</span><span>캐릭터 139명 초상화</span><span>중국 서버 데이터 기반</span>
-  </p>
-  <nav class="hero-nav" aria-label="주요 기능 바로가기">
-    <a href="#panel-o" data-hero-tab="o">파티 자동완성</a>
-    <a href="#panel-r" data-hero-tab="r">레이드 랭킹</a>
-    <a href="#panel-b" data-hero-tab="b">명함 DPR</a>
-    <a href="#panel-d" data-hero-tab="d">풀형상 DPR</a>
-    <a href="#guide">사용법 보기</a>
-    <a href="#about">사이트 소개</a>
-  </nav>
   <svg class="orn" viewBox="0 0 132 9" aria-hidden="true" fill="none" stroke="currentColor" stroke-width=".8">
     <line x1="0" y1="4.5" x2="52" y2="4.5"/><line x1="80" y1="4.5" x2="132" y2="4.5"/>
     <path d="M66 1 L70 4.5 L66 8 L62 4.5 Z"/><circle cx="56" cy="4.5" r="1"/><circle cx="76" cy="4.5" r="1"/>
   </svg>
-  <p class="docket">판본 2026.12.12 · 한국 서버 3.9 · 선행 4.2 상반 · 3.85·3.8 자동</p>
 </header>
 
 <nav class="tabs" role="tablist" aria-label="자료 선택">
@@ -2483,6 +2471,10 @@ body[data-view="graphinline"] #v85-list,body[data-view="graphinline"] .v85auto,b
   <div class="iceswitch" id="iceswitch-mn"></div>
   <div id="icecards-mn"></div>
   <div id="ice-mn"></div>
+  <details class="basis26" id="basis26-mn">
+    <summary><span class="bmark">기준</span><span class="bt26">일반은 일반끼리 · 레이드는 레이드끼리 — 02·03 비교</span></summary>
+    <div class="basis26-body" id="basis26-mn-body"></div>
+  </details>
   <div class="gslot" id="graph-a2"></div>
   <div class="list" id="list-mn"></div>
   <details class="foot"><summary>출처 · 판본</summary><ul id="foot-mn"></ul></details>
@@ -2786,8 +2778,6 @@ body[data-view="graphinline"] #v85-list,body[data-view="graphinline"] .v85auto,b
 
 <!-- ───────── 01 보유 캐릭터 관리 ───────── -->
 <section class="panel" id="panel-o" role="tabpanel" aria-labelledby="tab-o" data-active="1">
-  <p class="phead"><span class="tag gold">보유 캐릭터 관리</span>6성 전원(중국 서버 4.2 상반까지) + 기록에 나오는 5성 · 카드를 눌러 보유 표시<span class="tag normal">조합 필터 연동</span></p>
-  <p class="basline" id="bas-o"></p>
   <div class="profbar" id="prof-bar" role="group" aria-label="보유 기록 프로필">
     <span class="proflab">프로필</span>
     <button class="profbtn" type="button" data-prof="main" aria-pressed="true">본계</button>
@@ -2797,22 +2787,29 @@ body[data-view="graphinline"] #v85-list,body[data-view="graphinline"] .v85auto,b
   </div>
   <div class="ownsum" id="own-sum"></div>
   <div class="photobar">
-    <button class="photobtn" id="own-photo" type="button">📸 보유 캐릭터 사진 저장</button>
-    <label class="pcheck" id="own-party-lab" data-on="0"><input type="checkbox" id="own-party"><span>파티 자동완성</span></label>
-    <div class="seg sm regionseg" id="own-region" role="group" aria-label="파티 자동완성 버전">
-      <button type="button" data-region="4.2" aria-pressed="true">4.2</button>
-      <button type="button" data-region="4.1" aria-pressed="false">4.1</button>
-      <button type="button" data-region="4.0" aria-pressed="false">4.0</button>
+    <div class="phrow phrow-photo">
+      <button class="photobtn" id="own-photo" type="button">📸 보유 캐릭터 사진 저장</button>
     </div>
-    <span class="photonote" id="own-photo-note">보유로 체크한 캐릭터만 한 장에 담습니다</span>
+    <div class="phrow phrow-auto">
+      <label class="pcheck" id="own-party-lab" data-on="0"><input type="checkbox" id="own-party"><span>파티 자동완성</span></label>
+      <div class="seg sm regionseg" id="own-region" role="group" aria-label="파티 자동완성 버전">
+        <button type="button" data-region="4.2" aria-pressed="true">4.2</button>
+        <button type="button" data-region="4.1" aria-pressed="false">4.1</button>
+        <button type="button" data-region="4.0" aria-pressed="false">4.0</button>
+      </div>
+      <label class="pcheck" id="own-loan-lab" data-on="1" title="끄면 보유 4명으로 완성되는 파티만 추천합니다"><input type="checkbox" id="own-loan" checked><span>친구 대여 포함</span></label>
+    </div>
   </div>
-  <div class="iobar">
-    <button class="iobtn" id="own-export" type="button">보유 내보내기</button>
-    <button class="iobtn" id="own-import" type="button">보유 불러오기(캡처 가능)</button>
+  <div class="data-mgmt" id="data-mgmt">
+    <p class="dmlab">데이터 관리</p>
+    <div class="iobar">
+      <button class="iobtn" id="own-export" type="button">보유 내보내기</button>
+      <button class="iobtn" id="own-import" type="button">보유 불러오기(캡처 가능)</button>
+    </div>
+    <p class="iostatus" id="own-io-status"></p>
+    <div class="devreset"><button type="button" id="dev-reset" data-arm="0" title="두 번 누르면 현재 프로필의 보유·애정캐·즐겨찾기가 지워집니다(보유 0명)">현재 프로필 보유·즐겨찾기 전체 지우기</button></div>
   </div>
-  <p class="iostatus" id="own-io-status"></p>
   <div class="ownparties" id="own-parties" hidden></div>
-  <div class="devreset"><button type="button" id="dev-reset" data-arm="0" title="두 번 누르면 이 기기의 보유·애정캐·즐겨찾기가 전부 지워집니다(보유 0명)">이 기기 보유·즐겨찾기 전체 지우기</button></div>
   <div class="controls">
     <label class="search">
       <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="7" cy="7" r="4.6"/><path d="M10.4 10.4 L14 14"/></svg>
@@ -2837,7 +2834,8 @@ body[data-view="graphinline"] #v85-list,body[data-view="graphinline"] .v85auto,b
   <p class="count"><span id="own-count"></span><span id="own-lov"></span></p>
   <div class="obulk" id="own-bulk" role="group" aria-label="보유 일괄 선택">
     <button class="bulkbtn" type="button" id="own-all">전체 선택</button>
-    <button class="bulkbtn" type="button" id="own-none" data-arm="0">전체 해제</button>
+    <button class="bulkbtn" type="button" id="own-none">전체 해제</button>
+    <button class="bulkbtn undo" type="button" id="own-undo" hidden>되돌리기</button>
     <span class="bulknote" id="own-bulk-note" aria-live="polite"></span>
   </div>
   <div class="owngrid" id="own-grid"></div>
@@ -2890,6 +2888,7 @@ body[data-view="graphinline"] #v85-list,body[data-view="graphinline"] .v85auto,b
   <p class="ncount" id="ncount"></p>
   <div id="nlist"></div>
   <button type="button" class="smore" id="nmore" hidden>더 보기</button>
+  <p class="snote ndsrc">※ 출시일 출처 — 중섭·글섭(한섭) 출시일은 외부 출시일 표(yuanaruru.com/reverse1999-wiki, 2026-11-23 검증 표기)를 2026-12-12 기준으로 대조한 값입니다. '미출시' = 2026-12-12 기준 글섭 미출시, 날짜에 마우스를 올리면 예정·충돌 메모가 보입니다.</p>
   <p class="snote">※ 캐릭터 명칭 출처 — 중국어·영어: 캐릭터 대조표(map_139), 일본어·속성: 번역 사전. 4.0 이후 캐릭터의 일본어는 일본 서버 미출시라 비어 있습니다. 레이드 명칭 출처 — 버전별 보스 목록(boss_list) + 05탭 상세(3.8~4.1). 표시번호는 성급 → 출시 버전 → 이름 순으로 매긴 이 사이트의 색인입니다.</p>
 
   <details id="euph-galabona2" style="margin:18px 0 10px">
@@ -3214,7 +3213,6 @@ body[data-view="graphinline"] #v85-list,body[data-view="graphinline"] .v85auto,b
 
 <footer class="pfoot">
   <p class="sig">Reverse : 1999 · DPR Archive</p>
-  <button type="button" id="to-top" data-on="0" aria-label="맨 위로 이동" title="맨 위로 이동"><b>↑</b>맨 위로</button>
 </footer>
 
 </div>
@@ -3559,6 +3557,7 @@ function setProf(p){
     try{ PT.pick = partyPickLoad(PROF); PARTY_FAIL = {}; }catch(e){}   
   }
   try{ renderProfBar(); }catch(e){}
+  try{ PT.undo=null; ownUndoToggle(); }catch(e){}
   try{ apApplyProfilePreset(); }catch(e){}
   try{ renderOwn(); }catch(e){}
   try{ reapplyAll(); }catch(e){}
@@ -3850,20 +3849,24 @@ function hGraph(t){
   return h+'</div>';
 }
 function turnGraph(t){
-  var vals=t.rounds||[], rows=[];
-  vals.forEach(function(v,i){
-    if(v==null) return;
-    var tot=(typeof v==='object')? ((v.v||0)+(v.add||0)) : v;
-    if(tot>0) rows.push({i:i, v:tot});
-  });
-  if(!rows.length) return '';   
-  var max=0; rows.forEach(function(r){ if(r.v>max) max=r.v; });
+  var vals=t.rounds||[], rows=[], any=false;
+  for(var i=0;i<12;i++){
+    var v=vals[i], tot=null;
+    if(v!=null){ tot=(typeof v==='object')? ((v.v||0)+(v.add||0)) : Number(v)||0; if(tot>0) any=true; }
+    rows.push({i:i, v:tot});
+  }
+  if(!any) return '';   
+  var max=0; rows.forEach(function(r){ if(r.v!=null && r.v>max) max=r.v; });
   var h='<div class="hgraph"><div class="gtitle"><span>턴 피해</span><span>단위 만</span></div>';
-  
-  var _labs=['1턴','2턴','3턴','추가','4턴','5턴','6턴','7턴','8턴','추가','9턴','10턴'];
+  var _labs=['1턴','2턴','3턴','추가턴','4턴','5턴','6턴','7턴','8턴','추가턴','9턴','10턴'];
   rows.forEach(function(r){
+    var lab=(_labs[r.i]||((r.i+1)+'턴'));
+    if(r.v==null || !(r.v>0)){
+      h+='<div class="grow empty"><span class="gl">'+lab+'</span><span class="gtrack"></span><span class="gv">—</span></div>';
+      return;
+    }
     var a=0.28+0.72*(r.i/11);
-    h+='<div class="grow"><span class="gl">'+(_labs[r.i]||((r.i+1)+'턴'))+'</span>'
+    h+='<div class="grow"><span class="gl">'+lab+'</span>'
       +'<span class="gtrack"><i style="width:'+(r.v/max*100).toFixed(1)+'%;background:rgba(79,222,208,'+a.toFixed(2)+')"></i></span>'
       +'<span class="gv">'+fmt(r.v)+'</span></div>';
   });
@@ -4633,7 +4636,7 @@ function syncGraph(){
 
 function roundsHTML(t, opt){
   opt=opt||{};
-  var labels=['1턴','2턴','3턴','추가','4턴','5턴','6턴','7턴','8턴','추가','9턴','10턴'];
+  var labels=['1턴','2턴','3턴','추가턴','4턴','5턴','6턴','7턴','8턴','추가턴','9턴','10턴'];
   var vals=t.rounds||[];
   var any=false, max=0;
   vals.forEach(function(v){
@@ -4947,10 +4950,14 @@ function bManCard(row, max){
 
 function renderManBanner(sub){
   var src=D.envA; if(!src) return;
-  setBasis('bas-'+sub, src.basis||'');
+  var _latest=String(src.basis||'').split(' / ')[0].replace(/\s*\(.*\)\s*$/,'').trim();
+  setBasis('bas-'+sub, (_latest? _latest+' · ':'')+'샤오홍슈 폭우과산일기');
   var ul=$('#banner-list-'+sub);
   if(ul){
     ul.innerHTML='';
+    var _mix=document.createElement('li');
+    _mix.innerHTML='<b>판본 혼합</b>'+esc(src.basis||'')+' — 4.2·4.1·4.0 판본이 섞여 있으나 모두 같은 작성자(샤오홍슈 「폭우과산일기」)가 같은 환경·육성 기준으로 적은 자료입니다. 행마다 판본은 카드의 판본 표기로 확인하세요.';
+    ul.appendChild(_mix);
     String(src.banner||'').split('\n').forEach(function(line){
       line=line.trim(); if(!line) return;
       line=line.replace(/^■\s*/,'');
@@ -5369,14 +5376,13 @@ function renderP5Banner(){
 }
 var p5Built=false;
 function renderOwnBanner(){
-  setBasis('bas-o', '중국 서버 4.2 상반까지 6성 전원 + DPR·레이드 기록에 나온 5성 · 정렬은 중국 서버 출시일 기준');
   var f = $('#foot-o');
   if(!f) return;
   f.innerHTML = ''
     + '<li>카드를 누르면 보유/미보유가 바뀌고, 오른쪽 위 하트는 애정캐(맨 위 고정·누른 순서대로)입니다.</li>'
     + '<li>프로필은 <b>본계 · 부계 · 테스트</b> 세 가지입니다. 본계·부계는 이 기기에 각각 저장되고(새로고침·재접속에도 유지), 프로필을 바꾸면 01~06 탭의 보유 필터·파티 자동완성·애정캐가 그 프로필 기준으로 바뀝니다. <b>테스트</b>는 저장하지 않아 앱을 새로 열면 항상 0명이며, 테스트에서 눌러 본 것은 본계·부계 기록을 건드리지 않습니다.</li>'
     + '<li>보유 여부와 애정캐는 이 기기에만 저장됩니다. 다른 사람이나 공유 링크로 처음 열면 빈 목록으로 시작하며, [보유 내보내기]·[보유 불러오기]로 옮길 수 있습니다.</li>'
-    + '<li>[이 기기 보유·즐겨찾기 전체 지우기]를 두 번 누르면 이 기기의 보유·애정캐·즐겨찾기·사본이 모두 지워져 <b>보유 0명 · 애정캐 0명 · 즐겨찾기 0개</b>가 됩니다(다른 기기는 그대로).</li>'
+    + '<li>[현재 프로필 보유·즐겨찾기 전체 지우기]를 두 번 누르면 <b>지금 고른 프로필(본계·부계·테스트)</b>의 보유·애정캐·즐겨찾기가 지워져 <b>보유 0명 · 애정캐 0명 · 즐겨찾기 0개</b>가 됩니다. 다른 프로필과 다른 기기는 그대로입니다.</li>'
     + '<li>「보유 캐릭터로 구성 가능한 조합만」을 켜면 02~04 탭 목록에도 함께 적용됩니다. 「친구 대여 포함」은 파티에 없는 인원이 딱 1명일 때 대여로 완성 가능한 조합으로 봅니다(04 합산 랭킹은 방마다 따로 판정).</li>'
     + '<li>초상화 : 리버스: 1999 공식 캐릭터 일러스트(위키 Icon Large).</li>';
 }
@@ -6284,6 +6290,18 @@ function iceVirtRowHTML(t,x,i,ctx){
   h+='</tr>';
   return h;
 }
+function iceShareHTML(r){
+  var sh=(r.share||[]).slice(0,4).map(function(v){ return (v==null||v==='')? null : Number(v); });
+  if(!sh.length || !sh.some(function(v){ return v!=null; })) return '<span class="shr-none">—</span>';
+  var isRev=(String(r.arch||'')==='계시') || String(r.name||'').indexOf('계시')>=0;
+  var sum=0; sh.forEach(function(v){ if(v!=null) sum+=v; });
+  var items=sh.map(function(v,i){ return '<span class="sh"><i>'+(i+1)+'</i>'+(v==null? '—' : Math.round(v)+'%')+'</span>'; });
+  if(isRev){
+    var rest=Math.round((100-sum)*10)/10; if(rest<0) rest=0;
+    items.push('<span class="sh improv" title="4값 합 '+sum+'% + 즉흥주문 잔여 '+rest+'% = 100%"><i>5</i>'+Math.round(rest)+'%</span>');
+  }
+  return '<span class="shstrip'+(isRev? ' five':'')+'">'+items.join('')+'</span>';
+}
 function iceTableHTML(env,t,mode){
   var longT=(env==='rd');
   var simple=(mode==='simple');
@@ -6324,8 +6342,8 @@ function iceTableHTML(env,t,mode){
     h+='<th>앞 10턴</th><th>15턴 총 피해·환산</th><th>턴 평균</th>';
     if(!simple) h+='<th>비고</th>';
   } else {
-    h+='<th>10턴 환산</th><th>턴 평균</th>';
-    if(!simple) h+='<th>대상 비중</th><th>비고</th>';
+    h+='<th class="tent">10턴 환산<em>턴 평균</em></th>';
+    if(!simple) h+='<th class="shr">비중</th><th>비고</th>';
   }
   h+='</tr></thead><tbody>';
   var max=0;
@@ -6368,10 +6386,9 @@ function iceTableHTML(env,t,mode){
       h+='<td class="pc">'+fmt(r.avg)+'</td>';
       if(!simple) h+=iceNoteCell(r);
     } else {
-      h+='<td class="num'+(_ten===max?' top':'')+'" title="'+esc(_tip)+'">'+fmt(_ten)+'</td>';
-      h+='<td class="pc">'+fmt(r.avg)+'</td>';
+      h+='<td class="num tent'+(_ten===max?' top':'')+'" title="'+esc(_tip)+'"><b>'+fmt(_ten)+'</b><em class="tavg">'+fmt(r.avg)+'</em></td>';
       if(!simple){
-        h+='<td class="pc">'+(r.share? r.share.slice(0,4).map(function(v){ return v==null? '—' : v+'%'; }).join(' · ') : '—')+'</td>';
+        h+='<td class="pc shr">'+iceShareHTML(r)+'</td>';
         h+=iceNoteCell(r);
       }
     }
@@ -6474,8 +6491,30 @@ function iceTrendHTML(env){
   h+='</div>';
   return h;
 }
+function renderBasis26(){
+  var box=$('#basis26-mn-body'); if(!box || box.getAttribute('data-built')==='1') return;
+  var ea=(D.envA&&D.envA.teams)||[];
+  function topTwo(key){
+    return ea.slice().sort(function(a,b){ return (Number(b[key])||0)-(Number(a[key])||0); }).slice(0,2)
+      .map(function(t){ return '<span class="b26p">'+esc(String(t.name||'').replace(/\s*파티$/,''))+' <b>'+fmt(t[key])+'</b>만</span>'; }).join('');
+  }
+  function topIce(env){
+    var tabs=iceTables(env), t=tabs[0];
+    if(!t) return '<span class="b26p na">자료 없음</span>';
+    var kd=t.kind;
+    return (t.rows||[]).slice().sort(function(a,b){ return iceRealMain(b,env,kd)-iceRealMain(a,env,kd); }).slice(0,2)
+      .map(function(r){ return '<span class="b26p">'+esc(r.name||'')+' <b>'+fmt(iceRealMain(r,env,kd))+'</b>만</span>'; }).join('');
+  }
+  box.innerHTML='<table class="icetbl b26"><thead><tr><th>환경</th><th>적 스탯</th><th>02 폭우과산일기</th><th>03 아이스후드</th></tr></thead><tbody>'
+    +'<tr><td class="nm">일반<em>피해 감소 고정</em></td><td class="b26b">방어 1,200 · 치명타 방어 30% · 피해 감소 50%</td><td>'+topTwo('gen')+'</td><td>'+topIce('mn')+'</td></tr>'
+    +'<tr><td class="nm">레이드<em>턴마다 피해 감소 증가</em></td><td class="b26b">방어 1,300 · 치명타 방어 40% · 피해 감소 45% + 매 턴 5% 누적</td><td>'+topTwo('raid')+'</td><td>'+topIce('rd')+'</td></tr>'
+    +'</tbody></table>'
+    +'<p class="b26note">같은 환경끼리만 비교하세요 — 일반과 레이드는 적 스탯이 달라 합산할 수 없습니다. 02는 10턴 총피해(만), 03은 10턴·15턴 환산(만)이라 값의 기준이 다릅니다. 각 자료 상위 2팀만 실었습니다.</p>';
+  box.setAttribute('data-built','1');
+}
 function renderIce(env){
   var host=$('#ice-'+env); if(!host) return;
+  if(env==='mn'){ try{ renderBasis26(); }catch(e){} }
   
   var sp=$('#sub-a'+(env==='mn'? '2':'3'));
   if(sp && sp.setAttribute) sp.setAttribute('data-ice', IV[env]? '1':'0');
@@ -7061,7 +7100,6 @@ function bossRankView(v, k, opt) {
     }
     h += '<article class="card teamcard" data-mem="' + esc((tm || []).map(lovIdOfAny).join(',')) + '"' + (r.base ? '' : ' data-src="' + esc(r.v) + '"') + (r.same && r.same.length ? ' data-same="' + r.same.length + '"' : '') + '>'
       + '<div class="trow-head"><span class="trank">' + r.rank + '</span>'
-      + '<span class="tmeta">' + vbadge(r.v) + '<span class="trankv">' + (r.e.rank ? '원본 ' + r.e.rank + '위' : '') + '</span></span>'
       + '<span class="score" style="width:62px"><b class="num v-raid" data-kind="' + r.scoreKind + '" style="font-size:15px">' + fmt(r.sc) + '</b><span class="unit">만</span></span></div>'
       + teamFaces(tm, ((r.e.rooms_meta||{})[r.k]||{}).tags? ((r.e.rooms_meta||{})[r.k].tags[0]) : '', r.v)
       + posHint(tm, ((r.e.rooms_meta||{})[r.k]||{}).tags||[])
@@ -7639,7 +7677,7 @@ function renderRaidBody() {
     RV.vtab = b.getAttribute('data-vtab'); sset('raid_vtab', RV.vtab); renderRaidBody();
   };
   if (RV.view === 'char') bindCharView(host);
-  try{ if(window.injectRaidEvidence) window.injectRaidEvidence(); }catch(e){}
+  /* v10 — INT-14: 05탭 카드에 06 실측 표본 배지를 붙이지 않습니다 */
   lovOrderCards(host, 'r');   
   applyDetail();
   bossAlignPick();   
@@ -7681,6 +7719,8 @@ var OATTR = ['야수','천체','나무','암석','영혼','지능'];
 var PT_TIMER = 0;   
 var PT = {
   on: sget('own_party','0')==='1',
+  loan: sget('own_loan','1')!=='0',
+  undo: null,
   pick: {},                       
   
   lineup: [],
@@ -8287,7 +8327,16 @@ function partyBuild(p){
   _setNums.sort(function(a,b){ return a-b; });
   var _multiSet=(_setNums.length>1) && !p.isFixedLineup;
   var _wantSet=Number(PT.activeSetByPid && PT.activeSetByPid[String(p.id||p.name)]) || 0;
-  var _actSet=(_wantSet && _setNums.indexOf(_wantSet)>=0)? _wantSet : (_setNums[0] || 1);
+  var _actSet=(_wantSet && _setNums.indexOf(_wantSet)>=0)? _wantSet : 0;
+  if(!_actSet && _multiSet){
+    for(var _li=0; _li<(p.lineups||[]).length; _li++){
+      var _lu=(p.lineups||[])[_li], _lsn=Number(_lu.set)||1, _lmiss=0;
+      if(_setNums.indexOf(_lsn)<0) continue;
+      (_lu.members||[]).forEach(function(n){ var _lid=ownIdOf(n); if(!(_lid && ownOn(_lid))) _lmiss++; });
+      if(_lmiss===0){ _actSet=_lsn; break; }
+    }
+  }
+  if(!_actSet) _actSet=(_setNums[0] || 1);
   function _inSet(o){ return !_multiSet || (partyOptSets(o).indexOf(_actSet) >= 0); }
   var slots=(p.slots||[]).map(function(s,si){
     
@@ -8501,7 +8550,7 @@ function partyPool(){
     if (!partyEuphOk(mem, _tg0)) return;         
     var miss = 0;
     for (var i = 0; i < 4; i++) { var id = ownIdOf(mem[i]); if (!(id && ownOn(id))) miss++; }
-    if (miss > 1) return;                       
+    if (PT.loan===false ? (miss > 0) : (miss > 1)) return;
     out.push({ src: p, members: mem, roles: (p.roles || []).slice(0, 4), tags: partySeriesTags(mem, p.tags), score: apScoreOf(p).score });
   });
   if(PARTY_LOCK_N > 0){
@@ -8714,7 +8763,7 @@ function partyGroupToDef(g){
   }
   return {
     id: 'g' + partyMemberKey(g.members), name: name, tags: g.tags.slice(0, 2), members: g.members.slice(),
-    ver: (_bp && _bp.ver) || '', partyVer: (_bp && _bp.partyVer) || '',
+    ver: (_bp && _bp.ver) || '', partyVer: (_bp && _bp.partyVer) || '', marks: (_bp && _bp.marks) || {},
     roles: g.roles.slice(), core: core, coreSets: coreSets, slots: slots,
     lineups: lineups, totalSets: LU.totalSets,
     pcts: src.pcts || {}, score: src.score,
@@ -8934,7 +8983,7 @@ function partyCycle(){
       var mk=partyMemberKey(mem);
       if(mk && seenK[mk]) return;
       var miss=0; mem.forEach(function(n){ var id=ownIdOf(n); if(!(id && ownOn(id))) miss++; });
-      if(miss>1) return;
+      if(PT.loan===false ? (miss>0) : (miss>1)) return;
       var b=null; try{ b=partyBuild(p); }catch(e){ b=null; }
       if(!b) return;
       if(seenK[partyBuiltKey(b)]) return;
@@ -8948,6 +8997,45 @@ function partyList(){
   
   return buildFinalPartyList();
 }
+function partyInitSetOf(b){
+  var p=b&&b.p, lu=(p&&p.lineups)||[], nums=[];
+  lu.forEach(function(l){ var n=Number(l.set)||1; if(nums.indexOf(n)<0) nums.push(n); });
+  if(nums.length<2 || (p&&p.isFixedLineup)) return 0;
+  for(var i=0;i<lu.length;i++){
+    var miss=0;
+    (lu[i].members||[]).forEach(function(nm){ var id=ownIdOf(nm); if(!(id && ownOn(id))) miss++; });
+    if(miss===0) return Number(lu[i].set)||1;
+  }
+  return Math.min.apply(null, nums)||1;
+}
+function partyInitDone(b){
+  var s=partyInitSetOf(b);
+  if(!s) return !!(b&&b.complete);
+  var lu=null;
+  ((b.p&&b.p.lineups)||[]).forEach(function(l){ if((Number(l.set)||1)===s) lu=l; });
+  if(!lu) return !!b.complete;
+  var miss=0;
+  (lu.members||[]).forEach(function(nm){ var id=ownIdOf(nm); if(!(id && ownOn(id))) miss++; });
+  return miss===0;
+}
+function partyOrderKey(b, idx){
+  var cyc=Number(b&&b.cycle)||0;
+  return {
+    cyc: (b&&b.refExtra)? 9999 : cyc,
+    done: partyInitDone(b)? 0 : 1,
+    rank: (b&&b.p&&b.p.rank!=null)? Number(b.p.rank) : 9999,
+    score:(b&&b.p&&Number(b.p.score)>0)? Number(b.p.score) : -1,
+    idx: idx
+  };
+}
+function partySortList(list){
+  var seq={};
+  list.forEach(function(b,i){ if(b) seq[partyBuiltKey(b)]=i; });
+  return list.slice().sort(function(a,b){
+    var ka=partyOrderKey(a,seq[partyBuiltKey(a)]||0), kb=partyOrderKey(b,seq[partyBuiltKey(b)]||0);
+    return (ka.cyc-kb.cyc)||(ka.done-kb.done)||(ka.rank-kb.rank)||(kb.score-ka.score)||(ka.idx-kb.idx);
+  });
+}
 function buildFinalPartyList(){
   var arr = partyCycle();
   
@@ -8956,7 +9044,7 @@ function buildFinalPartyList(){
   var em = {};
   (PT.lineup||[]).forEach(function(it){ if(it && it.pid) em[it.pid] = Number(it.seq)||0; });
   var keys = Object.keys(em);
-  if(!keys.length) return arr;                 
+  if(!keys.length) return partySortList(arr);                 
   var grp1 = [], grp2 = [], seen = {};
   arr.forEach(function(b){
     var pid = b && b.p && b.p.id;
@@ -8988,6 +9076,7 @@ function buildFinalPartyList(){
   var pinKeys = {};
   grp1.forEach(function(b){ pinKeys[partyBuiltKey(b)] = 1; });
   grp2 = grp2.filter(function(b){ return !pinKeys[partyBuiltKey(b)]; });
+  grp2 = partySortList(grp2);
   var out = grp1.concat(grp2);
   var _exN=0; out.forEach(function(b){ if(b && b.refExtra) _exN++; });
   return out.slice(0, Math.max(PARTY_CYCLE_MAX, grp1.length) + _exN);
@@ -9141,7 +9230,7 @@ function partyFixedDef(item, srcDef){
   return {
     id: item.pid, name: base.name || ((((base.tags||[])[0])||'')+' 파티'),
     tags: (base.tags||[]).slice(0,2), members: mem.slice(), roles: roles.slice(),
-    ver: base.ver||'', partyVer: base.partyVer||'',
+    ver: base.ver||'', partyVer: base.partyVer||'', marks: base.marks||{},
     core: mem.map(function(n,i){ return [n, roles[i]||'']; }), coreSets: [[],[],[],[]],
     slots: [],                                     
     lineups: [{ set:1, members: mem.slice(), roles: roles.slice() }],
@@ -9464,7 +9553,7 @@ function partyHTML(){
   var h='<div class="pphead"><b>파티 자동완성</b>'
     + '<span>'+list.length+'개 파티 · 파티 사용 '+usedN+'명</span>'
     + '<span class="ptip">추천 편성은 1번 → 2번 → 3번 → 4번 자리 순</span>'
-    + '<em>11개 계열 사이클'+(cycN? ' '+cycN+'바퀴' : '')+' · 최대 '+PARTY_CYCLE_MAX+'개'+((function(){ var n=0; list.forEach(function(b){ if(b && b.refExtra) n++; }); return n? ' + 4.2 참고 '+n+'개' : ''; })())+' · 3명 이상 모인 것만 · 기준 '+REGION+' 이하 · 1,000점 만점</em></div>';
+    + '</div>';
   var OCC = partyOccupiedIds(null);        
   list.forEach(function(b){
     var p=b.p;
@@ -9495,12 +9584,7 @@ function partyHTML(){
     h+='<article class="pcard'+(isLineup?' is-lineup':'')+((!isLineup && curConflict)?' is-blocked':'')+'" data-party="'+esc(pid)+'" data-cycle="'+(b.cycle||1)+'" data-done="'+(b.complete?'1':'0')+'" data-cycle-tag="'+esc(b.cycleTag||'')+'">';
     
     h+='<div class="pcard-h">'
-      +'<b class="pname">'+esc(b.dispName||p.name)+'</b>'
-      + (b.cycle? '<span class="pcyc" title="'+esc((b.cycleTag||'')+' 계열 '+(b.cycle)+'번째 파티')+'">'+b.cycle+'사이클</span>' : '')
-      + ((!fixed && b.variants>1)? '<span class="pvar" title="같은 파티의 실존 변형 '+b.variants+'세트 — 숫자 배지가 같은 것끼리 한 조합(자리마다 번호 하나)">변형 '+b.variants+'세트'+(b.totalSets>b.variants? ' 외 '+(b.totalSets-b.variants):'')+'</span>' : '')
-      + (p.partyVer||p.ver? '<span class="pver" title="구성 기준 버전 · 판본 '+esc(p.ver||'')+'">'+esc(verLab(p.partyVer||p.ver))+'</span>' : '')
-      + ((_src42 && _src42.mmrEstRef)? '<span class="pna" title="'+esc('4.2 레이드 방이 없어 02 수동일반 실측('+Number((_src42.mmrEst&&_src42.mmrEst.basisGen)||552)+'만)으로 추정한 참고값입니다 — 05 정렬에만 씁니다')+'">4.2 참고 '+esc(apNum(apScoreOf(_src42).raw))+'</span>' : '')
-      + '<span class="pstat" data-miss="'+b.miss+'">'+b.have+'/'+b.size+(b.complete? ' 완성' : ' · '+b.miss+'자리 부족')+'</span>'
+      +'<b class="pname" title="'+esc(b.dispName||p.name)+'">'+esc(b.dispName||p.name)+'</b>'
       + (setNums.length>1? '<span class="psetbtns">'+setNums.map(function(n){
           var conf=partySetConflict(p, n, isLineup? pid : null), on=(n===activeSet);
           return '<button type="button" class="psbtn'+(on?' on':'')+(exSetNums.indexOf(n)>=0?' unrev':'')+'" data-set-btn="'+n+'" data-pid="'+esc(pid)+'" aria-pressed="'+(on?'true':'false')+'"'
@@ -9589,16 +9673,6 @@ function partyHTML(){
         +(g.alts.length? '<span class="palts">'+g.alts.join('')+'</span>':'')+'</div>';
     });
     h+='</div>';
-    var missCore=b.core.filter(function(c){ return !c.owned; }).map(function(c){ return c.disp; });
-    var missSlot=b.slots.filter(function(s){ return !s.filled; }).map(function(s){ return s.role; });
-    var note=[];
-    if(missCore.length) note.push('미보유 <b>'+missCore.map(esc).join(' · ')+'</b>');
-    if(missSlot.length) note.push('<b>'+missSlot.map(esc).join(' · ')+'</b> 자리 보유 후보 없음 — 가진 캐릭터로 대체');
-    if(b.posNote) note.push(esc(b.posNote));
-    if(b.variants>1 && !fixed) note.push('부품의 <b>숫자 배지</b>는 <b>같은 번호끼리 한 조합</b>입니다 · 한 자리에 같은 번호는 하나뿐');
-    if(b.variants>1 && !fixed) note.push('같은 캐릭터가 두 자리에 걸친 세트는 한 번에 하나만 고를 수 있습니다');
-    if(hasOver) note.push('<b>✕</b> 표시 칩은 <b>대여 1명 초과</b>로 편성할 수 없습니다');
-    if(note.length) h+='<p class="pnote">'+note.join(' · ')+'</p>';
     h+='</article>';
   });
   host.innerHTML=h;
@@ -9755,10 +9829,7 @@ function ownLightSync(){
   var subs=document.querySelectorAll('#own-sum .sub');
   if(subs && subs.length && subs[0]) subs[0].innerHTML='보유 <b>'+have+'</b>명 · 미보유 <b>'+(total-have)+'</b>명';
   var oc=$('#own-count');
-  if(oc){
-    var shown=document.querySelectorAll('#own-grid .owncard').length;
-    oc.textContent='표시 '+shown+' / '+total+'명';
-  }
+  if(oc && !oc.textContent) oc.textContent='';
 }
 function renderOwn(){
   if(!OWN.chars.length) return;
@@ -9801,8 +9872,7 @@ function renderOwn(){
     +(nparty? '<span class="sub">파티 <b>'+nparty+'</b>개 · 파티 사용 <b>'+used.length+'</b>명</span>' : '')
     +((PT.lineup||[]).length? '<span class="sub">편성 <b>'+(PT.lineup||[]).length+'</b>개</span>' : '')
     +(nloved? '<span class="sub lovn">♥ 애정캐 <b>'+nloved+'</b>명</span>' : '');
-  $('#own-count').textContent='표시 '+all.length+' / '+total+'명'
-    +((PT.on && exclude && used.length)? ' · 파티 사용 '+used.length+'명 제외' : '');
+  $('#own-count').textContent=(PT.on && exclude && used.length)? ('파티 사용 '+used.length+'명 제외') : '';
   $('#own-lov').textContent='';
   try{ var _bn=$('#own-bulk-note'); if(_bn) _bn.textContent='보유 '+have+' / '+total+'명'; }catch(e){}
   if(OWN_RESTORED && (OWN_RESTORED.own || OWN_RESTORED.lov)){
@@ -9814,13 +9884,14 @@ function renderOwn(){
   var host=$('#own-attr');
   if(host){
     var keys=OATTR.filter(function(a){ return counts[a]; });
-    var allOn=selAllOn(OV.attr,keys);
-    host.innerHTML=keys.map(function(a){
-      var on = allOn || OV.attr.indexOf(a)>=0;
+    var cur=(OV.attr||[])[0]||'';
+    host.innerHTML='<button class="chip oattr" data-oattr="" aria-pressed="'+(cur?'false':'true')+'">전체</button>'
+      +keys.map(function(a){
+      var on = cur===a;
       var ai = affIcon(a);
       return '<button class="chip oattr" data-oattr="'+esc(a)+'" aria-pressed="'+(on?'true':'false')+'">'
         + (ai? '<img class="affi" src="'+ai+'" alt="" aria-hidden="true" draggable="false">' : '')
-        + esc(a)+'<span class="n">'+(counts[a]||0)+'</span></button>';
+        + esc(a)+'</button>';
     }).join('');
   }
   $$('#own-view button').forEach(function(b){
@@ -10589,24 +10660,28 @@ function bindOwnPhoto(){
   };
 }
 
+function ownUndoToggle(){
+  var bu=$('#own-undo'); if(!bu) return;
+  bu.hidden = !(PT.undo && PT.undo.prof===PROF);
+}
 function bindOwn(){
   var dr=$('#dev-reset');
   if(dr) dr.onclick=function(){
     if(dr.getAttribute('data-arm')!=='1'){
       dr.setAttribute('data-arm','1');
-      dr.textContent='한 번 더 누르면 이 기기의 보유·애정캐·즐겨찾기가 전부 지워집니다';
-      setTimeout(function(){ if(dr){ dr.setAttribute('data-arm','0'); dr.textContent='이 기기 보유·즐겨찾기 전체 지우기'; } }, 4000);
+      dr.textContent='한 번 더 누르면 현재 프로필의 보유·애정캐·즐겨찾기가 지워집니다';
+      setTimeout(function(){ if(dr){ dr.setAttribute('data-arm','0'); dr.textContent='현재 프로필 보유·즐겨찾기 전체 지우기'; } }, 4000);
       return;
     }
     
     deviceReset();
     dr.setAttribute('data-arm','0');
-    dr.textContent='이 기기 보유·즐겨찾기 전체 지우기';
+    dr.textContent='현재 프로필 보유·즐겨찾기 전체 지우기';
     try{ renderOwn(); }catch(e){}
     try{ reapplyAll(); }catch(e){}
     try{
       var rst=$('#own-io-status');
-      if(rst) rst.textContent='이 기기의 보유·애정캐·즐겨찾기를 전부 지웠습니다 — 보유 0명 · 애정캐 0명 · 즐겨찾기 0개';
+      if(rst) rst.textContent='현재 프로필의 보유·애정캐·즐겨찾기를 지웠습니다 — 보유 0명 · 애정캐 0명 · 즐겨찾기 0개';
     }catch(e){}
   };
   var grid=$('#own-grid');
@@ -10650,32 +10725,35 @@ function bindOwn(){
     bulkSay(n? n+'명을 보유로 표시했습니다 (전원 보유)' : '이미 전원 보유 상태입니다');
   };
   if(bulkNone) bulkNone.onclick=function(){
-    if(bulkNone.getAttribute('data-arm')!=='1'){
-      bulkNone.setAttribute('data-arm','1'); bulkNone.textContent='한 번 더 누르면 해제';
-      clearTimeout(bulkNone._tm);
-      bulkNone._tm=setTimeout(function(){ bulkNone.setAttribute('data-arm','0'); bulkNone.textContent='전체 해제'; },4000);
-      bulkSay('배포 캐릭터와 편성 중인 캐릭터를 뺀 나머지를 미보유로 되돌립니다 — 한 번 더 눌러 주세요');
-      return;
-    }
-    bulkNone.setAttribute('data-arm','0'); bulkNone.textContent='전체 해제';
-    clearTimeout(bulkNone._tm);
-    var locks=partyOccupiedIds(null)||[], skipF=0, skipL=0, n=0;
+    var locks=partyOccupiedIds(null)||[], skipF=0, skipL=0, n=0, snap=[];
+    OWN.chars.forEach(function(c){ if(ownOn(c.id)) snap.push(c.id); });
     OWN.chars.forEach(function(c){
       if(isFreeOwn(c.id)){ skipF++; return; }
       if(locks.indexOf(c.id)>=0){ skipL++; return; }
       if(ownOn(c.id)){ setOwn(c.id,false); n++; }
     });
+    if(!n){ bulkSay('이미 전부 미보유 상태입니다'+(skipL? ' · 편성 중 '+skipL+'명 제외':'')); return; }
+    PT.undo={ prof:PROF, ids:snap };
     try{ partyDefCacheBust(); }catch(e){}
     renderOwn(); try{ reapplyAll(); }catch(e){}
     bulkSay(n+'명을 미보유로 되돌렸습니다'+(skipL? ' · 편성 중 '+skipL+'명 제외':'')+(skipF? ' · 배포 '+skipF+'명 유지':''));
+    ownUndoToggle();
+  };
+  var bulkUndo=$('#own-undo');
+  if(bulkUndo) bulkUndo.onclick=function(){
+    var u=PT.undo; if(!u || u.prof!==PROF){ ownUndoToggle(); return; }
+    u.ids.forEach(function(id){ if(!ownOn(id)) setOwn(id,true); });
+    PT.undo=null;
+    try{ partyDefCacheBust(); }catch(e){}
+    renderOwn(); try{ reapplyAll(); }catch(e){}
+    bulkSay('전체 해제 직전 상태로 되돌렸습니다');
+    ownUndoToggle();
   };
   var host=$('#own-attr');
   if(host) host.onclick=function(e){
     var b=e.target.closest('.chip'); if(!b) return;
     var a=b.getAttribute('data-oattr');
-    var keys=[];
-    $$('.chip',host).forEach(function(x){ var k=x.getAttribute('data-oattr'); if(k) keys.push(k); });
-    OV.attr = toggleSel(OV.attr, a, keys);
+    OV.attr = a? [a] : [];
     sset('own_attr', OV.attr);
     renderOwn();
   };
@@ -10735,6 +10813,15 @@ function bindRegion(){
 }
 function bindParty(){
   var cb=$('#own-party'), lab=$('#own-party-lab');
+  var lcb=$('#own-loan'), llab=$('#own-loan-lab');
+  function paintLoan(){ var on=(PT.loan!==false); if(lcb) lcb.checked=on; if(llab) llab.setAttribute('data-on', on?'1':'0'); }
+  paintLoan();
+  if(lcb) lcb.onchange=function(){
+    PT.loan=!!lcb.checked; sset('own_loan', PT.loan?'1':'0'); paintLoan();
+    try{ partyDefCacheBust(); }catch(e){}
+    try{ renderOwn(); }catch(e){}
+    try{ reapplyAll(); }catch(e){}
+  };
   
   if(lab){
     lab.onclick=function(e){
@@ -11526,9 +11613,12 @@ function v85mult(){ var m=v85data().meta||{}; return (typeof m.mult==='number'&&
 function v85numOf(v){ var x=Number(v); return (v===null||v===undefined||v===''||isNaN(x))? null : x; }
 function v85seg(v){ var x=v85numOf(v); return (x===null)? null : Math.round(x*v85mult()*10)/10; }
 function v85tot(o){ if(!o) return null;
-  var a=v85numOf(o.dS), b=v85numOf(o.dM), c=v85numOf(o.dL);
-  if(a===null||b===null||c===null) return null;
-  return Math.round((a+b+c)*v85mult()*10)/10; }
+  var a=v85numOf(o.dS), b=v85numOf(o.dM), c=v85numOf(o.dL), m=v85mult();
+  if(a===null && b===null && c===null) return null;
+  if(c!==null) return Math.round(((a||0)+(b||0)+c)*m*10)/10;   /* 3구간 있음 */
+  if(b!==null) return Math.round(((a||0)+2*b)*m*10)/10;        /* 단선×5 + 중선×10 */
+  return Math.round(3*a*m*10)/10;                               /* 단선×15 */
+}
 function v85fmt(n){ if(n===null||n===undefined) return '—';
   var t=(Math.round(n*10)/10).toFixed(1); if(/\.0$/.test(t)) t=t.slice(0,-2);
   var p=t.split('.'); p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,','); return p.join('.'); }
@@ -13137,7 +13227,7 @@ function notePhotoCanvas(page) {
 
 })();
 </script>
-<script type="application/json" id="noteData">{"meta":{"built":"2026-12-11","chars":139,"raids":87,"vers":30,"jaOk":136,"jaUnrel":3,"noZh":0,"noEn":0,"noId":1,"sources":"map_139.json · dictionary_cn_kr.csv · D.chars/D.charVer · boss_list.csv"},"chars":[{"ko":"A 나이트","zh":"未锈铠","en":"A Knight","ja":"ナイト","jf":1,"r":6,"attr":"영혼","ver":"1.0","av":"상시","vid":"300701","i":1},{"ko":"뉴바벨","zh":"新巴别塔","en":"Ms. NewBabel","ja":"ニューバベル","jf":1,"r":6,"attr":"암석","ver":"1.0","av":"상시","vid":"305201","i":2},{"ko":"드루비스","zh":"槲寄生","en":"Druvis III","ja":"ドルーヴィスⅢ","jf":1,"r":6,"attr":"나무","ver":"1.0","av":"상시","vid":"300301","i":3},{"ko":"레굴루스","zh":"星锑","en":"Regulus","ja":"レグルス","jf":1,"r":6,"attr":"천체","ver":"1.0","av":"상시","vid":"302501","i":4},{"ko":"릴리아","zh":"红弩箭","en":"Lilya","ja":"リーリャ","jf":1,"r":6,"attr":"천체","ver":"1.0","av":"상시","vid":"300401","i":5},{"ko":"메디슨 포켓","zh":"兔毛手袋","en":"Medicine Pocket","ja":"メディスンポケット","jf":1,"r":6,"attr":"야수","ver":"1.0","av":"상시","vid":"304701","i":6},{"ko":"보이저","zh":"远旅","en":"Voyager","ja":"ボイジャー","jf":1,"r":6,"attr":"천체","ver":"1.0","av":"상시","vid":"304801","i":7},{"ko":"센츄리온","zh":"百夫长","en":"Centurion","ja":"ケントゥリオン","jf":1,"r":6,"attr":"야수","ver":"1.0","av":"상시","vid":"303201","i":8},{"ko":"소더비","zh":"苏芙比","en":"Sotheby","ja":"サザビー","jf":1,"r":6,"attr":"나무","ver":"1.0","av":"상시","vid":"300901","i":9},{"ko":"안안 리","zh":"泥鯭的士","en":"An-an Lee","ja":"リー・アンアン","jf":1,"r":6,"attr":"나무","ver":"1.0","av":"상시","vid":"303901","i":10},{"ko":"이터니티","zh":"温妮弗雷德","en":"Eternity","ja":"エターニティ","jf":1,"r":6,"attr":"암석","ver":"1.0","av":"상시","vid":"305101","i":11},{"ko":"멜라니아","zh":"梅兰妮","en":"Melania","ja":"メラニア","jf":1,"r":6,"attr":"야수","ver":"1.1","av":"상시","vid":"306201","i":12},{"ko":"피클즈","zh":"皮克勒斯","en":"Pickles","ja":"ピクルス","jf":1,"r":6,"attr":"암석","ver":"1.1","av":"상시","vid":"306301","i":13},{"ko":"제시카","zh":"洁西卡","en":"Jessica","ja":"ジェシカ","jf":1,"r":6,"attr":"나무","ver":"1.2","av":"상시","vid":"305601","i":14},{"ko":"투스 페어리","zh":"牙仙","en":"Tooth Fairy","ja":"トゥースフェアリー","jf":1,"r":6,"attr":"천체","ver":"1.2","av":"상시","vid":"305301","i":15},{"ko":"갈기 모래","zh":"鬃毛沙砾","en":"Shamane","ja":"シャーマィン","jf":1,"r":6,"attr":"야수","ver":"1.3","av":"상시","vid":"307201","i":16},{"ko":"갈라보나","zh":"伽菈波那","en":"Kaalaa Baunaa","ja":"カーラ・ボナー","jf":1,"r":6,"attr":"암석","ver":"1.3","av":"상시","vid":"307001","i":17},{"ko":"37","zh":"37","en":"37","ja":"37","jf":1,"r":6,"attr":"천체","ver":"1.4","av":"상시","vid":"306601","i":18},{"ko":"6","zh":"6","en":"6","ja":"6","jf":1,"r":6,"attr":"지능","ver":"1.4","av":"상시","vid":"307901","i":19},{"ko":"스파토데아","zh":"可燃点","en":"Spathodea","ja":"カエンボク","jf":1,"r":6,"attr":"야수","ver":"1.5","av":"상시","vid":"307301","i":20},{"ko":"에즈라","zh":"爱兹拉","en":"Ezra","ja":"エズラ","jf":1,"r":6,"attr":"천체","ver":"1.5","av":"상시","vid":"307401","i":21},{"ko":"갈천","zh":"葛天","en":"Getian","ja":"葛天","jf":1,"r":6,"attr":"야수","ver":"1.6","av":"상시","vid":"308401","i":22},{"ko":"곡랑","zh":"曲娘","en":"Jiu Niangzi","ja":"曲娘","jf":1,"r":6,"attr":"암석","ver":"1.6","av":"기념 한정","vid":"308301","i":23},{"ko":"마커스","zh":"马库斯","en":"Marcus","ja":"マーカス","jf":1,"r":6,"attr":"나무","ver":"1.7","av":"상시","vid":"306501","i":24},{"ko":"이졸데","zh":"伊索尔德","en":"Isolde","ja":"イゾルデ","jf":1,"r":6,"attr":"영혼","ver":"1.7","av":"상시","vid":"308101","i":25},{"ko":"빌라","zh":"维拉","en":"Vila","ja":"ヴィラ","jf":1,"r":6,"attr":"나무","ver":"1.8","av":"상시","vid":"308701","i":26},{"ko":"윈드송","zh":"北方哨歌","en":"Windsong","ja":"スヴィスティ","jf":1,"r":6,"attr":"천체","ver":"1.8","av":"상시","vid":"307701","i":27},{"ko":"루시","zh":"露西","en":"Lucy","ja":"ルーシー","jf":1,"r":6,"attr":"지능","ver":"1.9","av":"기념 한정","vid":"308601","i":28},{"ko":"제멜바이스","zh":"塞梅尔维斯","en":"Semmelweis","ja":"センメルワイス","jf":1,"r":6,"attr":"암석","ver":"1.9","av":"상시","vid":"308801","i":29},{"ko":"카카니아","zh":"卡卡尼亚","en":"Kakania","ja":"カカニア","jf":1,"r":6,"attr":"나무","ver":"1.9","av":"상시","vid":"308001","i":30},{"ko":"J","zh":"J","en":"J","ja":"J","jf":1,"r":6,"attr":"야수","ver":"2.0","av":"상시","vid":"309401","i":31},{"ko":"머큐리아","zh":"环状水星","en":"Mercuria","ja":"マーキュリア","jf":1,"r":6,"attr":"영혼","ver":"2.0","av":"상시","vid":"309501","i":32},{"ko":"아르고스","zh":"阿尔古斯","en":"Argus","ja":"アルゴス","jf":1,"r":6,"attr":"나무","ver":"2.1","av":"상시","vid":"309701","i":33},{"ko":"튜즈데이","zh":"蓝手帕","en":"Tuesday","ja":"チューズデー","jf":1,"r":6,"attr":"영혼","ver":"2.1","av":"상시","vid":"309801","i":34},{"ko":"로페라","zh":"洛佩拉","en":"Lopera","ja":"ロペラ","jf":1,"r":6,"attr":"야수","ver":"2.2","av":"상시","vid":"310201","i":35},{"ko":"안조 날라","zh":"天使娜娜","en":"Anjo Nala","ja":"アンジョナナ","jf":1,"r":6,"attr":"야수","ver":"2.2","av":"기념 한정","vid":"310001","i":36},{"ko":"윌로우","zh":"笃笃骨","en":"Willow","ja":"ヴィロー","jf":1,"r":6,"attr":"나무","ver":"2.3","av":"상시","vid":"310401","i":37},{"ko":"플러터 페이지","zh":"纸信圈儿","en":"Flutterpage","ja":"パタパタペーパー","jf":1,"r":6,"attr":"천체","ver":"2.3","av":"상시","vid":"310501","i":38},{"ko":"바르카롤라","zh":"芭卡洛儿","en":"Barcarola","ja":"バルカローラ","jf":1,"r":6,"attr":"천체","ver":"2.4","av":"상시","vid":"310801","i":39},{"ko":"파투투","zh":"图图石子","en":"Fatutu","ja":"トゥトゥイ","jf":1,"r":6,"attr":"암석","ver":"2.4","av":"상시","vid":"310901","i":40},{"ko":"누아르","zh":"菲林士多","en":"Noire","ja":"ノワール","jf":1,"r":6,"attr":"나무","ver":"2.5","av":"상시","vid":"311101","i":41},{"ko":"양월","zh":"梁月","en":"Liang Yue","ja":"梁月","jf":1,"r":6,"attr":"천체","ver":"2.5","av":"기념 한정","vid":"311001","i":42},{"ko":"레콜레타","zh":"虚构集","en":"Recoleta","ja":"レコレータ","jf":1,"r":6,"attr":"암석","ver":"2.6","av":"상시","vid":"311401","i":43},{"ko":"알레프","zh":"阿莱夫","en":"Aleph","ja":"エル・アレフ","jf":1,"r":6,"attr":"지능","ver":"2.6","av":"상시","vid":"311301","i":44},{"ko":"키페리나","zh":"库珀花环","en":"Kiperina","ja":"カイパリーナ","jf":1,"r":6,"attr":"천체","ver":"2.7","av":"상시","vid":"311701","i":45},{"ko":"히사베스","zh":"冷周六","en":"Hissabeth","ja":"サーベス","jf":1,"r":6,"attr":"나무","ver":"2.7","av":"상시","vid":"311601","i":46},{"ko":"노티카","zh":"诺谛卡","en":"Nautika","ja":"ノーティカ","jf":1,"r":6,"attr":"영혼","ver":"2.8","av":"기념 한정","vid":"312001","i":47},{"ko":"몰디르","zh":"莫莉德尔","en":"Moldir","ja":"モルダー","jf":1,"r":6,"attr":"야수","ver":"2.8","av":"상시","vid":"312101","i":48},{"ko":"울리히","zh":"乌尔里希","en":"Ulrich","ja":"ウルリッヒ","jf":1,"r":6,"attr":"지능","ver":"2.8","av":"상시","vid":"310701","i":49},{"ko":"센티널","zh":"玛丽安娜","en":"Sentinel","ja":"センティネル","jf":1,"r":6,"attr":"암석","ver":"3.0","av":"상시","vid":"312601","i":50},{"ko":"카론","zh":"卡戎","en":"Charon","ja":"カローン","jf":1,"r":6,"attr":"영혼","ver":"3.0","av":"상시","vid":"312801","i":51},{"ko":"루부스카","zh":"野树莓","en":"Rubuska","ja":"ルブシカ","jf":1,"r":6,"attr":"암석","ver":"3.1","av":"상시","vid":"312501","i":52},{"ko":"코르부스","zh":"告死鸟","en":"Corvus","ja":"コルヴス","jf":1,"r":6,"attr":"지능","ver":"3.1","av":"상시","vid":"313201","i":53},{"ko":"베릴","zh":"贝丽尔","en":"Beryl","ja":"ベリル","jf":1,"r":6,"attr":"지능","ver":"3.2","av":"기념 한정","vid":"313401","i":54},{"ko":"브룸","zh":"灰调蓝","en":"Brume","ja":"グレイッシュブルー","jf":1,"r":6,"attr":"야수","ver":"3.2","av":"상시","vid":"313501","i":55},{"ko":"마샤","zh":"玛尔纱","en":"Marsha","ja":"マルシャ","jf":1,"r":6,"attr":"야수","ver":"3.3","av":"상시","vid":"312701","i":56},{"ko":"이고르","zh":"伊戈尔","en":"Igor","ja":"イゴール","jf":1,"r":6,"attr":"야수","ver":"3.3","av":"상시","vid":"309201","i":57},{"ko":"노사전","zh":"鹭鸶剪","en":"Paper Heron","ja":"鷺切","jf":1,"r":6,"attr":"나무","ver":"3.4","av":"기념 한정","vid":"314101","i":58},{"ko":"정화광","zh":"程和光","en":"Cheng Heguang","ja":"程和光","jf":1,"r":6,"attr":"천체","ver":"3.4","av":"상시","vid":"313701","i":59},{"ko":"라모나","zh":"拉莫纳","en":"Ramona","ja":"ラモナ","jf":1,"r":6,"attr":"나무","ver":"3.5","av":"상시","vid":"314201","i":60},{"ko":"로렌츠 버터플라이","zh":"洛伦兹蝴蝶","en":"Lorentz Butterfly","ja":"ローレンツバタフライ","jf":1,"r":6,"attr":"지능","ver":"3.5","av":"상시","vid":"313901","i":61},{"ko":"이니그마","zh":"哑谜","en":"Enigma","ja":"エニグマ","jf":1,"r":6,"attr":"지능","ver":"3.6","av":"상시","vid":"314301","i":62},{"ko":"리아논","zh":"小瑞安侬","en":"Rhiannon","ja":"リアンノン","jf":1,"r":6,"attr":"야수","ver":"3.7","av":"기념 한정","vid":"314601","i":63},{"ko":"미스 스트레인저","zh":"无名者","en":"Ms. Stranger","ja":"ストレンジャー","jf":1,"r":6,"attr":"암석","ver":"3.7","av":"한정","vid":"314701","i":64},{"ko":"코펠리아","zh":"珐琅眼","en":"Coppélia","ja":"コッペリア","jf":1,"r":6,"attr":"암석","ver":"3.7","av":"상시","vid":"314401","i":65},{"ko":"쌍둥이","zh":"双生舞伶","en":"The Twins","ja":"双子","jf":1,"r":6,"attr":"천체/암석","ver":"3.85","av":"콜라보 한정","vid":"314901","i":66},{"ko":"에버에코","zh":"回声谣","en":"Everecho","ja":"エバーエコー","jf":1,"r":6,"attr":"암석","ver":"3.8","av":"한정","vid":"314501","i":67},{"ko":"코너스톤","zh":"奠基石","en":"Cornerstone","ja":"コーナーストーン","jf":1,"r":6,"attr":"암석","ver":"3.8","av":"한정","vid":"314001","i":68},{"ko":"나르키소스","zh":"纳西索斯","en":"Narcissus","ja":"ナルキッソス","jf":1,"r":6,"attr":"야수","ver":"3.9","av":"한정","vid":"315701","i":69},{"ko":"헤도네","zh":"赫多涅","en":"Hedone","ja":"ヘドネ","jf":1,"r":6,"attr":"암석","ver":"3.9","av":"한정","vid":"315601","i":70},{"ko":"드레이크","zh":"德雷克","en":"Drake","ja":"ドレーク","jf":1,"r":6,"attr":"야수","ver":"4.0","av":"한정","vid":"315801","i":71},{"ko":"사냥 서약의 마녀 릴리아","zh":"狩勋女巫红弩箭","en":"Huntsworn Lilya","ja":"狩勲ウィッチ リーリャ","jf":1,"r":6,"attr":"천체","ver":"4.0","av":"기념 한정","vid":"315501","i":72},{"ko":"에블린","zh":"伊芙琳","en":"Evelyn","ja":"","jf":2,"r":6,"attr":"야수","ver":"4.1","av":"한정","vid":"316001","i":73},{"ko":"페르히타","zh":"佩施塔","en":"Perchta","ja":"","jf":2,"r":6,"attr":"천체","ver":"4.1","av":"한정","vid":"315901","i":74},{"ko":"애슐링","zh":"爱丝琳","en":"Aisling","ja":"","jf":2,"r":6,"attr":"영혼","ver":"4.2","av":"한정","vid":"","i":75},{"ko":"에지오 아디토레","zh":"艾吉奥·奥迪托雷","en":"Ezio Auditore","ja":"エツィオ","jf":1,"r":6,"attr":"천체","ver":"S01","av":"콜라보 한정","vid":"312301","i":76},{"ko":"카산드라","zh":"卡珊德拉","en":"Kassandra","ja":"カサンドラ","jf":1,"r":6,"attr":"암석","ver":"S01","av":"콜라보 한정","vid":"312401","i":77},{"ko":"X","zh":"X","en":"X","ja":"X","jf":1,"r":5,"attr":"지능","ver":"1.0","av":"상시","vid":"301001","i":78},{"ko":"네크롤로지스트","zh":"讣告人","en":"Necrologist","ja":"ネクロ・ロギスト","jf":1,"r":5,"attr":"암석","ver":"1.0","av":"상시","vid":"303701","i":79},{"ko":"디케","zh":"帕米埃","en":"Dikke","ja":"パミエ","jf":1,"r":5,"attr":"야수","ver":"1.0","av":"상시","vid":"302201","i":80},{"ko":"마릴린","zh":"玛丽莲","en":"Sweetheart","ja":"スイートハート","jf":1,"r":5,"attr":"야수","ver":"1.0","av":"상시","vid":"301101","i":81},{"ko":"마틸다","zh":"玛蒂尔达","en":"Matilda","ja":"マチルダ","jf":1,"r":5,"attr":"천체","ver":"1.0","av":"상시","vid":"304101","i":82},{"ko":"벌룬 파티","zh":"气球派对","en":"Balloon Party","ja":"バルーンパーティー","jf":1,"r":5,"attr":"암석","ver":"1.0","av":"상시","vid":"302401","i":83},{"ko":"베이비 블루","zh":"婴儿蓝","en":"Baby Blue","ja":"ベビーブルー","jf":1,"r":5,"attr":"천체","ver":"1.0","av":"상시","vid":"301601","i":84},{"ko":"사츠키","zh":"五色月","en":"Satsuki","ja":"五色月","jf":1,"r":5,"attr":"나무","ver":"1.0","av":"상시","vid":"303801","i":85},{"ko":"소네트","zh":"十四行诗","en":"Sonetto","ja":"ソネット","jf":1,"r":5,"attr":"암석","ver":"1.0","av":"상시","vid":"302301","i":86},{"ko":"찰리","zh":"夏利","en":"Charlie","ja":"チャーリー","jf":1,"r":5,"attr":"천체","ver":"1.0","av":"상시","vid":"301701","i":87},{"ko":"콘블룸","zh":"柏林以东","en":"Bkornblume","ja":"コーンブルメ","jf":1,"r":5,"attr":"나무","ver":"1.0","av":"상시","vid":"302001","i":88},{"ko":"클릭","zh":"喀嚓喀嚓","en":"Click","ja":"カシャパシャ","jf":1,"r":5,"attr":"영혼","ver":"1.0","av":"상시","vid":"304901","i":89},{"ko":"테넌트","zh":"坦南特","en":"Tennant","ja":"テナント","jf":1,"r":5,"attr":"야수","ver":"1.0","av":"상시","vid":"304301","i":90},{"ko":"디거스","zh":"挖掘艺术","en":"Diggers","ja":"ディガー","jf":1,"r":5,"attr":"나무","ver":"1.1","av":"상시","vid":"306401","i":91},{"ko":"블로니","zh":"金蜜儿","en":"Blonney","ja":"ジェイミー","jf":1,"r":5,"attr":"천체","ver":"1.2","av":"상시","vid":"306001","i":92},{"ko":"호러피디아","zh":"恐怖通","en":"Horropedia","ja":"ホラーペディア","jf":1,"r":5,"attr":"암석","ver":"1.2","av":"상시","vid":"306101","i":93},{"ko":"칸지라","zh":"坎吉拉","en":"Kanjira","ja":"カンジーラ","jf":1,"r":5,"attr":"나무","ver":"1.3","av":"상시","vid":"307101","i":94},{"ko":"데저트 플란넬","zh":"沙丝绒","en":"Desert Flannel","ja":"サンド・フランネル","jf":1,"r":5,"attr":"야수","ver":"1.5","av":"상시","vid":"307501","i":95},{"ko":"울루","zh":"和平乌鲁","en":"Ulu","ja":"ウル","jf":1,"r":5,"attr":"암석","ver":"1.5","av":"상시","vid":"307601","i":96},{"ko":"예니세이","zh":"小叶尼塞","en":"Yenisei","ja":"エニセイ","jf":1,"r":5,"attr":"천체","ver":"1.6","av":"상시","vid":"308201","i":97},{"ko":"아브구스트","zh":"阿夫西维","en":"Avgust","ja":"アヴグスト","jf":1,"r":5,"attr":"나무","ver":"1.8","av":"상시","vid":"307801","i":98},{"ko":"로렐라이","zh":"罗蕾莱","en":"Lorelei","ja":"ローレライ","jf":1,"r":5,"attr":"천체","ver":"1.9","av":"상시","vid":"309101","i":99},{"ko":"바바라","zh":"数羊羔","en":"Barbara","ja":"メェプル","jf":1,"r":5,"attr":"영혼","ver":"2.1","av":"상시","vid":"309901","i":100},{"ko":"던컨","zh":"邓肯先生","en":"Mr. Duncan","ja":"ダンカン","jf":1,"r":5,"attr":"야수","ver":"2.2","av":"상시","vid":"310301","i":101},{"ko":"슬라우치 햇","zh":"宽檐帽","en":"Brimley","ja":"つば広ハット","jf":1,"r":5,"attr":"암석","ver":"2.3","av":"상시","vid":"310601","i":102},{"ko":"로거헤드","zh":"空脑袋","en":"Loggerhead","ja":"ロガーヘッド","jf":1,"r":5,"attr":"나무","ver":"2.5","av":"상시","vid":"311201","i":103},{"ko":"네임데이","zh":"命名日","en":"Name Day","ja":"ネイムデー","jf":1,"r":5,"attr":"암석","ver":"2.7","av":"상시","vid":"311801","i":104},{"ko":"버디 페어차일드","zh":"嚼嚼松果","en":"Buddy Fairchild","ja":"もぐナッツ","jf":1,"r":5,"attr":"나무","ver":"2.8","av":"상시","vid":"311501","i":105},{"ko":"알렉시오스","zh":"阿利克西欧斯","en":"Alexios","ja":"アレクシオス","jf":1,"r":5,"attr":"야수","ver":"3.05","av":"상시","vid":"312201","i":106},{"ko":"실버윙 이글","zh":"银装小春雀儿","en":"Silverwing Eagle","ja":"イーグル","jf":1,"r":5,"attr":"나무","ver":"3.7","av":"상시","vid":"315401","i":107},{"ko":"APPLe","zh":"APPLe","en":"APPLe","ja":"APPLe","jf":1,"r":4,"attr":"천체","ver":"1.0","av":"상시","vid":"302801","i":108},{"ko":"TTT","zh":"TTT","en":"TTT","ja":"TTT","jf":1,"r":4,"attr":"천체","ver":"1.0","av":"상시","vid":"303301","i":109},{"ko":"겨울","zh":"冬","en":"Winter","ja":"ズィマー","jf":1,"r":4,"attr":"나무","ver":"1.0","av":"상시","vid":"301301","i":110},{"ko":"닉 보텀","zh":"尼克·波顿","en":"Nick Bottom","ja":"ニック・ボトム","jf":1,"r":4,"attr":"야수","ver":"1.0","av":"상시","vid":"300501","i":111},{"ko":"레이비스","zh":"爱宠","en":"Rabies","ja":"レイビーズ","jf":1,"r":4,"attr":"나무","ver":"1.0","av":"상시","vid":"304201","i":112},{"ko":"메스머 주니어","zh":"小梅斯梅尔","en":"Mesmer Jr.","ja":"メスメル・Jr.","jf":1,"r":4,"attr":"지능","ver":"1.0","av":"상시","vid":"305701","i":113},{"ko":"무아상","zh":"莫桑女士","en":"Ms. Moissan","ja":"ミス・モアッサン","jf":1,"r":4,"attr":"암석","ver":"1.0","av":"상시","vid":"304401","i":114},{"ko":"바니바니","zh":"芭妮芭妮","en":"Bunny Bunny","ja":"バニーバニー","jf":1,"r":4,"attr":"야수","ver":"1.0","av":"상시","vid":"301401","i":115},{"ko":"빨간 망토","zh":"红斗篷","en":"Mondlicht","ja":"モントリヒト","jf":1,"r":4,"attr":"암석","ver":"1.0","av":"상시","vid":"302601","i":116},{"ko":"에릭","zh":"埃里克","en":"Erick","ja":"エリック","jf":1,"r":4,"attr":"천체","ver":"1.0","av":"상시","vid":"305801","i":117},{"ko":"올리버 포그","zh":"雾行者","en":"Oliver Fog","ja":"オリバー・フォッグ","jf":1,"r":4,"attr":"천체","ver":"1.0","av":"상시","vid":"301801","i":118},{"ko":"이글","zh":"小春雀儿","en":"Eagle","ja":"リトルイーグル","jf":1,"r":4,"attr":"나무","ver":"1.0","av":"상시","vid":"300601","i":119},{"ko":"크리스탈로","zh":"铅玻璃","en":"Cristallo","ja":"クリスタッロ","jf":1,"r":4,"attr":"암석","ver":"1.0","av":"상시","vid":"303101","i":120},{"ko":"파비아","zh":"狼群","en":"Pavia","ja":"パヴィア","jf":1,"r":4,"attr":"야수","ver":"1.0","av":"상시","vid":"301501","i":121},{"ko":"폴터가이스트","zh":"吵闹鬼","en":"Poltergeist","ja":"ポルターガイスト","jf":1,"r":4,"attr":"영혼","ver":"1.0","av":"상시","vid":"304601","i":122},{"ko":"화이트 럼","zh":"白朗姆","en":"White Rum","ja":"ホワイトラム","jf":1,"r":4,"attr":"지능","ver":"2.2","av":"상시","vid":"310101","i":123},{"ko":"노초결","zh":"芦草结","en":"Reed","ja":"リードノット","jf":1,"r":4,"attr":"나무","ver":"3.4","av":"상시","vid":"313801","i":124},{"ko":"호숫가의 여인","zh":"《湖边的女人》","en":"Lady by the Lake","ja":"『湖畔の女性』","jf":1,"r":4,"attr":"나무","ver":"3.7","av":"상시","vid":"313601","i":125},{"ko":"노라","zh":"诺拉","en":"Nora","ja":"ノラ","jf":1,"r":4,"attr":"영혼","ver":"S02","av":"콜라보 한정","vid":"315101","i":126},{"ko":"광대","zh":"弄臣","en":"The Fool","ja":"ジェスター","jf":1,"r":3,"attr":"천체","ver":"1.0","av":"상시","vid":"301201","i":127},{"ko":"다그닥 달리","zh":"哒哒达利","en":"Darley Clatter","ja":"ダーレータッタ","jf":1,"r":3,"attr":"야수","ver":"1.0","av":"상시","vid":"305001","i":128},{"ko":"라 수르스","zh":"拉拉泉","en":"La Source","ja":"ララ・ファウンテン","jf":1,"r":3,"attr":"나무","ver":"1.0","av":"상시","vid":"303001","i":129},{"ko":"레일라니","zh":"莉拉妮","en":"Leilani","ja":"レイラニ","jf":1,"r":3,"attr":"야수","ver":"1.0","av":"상시","vid":"303501","i":130},{"ko":"리사&루이스","zh":"丽莎&路易斯","en":"Twins Sleep","ja":"リサ＆ルイス","jf":1,"r":3,"attr":"영혼","ver":"1.0","av":"상시","vid":"304001","i":131},{"ko":"베티","zh":"贝蒂","en":"Bette","ja":"ベティ","jf":1,"r":3,"attr":"암석","ver":"1.0","av":"상시","vid":"304501","i":132},{"ko":"스푸트니크","zh":"斯普特尼克","en":"Sputnik","ja":"スプートニク","jf":1,"r":3,"attr":"천체","ver":"1.0","av":"상시","vid":"305501","i":133},{"ko":"어니언","zh":"洋葱头","en":"Onion","ja":"オニオン","jf":1,"r":3,"attr":"암석","ver":"1.0","av":"상시","vid":"305401","i":134},{"ko":"에일리언 T","zh":"星之眼","en":"AliEn T","ja":"ギベオンズアイ","jf":1,"r":3,"attr":"천체","ver":"1.0","av":"상시","vid":"303401","i":135},{"ko":"존 티토","zh":"约翰·提托","en":"John Titor","ja":"ジョン・タイター","jf":1,"r":3,"attr":"지능","ver":"1.0","av":"상시","vid":"303601","i":136},{"ko":"파이오니어","zh":"先驱者","en":"Pioneer","ja":"パイオニア","jf":1,"r":3,"attr":"영혼","ver":"2.0","av":"상시","vid":"309601","i":137},{"ko":"문","zh":"门","en":"Door","ja":"ドア","jf":1,"r":2,"attr":"지능","ver":"1.0","av":"상시","vid":"305901","i":138},{"ko":"미스 라디오","zh":"无线电小姐","en":"Ms. Radio","ja":"ミス・ラジオ","jf":1,"r":2,"attr":"영혼","ver":"1.0","av":"상시","vid":"302701","i":139}],"raids":[{"v":"4.2","room":"1번방","ko":"시대의 유물","zh":"时代遗留物","en":"","note":"영상 증거 기반, 한국어명 미확인","det":0,"img":null},{"v":"4.1","room":"1번방","ko":"신화의 유문","zh":"神话的遗闻","en":"Eidolon of Avarice","note":"사이트 05탭 표기","det":1,"img":"bosses/b41_1.webp"},{"v":"4.1","room":"2번방","ko":"사유의 표상","zh":"思想的表观","en":"Manifestation of Thought","note":"원천 표기 사고의 발현","det":1,"img":"bosses/b41_2.webp"},{"v":"4.1","room":"3번방","ko":"생명의 기근","zh":"生命的饥馑","en":"Coveter of Eternity","note":"사이트 05탭 표기","det":1,"img":"bosses/b41_3.webp"},{"v":"4.0","room":"1번방","ko":"탄환의 겨울","zh":"子弹的冬年","en":"The Bullet-Torn Winter","note":"원천 표기 총탄의 겨울","det":1,"img":"bosses/b40_1.webp"},{"v":"4.0","room":"2번방","ko":"태양의 충신","zh":"太阳的宠臣","en":"The Sun's Thrall","note":"확정","det":1,"img":"bosses/b40_2.webp"},{"v":"4.0","room":"3번방","ko":"신앙의 이동·Ⅱ형","zh":"信仰的移位·Ⅱ型","en":"Distortion of Faith Type II","note":"확정","det":1,"img":"bosses/b40_3.webp"},{"v":"3.85","room":"1번방","ko":"자기연민자","zh":"自我同情者","en":"The Self-Pitying Avenger","note":"사이트 상세(원천 시트 없음)","det":1,"img":"bosses/b385_1.webp"},{"v":"3.85","room":"2번방","ko":"신앙의 이동·Ⅱ형","zh":"信仰的移位·Ⅱ型","en":"Distortion of Faith Type II","note":"사이트 상세(원천 시트 없음)","det":1,"img":"bosses/b385_2.webp"},{"v":"3.85","room":"3번방","ko":"괴멸의 궤도","zh":"毁灭的履带","en":"Caterpillar of Destruction","note":"사이트 상세(원천 시트 없음)","det":1,"img":"bosses/b385_3.webp"},{"v":"3.9","room":"1번방","ko":"급성 선홍증·Ⅱ형","zh":"急性猩红症·Ⅱ型","en":"Insatiable Bloodsucker Type II","note":"확정","det":1,"img":"bosses/b39_1.webp"},{"v":"3.9","room":"2번방","ko":"태양의 충신","zh":"太阳的宠臣","en":"The Sun's Thrall","note":"확정","det":1,"img":"bosses/b39_2.webp"},{"v":"3.9","room":"3번방","ko":"지난날의 영광","zh":"旧日的荣耀","en":"Glory Days Manifest","note":"확정","det":1,"img":"bosses/b39_3.webp"},{"v":"3.9 공동 보도","room":"1번방","ko":"급성 선홍증·Ⅱ형","zh":"急性猩红症·Ⅱ型","en":"Insatiable Bloodsucker Type II","note":"8인 협동","det":0,"img":null},{"v":"3.9 공동 보도","room":"2번방","ko":"신앙의 이동·Ⅱ형","zh":"信仰的移位·Ⅱ型","en":"Distortion of Faith Type II","note":"8인 협동","det":0,"img":"bosses/raid_v3a5_bossrush_boss1_01.webp"},{"v":"3.9 공동 보도","room":"3번방","ko":"한계 초월의 죄수·Ⅱ형","zh":"超限的囚徒·Ⅱ型","en":"Captive of Transcendentality Type II","note":"8인 협동","det":0,"img":"bosses/raid_v3a6_bossrush_boss1.webp"},{"v":"3.8","room":"1번방","ko":"태양의 충신","zh":"太阳的宠臣","en":"The Sun's Thrall","note":"확정","det":1,"img":"bosses/b38_1.webp"},{"v":"3.8","room":"2번방","ko":"지난날의 영광","zh":"旧日的荣耀","en":"Glory Days Manifest","note":"확정","det":1,"img":"bosses/b38_2.webp"},{"v":"3.8","room":"3번방","ko":"급성 선홍증","zh":"急性猩红症","en":"Insatiable Bloodsucker","note":"확정","det":1,"img":"bosses/b38_3.webp"},{"v":"3.7","room":"1번방","ko":"지난날의 영광","zh":"旧日的荣耀","en":"Glory Days Manifest","note":"확정","det":0,"img":"bosses/raid_v3a7_bossrush_boss1.webp"},{"v":"3.7","room":"2번방","ko":"한계 초월의 죄수·Ⅱ형","zh":"超限的囚徒·Ⅱ型","en":"Captive of Transcendentality Type II","note":"확정","det":0,"img":"bosses/raid_v3a6_bossrush_boss1.webp"},{"v":"3.7","room":"3번방","ko":"탈피의 잔향","zh":"蜕化的残响","en":"The Cocooned Lament","note":"확정","det":0,"img":"bosses/raid_v3a2_bossrush_boss1_01.webp"},{"v":"3.6","room":"1번방","ko":"한계 초월의 죄수·Ⅱ형","zh":"超限的囚徒·Ⅱ型","en":"Captive of Transcendentality Type II","note":"확정","det":0,"img":"bosses/raid_v3a6_bossrush_boss1.webp"},{"v":"3.6","room":"2번방","ko":"신앙의 이동·Ⅱ형","zh":"信仰的移位·Ⅱ型","en":"Distortion of Faith Type II","note":"확정","det":0,"img":"bosses/raid_v3a5_bossrush_boss1_01.webp"},{"v":"3.6","room":"3번방","ko":"괴멸의 궤도","zh":"毁灭的履带","en":"Caterpillar of Destruction","note":"확정","det":0,"img":"bosses/raid_v3a4_bossrush_boss1.webp"},{"v":"3.5","room":"1번방","ko":"신앙의 이동·Ⅱ형","zh":"信仰的移位·Ⅱ型","en":"Distortion of Faith Type II","note":"확정","det":0,"img":"bosses/raid_v3a5_bossrush_boss1_01.webp"},{"v":"3.5","room":"2번방","ko":"급성 선홍증","zh":"急性猩红症","en":"Insatiable Bloodsucker","note":"확정","det":0,"img":"bosses/raid_v3a3_bossrush_boss1_01.webp"},{"v":"3.5","room":"3번방","ko":"탈피의 잔향","zh":"蜕化的残响","en":"The Cocooned Lament","note":"확정","det":0,"img":"bosses/raid_v3a2_bossrush_boss1_01.webp"},{"v":"3.4","room":"1번방","ko":"괴멸의 궤도","zh":"毁灭的履带","en":"Caterpillar of Destruction","note":"확정","det":0,"img":"bosses/raid_v3a4_bossrush_boss1.webp"},{"v":"3.4","room":"2번방","ko":"급성 선홍증","zh":"急性猩红症","en":"Insatiable Bloodsucker","note":"확정","det":0,"img":"bosses/raid_v3a3_bossrush_boss1_01.webp"},{"v":"3.4","room":"3번방","ko":"신앙의 이동","zh":"信仰的移位","en":"Distortion of Faith","note":"확정","det":0,"img":"bosses/raid_v3a2_bossrush_boss3_01.webp"},{"v":"3.3","room":"1번방","ko":"급성 선홍증","zh":"急性猩红症","en":"Insatiable Bloodsucker","note":"확정","det":0,"img":"bosses/raid_v3a3_bossrush_boss1_01.webp"},{"v":"3.3","room":"2번방","ko":"신앙의 이동","zh":"信仰的移位","en":"Distortion of Faith","note":"확정","det":0,"img":"bosses/raid_v3a2_bossrush_boss3_01.webp"},{"v":"3.3","room":"3번방","ko":"한계 초월의 죄수","zh":"超限的囚徒","en":"Captive of Transcendentality","note":"확정","det":0,"img":"bosses/raid_v3a2_bossrush_boss2_01.webp"},{"v":"3.2","room":"1번방","ko":"신앙의 이동","zh":"信仰的移位","en":"Distortion of Faith","note":"확정","det":0,"img":"bosses/raid_v3a2_bossrush_boss3_01.webp"},{"v":"3.2","room":"2번방","ko":"탈피의 잔향","zh":"蜕化的残响","en":"The Cocooned Lament","note":"확정","det":0,"img":"bosses/raid_v3a2_bossrush_boss1_01.webp"},{"v":"3.2","room":"3번방","ko":"한계 초월의 죄수","zh":"超限的囚徒","en":"Captive of Transcendentality","note":"확정","det":0,"img":"bosses/raid_v3a2_bossrush_boss2_01.webp"},{"v":"3.1","room":"1번방","ko":"늪의 괴물","zh":"沼泽的怪象","en":"Marsh Creation","note":"확정","det":0,"img":"bosses/raid_bossrush_v1a4_bossrush_boss03.webp"},{"v":"3.1","room":"2번방","ko":"괴물의 표상","zh":"怪象的表征","en":"Avatar of Abhorrence","note":"확정","det":0,"img":"bosses/raid_bossrush_v3a0_bossrush_boss01.webp"},{"v":"3.1","room":"3번방","ko":"강당의 메아리","zh":"厅堂的回响","en":"Echoes of Opera","note":"확정","det":0,"img":"bosses/raid_bossrush_v1a8_bossrush_boss01.webp"},{"v":"3.0","room":"1번방","ko":"괴물의 표상","zh":"怪象的表征","en":"Avatar of Abhorrence","note":"확정","det":0,"img":"bosses/raid_bossrush_v3a0_bossrush_boss01.webp"},{"v":"3.0","room":"2번방","ko":"늪의 괴물","zh":"沼泽的怪象","en":"Marsh Creation","note":"확정","det":0,"img":"bosses/raid_bossrush_v1a4_bossrush_boss03.webp"},{"v":"3.0","room":"3번방","ko":"파괴의 바람","zh":"焦土的焚风","en":"Wind of the Ravages","note":"확정","det":0,"img":"bosses/raid_bossrush_v2a4_bossrush_boss01.webp"},{"v":"2.6","room":"1번방","ko":"동굴의 황금","zh":"洞窟的黄金","en":"Gold in the Cave","note":"확정","det":0,"img":"bosses/raid_bossrush_v1a4_bossrush_boss02.webp"},{"v":"2.6","room":"2번방","ko":"시대의 분노","zh":"亘古的怒号","en":"Bellows of the Earth","note":"확정","det":0,"img":"bosses/raid_bossrush_v2a0_bossrush_boss01.webp"},{"v":"2.6","room":"3번방","ko":"전쟁의 그림자","zh":"战争的阴霾","en":"Fog of War","note":"확정","det":0,"img":"bosses/raid_bossrush_v2a2_bossrush_boss01.webp"},{"v":"2.5","room":"1번방","ko":"선도의 절경","zh":"仙岛的奇观","en":"IsleCryptid","note":"확정","det":0,"img":"bosses/raid_bossrush_v1a7_bossrush_boss01.webp"},{"v":"2.5","room":"2번방","ko":"파괴의 바람","zh":"焦土的焚风","en":"Wind of the Ravages","note":"확정","det":0,"img":"bosses/raid_bossrush_v2a4_bossrush_boss01.webp"},{"v":"2.5","room":"3번방","ko":"악몽의 그림자","zh":"噩梦的影射","en":"Projection of Nightmares","note":"확정","det":0,"img":"bosses/raid_bossrush_v1a6_bossrush_boss01.webp"},{"v":"2.4","room":"1번방","ko":"파괴의 바람","zh":"焦土的焚风","en":"Wind of the Ravages","note":"확정","det":0,"img":"bosses/raid_bossrush_v2a4_bossrush_boss01.webp"},{"v":"2.4","room":"2번방","ko":"시대의 분노","zh":"亘古的怒号","en":"Bellows of the Earth","note":"확정","det":0,"img":"bosses/raid_bossrush_v2a0_bossrush_boss01.webp"},{"v":"2.4","room":"3번방","ko":"강당의 메아리","zh":"厅堂的回响","en":"Echoes of Opera","note":"확정","det":0,"img":"bosses/raid_bossrush_v1a8_bossrush_boss01.webp"},{"v":"2.3","room":"1번방","ko":"심연의 어둠","zh":"海渊的黑影","en":"Darkness of the Abyss","note":"확정","det":0,"img":"bosses/raid_bossrush_v1a4_bossrush_boss01.webp"},{"v":"2.3","room":"2번방","ko":"전쟁의 그림자","zh":"战争的阴霾","en":"Fog of War","note":"확정","det":0,"img":"bosses/raid_bossrush_v2a2_bossrush_boss01.webp"},{"v":"2.3","room":"3번방","ko":"악몽의 그림자","zh":"噩梦的影射","en":"Projection of Nightmares","note":"확정","det":0,"img":"bosses/raid_bossrush_v1a6_bossrush_boss01.webp"},{"v":"2.2","room":"1번방","ko":"전쟁의 그림자","zh":"战争的阴霾","en":"Fog of War","note":"확정","det":0,"img":"bosses/raid_bossrush_v2a2_bossrush_boss01.webp"},{"v":"2.2","room":"2번방","ko":"전시회의 허상","zh":"展览的假想","en":"Hypothesis of Exhibition","note":"확정","det":0,"img":"bosses/raid_bossrush_v1a5_bossrush_boss01.webp"},{"v":"2.2","room":"3번방","ko":"동굴의 황금","zh":"洞窟的黄金","en":"Gold in the Cave","note":"확정","det":0,"img":"bosses/raid_bossrush_v1a4_bossrush_boss02.webp"},{"v":"2.1","room":"1번방","ko":"심연의 어둠","zh":"海渊的黑影","en":"Darkness of the Abyss","note":"확정","det":0,"img":"bosses/raid_bossrush_v1a4_bossrush_boss01.webp"},{"v":"2.1","room":"2번방","ko":"선도의 절경","zh":"仙岛的奇观","en":"IsleCryptid","note":"확정","det":0,"img":"bosses/raid_bossrush_v1a7_bossrush_boss01.webp"},{"v":"2.1","room":"3번방","ko":"시대의 분노","zh":"亘古的怒号","en":"Bellows of the Earth","note":"확정","det":0,"img":"bosses/raid_bossrush_v2a0_bossrush_boss01.webp"},{"v":"2.0","room":"1번방","ko":"시대의 분노","zh":"亘古的怒号","en":"Bellows of the Earth","note":"확정","det":0,"img":"bosses/raid_bossrush_v2a0_bossrush_boss01.webp"},{"v":"2.0","room":"2번방","ko":"선도의 절경","zh":"仙岛的奇观","en":"IsleCryptid","note":"확정","det":0,"img":"bosses/raid_bossrush_v1a7_bossrush_boss01.webp"},{"v":"2.0","room":"3번방","ko":"늪의 괴물","zh":"沼泽的怪象","en":"Marsh Creation","note":"확정","det":0,"img":"bosses/raid_bossrush_v1a4_bossrush_boss03.webp"},{"v":"1.9","room":"1번방","ko":"심연의 어둠","zh":"海渊的黑影","en":"Darkness of the Abyss","note":"확정","det":0,"img":"bosses/raid_bossrush_v1a4_bossrush_boss01.webp"},{"v":"1.9","room":"2번방","ko":"강당의 메아리","zh":"厅堂的回响","en":"Echoes of Opera","note":"확정","det":0,"img":"bosses/raid_bossrush_v1a8_bossrush_boss01.webp"},{"v":"1.9","room":"3번방","ko":"악몽의 그림자","zh":"噩梦的影射","en":"Projection of Nightmares","note":"확정","det":0,"img":"bosses/raid_bossrush_v1a6_bossrush_boss01.webp"},{"v":"1.8","room":"1번방","ko":"강당의 메아리","zh":"厅堂的回响","en":"Echoes of Opera","note":"확정","det":0,"img":"bosses/raid_bossrush_v1a8_bossrush_boss01.webp"},{"v":"1.8","room":"2번방","ko":"선도의 절경","zh":"仙岛的奇观","en":"IsleCryptid","note":"확정","det":0,"img":"bosses/raid_bossrush_v1a7_bossrush_boss01.webp"},{"v":"1.8","room":"3번방","ko":"동굴의 황금","zh":"洞窟的黄金","en":"Gold in the Cave","note":"확정","det":0,"img":"bosses/raid_bossrush_v1a4_bossrush_boss02.webp"},{"v":"1.7","room":"1번방","ko":"선도의 절경","zh":"仙岛的奇观","en":"IsleCryptid","note":"확정","det":0,"img":"bosses/raid_bossrush_v1a7_bossrush_boss01.webp"},{"v":"1.7","room":"2번방","ko":"전시회의 허상","zh":"展览的假想","en":"Hypothesis of Exhibition","note":"확정","det":0,"img":"bosses/raid_bossrush_v1a5_bossrush_boss01.webp"},{"v":"1.7","room":"3번방","ko":"악몽의 그림자","zh":"噩梦的影射","en":"Projection of Nightmares","note":"확정","det":0,"img":"bosses/raid_bossrush_v1a6_bossrush_boss01.webp"},{"v":"1.6","room":"1번방","ko":"악몽의 그림자","zh":"噩梦的影射","en":"Projection of Nightmares","note":"확정","det":0,"img":"bosses/raid_bossrush_v1a6_bossrush_boss01.webp"},{"v":"1.6","room":"2번방","ko":"전시회의 허상","zh":"展览的假想","en":"Hypothesis of Exhibition","note":"확정","det":0,"img":"bosses/raid_bossrush_v1a5_bossrush_boss01.webp"},{"v":"1.6","room":"3번방","ko":"늪의 괴물","zh":"沼泽的怪象","en":"Marsh Creation","note":"확정","det":0,"img":"bosses/raid_bossrush_v1a4_bossrush_boss03.webp"},{"v":"1.5","room":"1번방","ko":"전시회의 허상","zh":"展览的假想","en":"Hypothesis of Exhibition","note":"확정","det":0,"img":"bosses/raid_bossrush_v1a5_bossrush_boss01.webp"},{"v":"1.5","room":"2번방","ko":"동굴의 황금","zh":"洞窟的黄金","en":"Gold in the Cave","note":"확정","det":0,"img":"bosses/raid_bossrush_v1a4_bossrush_boss02.webp"},{"v":"1.5","room":"3번방","ko":"심연의 어둠","zh":"海渊的黑影","en":"Darkness of the Abyss","note":"확정","det":0,"img":"bosses/raid_bossrush_v1a4_bossrush_boss01.webp"},{"v":"1.4","room":"1번방","ko":"심연의 어둠","zh":"海渊的黑影","en":"Darkness of the Abyss","note":"확정","det":0,"img":"bosses/raid_bossrush_v1a4_bossrush_boss01.webp"},{"v":"1.4","room":"2번방","ko":"늪의 괴물","zh":"沼泽的怪象","en":"Marsh Creation","note":"확정","det":0,"img":"bosses/raid_bossrush_v1a4_bossrush_boss03.webp"},{"v":"1.4","room":"3번방","ko":"동굴의 황금","zh":"洞窟的黄金","en":"Gold in the Cave","note":"확정","det":0,"img":"bosses/raid_bossrush_v1a4_bossrush_boss02.webp"},{"v":"S01","room":"1번방","ko":"속담 속의 기적","zh":"古谚中的神迹","en":"A Miracle Revealed in Lore","note":"어쌔신 크리드 콜라보","det":0,"img":null},{"v":"S01","room":"2번방","ko":"공포의 존함","zh":"恐惧的名讳","en":"The Terror's name","note":"어쌔신 크리드 콜라보","det":0,"img":null},{"v":"S02","room":"1번방","ko":"자기연민자","zh":"自我同情者","en":"The Self-Pitying Avenger","note":"아토믹 하트 콜라보","det":0,"img":"bosses/raid_sp02_bossrush_boss1_01.webp"},{"v":"S02","room":"2번방","ko":"신앙의 이동·Ⅱ형","zh":"信仰的移位·Ⅱ型","en":"Distortion of Faith Type II","note":"아토믹 하트 콜라보","det":0,"img":"bosses/raid_v3a5_bossrush_boss1_01.webp"},{"v":"S02","room":"3번방","ko":"괴멸의 궤도","zh":"毁灭的履带","en":"Caterpillar of Destruction","note":"아토믹 하트 콜라보","det":0,"img":"bosses/raid_v3a4_bossrush_boss1.webp"}]}</script>
+<script type="application/json" id="noteData">{"meta":{"built":"2026-12-11","chars":139,"raids":87,"vers":30,"jaOk":136,"jaUnrel":3,"noZh":0,"noEn":0,"noId":1,"sources":"map_139.json · dictionary_cn_kr.csv · D.chars/D.charVer · boss_list.csv","dates":"중섭·글섭 출시일 외부 표(release-dates.json, 2026-12-12) — 탭08 139명 1:1 대조"},"chars":[{"ko":"A 나이트","zh":"未锈铠","en":"A Knight","ja":"ナイト","jf":1,"r":6,"attr":"영혼","ver":"1.0","av":"상시","vid":"300701","i":1,"cn":"2023-05-31","gl":"2023-10-26","rnote":"런칭 캐릭터"},{"ko":"뉴바벨","zh":"新巴别塔","en":"Ms. NewBabel","ja":"ニューバベル","jf":1,"r":6,"attr":"암석","ver":"1.0","av":"상시","vid":"305201","i":2,"cn":"2023-05-31","gl":"2023-10-26","rnote":"런칭 캐릭터"},{"ko":"드루비스","zh":"槲寄生","en":"Druvis III","ja":"ドルーヴィスⅢ","jf":1,"r":6,"attr":"나무","ver":"1.0","av":"상시","vid":"300301","i":3,"cn":"2023-05-31","gl":"2023-10-26","rnote":"런칭 캐릭터"},{"ko":"레굴루스","zh":"星锑","en":"Regulus","ja":"レグルス","jf":1,"r":6,"attr":"천체","ver":"1.0","av":"상시","vid":"302501","i":4,"cn":"2023-05-31","gl":"2023-10-26","rnote":"런칭 캐릭터"},{"ko":"릴리아","zh":"红弩箭","en":"Lilya","ja":"リーリャ","jf":1,"r":6,"attr":"천체","ver":"1.0","av":"상시","vid":"300401","i":5,"cn":"2023-05-31","gl":"2023-10-26","rnote":"런칭 캐릭터"},{"ko":"메디슨 포켓","zh":"兔毛手袋","en":"Medicine Pocket","ja":"メディスンポケット","jf":1,"r":6,"attr":"야수","ver":"1.0","av":"상시","vid":"304701","i":6,"cn":"2023-05-31","gl":"2023-10-26","rnote":"런칭 캐릭터"},{"ko":"보이저","zh":"远旅","en":"Voyager","ja":"ボイジャー","jf":1,"r":6,"attr":"천체","ver":"1.0","av":"상시","vid":"304801","i":7,"cn":"2023-05-31","gl":"2023-10-26","rnote":"런칭 캐릭터"},{"ko":"센츄리온","zh":"百夫长","en":"Centurion","ja":"ケントゥリオン","jf":1,"r":6,"attr":"야수","ver":"1.0","av":"상시","vid":"303201","i":8,"cn":"2023-05-31","gl":"2023-10-26","rnote":"런칭 캐릭터"},{"ko":"소더비","zh":"苏芙比","en":"Sotheby","ja":"サザビー","jf":1,"r":6,"attr":"나무","ver":"1.0","av":"상시","vid":"300901","i":9,"cn":"2023-05-31","gl":"2023-10-26","rnote":"런칭 캐릭터"},{"ko":"안안 리","zh":"泥鯭的士","en":"An-an Lee","ja":"リー・アンアン","jf":1,"r":6,"attr":"나무","ver":"1.0","av":"상시","vid":"303901","i":10,"cn":"2023-03-31","gl":"2023-10-26","rnote":"출처 표의 중섭 날짜가 정식 출시(2023-05-31) 이전이라 확인 필요"},{"ko":"이터니티","zh":"温妮弗雷德","en":"Eternity","ja":"エターニティ","jf":1,"r":6,"attr":"암석","ver":"1.0","av":"상시","vid":"305101","i":11,"cn":"2023-05-31","gl":"2023-10-26","rnote":"런칭 캐릭터"},{"ko":"멜라니아","zh":"梅兰妮","en":"Melania","ja":"メラニア","jf":1,"r":6,"attr":"야수","ver":"1.1","av":"상시","vid":"306201","i":12,"cn":"2023-06-15","gl":"2023-11-09","rnote":""},{"ko":"피클즈","zh":"皮克勒斯","en":"Pickles","ja":"ピクルス","jf":1,"r":6,"attr":"암석","ver":"1.1","av":"상시","vid":"306301","i":13,"cn":"2023-07-05","gl":"2023-11-23","rnote":""},{"ko":"제시카","zh":"洁西卡","en":"Jessica","ja":"ジェシカ","jf":1,"r":6,"attr":"나무","ver":"1.2","av":"상시","vid":"305601","i":14,"cn":"2023-08-17","gl":"2023-12-28","rnote":""},{"ko":"투스 페어리","zh":"牙仙","en":"Tooth Fairy","ja":"トゥースフェアリー","jf":1,"r":6,"attr":"천체","ver":"1.2","av":"상시","vid":"305301","i":15,"cn":"2023-07-27","gl":"2023-12-07","rnote":""},{"ko":"갈기 모래","zh":"鬃毛沙砾","en":"Shamane","ja":"シャーマィン","jf":1,"r":6,"attr":"야수","ver":"1.3","av":"상시","vid":"307201","i":16,"cn":"2023-09-07","gl":"2024-02-08","rnote":"글섭 1.3 후반 배너 시작일"},{"ko":"갈라보나","zh":"伽菈波那","en":"Kaalaa Baunaa","ja":"カーラ・ボナー","jf":1,"r":6,"attr":"암석","ver":"1.3","av":"상시","vid":"307001","i":17,"cn":"2023-09-28","gl":"2024-01-18","rnote":""},{"ko":"37","zh":"37","en":"37","ja":"37","jf":1,"r":6,"attr":"천체","ver":"1.4","av":"상시","vid":"306601","i":18,"cn":"2023-10-19","gl":"2024-02-29","rnote":""},{"ko":"6","zh":"6","en":"6","ja":"6","jf":1,"r":6,"attr":"지능","ver":"1.4","av":"상시","vid":"307901","i":19,"cn":"2023-11-09","gl":"2024-03-28","rnote":""},{"ko":"스파토데아","zh":"可燃点","en":"Spathodea","ja":"カエンボク","jf":1,"r":6,"attr":"야수","ver":"1.5","av":"상시","vid":"307301","i":20,"cn":"2023-11-30","gl":"2024-04-18","rnote":""},{"ko":"에즈라","zh":"爱兹拉","en":"Ezra","ja":"エズラ","jf":1,"r":6,"attr":"천체","ver":"1.5","av":"상시","vid":"307401","i":21,"cn":"2023-12-21","gl":"2024-05-09","rnote":""},{"ko":"갈천","zh":"葛天","en":"Getian","ja":"葛天","jf":1,"r":6,"attr":"야수","ver":"1.6","av":"상시","vid":"308401","i":22,"cn":"2024-02-01","gl":"2024-06-20","rnote":""},{"ko":"곡랑","zh":"曲娘","en":"Jiu Niangzi","ja":"曲娘","jf":1,"r":6,"attr":"암석","ver":"1.6","av":"기념 한정","vid":"308301","i":23,"cn":"2024-01-11","gl":"2024-05-30","rnote":""},{"ko":"마커스","zh":"马库斯","en":"Marcus","ja":"マーカス","jf":1,"r":6,"attr":"나무","ver":"1.7","av":"상시","vid":"306501","i":24,"cn":"2024-03-21","gl":"2024-08-01","rnote":""},{"ko":"이졸데","zh":"伊索尔德","en":"Isolde","ja":"イゾルデ","jf":1,"r":6,"attr":"영혼","ver":"1.7","av":"상시","vid":"308101","i":25,"cn":"2024-02-22","gl":"2024-07-11","rnote":"글섭 1.7 배너 시작일"},{"ko":"빌라","zh":"维拉","en":"Vila","ja":"ヴィラ","jf":1,"r":6,"attr":"나무","ver":"1.8","av":"상시","vid":"308701","i":26,"cn":"2024-04-11","gl":"2024-08-15","rnote":""},{"ko":"윈드송","zh":"北方哨歌","en":"Windsong","ja":"スヴィスティ","jf":1,"r":6,"attr":"천체","ver":"1.8","av":"상시","vid":"307701","i":27,"cn":"2024-04-25","gl":"2024-08-29","rnote":""},{"ko":"루시","zh":"露西","en":"Lucy","ja":"ルーシー","jf":1,"r":6,"attr":"지능","ver":"1.9","av":"기념 한정","vid":"308601","i":28,"cn":"2024-05-16","gl":"2024-09-19","rnote":""},{"ko":"제멜바이스","zh":"塞梅尔维斯","en":"Semmelweis","ja":"センメルワイス","jf":1,"r":6,"attr":"암석","ver":"1.9","av":"상시","vid":"308801","i":29,"cn":"2024-05-16","gl":"2024-09-19","rnote":""},{"ko":"카카니아","zh":"卡卡尼亚","en":"Kakania","ja":"カカニア","jf":1,"r":6,"attr":"나무","ver":"1.9","av":"상시","vid":"308001","i":30,"cn":"2024-06-06","gl":"2024-10-10","rnote":""},{"ko":"J","zh":"J","en":"J","ja":"J","jf":1,"r":6,"attr":"야수","ver":"2.0","av":"상시","vid":"309401","i":31,"cn":"2024-06-27","gl":"2024-11-21","rnote":""},{"ko":"머큐리아","zh":"环状水星","en":"Mercuria","ja":"マーキュリア","jf":1,"r":6,"attr":"영혼","ver":"2.0","av":"상시","vid":"309501","i":32,"cn":"2024-07-18","gl":"2024-10-31","rnote":""},{"ko":"아르고스","zh":"阿尔古斯","en":"Argus","ja":"アルゴス","jf":1,"r":6,"attr":"나무","ver":"2.1","av":"상시","vid":"309701","i":33,"cn":"2024-08-29","gl":"2024-12-26","rnote":""},{"ko":"튜즈데이","zh":"蓝手帕","en":"Tuesday","ja":"チューズデー","jf":1,"r":6,"attr":"영혼","ver":"2.1","av":"상시","vid":"309801","i":34,"cn":"2024-08-08","gl":"2024-12-05","rnote":""},{"ko":"로페라","zh":"洛佩拉","en":"Lopera","ja":"ロペラ","jf":1,"r":6,"attr":"야수","ver":"2.2","av":"상시","vid":"310201","i":35,"cn":"2024-10-10","gl":"2025-01-30","rnote":""},{"ko":"안조 날라","zh":"天使娜娜","en":"Anjo Nala","ja":"アンジョナナ","jf":1,"r":6,"attr":"야수","ver":"2.2","av":"기념 한정","vid":"310001","i":36,"cn":"2024-09-19","gl":"2025-01-09","rnote":""},{"ko":"윌로우","zh":"笃笃骨","en":"Willow","ja":"ヴィロー","jf":1,"r":6,"attr":"나무","ver":"2.3","av":"상시","vid":"310401","i":37,"cn":"2024-10-31","gl":"2025-02-20","rnote":""},{"ko":"플러터 페이지","zh":"纸信圈儿","en":"Flutterpage","ja":"パタパタペーパー","jf":1,"r":6,"attr":"천체","ver":"2.3","av":"상시","vid":"310501","i":38,"cn":"2024-11-21","gl":"2025-03-06","rnote":""},{"ko":"바르카롤라","zh":"芭卡洛儿","en":"Barcarola","ja":"バルカローラ","jf":1,"r":6,"attr":"천체","ver":"2.4","av":"상시","vid":"310801","i":39,"cn":"2024-12-12","gl":"2025-03-27","rnote":""},{"ko":"파투투","zh":"图图石子","en":"Fatutu","ja":"トゥトゥイ","jf":1,"r":6,"attr":"암석","ver":"2.4","av":"상시","vid":"310901","i":40,"cn":"2024-12-26","gl":"2025-04-10","rnote":""},{"ko":"누아르","zh":"菲林士多","en":"Noire","ja":"ノワール","jf":1,"r":6,"attr":"나무","ver":"2.5","av":"상시","vid":"311101","i":41,"cn":"2025-02-06","gl":"2025-05-08","rnote":""},{"ko":"양월","zh":"梁月","en":"Liang Yue","ja":"梁月","jf":1,"r":6,"attr":"천체","ver":"2.5","av":"기념 한정","vid":"311001","i":42,"cn":"2025-01-16","gl":"2025-04-24","rnote":""},{"ko":"레콜레타","zh":"虚构集","en":"Recoleta","ja":"レコレータ","jf":1,"r":6,"attr":"암석","ver":"2.6","av":"상시","vid":"311401","i":43,"cn":"2025-02-27","gl":"2025-05-29","rnote":""},{"ko":"알레프","zh":"阿莱夫","en":"Aleph","ja":"エル・アレフ","jf":1,"r":6,"attr":"지능","ver":"2.6","av":"상시","vid":"311301","i":44,"cn":"2025-03-20","gl":"2025-06-19","rnote":""},{"ko":"키페리나","zh":"库珀花环","en":"Kiperina","ja":"カイパリーナ","jf":1,"r":6,"attr":"천체","ver":"2.7","av":"상시","vid":"311701","i":45,"cn":"2025-04-24","gl":"2025-07-24","rnote":""},{"ko":"히사베스","zh":"冷周六","en":"Hissabeth","ja":"サーベス","jf":1,"r":6,"attr":"나무","ver":"2.7","av":"상시","vid":"311601","i":46,"cn":"2025-04-10","gl":"2025-07-03","rnote":""},{"ko":"노티카","zh":"诺谛卡","en":"Nautika","ja":"ノーティカ","jf":1,"r":6,"attr":"영혼","ver":"2.8","av":"기념 한정","vid":"312001","i":47,"cn":"2025-05-15","gl":"2025-09-19","rnote":""},{"ko":"몰디르","zh":"莫莉德尔","en":"Moldir","ja":"モルダー","jf":1,"r":6,"attr":"야수","ver":"2.8","av":"상시","vid":"312101","i":48,"cn":"2025-06-05","gl":"2025-10-09","rnote":""},{"ko":"울리히","zh":"乌尔里希","en":"Ulrich","ja":"ウルリッヒ","jf":1,"r":6,"attr":"지능","ver":"2.8","av":"상시","vid":"310701","i":49,"cn":"2025-05-15","gl":"2025-09-19","rnote":""},{"ko":"센티널","zh":"玛丽安娜","en":"Sentinel","ja":"センティネル","jf":1,"r":6,"attr":"암석","ver":"3.0","av":"상시","vid":"312601","i":50,"cn":"2025-06-26","gl":"2025-10-30","rnote":""},{"ko":"카론","zh":"卡戎","en":"Charon","ja":"カローン","jf":1,"r":6,"attr":"영혼","ver":"3.0","av":"상시","vid":"312801","i":51,"cn":"2025-07-17","gl":"2025-11-20","rnote":""},{"ko":"루부스카","zh":"野树莓","en":"Rubuska","ja":"ルブシカ","jf":1,"r":6,"attr":"암석","ver":"3.1","av":"상시","vid":"312501","i":52,"cn":"2025-09-19","gl":"2025-12-11","rnote":""},{"ko":"코르부스","zh":"告死鸟","en":"Corvus","ja":"コルヴス","jf":1,"r":6,"attr":"지능","ver":"3.1","av":"상시","vid":"313201","i":53,"cn":"2025-10-09","gl":"2026-01-01","rnote":""},{"ko":"베릴","zh":"贝丽尔","en":"Beryl","ja":"ベリル","jf":1,"r":6,"attr":"지능","ver":"3.2","av":"기념 한정","vid":"313401","i":54,"cn":"2025-10-30","gl":"2026-01-20","rnote":""},{"ko":"브룸","zh":"灰调蓝","en":"Brume","ja":"グレイッシュブルー","jf":1,"r":6,"attr":"야수","ver":"3.2","av":"상시","vid":"313501","i":55,"cn":"2025-11-20","gl":"2026-02-12","rnote":""},{"ko":"마샤","zh":"玛尔纱","en":"Marsha","ja":"マルシャ","jf":1,"r":6,"attr":"야수","ver":"3.3","av":"상시","vid":"312701","i":56,"cn":"2025-12-11","gl":"2026-03-05","rnote":""},{"ko":"이고르","zh":"伊戈尔","en":"Igor","ja":"イゴール","jf":1,"r":6,"attr":"야수","ver":"3.3","av":"상시","vid":"309201","i":57,"cn":"2026-01-01","gl":"2026-03-26","rnote":""},{"ko":"노사전","zh":"鹭鸶剪","en":"Paper Heron","ja":"鷺切","jf":1,"r":6,"attr":"나무","ver":"3.4","av":"기념 한정","vid":"314101","i":58,"cn":"2026-01-20","gl":"2026-04-16","rnote":""},{"ko":"정화광","zh":"程和光","en":"Cheng Heguang","ja":"程和光","jf":1,"r":6,"attr":"천체","ver":"3.4","av":"상시","vid":"313701","i":59,"cn":"2026-02-12","gl":"2026-05-07","rnote":""},{"ko":"라모나","zh":"拉莫纳","en":"Ramona","ja":"ラモナ","jf":1,"r":6,"attr":"나무","ver":"3.5","av":"상시","vid":"314201","i":60,"cn":"2026-03-26","gl":"2026-06-18","rnote":""},{"ko":"로렌츠 버터플라이","zh":"洛伦兹蝴蝶","en":"Lorentz Butterfly","ja":"ローレンツバタフライ","jf":1,"r":6,"attr":"지능","ver":"3.5","av":"상시","vid":"313901","i":61,"cn":"2026-03-05","gl":"2026-05-28","rnote":""},{"ko":"이니그마","zh":"哑谜","en":"Enigma","ja":"エニグマ","jf":1,"r":6,"attr":"지능","ver":"3.6","av":"상시","vid":"314301","i":62,"cn":"2026-04-09","gl":"2026-07-02","rnote":""},{"ko":"리아논","zh":"小瑞安侬","en":"Rhiannon","ja":"リアンノン","jf":1,"r":6,"attr":"야수","ver":"3.7","av":"기념 한정","vid":"314601","i":63,"cn":"2026-04-30","gl":"2026-08-13","rnote":""},{"ko":"미스 스트레인저","zh":"无名者","en":"Ms. Stranger","ja":"ストレンジャー","jf":1,"r":6,"attr":"암석","ver":"3.7","av":"한정","vid":"314701","i":64,"cn":"2026-05-21","gl":"2026-09-03","rnote":""},{"ko":"코펠리아","zh":"珐琅眼","en":"Coppélia","ja":"コッペリア","jf":1,"r":6,"attr":"암석","ver":"3.7","av":"상시","vid":"314401","i":65,"cn":"2026-04-30","gl":"2026-08-13","rnote":""},{"ko":"쌍둥이","zh":"双生舞伶","en":"The Twins","ja":"双子","jf":1,"r":6,"attr":"천체/암석","ver":"3.85","av":"콜라보 한정","vid":"314901","i":66,"cn":"2026-07-23","gl":"2026-07-23","rnote":"동시 출시"},{"ko":"에버에코","zh":"回声谣","en":"Everecho","ja":"エバーエコー","jf":1,"r":6,"attr":"암석","ver":"3.8","av":"한정","vid":"314501","i":67,"cn":"2026-06-11","gl":"2026-09-24","rnote":""},{"ko":"코너스톤","zh":"奠基石","en":"Cornerstone","ja":"コーナーストーン","jf":1,"r":6,"attr":"암석","ver":"3.8","av":"한정","vid":"314001","i":68,"cn":"2026-07-02","gl":"2026-10-15","rnote":""},{"ko":"나르키소스","zh":"纳西索斯","en":"Narcissus","ja":"ナルキッソス","jf":1,"r":6,"attr":"야수","ver":"3.9","av":"한정","vid":"315701","i":69,"cn":"2026-09-03","gl":"2026-11-26","rnote":"글섭 3.9 후반 배너 시작일"},{"ko":"헤도네","zh":"赫多涅","en":"Hedone","ja":"ヘドネ","jf":1,"r":6,"attr":"암석","ver":"3.9","av":"한정","vid":"315601","i":70,"cn":"2026-08-13","gl":"2026-11-05","rnote":""},{"ko":"드레이크","zh":"德雷克","en":"Drake","ja":"ドレーク","jf":1,"r":6,"attr":"야수","ver":"4.0","av":"한정","vid":"315801","i":71,"cn":"2026-10-15","gl":"","rnote":"중섭 4.0 후반; 글섭 미출시, 2027-01-07 예정(일부 보도는 01-17로 표기, 충돌)"},{"ko":"사냥 서약의 마녀 릴리아","zh":"狩勋女巫红弩箭","en":"Huntsworn Lilya","ja":"狩勲ウィッチ リーリャ","jf":1,"r":6,"attr":"천체","ver":"4.0","av":"기념 한정","vid":"315501","i":72,"cn":"2026-09-24","gl":"","rnote":"글섭 미출시; 글섭 4.0 2026-12-17 예정"},{"ko":"에블린","zh":"伊芙琳","en":"Evelyn","ja":"","jf":2,"r":6,"attr":"야수","ver":"4.1","av":"한정","vid":"316001","i":73,"cn":"2026-11-26","gl":"","rnote":"글섭 미출시 (2026-12-12 기준)"},{"ko":"페르히타","zh":"佩施塔","en":"Perchta","ja":"","jf":2,"r":6,"attr":"천체","ver":"4.1","av":"한정","vid":"315901","i":74,"cn":"2026-11-05","gl":"","rnote":"글섭 미출시"},{"ko":"애슐링","zh":"爱丝琳","en":"Aisling","ja":"","jf":2,"r":6,"attr":"영혼","ver":"4.2","av":"한정","vid":"","i":75,"cn":"2026-12-10","gl":"","rnote":"중섭 4.2 상반; 탭 08 139명에 포함됐는지 미확인(별도 후보) (외부 후보 목록)"},{"ko":"에지오 아디토레","zh":"艾吉奥·奥迪托雷","en":"Ezio Auditore","ja":"エツィオ","jf":1,"r":6,"attr":"천체","ver":"S01","av":"콜라보 한정","vid":"312301","i":76,"cn":"2025-08-07","gl":"2025-08-07","rnote":"동시 출시"},{"ko":"카산드라","zh":"卡珊德拉","en":"Kassandra","ja":"カサンドラ","jf":1,"r":6,"attr":"암석","ver":"S01","av":"콜라보 한정","vid":"312401","i":77,"cn":"2025-08-28","gl":"2025-08-28","rnote":"동시 출시"},{"ko":"X","zh":"X","en":"X","ja":"X","jf":1,"r":5,"attr":"지능","ver":"1.0","av":"상시","vid":"301001","i":78,"cn":"2023-05-31","gl":"2023-10-26","rnote":"런칭 캐릭터"},{"ko":"네크롤로지스트","zh":"讣告人","en":"Necrologist","ja":"ネクロ・ロギスト","jf":1,"r":5,"attr":"암석","ver":"1.0","av":"상시","vid":"303701","i":79,"cn":"2023-05-31","gl":"2023-10-26","rnote":"런칭 캐릭터"},{"ko":"디케","zh":"帕米埃","en":"Dikke","ja":"パミエ","jf":1,"r":5,"attr":"야수","ver":"1.0","av":"상시","vid":"302201","i":80,"cn":"2023-05-31","gl":"2023-10-26","rnote":"런칭 캐릭터"},{"ko":"마릴린","zh":"玛丽莲","en":"Sweetheart","ja":"スイートハート","jf":1,"r":5,"attr":"야수","ver":"1.0","av":"상시","vid":"301101","i":81,"cn":"2023-05-31","gl":"2023-10-26","rnote":"런칭 캐릭터"},{"ko":"마틸다","zh":"玛蒂尔达","en":"Matilda","ja":"マチルダ","jf":1,"r":5,"attr":"천체","ver":"1.0","av":"상시","vid":"304101","i":82,"cn":"2023-05-31","gl":"2023-10-26","rnote":"런칭 캐릭터"},{"ko":"벌룬 파티","zh":"气球派对","en":"Balloon Party","ja":"バルーンパーティー","jf":1,"r":5,"attr":"암석","ver":"1.0","av":"상시","vid":"302401","i":83,"cn":"2023-05-31","gl":"2023-10-26","rnote":"런칭 캐릭터"},{"ko":"베이비 블루","zh":"婴儿蓝","en":"Baby Blue","ja":"ベビーブルー","jf":1,"r":5,"attr":"천체","ver":"1.0","av":"상시","vid":"301601","i":84,"cn":"2023-05-31","gl":"2023-10-26","rnote":"런칭 캐릭터"},{"ko":"사츠키","zh":"五色月","en":"Satsuki","ja":"五色月","jf":1,"r":5,"attr":"나무","ver":"1.0","av":"상시","vid":"303801","i":85,"cn":"2023-05-31","gl":"2023-10-26","rnote":"런칭 캐릭터"},{"ko":"소네트","zh":"十四行诗","en":"Sonetto","ja":"ソネット","jf":1,"r":5,"attr":"암석","ver":"1.0","av":"상시","vid":"302301","i":86,"cn":"2023-05-31","gl":"2023-10-26","rnote":"런칭 캐릭터"},{"ko":"찰리","zh":"夏利","en":"Charlie","ja":"チャーリー","jf":1,"r":5,"attr":"천체","ver":"1.0","av":"상시","vid":"301701","i":87,"cn":"2023-05-31","gl":"2023-10-26","rnote":"런칭 캐릭터"},{"ko":"콘블룸","zh":"柏林以东","en":"Bkornblume","ja":"コーンブルメ","jf":1,"r":5,"attr":"나무","ver":"1.0","av":"상시","vid":"302001","i":88,"cn":"2023-05-31","gl":"2023-10-26","rnote":"런칭 캐릭터"},{"ko":"클릭","zh":"喀嚓喀嚓","en":"Click","ja":"カシャパシャ","jf":1,"r":5,"attr":"영혼","ver":"1.0","av":"상시","vid":"304901","i":89,"cn":"2023-05-31","gl":"2023-10-26","rnote":"런칭 캐릭터"},{"ko":"테넌트","zh":"坦南特","en":"Tennant","ja":"テナント","jf":1,"r":5,"attr":"야수","ver":"1.0","av":"상시","vid":"304301","i":90,"cn":"2023-05-31","gl":"2023-10-26","rnote":"런칭 캐릭터"},{"ko":"디거스","zh":"挖掘艺术","en":"Diggers","ja":"ディガー","jf":1,"r":5,"attr":"나무","ver":"1.1","av":"상시","vid":"306401","i":91,"cn":"2023-07-06","gl":"2023-11-23","rnote":""},{"ko":"블로니","zh":"金蜜儿","en":"Blonney","ja":"ジェイミー","jf":1,"r":5,"attr":"천체","ver":"1.2","av":"상시","vid":"306001","i":92,"cn":"2023-07-27","gl":"2023-12-07","rnote":""},{"ko":"호러피디아","zh":"恐怖通","en":"Horropedia","ja":"ホラーペディア","jf":1,"r":5,"attr":"암석","ver":"1.2","av":"상시","vid":"306101","i":93,"cn":"2023-08-17","gl":"2023-12-28","rnote":""},{"ko":"칸지라","zh":"坎吉拉","en":"Kanjira","ja":"カンジーラ","jf":1,"r":5,"attr":"나무","ver":"1.3","av":"상시","vid":"307101","i":94,"cn":"2023-09-07","gl":"2024-01-18","rnote":""},{"ko":"데저트 플란넬","zh":"沙丝绒","en":"Desert Flannel","ja":"サンド・フランネル","jf":1,"r":5,"attr":"야수","ver":"1.5","av":"상시","vid":"307501","i":95,"cn":"2023-12-21","gl":"2024-05-09","rnote":""},{"ko":"울루","zh":"和平乌鲁","en":"Ulu","ja":"ウル","jf":1,"r":5,"attr":"암석","ver":"1.5","av":"상시","vid":"307601","i":96,"cn":"2023-11-30","gl":"2024-04-18","rnote":""},{"ko":"예니세이","zh":"小叶尼塞","en":"Yenisei","ja":"エニセイ","jf":1,"r":5,"attr":"천체","ver":"1.6","av":"상시","vid":"308201","i":97,"cn":"2024-01-11","gl":"2024-05-30","rnote":""},{"ko":"아브구스트","zh":"阿夫西维","en":"Avgust","ja":"アヴグスト","jf":1,"r":5,"attr":"나무","ver":"1.8","av":"상시","vid":"307801","i":98,"cn":"2024-04-11","gl":"2024-08-15","rnote":""},{"ko":"로렐라이","zh":"罗蕾莱","en":"Lorelei","ja":"ローレライ","jf":1,"r":5,"attr":"천체","ver":"1.9","av":"상시","vid":"309101","i":99,"cn":"2024-05-30","gl":"2024-09-19","rnote":""},{"ko":"바바라","zh":"数羊羔","en":"Barbara","ja":"メェプル","jf":1,"r":5,"attr":"영혼","ver":"2.1","av":"상시","vid":"309901","i":100,"cn":"2024-08-08","gl":"2024-12-05","rnote":""},{"ko":"던컨","zh":"邓肯先生","en":"Mr. Duncan","ja":"ダンカン","jf":1,"r":5,"attr":"야수","ver":"2.2","av":"상시","vid":"310301","i":101,"cn":"2024-09-19","gl":"2025-01-09","rnote":""},{"ko":"슬라우치 햇","zh":"宽檐帽","en":"Brimley","ja":"つば広ハット","jf":1,"r":5,"attr":"암석","ver":"2.3","av":"상시","vid":"310601","i":102,"cn":"2024-11-21","gl":"2025-03-06","rnote":""},{"ko":"로거헤드","zh":"空脑袋","en":"Loggerhead","ja":"ロガーヘッド","jf":1,"r":5,"attr":"나무","ver":"2.5","av":"상시","vid":"311201","i":103,"cn":"2025-01-16","gl":"2025-04-24","rnote":""},{"ko":"네임데이","zh":"命名日","en":"Name Day","ja":"ネイムデー","jf":1,"r":5,"attr":"암석","ver":"2.7","av":"상시","vid":"311801","i":104,"cn":"2025-04-10","gl":"2025-07-03","rnote":""},{"ko":"버디 페어차일드","zh":"嚼嚼松果","en":"Buddy Fairchild","ja":"もぐナッツ","jf":1,"r":5,"attr":"나무","ver":"2.8","av":"상시","vid":"311501","i":105,"cn":"2025-05-15","gl":"2025-09-19","rnote":""},{"ko":"알렉시오스","zh":"阿利克西欧斯","en":"Alexios","ja":"アレクシオス","jf":1,"r":5,"attr":"야수","ver":"3.05","av":"상시","vid":"312201","i":106,"cn":"2025-08-28","gl":"2025-08-28","rnote":"동시 출시"},{"ko":"실버윙 이글","zh":"银装小春雀儿","en":"Silverwing Eagle","ja":"イーグル","jf":1,"r":5,"attr":"나무","ver":"3.7","av":"상시","vid":"315401","i":107,"cn":"2026-04-30","gl":"2026-08-13","rnote":"사이트 표기: 실버윙 이글"},{"ko":"APPLe","zh":"APPLe","en":"APPLe","ja":"APPLe","jf":1,"r":4,"attr":"천체","ver":"1.0","av":"상시","vid":"302801","i":108,"cn":"2023-05-31","gl":"2023-10-26","rnote":"런칭 캐릭터"},{"ko":"TTT","zh":"TTT","en":"TTT","ja":"TTT","jf":1,"r":4,"attr":"천체","ver":"1.0","av":"상시","vid":"303301","i":109,"cn":"2023-05-31","gl":"2023-10-26","rnote":"런칭 캐릭터"},{"ko":"겨울","zh":"冬","en":"Winter","ja":"ズィマー","jf":1,"r":4,"attr":"나무","ver":"1.0","av":"상시","vid":"301301","i":110,"cn":"2023-05-31","gl":"2023-10-26","rnote":"런칭 캐릭터"},{"ko":"닉 보텀","zh":"尼克·波顿","en":"Nick Bottom","ja":"ニック・ボトム","jf":1,"r":4,"attr":"야수","ver":"1.0","av":"상시","vid":"300501","i":111,"cn":"2023-05-31","gl":"2023-10-26","rnote":"런칭 캐릭터"},{"ko":"레이비스","zh":"爱宠","en":"Rabies","ja":"レイビーズ","jf":1,"r":4,"attr":"나무","ver":"1.0","av":"상시","vid":"304201","i":112,"cn":"2023-05-31","gl":"2023-10-26","rnote":"런칭 캐릭터"},{"ko":"메스머 주니어","zh":"小梅斯梅尔","en":"Mesmer Jr.","ja":"メスメル・Jr.","jf":1,"r":4,"attr":"지능","ver":"1.0","av":"상시","vid":"305701","i":113,"cn":"2023-05-31","gl":"2023-10-26","rnote":"런칭 캐릭터"},{"ko":"무아상","zh":"莫桑女士","en":"Ms. Moissan","ja":"ミス・モアッサン","jf":1,"r":4,"attr":"암석","ver":"1.0","av":"상시","vid":"304401","i":114,"cn":"2023-05-31","gl":"2023-10-26","rnote":"런칭 캐릭터"},{"ko":"바니바니","zh":"芭妮芭妮","en":"Bunny Bunny","ja":"バニーバニー","jf":1,"r":4,"attr":"야수","ver":"1.0","av":"상시","vid":"301401","i":115,"cn":"2023-05-31","gl":"2023-10-26","rnote":"런칭 캐릭터"},{"ko":"빨간 망토","zh":"红斗篷","en":"Mondlicht","ja":"モントリヒト","jf":1,"r":4,"attr":"암석","ver":"1.0","av":"상시","vid":"302601","i":116,"cn":"2023-05-31","gl":"2023-10-26","rnote":"런칭 캐릭터"},{"ko":"에릭","zh":"埃里克","en":"Erick","ja":"エリック","jf":1,"r":4,"attr":"천체","ver":"1.0","av":"상시","vid":"305801","i":117,"cn":"2023-05-31","gl":"2023-10-26","rnote":"런칭 캐릭터"},{"ko":"올리버 포그","zh":"雾行者","en":"Oliver Fog","ja":"オリバー・フォッグ","jf":1,"r":4,"attr":"천체","ver":"1.0","av":"상시","vid":"301801","i":118,"cn":"2023-05-31","gl":"2023-10-26","rnote":"런칭 캐릭터"},{"ko":"이글","zh":"小春雀儿","en":"Eagle","ja":"リトルイーグル","jf":1,"r":4,"attr":"나무","ver":"1.0","av":"상시","vid":"300601","i":119,"cn":"2023-05-31","gl":"2023-10-26","rnote":"런칭 캐릭터"},{"ko":"크리스탈로","zh":"铅玻璃","en":"Cristallo","ja":"クリスタッロ","jf":1,"r":4,"attr":"암석","ver":"1.0","av":"상시","vid":"303101","i":120,"cn":"2023-05-31","gl":"2023-10-26","rnote":"런칭 캐릭터"},{"ko":"파비아","zh":"狼群","en":"Pavia","ja":"パヴィア","jf":1,"r":4,"attr":"야수","ver":"1.0","av":"상시","vid":"301501","i":121,"cn":"2023-05-31","gl":"2023-10-26","rnote":"런칭 캐릭터"},{"ko":"폴터가이스트","zh":"吵闹鬼","en":"Poltergeist","ja":"ポルターガイスト","jf":1,"r":4,"attr":"영혼","ver":"1.0","av":"상시","vid":"304601","i":122,"cn":"2023-05-31","gl":"2023-10-26","rnote":"런칭 캐릭터"},{"ko":"화이트 럼","zh":"白朗姆","en":"White Rum","ja":"ホワイトラム","jf":1,"r":4,"attr":"지능","ver":"2.2","av":"상시","vid":"310101","i":123,"cn":"2024-09-19","gl":"2025-01-09","rnote":""},{"ko":"노초결","zh":"芦草结","en":"Reed","ja":"リードノット","jf":1,"r":4,"attr":"나무","ver":"3.4","av":"상시","vid":"313801","i":124,"cn":"2026-02-12","gl":"2026-05-01","rnote":""},{"ko":"호숫가의 여인","zh":"《湖边的女人》","en":"Lady by the Lake","ja":"『湖畔の女性』","jf":1,"r":4,"attr":"나무","ver":"3.7","av":"상시","vid":"313601","i":125,"cn":"2026-04-30","gl":"2026-08-13","rnote":"3.7 무료 캐릭터; 출시일 표에 날짜 없음, 3.7 시작일 기준"},{"ko":"노라","zh":"诺拉","en":"Nora","ja":"ノラ","jf":1,"r":4,"attr":"영혼","ver":"S02","av":"콜라보 한정","vid":"315101","i":126,"cn":"2026-07-23","gl":"2026-07-23","rnote":"동시 출시"},{"ko":"광대","zh":"弄臣","en":"The Fool","ja":"ジェスター","jf":1,"r":3,"attr":"천체","ver":"1.0","av":"상시","vid":"301201","i":127,"cn":"2023-05-31","gl":"2023-10-26","rnote":"런칭 캐릭터"},{"ko":"다그닥 달리","zh":"哒哒达利","en":"Darley Clatter","ja":"ダーレータッタ","jf":1,"r":3,"attr":"야수","ver":"1.0","av":"상시","vid":"305001","i":128,"cn":"2023-05-31","gl":"2023-10-26","rnote":"런칭 캐릭터"},{"ko":"라 수르스","zh":"拉拉泉","en":"La Source","ja":"ララ・ファウンテン","jf":1,"r":3,"attr":"나무","ver":"1.0","av":"상시","vid":"303001","i":129,"cn":"2023-05-31","gl":"2023-10-26","rnote":"런칭 캐릭터"},{"ko":"레일라니","zh":"莉拉妮","en":"Leilani","ja":"レイラニ","jf":1,"r":3,"attr":"야수","ver":"1.0","av":"상시","vid":"303501","i":130,"cn":"2023-05-31","gl":"2023-10-26","rnote":"런칭 캐릭터"},{"ko":"리사&루이스","zh":"丽莎&路易斯","en":"Twins Sleep","ja":"リサ＆ルイス","jf":1,"r":3,"attr":"영혼","ver":"1.0","av":"상시","vid":"304001","i":131,"cn":"2023-05-31","gl":"2023-10-26","rnote":"런칭 캐릭터"},{"ko":"베티","zh":"贝蒂","en":"Bette","ja":"ベティ","jf":1,"r":3,"attr":"암석","ver":"1.0","av":"상시","vid":"304501","i":132,"cn":"2023-05-31","gl":"2023-10-26","rnote":"런칭 캐릭터"},{"ko":"스푸트니크","zh":"斯普特尼克","en":"Sputnik","ja":"スプートニク","jf":1,"r":3,"attr":"천체","ver":"1.0","av":"상시","vid":"305501","i":133,"cn":"2023-05-31","gl":"2023-10-26","rnote":"런칭 캐릭터"},{"ko":"어니언","zh":"洋葱头","en":"Onion","ja":"オニオン","jf":1,"r":3,"attr":"암석","ver":"1.0","av":"상시","vid":"305401","i":134,"cn":"2023-05-31","gl":"2023-10-26","rnote":"런칭 캐릭터"},{"ko":"에일리언 T","zh":"星之眼","en":"AliEn T","ja":"ギベオンズアイ","jf":1,"r":3,"attr":"천체","ver":"1.0","av":"상시","vid":"303401","i":135,"cn":"2023-05-31","gl":"2023-10-26","rnote":"런칭 캐릭터"},{"ko":"존 티토","zh":"约翰·提托","en":"John Titor","ja":"ジョン・タイター","jf":1,"r":3,"attr":"지능","ver":"1.0","av":"상시","vid":"303601","i":136,"cn":"2023-05-31","gl":"2023-10-26","rnote":"런칭 캐릭터"},{"ko":"파이오니어","zh":"先驱者","en":"Pioneer","ja":"パイオニア","jf":1,"r":3,"attr":"영혼","ver":"2.0","av":"상시","vid":"309601","i":137,"cn":"2024-06-27","gl":"2024-10-31","rnote":""},{"ko":"문","zh":"门","en":"Door","ja":"ドア","jf":1,"r":2,"attr":"지능","ver":"1.0","av":"상시","vid":"305901","i":138,"cn":"2023-05-31","gl":"2023-10-26","rnote":"런칭 캐릭터"},{"ko":"미스 라디오","zh":"无线电小姐","en":"Ms. Radio","ja":"ミス・ラジオ","jf":1,"r":2,"attr":"영혼","ver":"1.0","av":"상시","vid":"302701","i":139,"cn":"2023-05-31","gl":"2023-10-26","rnote":"런칭 캐릭터"}],"raids":[{"v":"4.2","room":"1번방","ko":"시대의 유물","zh":"时代遗留物","en":"","note":"영상 증거 기반, 한국어명 미확인","det":0,"img":null},{"v":"4.1","room":"1번방","ko":"신화의 유문","zh":"神话的遗闻","en":"Eidolon of Avarice","note":"사이트 05탭 표기","det":1,"img":"bosses/b41_1.webp"},{"v":"4.1","room":"2번방","ko":"사유의 표상","zh":"思想的表观","en":"Manifestation of Thought","note":"원천 표기 사고의 발현","det":1,"img":"bosses/b41_2.webp"},{"v":"4.1","room":"3번방","ko":"생명의 기근","zh":"生命的饥馑","en":"Coveter of Eternity","note":"사이트 05탭 표기","det":1,"img":"bosses/b41_3.webp"},{"v":"4.0","room":"1번방","ko":"탄환의 겨울","zh":"子弹的冬年","en":"The Bullet-Torn Winter","note":"원천 표기 총탄의 겨울","det":1,"img":"bosses/b40_1.webp"},{"v":"4.0","room":"2번방","ko":"태양의 충신","zh":"太阳的宠臣","en":"The Sun's Thrall","note":"확정","det":1,"img":"bosses/b40_2.webp"},{"v":"4.0","room":"3번방","ko":"신앙의 이동·Ⅱ형","zh":"信仰的移位·Ⅱ型","en":"Distortion of Faith Type II","note":"확정","det":1,"img":"bosses/b40_3.webp"},{"v":"3.85","room":"1번방","ko":"자기연민자","zh":"自我同情者","en":"The Self-Pitying Avenger","note":"사이트 상세(원천 시트 없음)","det":1,"img":"bosses/b385_1.webp"},{"v":"3.85","room":"2번방","ko":"신앙의 이동·Ⅱ형","zh":"信仰的移位·Ⅱ型","en":"Distortion of Faith Type II","note":"사이트 상세(원천 시트 없음)","det":1,"img":"bosses/b385_2.webp"},{"v":"3.85","room":"3번방","ko":"괴멸의 궤도","zh":"毁灭的履带","en":"Caterpillar of Destruction","note":"사이트 상세(원천 시트 없음)","det":1,"img":"bosses/b385_3.webp"},{"v":"3.9","room":"1번방","ko":"급성 선홍증·Ⅱ형","zh":"急性猩红症·Ⅱ型","en":"Insatiable Bloodsucker Type II","note":"확정","det":1,"img":"bosses/b39_1.webp"},{"v":"3.9","room":"2번방","ko":"태양의 충신","zh":"太阳的宠臣","en":"The Sun's Thrall","note":"확정","det":1,"img":"bosses/b39_2.webp"},{"v":"3.9","room":"3번방","ko":"지난날의 영광","zh":"旧日的荣耀","en":"Glory Days Manifest","note":"확정","det":1,"img":"bosses/b39_3.webp"},{"v":"3.9 공동 보도","room":"1번방","ko":"급성 선홍증·Ⅱ형","zh":"急性猩红症·Ⅱ型","en":"Insatiable Bloodsucker Type II","note":"8인 협동","det":0,"img":null},{"v":"3.9 공동 보도","room":"2번방","ko":"신앙의 이동·Ⅱ형","zh":"信仰的移位·Ⅱ型","en":"Distortion of Faith Type II","note":"8인 협동","det":0,"img":"bosses/raid_v3a5_bossrush_boss1_01.webp"},{"v":"3.9 공동 보도","room":"3번방","ko":"한계 초월의 죄수·Ⅱ형","zh":"超限的囚徒·Ⅱ型","en":"Captive of Transcendentality Type II","note":"8인 협동","det":0,"img":"bosses/raid_v3a6_bossrush_boss1.webp"},{"v":"3.8","room":"1번방","ko":"태양의 충신","zh":"太阳的宠臣","en":"The Sun's Thrall","note":"확정","det":1,"img":"bosses/b38_1.webp"},{"v":"3.8","room":"2번방","ko":"지난날의 영광","zh":"旧日的荣耀","en":"Glory Days Manifest","note":"확정","det":1,"img":"bosses/b38_2.webp"},{"v":"3.8","room":"3번방","ko":"급성 선홍증","zh":"急性猩红症","en":"Insatiable Bloodsucker","note":"확정","det":1,"img":"bosses/b38_3.webp"},{"v":"3.7","room":"1번방","ko":"지난날의 영광","zh":"旧日的荣耀","en":"Glory Days Manifest","note":"확정","det":0,"img":"bosses/raid_v3a7_bossrush_boss1.webp"},{"v":"3.7","room":"2번방","ko":"한계 초월의 죄수·Ⅱ형","zh":"超限的囚徒·Ⅱ型","en":"Captive of Transcendentality Type II","note":"확정","det":0,"img":"bosses/raid_v3a6_bossrush_boss1.webp"},{"v":"3.7","room":"3번방","ko":"탈피의 잔향","zh":"蜕化的残响","en":"The Cocooned Lament","note":"확정","det":0,"img":"bosses/raid_v3a2_bossrush_boss1_01.webp"},{"v":"3.6","room":"1번방","ko":"한계 초월의 죄수·Ⅱ형","zh":"超限的囚徒·Ⅱ型","en":"Captive of Transcendentality Type II","note":"확정","det":0,"img":"bosses/raid_v3a6_bossrush_boss1.webp"},{"v":"3.6","room":"2번방","ko":"신앙의 이동·Ⅱ형","zh":"信仰的移位·Ⅱ型","en":"Distortion of Faith Type II","note":"확정","det":0,"img":"bosses/raid_v3a5_bossrush_boss1_01.webp"},{"v":"3.6","room":"3번방","ko":"괴멸의 궤도","zh":"毁灭的履带","en":"Caterpillar of Destruction","note":"확정","det":0,"img":"bosses/raid_v3a4_bossrush_boss1.webp"},{"v":"3.5","room":"1번방","ko":"신앙의 이동·Ⅱ형","zh":"信仰的移位·Ⅱ型","en":"Distortion of Faith Type II","note":"확정","det":0,"img":"bosses/raid_v3a5_bossrush_boss1_01.webp"},{"v":"3.5","room":"2번방","ko":"급성 선홍증","zh":"急性猩红症","en":"Insatiable Bloodsucker","note":"확정","det":0,"img":"bosses/raid_v3a3_bossrush_boss1_01.webp"},{"v":"3.5","room":"3번방","ko":"탈피의 잔향","zh":"蜕化的残响","en":"The Cocooned Lament","note":"확정","det":0,"img":"bosses/raid_v3a2_bossrush_boss1_01.webp"},{"v":"3.4","room":"1번방","ko":"괴멸의 궤도","zh":"毁灭的履带","en":"Caterpillar of Destruction","note":"확정","det":0,"img":"bosses/raid_v3a4_bossrush_boss1.webp"},{"v":"3.4","room":"2번방","ko":"급성 선홍증","zh":"急性猩红症","en":"Insatiable Bloodsucker","note":"확정","det":0,"img":"bosses/raid_v3a3_bossrush_boss1_01.webp"},{"v":"3.4","room":"3번방","ko":"신앙의 이동","zh":"信仰的移位","en":"Distortion of Faith","note":"확정","det":0,"img":"bosses/raid_v3a2_bossrush_boss3_01.webp"},{"v":"3.3","room":"1번방","ko":"급성 선홍증","zh":"急性猩红症","en":"Insatiable Bloodsucker","note":"확정","det":0,"img":"bosses/raid_v3a3_bossrush_boss1_01.webp"},{"v":"3.3","room":"2번방","ko":"신앙의 이동","zh":"信仰的移位","en":"Distortion of Faith","note":"확정","det":0,"img":"bosses/raid_v3a2_bossrush_boss3_01.webp"},{"v":"3.3","room":"3번방","ko":"한계 초월의 죄수","zh":"超限的囚徒","en":"Captive of Transcendentality","note":"확정","det":0,"img":"bosses/raid_v3a2_bossrush_boss2_01.webp"},{"v":"3.2","room":"1번방","ko":"신앙의 이동","zh":"信仰的移位","en":"Distortion of Faith","note":"확정","det":0,"img":"bosses/raid_v3a2_bossrush_boss3_01.webp"},{"v":"3.2","room":"2번방","ko":"탈피의 잔향","zh":"蜕化的残响","en":"The Cocooned Lament","note":"확정","det":0,"img":"bosses/raid_v3a2_bossrush_boss1_01.webp"},{"v":"3.2","room":"3번방","ko":"한계 초월의 죄수","zh":"超限的囚徒","en":"Captive of Transcendentality","note":"확정","det":0,"img":"bosses/raid_v3a2_bossrush_boss2_01.webp"},{"v":"3.1","room":"1번방","ko":"늪의 괴물","zh":"沼泽的怪象","en":"Marsh Creation","note":"확정","det":0,"img":"bosses/raid_bossrush_v1a4_bossrush_boss03.webp"},{"v":"3.1","room":"2번방","ko":"괴물의 표상","zh":"怪象的表征","en":"Avatar of Abhorrence","note":"확정","det":0,"img":"bosses/raid_bossrush_v3a0_bossrush_boss01.webp"},{"v":"3.1","room":"3번방","ko":"강당의 메아리","zh":"厅堂的回响","en":"Echoes of Opera","note":"확정","det":0,"img":"bosses/raid_bossrush_v1a8_bossrush_boss01.webp"},{"v":"3.0","room":"1번방","ko":"괴물의 표상","zh":"怪象的表征","en":"Avatar of Abhorrence","note":"확정","det":0,"img":"bosses/raid_bossrush_v3a0_bossrush_boss01.webp"},{"v":"3.0","room":"2번방","ko":"늪의 괴물","zh":"沼泽的怪象","en":"Marsh Creation","note":"확정","det":0,"img":"bosses/raid_bossrush_v1a4_bossrush_boss03.webp"},{"v":"3.0","room":"3번방","ko":"파괴의 바람","zh":"焦土的焚风","en":"Wind of the Ravages","note":"확정","det":0,"img":"bosses/raid_bossrush_v2a4_bossrush_boss01.webp"},{"v":"2.6","room":"1번방","ko":"동굴의 황금","zh":"洞窟的黄金","en":"Gold in the Cave","note":"확정","det":0,"img":"bosses/raid_bossrush_v1a4_bossrush_boss02.webp"},{"v":"2.6","room":"2번방","ko":"시대의 분노","zh":"亘古的怒号","en":"Bellows of the Earth","note":"확정","det":0,"img":"bosses/raid_bossrush_v2a0_bossrush_boss01.webp"},{"v":"2.6","room":"3번방","ko":"전쟁의 그림자","zh":"战争的阴霾","en":"Fog of War","note":"확정","det":0,"img":"bosses/raid_bossrush_v2a2_bossrush_boss01.webp"},{"v":"2.5","room":"1번방","ko":"선도의 절경","zh":"仙岛的奇观","en":"IsleCryptid","note":"확정","det":0,"img":"bosses/raid_bossrush_v1a7_bossrush_boss01.webp"},{"v":"2.5","room":"2번방","ko":"파괴의 바람","zh":"焦土的焚风","en":"Wind of the Ravages","note":"확정","det":0,"img":"bosses/raid_bossrush_v2a4_bossrush_boss01.webp"},{"v":"2.5","room":"3번방","ko":"악몽의 그림자","zh":"噩梦的影射","en":"Projection of Nightmares","note":"확정","det":0,"img":"bosses/raid_bossrush_v1a6_bossrush_boss01.webp"},{"v":"2.4","room":"1번방","ko":"파괴의 바람","zh":"焦土的焚风","en":"Wind of the Ravages","note":"확정","det":0,"img":"bosses/raid_bossrush_v2a4_bossrush_boss01.webp"},{"v":"2.4","room":"2번방","ko":"시대의 분노","zh":"亘古的怒号","en":"Bellows of the Earth","note":"확정","det":0,"img":"bosses/raid_bossrush_v2a0_bossrush_boss01.webp"},{"v":"2.4","room":"3번방","ko":"강당의 메아리","zh":"厅堂的回响","en":"Echoes of Opera","note":"확정","det":0,"img":"bosses/raid_bossrush_v1a8_bossrush_boss01.webp"},{"v":"2.3","room":"1번방","ko":"심연의 어둠","zh":"海渊的黑影","en":"Darkness of the Abyss","note":"확정","det":0,"img":"bosses/raid_bossrush_v1a4_bossrush_boss01.webp"},{"v":"2.3","room":"2번방","ko":"전쟁의 그림자","zh":"战争的阴霾","en":"Fog of War","note":"확정","det":0,"img":"bosses/raid_bossrush_v2a2_bossrush_boss01.webp"},{"v":"2.3","room":"3번방","ko":"악몽의 그림자","zh":"噩梦的影射","en":"Projection of Nightmares","note":"확정","det":0,"img":"bosses/raid_bossrush_v1a6_bossrush_boss01.webp"},{"v":"2.2","room":"1번방","ko":"전쟁의 그림자","zh":"战争的阴霾","en":"Fog of War","note":"확정","det":0,"img":"bosses/raid_bossrush_v2a2_bossrush_boss01.webp"},{"v":"2.2","room":"2번방","ko":"전시회의 허상","zh":"展览的假想","en":"Hypothesis of Exhibition","note":"확정","det":0,"img":"bosses/raid_bossrush_v1a5_bossrush_boss01.webp"},{"v":"2.2","room":"3번방","ko":"동굴의 황금","zh":"洞窟的黄金","en":"Gold in the Cave","note":"확정","det":0,"img":"bosses/raid_bossrush_v1a4_bossrush_boss02.webp"},{"v":"2.1","room":"1번방","ko":"심연의 어둠","zh":"海渊的黑影","en":"Darkness of the Abyss","note":"확정","det":0,"img":"bosses/raid_bossrush_v1a4_bossrush_boss01.webp"},{"v":"2.1","room":"2번방","ko":"선도의 절경","zh":"仙岛的奇观","en":"IsleCryptid","note":"확정","det":0,"img":"bosses/raid_bossrush_v1a7_bossrush_boss01.webp"},{"v":"2.1","room":"3번방","ko":"시대의 분노","zh":"亘古的怒号","en":"Bellows of the Earth","note":"확정","det":0,"img":"bosses/raid_bossrush_v2a0_bossrush_boss01.webp"},{"v":"2.0","room":"1번방","ko":"시대의 분노","zh":"亘古的怒号","en":"Bellows of the Earth","note":"확정","det":0,"img":"bosses/raid_bossrush_v2a0_bossrush_boss01.webp"},{"v":"2.0","room":"2번방","ko":"선도의 절경","zh":"仙岛的奇观","en":"IsleCryptid","note":"확정","det":0,"img":"bosses/raid_bossrush_v1a7_bossrush_boss01.webp"},{"v":"2.0","room":"3번방","ko":"늪의 괴물","zh":"沼泽的怪象","en":"Marsh Creation","note":"확정","det":0,"img":"bosses/raid_bossrush_v1a4_bossrush_boss03.webp"},{"v":"1.9","room":"1번방","ko":"심연의 어둠","zh":"海渊的黑影","en":"Darkness of the Abyss","note":"확정","det":0,"img":"bosses/raid_bossrush_v1a4_bossrush_boss01.webp"},{"v":"1.9","room":"2번방","ko":"강당의 메아리","zh":"厅堂的回响","en":"Echoes of Opera","note":"확정","det":0,"img":"bosses/raid_bossrush_v1a8_bossrush_boss01.webp"},{"v":"1.9","room":"3번방","ko":"악몽의 그림자","zh":"噩梦的影射","en":"Projection of Nightmares","note":"확정","det":0,"img":"bosses/raid_bossrush_v1a6_bossrush_boss01.webp"},{"v":"1.8","room":"1번방","ko":"강당의 메아리","zh":"厅堂的回响","en":"Echoes of Opera","note":"확정","det":0,"img":"bosses/raid_bossrush_v1a8_bossrush_boss01.webp"},{"v":"1.8","room":"2번방","ko":"선도의 절경","zh":"仙岛的奇观","en":"IsleCryptid","note":"확정","det":0,"img":"bosses/raid_bossrush_v1a7_bossrush_boss01.webp"},{"v":"1.8","room":"3번방","ko":"동굴의 황금","zh":"洞窟的黄金","en":"Gold in the Cave","note":"확정","det":0,"img":"bosses/raid_bossrush_v1a4_bossrush_boss02.webp"},{"v":"1.7","room":"1번방","ko":"선도의 절경","zh":"仙岛的奇观","en":"IsleCryptid","note":"확정","det":0,"img":"bosses/raid_bossrush_v1a7_bossrush_boss01.webp"},{"v":"1.7","room":"2번방","ko":"전시회의 허상","zh":"展览的假想","en":"Hypothesis of Exhibition","note":"확정","det":0,"img":"bosses/raid_bossrush_v1a5_bossrush_boss01.webp"},{"v":"1.7","room":"3번방","ko":"악몽의 그림자","zh":"噩梦的影射","en":"Projection of Nightmares","note":"확정","det":0,"img":"bosses/raid_bossrush_v1a6_bossrush_boss01.webp"},{"v":"1.6","room":"1번방","ko":"악몽의 그림자","zh":"噩梦的影射","en":"Projection of Nightmares","note":"확정","det":0,"img":"bosses/raid_bossrush_v1a6_bossrush_boss01.webp"},{"v":"1.6","room":"2번방","ko":"전시회의 허상","zh":"展览的假想","en":"Hypothesis of Exhibition","note":"확정","det":0,"img":"bosses/raid_bossrush_v1a5_bossrush_boss01.webp"},{"v":"1.6","room":"3번방","ko":"늪의 괴물","zh":"沼泽的怪象","en":"Marsh Creation","note":"확정","det":0,"img":"bosses/raid_bossrush_v1a4_bossrush_boss03.webp"},{"v":"1.5","room":"1번방","ko":"전시회의 허상","zh":"展览的假想","en":"Hypothesis of Exhibition","note":"확정","det":0,"img":"bosses/raid_bossrush_v1a5_bossrush_boss01.webp"},{"v":"1.5","room":"2번방","ko":"동굴의 황금","zh":"洞窟的黄金","en":"Gold in the Cave","note":"확정","det":0,"img":"bosses/raid_bossrush_v1a4_bossrush_boss02.webp"},{"v":"1.5","room":"3번방","ko":"심연의 어둠","zh":"海渊的黑影","en":"Darkness of the Abyss","note":"확정","det":0,"img":"bosses/raid_bossrush_v1a4_bossrush_boss01.webp"},{"v":"1.4","room":"1번방","ko":"심연의 어둠","zh":"海渊的黑影","en":"Darkness of the Abyss","note":"확정","det":0,"img":"bosses/raid_bossrush_v1a4_bossrush_boss01.webp"},{"v":"1.4","room":"2번방","ko":"늪의 괴물","zh":"沼泽的怪象","en":"Marsh Creation","note":"확정","det":0,"img":"bosses/raid_bossrush_v1a4_bossrush_boss03.webp"},{"v":"1.4","room":"3번방","ko":"동굴의 황금","zh":"洞窟的黄金","en":"Gold in the Cave","note":"확정","det":0,"img":"bosses/raid_bossrush_v1a4_bossrush_boss02.webp"},{"v":"S01","room":"1번방","ko":"속담 속의 기적","zh":"古谚中的神迹","en":"A Miracle Revealed in Lore","note":"어쌔신 크리드 콜라보","det":0,"img":null},{"v":"S01","room":"2번방","ko":"공포의 존함","zh":"恐惧的名讳","en":"The Terror's name","note":"어쌔신 크리드 콜라보","det":0,"img":null},{"v":"S02","room":"1번방","ko":"자기연민자","zh":"自我同情者","en":"The Self-Pitying Avenger","note":"아토믹 하트 콜라보","det":0,"img":"bosses/raid_sp02_bossrush_boss1_01.webp"},{"v":"S02","room":"2번방","ko":"신앙의 이동·Ⅱ형","zh":"信仰的移位·Ⅱ型","en":"Distortion of Faith Type II","note":"아토믹 하트 콜라보","det":0,"img":"bosses/raid_v3a5_bossrush_boss1_01.webp"},{"v":"S02","room":"3번방","ko":"괴멸의 궤도","zh":"毁灭的履带","en":"Caterpillar of Destruction","note":"아토믹 하트 콜라보","det":0,"img":"bosses/raid_v3a4_bossrush_boss1.webp"}]}</script>
 <script type="application/json" id="raidIndexData">{"built":"2026-12-12","source":"reverse1999-site-update-pack v1.1 02_raid_index_estimation (추정)","bundles":[{"ver":"4.2","bosses":[{"ko":"시대의 유물","zh":"时代遗留物","room":"1번방","status":"미확인"}],"status":"미확인"},{"ver":"4.1","bosses":[{"ko":"신화의 유문","zh":"神话的遗闻","room":"1번방","status":"로테이션"},{"ko":"사유의 표상","zh":"思想的表观","room":"2번방","status":"미확인"},{"ko":"생명의 기근","zh":"生命的饥馑","room":"3번방","status":"로테이션"}],"status":"로테이션"},{"ver":"4.0","bosses":[{"ko":"탄환의 겨울","zh":"子弹的冬年","room":"1번방","status":"로테이션"},{"ko":"태양의 충신","zh":"太阳的宠臣","room":"2번방","status":"로테이션"},{"ko":"신앙의 이동·Ⅱ형","zh":"信仰的移位·Ⅱ型","room":"3번방","status":"로테이션"}],"status":"로테이션"},{"ver":"3.85","bosses":[{"ko":"자기연민자","zh":"自我同情者","room":"1번방","status":"로테이션"},{"ko":"신앙의 이동·Ⅱ형","zh":"信仰的移位·Ⅱ型","room":"2번방","status":"로테이션"},{"ko":"괴멸의 궤도","zh":"毁灭的履带","room":"3번방","status":"로테이션"}],"status":"로테이션"},{"ver":"3.9","bosses":[{"ko":"급성 선홍증·Ⅱ형","zh":"急性猩红症·Ⅱ型","room":"1번방","status":"로테이션"},{"ko":"태양의 충신","zh":"太阳的宠臣","room":"2번방","status":"로테이션"},{"ko":"지난날의 영광","zh":"旧日的荣耀","room":"3번방","status":"로테이션"}],"status":"로테이션"},{"ver":"3.9 공동 보도","bosses":[{"ko":"급성 선홍증·Ⅱ형","zh":"急性猩红症·Ⅱ型","room":"1번방","status":"로테이션"},{"ko":"신앙의 이동·Ⅱ형","zh":"信仰的移位·Ⅱ型","room":"2번방","status":"로테이션"},{"ko":"한계 초월의 죄수·Ⅱ형","zh":"超限的囚徒·Ⅱ型","room":"3번방","status":"로테이션"}],"status":"로테이션"},{"ver":"3.8","bosses":[{"ko":"태양의 충신","zh":"太阳的宠臣","room":"1번방","status":"로테이션"},{"ko":"지난날의 영광","zh":"旧日的荣耀","room":"2번방","status":"로테이션"},{"ko":"급성 선홍증","zh":"急性猩红症","room":"3번방","status":"로테이션"}],"status":"로테이션"},{"ver":"3.7","bosses":[{"ko":"지난날의 영광","zh":"旧日的荣耀","room":"1번방","status":"로테이션"},{"ko":"한계 초월의 죄수·Ⅱ형","zh":"超限的囚徒·Ⅱ型","room":"2번방","status":"로테이션"},{"ko":"탈피의 잔향","zh":"蜕化的残响","room":"3번방","status":"로테이션"}],"status":"로테이션"},{"ver":"3.6","bosses":[{"ko":"한계 초월의 죄수·Ⅱ형","zh":"超限的囚徒·Ⅱ型","room":"1번방","status":"로테이션"},{"ko":"신앙의 이동·Ⅱ형","zh":"信仰的移位·Ⅱ型","room":"2번방","status":"로테이션"},{"ko":"괴멸의 궤도","zh":"毁灭的履带","room":"3번방","status":"로테이션"}],"status":"로테이션"},{"ver":"3.5","bosses":[{"ko":"신앙의 이동·Ⅱ형","zh":"信仰的移位·Ⅱ型","room":"1번방","status":"로테이션"},{"ko":"급성 선홍증","zh":"急性猩红症","room":"2번방","status":"로테이션"},{"ko":"탈피의 잔향","zh":"蜕化的残响","room":"3번방","status":"로테이션"}],"status":"로테이션"},{"ver":"3.4","bosses":[{"ko":"괴멸의 궤도","zh":"毁灭的履带","room":"1번방","status":"로테이션"},{"ko":"급성 선홍증","zh":"急性猩红症","room":"2번방","status":"로테이션"},{"ko":"신앙의 이동","zh":"信仰的移位","room":"3번방","status":"로테이션"}],"status":"로테이션"},{"ver":"3.3","bosses":[{"ko":"급성 선홍증","zh":"急性猩红症","room":"1번방","status":"로테이션"},{"ko":"신앙의 이동","zh":"信仰的移位","room":"2번방","status":"로테이션"},{"ko":"한계 초월의 죄수","zh":"超限的囚徒","room":"3번방","status":"로테이션"}],"status":"로테이션"},{"ver":"3.2","bosses":[{"ko":"신앙의 이동","zh":"信仰的移位","room":"1번방","status":"로테이션"},{"ko":"탈피의 잔향","zh":"蜕化的残响","room":"2번방","status":"로테이션"},{"ko":"한계 초월의 죄수","zh":"超限的囚徒","room":"3번방","status":"로테이션"}],"status":"로테이션"},{"ver":"3.1","bosses":[{"ko":"늪의 괴물","zh":"沼泽的怪象","room":"1번방","status":"로테이션"},{"ko":"괴물의 표상","zh":"怪象的表征","room":"2번방","status":"로테이션"},{"ko":"강당의 메아리","zh":"厅堂的回响","room":"3번방","status":"로테이션"}],"status":"로테이션"},{"ver":"3.0","bosses":[{"ko":"괴물의 표상","zh":"怪象的表征","room":"1번방","status":"로테이션"},{"ko":"늪의 괴물","zh":"沼泽的怪象","room":"2번방","status":"로테이션"},{"ko":"파괴의 바람","zh":"焦土的焚风","room":"3번방","status":"로테이션"}],"status":"로테이션"},{"ver":"2.6","bosses":[{"ko":"동굴의 황금","zh":"洞窟的黄金","room":"1번방","status":"로테이션"},{"ko":"시대의 분노","zh":"亘古的怒号","room":"2번방","status":"로테이션"},{"ko":"전쟁의 그림자","zh":"战争的阴霾","room":"3번방","status":"로테이션"}],"status":"로테이션"},{"ver":"2.5","bosses":[{"ko":"선도의 절경","zh":"仙岛的奇观","room":"1번방","status":"로테이션"},{"ko":"파괴의 바람","zh":"焦土的焚风","room":"2번방","status":"로테이션"},{"ko":"악몽의 그림자","zh":"噩梦的影射","room":"3번방","status":"로테이션"}],"status":"로테이션"},{"ver":"2.4","bosses":[{"ko":"파괴의 바람","zh":"焦土的焚风","room":"1번방","status":"로테이션"},{"ko":"시대의 분노","zh":"亘古的怒号","room":"2번방","status":"로테이션"},{"ko":"강당의 메아리","zh":"厅堂的回响","room":"3번방","status":"로테이션"}],"status":"로테이션"},{"ver":"2.3","bosses":[{"ko":"심연의 어둠","zh":"海渊的黑影","room":"1번방","status":"로테이션"},{"ko":"전쟁의 그림자","zh":"战争的阴霾","room":"2번방","status":"로테이션"},{"ko":"악몽의 그림자","zh":"噩梦的影射","room":"3번방","status":"로테이션"}],"status":"로테이션"},{"ver":"2.2","bosses":[{"ko":"전쟁의 그림자","zh":"战争的阴霾","room":"1번방","status":"로테이션"},{"ko":"전시회의 허상","zh":"展览的假想","room":"2번방","status":"로테이션"},{"ko":"동굴의 황금","zh":"洞窟的黄金","room":"3번방","status":"로테이션"}],"status":"로테이션"},{"ver":"2.1","bosses":[{"ko":"심연의 어둠","zh":"海渊的黑影","room":"1번방","status":"로테이션"},{"ko":"선도의 절경","zh":"仙岛的奇观","room":"2번방","status":"로테이션"},{"ko":"시대의 분노","zh":"亘古的怒号","room":"3번방","status":"로테이션"}],"status":"로테이션"},{"ver":"2.0","bosses":[{"ko":"시대의 분노","zh":"亘古的怒号","room":"1번방","status":"로테이션"},{"ko":"선도의 절경","zh":"仙岛的奇观","room":"2번방","status":"로테이션"},{"ko":"늪의 괴물","zh":"沼泽的怪象","room":"3번방","status":"로테이션"}],"status":"로테이션"},{"ver":"1.9","bosses":[{"ko":"심연의 어둠","zh":"海渊的黑影","room":"1번방","status":"로테이션"},{"ko":"강당의 메아리","zh":"厅堂的回响","room":"2번방","status":"로테이션"},{"ko":"악몽의 그림자","zh":"噩梦的影射","room":"3번방","status":"로테이션"}],"status":"로테이션"},{"ver":"1.8","bosses":[{"ko":"강당의 메아리","zh":"厅堂的回响","room":"1번방","status":"로테이션"},{"ko":"선도의 절경","zh":"仙岛的奇观","room":"2번방","status":"로테이션"},{"ko":"동굴의 황금","zh":"洞窟的黄金","room":"3번방","status":"로테이션"}],"status":"로테이션"},{"ver":"1.7","bosses":[{"ko":"선도의 절경","zh":"仙岛的奇观","room":"1번방","status":"로테이션"},{"ko":"전시회의 허상","zh":"展览的假想","room":"2번방","status":"로테이션"},{"ko":"악몽의 그림자","zh":"噩梦的影射","room":"3번방","status":"로테이션"}],"status":"로테이션"},{"ver":"1.6","bosses":[{"ko":"악몽의 그림자","zh":"噩梦的影射","room":"1번방","status":"로테이션"},{"ko":"전시회의 허상","zh":"展览的假想","room":"2번방","status":"로테이션"},{"ko":"늪의 괴물","zh":"沼泽的怪象","room":"3번방","status":"로테이션"}],"status":"로테이션"},{"ver":"1.5","bosses":[{"ko":"전시회의 허상","zh":"展览的假想","room":"1번방","status":"로테이션"},{"ko":"동굴의 황금","zh":"洞窟的黄金","room":"2번방","status":"로테이션"},{"ko":"심연의 어둠","zh":"海渊的黑影","room":"3번방","status":"로테이션"}],"status":"로테이션"},{"ver":"1.4","bosses":[{"ko":"심연의 어둠","zh":"海渊的黑影","room":"1번방","status":"로테이션"},{"ko":"늪의 괴물","zh":"沼泽的怪象","room":"2번방","status":"로테이션"},{"ko":"동굴의 황금","zh":"洞窟的黄金","room":"3번방","status":"로테이션"}],"status":"로테이션"},{"ver":"S01","bosses":[{"ko":"속담 속의 기적","zh":"古谚中的神迹","room":"1번방","status":"로테이션"},{"ko":"공포의 존함","zh":"恐惧的名讳","room":"2번방","status":"로테이션"}],"status":"로테이션"},{"ver":"S02","bosses":[{"ko":"자기연민자","zh":"自我同情者","room":"1번방","status":"로테이션"},{"ko":"신앙의 이동·Ⅱ형","zh":"信仰的移位·Ⅱ型","room":"2번방","status":"로테이션"},{"ko":"괴멸의 궤도","zh":"毁灭的履带","room":"3번방","status":"로테이션"}],"status":"로테이션"}],"perma":{"from":"4.1","confirmed":"사용자 확정 2026-12-12","bosses":[{"ko":"신앙의 이동","zh":"信仰的移位","status":"상시"},{"ko":"신앙의 이동·Ⅱ형","zh":"信仰的移位·Ⅱ型","status":"상시"},{"ko":"탈피의 잔향","zh":"蜕化的残响","status":"상시"},{"ko":"한계 초월의 죄수","zh":"超限的囚徒","status":"상시"},{"ko":"한계 초월의 죄수·Ⅱ형","zh":"超限的囚徒·Ⅱ型","status":"상시"},{"ko":"급성 선홍증","zh":"急性猩红症","status":"상시"},{"ko":"급성 선홍증·Ⅱ형","zh":"急性猩红症·Ⅱ型","status":"상시"},{"ko":"괴멸의 궤도","zh":"毁灭的履带","status":"상시"},{"ko":"지난날의 영광","zh":"旧日的荣耀","status":"상시"},{"ko":"태양의 충신","zh":"太阳的宠臣","status":"상시"}]}}</script>
 <script id="cand07Data" type="application/json">[{"p":["라모나","마샤","에지오 아디토레","튜즈데이"],"n":13,"m":13,"a":0,"med":2931.7,"max":10150.0,"best":{"v":"4.0","boss":"탄환의 겨울","mode":"수동","score":10150.0},"ps":[{"n":"현상에 떨어짐","cn":"落于现象","k":"하","r":1,"a":"우선 증폭","form":"base"},null,null,null]},{"p":["리아논","센티널","이니그마","카론"],"n":11,"m":2,"a":9,"med":1070.1,"max":1788.7,"best":{"v":"4.0","boss":"신앙의 이동·Ⅱ형","mode":"수동","score":1788.7},"ps":[null,{"n":"두려워하는 조개껍데기","cn":"惘然的贝壳","k":"하","r":1,"a":"유효","form":"base"},null,{"n":"씨앗에 속삭임","cn":"向种子呢喃","k":"중","r":1,"a":"차선 증폭","form":"base"}]},{"p":["나르키소스","노티카","몰디르","제멜바이스"],"n":10,"m":10,"a":0,"med":2323.1,"max":3024.6,"best":{"v":"3.9","boss":"급성 선홍증·Ⅱ형","mode":"수동","score":3024.6},"ps":[null,null,null,{"n":"세 번째 신뢰","cn":"第三次信任","k":"중","r":1,"a":"차선 증폭","form":"euphoria"}]},{"p":["리아논","머큐리아","이니그마","카론"],"n":9,"m":3,"a":6,"med":1570.0,"max":3387.8,"best":{"v":"3.7","boss":"지난날의 영광","mode":"수동","score":3387.8},"ps":[null,null,null,{"n":"씨앗에 속삭임","cn":"向种子呢喃","k":"중","r":1,"a":"차선 증폭","form":"base"}]},{"p":["나르키소스","리아논","몰디르","실버윙 이글"],"n":9,"m":1,"a":8,"med":1165.7,"max":1498.4,"best":{"v":"3.9","boss":"급성 선홍증·Ⅱ형","mode":"자동","score":1498.4},"ps":[null,null,null,null]},{"p":["리아논","이니그마","정화광","플러터 페이지"],"n":9,"m":0,"a":9,"med":919.6,"max":1499.2,"best":{"v":"3.9","boss":"지난날의 영광","mode":"자동","score":1499.2},"ps":[null,null,{"n":"현의 울림으로 선언","cn":"宣告以弦鸣","k":"하","r":1,"a":null,"form":"base"},{"n":"현의 울림으로 선언","cn":"宣告以弦鸣","k":"하","r":1,"a":null,"form":"base"}]},{"p":["리아논","이니그마","카론","히사베스"],"n":8,"m":1,"a":7,"med":1396.5,"max":2158.3,"best":{"v":"4.0","boss":"신앙의 이동·Ⅱ형","mode":"수동","score":2158.3},"ps":[null,null,{"n":"씨앗에 속삭임","cn":"向种子呢喃","k":"중","r":1,"a":"차선 증폭","form":"base"},null]},{"p":["J","로페라","리아논","플러터 페이지"],"n":8,"m":1,"a":7,"med":1349.5,"max":2063.4,"best":{"v":"4.0","boss":"신앙의 이동·Ⅱ형","mode":"자동","score":2063.4},"ps":[{"n":"가정 지도원","cn":"家庭指导员","k":"하","r":1,"a":"차선 증폭","form":"euphoria"},{"n":"세 번째 신뢰","cn":"第三次信任","k":"중","r":1,"a":"차선 증폭","form":"euphoria"},null,{"n":"현의 울림으로 선언","cn":"宣告以弦鸣","k":"하","r":1,"a":null,"form":"base"}]},{"p":["리아논","이니그마","카론","카산드라"],"n":8,"m":0,"a":8,"med":997.0,"max":1625.5,"best":{"v":"3.9","boss":"지난날의 영광","mode":"자동","score":1625.5},"ps":[null,null,{"n":"씨앗에 속삭임","cn":"向种子呢喃","k":"중","r":1,"a":"차선 증폭","form":"base"},{"n":"현의 울림으로 선언","cn":"宣告以弦鸣","k":"중","r":1,"a":null,"form":"base"}]},{"p":["6","빌라","윈드송","플러터 페이지"],"n":7,"m":7,"a":0,"med":4777.8,"max":5213.8,"best":{"v":"4.1","boss":"태양의 충신","mode":"수동","score":5213.8},"ps":[{"n":"'반사된 형상'의 지시","cn":"倒影所指","k":"하","r":1,"a":"유효","form":"euphoria"},{"n":"두려워하는 조개껍데기","cn":"惘然的贝壳","k":"중","r":1,"a":"유효","form":"euphoria"},null,{"n":"현의 울림으로 선언","cn":"宣告以弦鸣","k":"하","r":1,"a":null,"form":"base"}]},{"p":["리아논","실버윙 이글","이니그마","카론"],"n":6,"m":2,"a":4,"med":1744.6,"max":2125.3,"best":{"v":"4.0","boss":"신앙의 이동·Ⅱ형","mode":"수동","score":2125.3},"ps":[null,null,null,{"n":"씨앗에 속삭임","cn":"向种子呢喃","k":"중","r":1,"a":"차선 증폭","form":"base"}]},{"p":["A 나이트","리아논","이니그마","카론"],"n":6,"m":1,"a":5,"med":1084.7,"max":1496.7,"best":{"v":"3.8","boss":"지난날의 영광","mode":"자동","score":1496.7},"ps":[null,null,null,{"n":"씨앗에 속삭임","cn":"向种子呢喃","k":"중","r":1,"a":"차선 증폭","form":"base"}]},{"p":["리아논","빌라","양월","플러터 페이지"],"n":5,"m":5,"a":0,"med":4603.5,"max":4955.7,"best":{"v":"4.0","boss":"태양의 충신","mode":"수동","score":4955.7},"ps":[null,{"n":"두려워하는 조개껍데기","cn":"惘然的贝壳","k":"중","r":1,"a":"유효","form":"euphoria"},{"n":"수신 답장","cn":"收到请回答","k":"중","r":1,"a":"우선 증폭","form":"euphoria"},{"n":"현의 울림으로 선언","cn":"宣告以弦鸣","k":"하","r":1,"a":null,"form":"base"}]},{"p":["6","나르키소스","누아르","몰디르"],"n":5,"m":5,"a":0,"med":3043.2,"max":3536.5,"best":{"v":"3.9","boss":"급성 선홍증·Ⅱ형","mode":"수동","score":3536.5},"ps":[{"n":"'반사된 형상'의 지시","cn":"倒影所指","k":"하","r":1,"a":"유효","form":"euphoria"},null,null,null]},{"p":["나르키소스","누아르","몰디르","실버윙 이글"],"n":5,"m":5,"a":0,"med":1896.0,"max":2543.0,"best":{"v":"4.1","boss":"신화의 유문","mode":"수동","score":2543.0},"ps":[null,null,null,null]},{"p":["리아논","안조 날라","이니그마","카론"],"n":5,"m":2,"a":3,"med":1762.9,"max":4423.0,"best":{"v":"3.7","boss":"탈피의 잔향","mode":"수동","score":4423.0},"ps":[null,{"n":"초침서식지","cn":"秒针栖息地","k":"하","r":1,"a":"우선 증폭","form":"euphoria"},null,{"n":"씨앗에 속삭임","cn":"向种子呢喃","k":"중","r":1,"a":"차선 증폭","form":"base"}]},{"p":["37","리아논","키페리나","플러터 페이지"],"n":5,"m":2,"a":3,"med":1378.8,"max":2223.4,"best":{"v":"4.0","boss":"탄환의 겨울","mode":"수동","score":2223.4},"ps":[{"n":"초침서식지","cn":"秒针栖息地","k":"중","r":1,"a":"우선 증폭","form":"base"},null,{"n":"춘일경보","cn":"春日轻步至","k":"하","r":1,"a":"차선 증폭","form":"base"},{"n":"현의 울림으로 선언","cn":"宣告以弦鸣","k":"하","r":1,"a":null,"form":"base"}]},{"p":["노티카","리아논","제멜바이스","파투투"],"n":4,"m":4,"a":0,"med":3736.8,"max":4692.3,"best":{"v":"3.9","boss":"지난날의 영광","mode":"수동","score":4692.3},"ps":[null,null,{"n":"세 번째 신뢰","cn":"第三次信任","k":"중","r":1,"a":"차선 증폭","form":"euphoria"},{"n":"두려워하는 조개껍데기","cn":"惘然的贝壳","k":"중","r":1,"a":"유효","form":"base"}]},{"p":["J","리아논","안조 날라","플러터 페이지"],"n":4,"m":4,"a":0,"med":3508.5,"max":3963.0,"best":{"v":"3.9","boss":"지난날의 영광","mode":"수동","score":3963.0},"ps":[{"n":"가정 지도원","cn":"家庭指导员","k":"하","r":1,"a":"차선 증폭","form":"euphoria"},null,{"n":"초침서식지","cn":"秒针栖息地","k":"하","r":1,"a":"우선 증폭","form":"euphoria"},{"n":"현의 울림으로 선언","cn":"宣告以弦鸣","k":"하","r":1,"a":null,"form":"base"}]},{"p":["J","라모나","윌로우","튜즈데이"],"n":4,"m":4,"a":0,"med":3179.2,"max":3503.5,"best":{"v":"4.0","boss":"탄환의 겨울","mode":"수동","score":3503.5},"ps":[{"n":"가정 지도원","cn":"家庭指导员","k":"하","r":1,"a":"차선 증폭","form":"euphoria"},{"n":"현상에 떨어짐","cn":"落于现象","k":"하","r":1,"a":"우선 증폭","form":"base"},null,null]},{"p":["37","리아논","릴리아","페르히타"],"n":4,"m":4,"a":0,"med":2934.4,"max":5141.0,"best":{"v":"4.1","boss":"태양의 충신","mode":"수동","score":5141.0},"ps":[{"n":"초침서식지","cn":"秒针栖息地","k":"중","r":1,"a":"우선 증폭","form":"base"},null,null,null]},{"p":["레콜레타","리아논","몰디르","코르부스"],"n":4,"m":4,"a":0,"med":2691.2,"max":4046.3,"best":{"v":"3.8","boss":"지난날의 영광","mode":"수동","score":4046.3},"ps":[{"n":"마지막 던지기","cn":"最后的投掷","k":"중","r":1,"a":"선택 증폭","form":"euphoria"},null,null,{"n":"사방성 밖","cn":"在四方城外","k":"하","r":1,"a":"우선 증폭","form":"base"}]},{"p":["리아논","마샤","양월","플러터 페이지"],"n":4,"m":4,"a":0,"med":2437.2,"max":3026.6,"best":{"v":"4.1","boss":"신화의 유문","mode":"수동","score":3026.6},"ps":[null,null,{"n":"수신 답장","cn":"收到请回答","k":"중","r":1,"a":"우선 증폭","form":"euphoria"},{"n":"현의 울림으로 선언","cn":"宣告以弦鸣","k":"하","r":1,"a":null,"form":"base"}]},{"p":["라모나","에버에코","윌로우","튜즈데이"],"n":4,"m":3,"a":1,"med":2061.2,"max":2301.2,"best":{"v":"4.0","boss":"태양의 충신","mode":"수동","score":2301.2},"ps":[{"n":"현상에 떨어짐","cn":"落于现象","k":"하","r":1,"a":"우선 증폭","form":"base"},{"n":"빛 너머의 꿈","cn":"光之外的梦","k":"중","r":1,"a":"유효","form":"base"},null,null]},{"p":["리아논","바르카롤라","키페리나","투스 페어리"],"n":4,"m":1,"a":3,"med":1523.2,"max":2550.1,"best":{"v":"4.0","boss":"태양의 충신","mode":"수동","score":2550.1},"ps":[null,{"n":"이별 변주곡","cn":"离别变奏曲","k":"중","r":1,"a":"유효","form":"base"},{"n":"춘일경보","cn":"春日轻步至","k":"하","r":1,"a":"차선 증폭","form":"base"},{"n":"이별 변주곡","cn":"离别变奏曲","k":"중","r":1,"a":"유효","form":"euphoria"}]},{"p":["J","로렌츠 버터플라이","베릴","이졸데"],"n":4,"m":1,"a":3,"med":1200.8,"max":1327.0,"best":{"v":"3.8","boss":"급성 선홍증","mode":"자동","score":1327.0},"ps":[{"n":"가정 지도원","cn":"家庭指导员","k":"하","r":1,"a":"차선 증폭","form":"euphoria"},{"n":"날갯짓의 순간","cn":"振翅一瞬间","k":"중","r":1,"a":"유효","form":"base"},{"n":"긴 속삭임","cn":"漫长悄悄话","k":"중","r":1,"a":"우선 증폭","form":"base"},{"n":"무의식의 악몽","cn":"无意识梦魇","k":"중","r":1,"a":"차선 증폭","form":"euphoria"}]},{"p":["J","드레이크","리아논","이졸데"],"n":3,"m":3,"a":0,"med":5103.3,"max":5103.3,"best":{"v":"4.0","boss":"신앙의 이동·Ⅱ형","mode":"수동","score":5103.3},"ps":[{"n":"가정 지도원","cn":"家庭指导员","k":"하","r":1,"a":"차선 증폭","form":"euphoria"},null,null,{"n":"무의식의 악몽","cn":"无意识梦魇","k":"중","r":1,"a":"차선 증폭","form":"euphoria"}]},{"p":["37","J","리아논","릴리아"],"n":3,"m":3,"a":0,"med":4456.5,"max":4616.9,"best":{"v":"4.0","boss":"신앙의 이동·Ⅱ형","mode":"수동","score":4616.9},"ps":[{"n":"초침서식지","cn":"秒针栖息地","k":"중","r":1,"a":"우선 증폭","form":"base"},{"n":"가정 지도원","cn":"家庭指导员","k":"하","r":1,"a":"차선 증폭","form":"euphoria"},null,null]},{"p":["J","리아논","양월","플러터 페이지"],"n":3,"m":3,"a":0,"med":3876.0,"max":4365.1,"best":{"v":"3.85","boss":"신앙의 이동·Ⅱ형","mode":"수동","score":4365.1},"ps":[{"n":"가정 지도원","cn":"家庭指导员","k":"하","r":1,"a":"차선 증폭","form":"euphoria"},null,{"n":"수신 답장","cn":"收到请回答","k":"중","r":1,"a":"우선 증폭","form":"euphoria"},{"n":"현의 울림으로 선언","cn":"宣告以弦鸣","k":"하","r":1,"a":null,"form":"base"}]},{"p":["루부스카","리아논","안조 날라","카론"],"n":3,"m":3,"a":0,"med":3170.9,"max":3576.4,"best":{"v":"3.8","boss":"지난날의 영광","mode":"수동","score":3576.4},"ps":[{"n":"방랑 즉흥곡","cn":"流浪即兴曲","k":"중","r":1,"a":"유효","form":"base"},null,{"n":"초침서식지","cn":"秒针栖息地","k":"하","r":1,"a":"우선 증폭","form":"euphoria"},{"n":"씨앗에 속삭임","cn":"向种子呢喃","k":"중","r":1,"a":"차선 증폭","form":"base"}]},{"p":["루시","리아논","이니그마","코르부스"],"n":3,"m":3,"a":0,"med":2752.4,"max":3104.9,"best":{"v":"4.1","boss":"사유의 표상","mode":"수동","score":3104.9},"ps":[{"n":"행진의 걸음 소리","cn":"行进的步音","k":"하","r":1,"a":"선택 증폭","form":"euphoria"},null,null,{"n":"사방성 밖","cn":"在四方城外","k":"하","r":1,"a":"우선 증폭","form":"base"}]},{"p":["J","리아논","베릴","이졸데"],"n":3,"m":1,"a":2,"med":2129.6,"max":4230.4,"best":{"v":"3.85","boss":"신앙의 이동·Ⅱ형","mode":"수동","score":4230.4},"ps":[{"n":"가정 지도원","cn":"家庭指导员","k":"하","r":1,"a":"차선 증폭","form":"euphoria"},null,{"n":"긴 속삭임","cn":"漫长悄悄话","k":"중","r":1,"a":"우선 증폭","form":"base"},{"n":"무의식의 악몽","cn":"无意识梦魇","k":"중","r":1,"a":"차선 증폭","form":"euphoria"}]},{"p":["레굴루스","리아논","미스 스트레인저","에버에코"],"n":3,"m":0,"a":3,"med":2103.0,"max":2135.6,"best":{"v":"3.8","boss":"지난날의 영광","mode":"자동","score":2135.6},"ps":[null,null,{"n":"긴 속삭임","cn":"漫长悄悄话","k":"하","r":1,"a":"우선 증폭","form":"base"},{"n":"빛 너머의 꿈","cn":"光之外的梦","k":"중","r":1,"a":"유효","form":"base"}]},{"p":["로렌츠 버터플라이","리아논","마샤","이졸데"],"n":3,"m":3,"a":0,"med":1945.5,"max":3233.2,"best":{"v":"3.7","boss":"지난날의 영광","mode":"수동","score":3233.2},"ps":[{"n":"날갯짓의 순간","cn":"振翅一瞬间","k":"중","r":1,"a":"유효","form":"base"},null,null,{"n":"무의식의 악몽","cn":"无意识梦魇","k":"중","r":1,"a":"차선 증폭","form":"euphoria"}]},{"p":["리아논","브룸","에버에코","카론"],"n":3,"m":3,"a":0,"med":1643.4,"max":1643.4,"best":{"v":"3.8","boss":"태양의 충신","mode":"수동","score":1643.4},"ps":[null,{"n":"초침서식지","cn":"秒针栖息地","k":"하","r":1,"a":"우선 증폭","form":"base"},{"n":"빛 너머의 꿈","cn":"光之外的梦","k":"중","r":1,"a":"유효","form":"base"},{"n":"씨앗에 속삭임","cn":"向种子呢喃","k":"중","r":1,"a":"차선 증폭","form":"base"}]},{"p":["리아논","브룸","이니그마","플러터 페이지"],"n":3,"m":3,"a":0,"med":1620.5,"max":4469.9,"best":{"v":"3.7","boss":"탈피의 잔향","mode":"수동","score":4469.9},"ps":[null,{"n":"초침서식지","cn":"秒针栖息地","k":"하","r":1,"a":"우선 증폭","form":"base"},null,{"n":"현의 울림으로 선언","cn":"宣告以弦鸣","k":"하","r":1,"a":null,"form":"base"}]},{"p":["J","로렌츠 버터플라이","리아논","센츄리온"],"n":3,"m":3,"a":0,"med":1610.0,"max":3899.4,"best":{"v":"4.0","boss":"신앙의 이동·Ⅱ형","mode":"수동","score":3899.4},"ps":[{"n":"가정 지도원","cn":"家庭指导员","k":"하","r":1,"a":"차선 증폭","form":"euphoria"},{"n":"날갯짓의 순간","cn":"振翅一瞬间","k":"중","r":1,"a":"유효","form":"base"},null,{"n":"마지막 던지기","cn":"最后的投掷","k":"중","r":1,"a":"선택 증폭","form":"euphoria"}]},{"p":["나르키소스","누아르","리아논","실버윙 이글"],"n":3,"m":0,"a":3,"med":1346.4,"max":1541.4,"best":{"v":"4.1","boss":"신화의 유문","mode":"자동","score":1541.4},"ps":[null,null,null,null]},{"p":["J","리아논","실버윙 이글","히사베스"],"n":3,"m":0,"a":3,"med":1141.7,"max":1492.2,"best":{"v":"3.9","boss":"지난날의 영광","mode":"자동","score":1492.2},"ps":[{"n":"가정 지도원","cn":"家庭指导员","k":"하","r":1,"a":"차선 증폭","form":"euphoria"},null,null,null]},{"p":["레콜레타","리아논","이니그마","카론"],"n":3,"m":0,"a":3,"med":900.0,"max":1468.3,"best":{"v":"3.8","boss":"지난날의 영광","mode":"자동","score":1468.3},"ps":[{"n":"마지막 던지기","cn":"最后的投掷","k":"중","r":1,"a":"선택 증폭","form":"euphoria"},null,null,{"n":"씨앗에 속삭임","cn":"向种子呢喃","k":"중","r":1,"a":"차선 증폭","form":"base"}]},{"p":["리아논","에버에코","이졸데","코펠리아"],"n":3,"m":0,"a":3,"med":761.0,"max":1035.6,"best":{"v":"3.85","boss":"신앙의 이동·Ⅱ형","mode":"자동","score":1035.6},"ps":[null,{"n":"빛 너머의 꿈","cn":"光之外的梦","k":"중","r":1,"a":"유효","form":"base"},{"n":"무의식의 악몽","cn":"无意识梦魇","k":"중","r":1,"a":"차선 증폭","form":"euphoria"},{"n":"긴 속삭임","cn":"漫长悄悄话","k":"하","r":1,"a":"우선 증폭","form":"base"}]},{"p":["로페라","마샤","안조 날라","플러터 페이지"],"n":3,"m":0,"a":3,"med":632.2,"max":1439.6,"best":{"v":"3.85","boss":"신앙의 이동·Ⅱ형","mode":"자동","score":1439.6},"ps":[{"n":"세 번째 신뢰","cn":"第三次信任","k":"중","r":1,"a":"차선 증폭","form":"euphoria"},null,{"n":"초침서식지","cn":"秒针栖息地","k":"하","r":1,"a":"우선 증폭","form":"euphoria"},{"n":"현의 울림으로 선언","cn":"宣告以弦鸣","k":"하","r":1,"a":null,"form":"base"}]}]</script>
 <script>
@@ -13537,7 +13627,7 @@ function notePhotoCanvas(page) {
     var b = document.getElementById('smore');
     if (b) b.addEventListener('click', function () { LIMIT += 120; renderList(sel()); });
     data();
-    try { if (typeof CURTAB !== 'undefined' && CURTAB === 'r') window.injectRaidEvidence(); } catch (e) { }
+    /* v10 — INT-14: 05탭 카드에 06 실측 표본 배지를 붙이지 않습니다 */
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
@@ -13615,12 +13705,19 @@ function notePhotoCanvas(page) {
     return '<span class="nimg boss"><img src="' + esc(r.img) + '" alt="" loading="lazy"'
       + ' onerror="this.onerror=null;var p=this.parentNode;p.className=\'nimg boss na\';p.textContent=\'이미지 없음\';"></span>';
   }
+  function dShort(v) { var m = String(v || '').match(/^(\d{4})-(\d{2})-(\d{2})$/); return m ? (m[1].slice(2) + '.' + m[2] + '.' + m[3]) : ''; }
+  function dateLine(c) {
+    var cn = dShort(c.cn), gl = dShort(c.gl), nt = c.rnote ? ' title="' + esc(c.rnote) + '"' : '';
+    return '<div class="ndate"' + nt + '><i>중섭</i><b' + (cn ? '' : ' class="na"') + '>' + (cn || '미확인') + '</b>'
+      + '<i>글섭</i><b' + (gl ? '' : ' class="na"') + '>' + (gl || '미출시') + '</b></div>';
+  }
   function rowChar(c) {
     var meta = [(c.r ? c.r + '성' : ''), c.attr, c.ver, c.av].filter(Boolean).join(' · ');
     var jp = c.jf === 2 ? '<b class="na">일본 미출시</b>' : (c.ja ? '<b>' + esc(c.ja) + '</b>' : '<b class="na">—</b>');
     return '<article class="nrow"><div class="nidx">' + faceHTML(c.ko) + esc(c.i) + (c.vid ? '<br>' + esc(c.vid) : '<br><span class="na">코드 미확인</span>') + '</div>'
       + '<div class="nmain"><div class="nko">' + esc(c.ko) + '</div>'
       + '<div class="nmeta">' + esc(meta) + '</div>'
+      + dateLine(c)
       + '<div class="nlang"><i>中</i><b>' + (c.zh ? esc(c.zh) : '<span class="na">—</span>') + '</b>'
       + '<i>EN</i><b>' + (c.en ? esc(c.en) : '<span class="na">—</span>') + '</b>'
       + '<i>日</i>' + jp + '</div></div>'
@@ -13883,5 +13980,90 @@ function notePhotoCanvas(page) {
   apply();
 })();
 </script>
+
+<style id="v10s2css">
+/* v10 2단계 — 2026-12-12 확정 범위 */
+.hero-intro{margin-top:10px}
+/* INT-02 사진 저장 ↔ 파티 자동완성 분리 */
+.photobar{display:flex;flex-direction:column;align-items:stretch;gap:8px;margin:12px 0}
+.phrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.phrow-auto{padding-top:9px;border-top:1px solid var(--line-soft)}
+/* INT-03/Q4 데이터 관리 묶음 */
+.data-mgmt{margin:12px 0 0;padding:10px 10px 8px;border:1px solid var(--line-soft);border-radius:8px;background:rgba(0,0,0,.06);display:flex;flex-direction:column;gap:6px}
+.data-mgmt .dmlab{margin:0;font-family:var(--f-mono);font-size:9.5px;letter-spacing:.12em;color:var(--tx-faint)}
+.data-mgmt .iobar,.data-mgmt .iostatus{margin:0}
+.data-mgmt .devreset{text-align:left;margin:2px 0 0}
+.data-mgmt .devreset button{border-style:solid;border-color:var(--line-soft);color:var(--tx-dim);border-radius:6px;padding:5px 10px;font-size:10.5px}
+.data-mgmt .devreset button:hover{border-color:var(--gold);color:var(--gold-hi)}
+.data-mgmt .devreset button[data-arm="1"]{color:var(--amber);border-color:var(--amber-soft)}
+@media (prefers-color-scheme:light){.data-mgmt{background:rgba(250,246,236,.6)}}
+/* INT-05 되돌리기 */
+#own-undo[hidden]{display:none}
+#own-undo{border-color:var(--gold);color:var(--gold-hi)}
+/* INT-10 편성 버튼 헤더 우측 고정 */
+.pcard-h{align-items:center}
+.pcard-h .psetbtns{order:9}
+.pcard-h .plbtn{margin-left:auto;order:9}
+.pcard-h .plwarn{order:10;flex:1 1 100%}
+/* INT-11 값 없는 턴 행 */
+.hgraph .grow.empty .gtrack{background:none;border-top:1px dashed var(--line-soft);height:0}
+.hgraph .grow.empty .gv{color:var(--tx-faint)}
+/* INT-13 탭 03 표: 10턴 환산/턴 평균 한 칸 두 줄 · 비중 한 줄 · 행 높이 축소 */
+.icetbl th.tent em{display:block;font-style:normal;font-size:8px;font-weight:400;color:var(--tx-faint);letter-spacing:.02em}
+.icetbl td.tent b{display:block;line-height:1.2}
+.icetbl td.tent em.tavg{display:block;font-style:normal;font-size:9px;line-height:1.2;color:var(--tx-dim)}
+.icetbl th,.icetbl td{padding-top:3px;padding-bottom:3px}
+.shstrip{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.shstrip.five{gap:3px}
+.shstrip .sh{display:inline-flex;align-items:baseline;gap:1px;font-size:9.5px;color:var(--tx-dim)}
+.shstrip .sh i{font-style:normal;font-size:7.5px;color:var(--tx-faint)}
+.shstrip .sh.improv{color:var(--gold)}
+.shstrip.five .sh{font-size:8.5px;gap:0}
+.shr-none{color:var(--tx-faint)}
+/* INT-08 ③ 세트 번호 뱃지를 초상화 우측으로 */
+.pmain .psets{right:auto;left:calc(50% + 24px);top:8px;max-width:19px;flex-direction:column;flex-wrap:nowrap;align-items:flex-start;gap:1px}
+@media (max-width:520px){.pmain .psets{left:calc(50% + 23px);max-width:17px}}
+/* INT-08 412 탭 02 그래프 4인 초상화 한 줄 (라벨 칸 101px에 4개가 들어가게) */
+@media (max-width:430px){
+  .gwrap:not(.gb2) .growlab{flex-wrap:nowrap;gap:2px}
+  .gwrap:not(.gb2) .growlab .gface{width:22px;height:22px;--fs:22px}
+}
+.data-mgmt .iostatus:empty{display:none}
+.data-mgmt{gap:4px}
+.data-mgmt .devreset{margin-top:0}
+/* INT-17(17) 탭 03 접힌 <기준> 비교표 */
+.basis26{margin:10px 0 0;border:1px solid var(--line-soft);border-radius:8px;background:rgba(0,0,0,.06)}
+.basis26>summary{cursor:pointer;display:flex;align-items:center;gap:8px;padding:8px 10px;font-size:11px;color:var(--tx-dim);list-style:none}
+.basis26>summary::-webkit-details-marker{display:none}
+.basis26>summary .bmark{font-family:var(--f-mono);font-size:9px;letter-spacing:.18em;color:var(--gold)}
+.basis26-body{padding:0 10px 10px;overflow-x:auto}
+.b26 th,.b26 td{white-space:nowrap;text-align:left;vertical-align:top}
+.b26 td.nm{min-width:64px;font-size:9.5px;color:var(--tx)}
+.b26 td.nm em{display:block;font-style:normal;font-size:8px;color:var(--tx-faint)}
+.b26 .b26b{font-size:9px;color:var(--tx-dim);min-width:110px}
+.b26 .b26p{display:block;white-space:nowrap;font-size:9.5px;color:var(--tx-dim);margin:0 0 2px}
+.b26 .b26p b{color:var(--gold-hi)}
+.b26 .b26p.na{color:var(--tx-faint)}
+.b26note{margin:6px 0 0;font-size:9px;line-height:1.5;color:var(--tx-faint);word-break:keep-all}
+/* Q5 탭 08 출시날짜 */
+.ndate{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;margin-top:3px}
+.ndate i{font-style:normal;font-family:var(--f-mono);font-size:8.5px;letter-spacing:.04em;color:var(--tx-faint)}
+.ndate b{font-family:var(--f-mono);font-size:10px;font-weight:600;color:var(--tx)}
+.ndate b.na{color:var(--tx-faint);font-weight:400}
+.ndsrc{margin-top:8px}
+</style>
+<style id="v10s3css">
+/* v10.1 — 1줄 헤더 + 완성 세트 자동 선택 (2026-12-12 총괄 승인) */
+.pcard-h{flex-wrap:wrap;gap:6px 8px}
+.pcard-h .pname{flex:1 1 0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;word-break:normal;overflow-wrap:normal}
+.pcard .psetbtns{flex:0 0 auto}
+.pcard .plbtn{flex:0 0 auto}
+.pcard-h .plwarn{flex:1 1 100%;margin-top:4px}
+.pcyc,.pvar,.pver,.pstat{display:none!important}
+</style>
+<style id="v10s4css">
+/* v10.2 — ① 계약 배지를 초상화 하단 위(4px)로 올려 캐릭터명 비겹침 ② 목록 정렬은 JS */
+.pslot .pmain .pfwrap .cmb{left:calc(50% - 26px);bottom:4px}
+</style>
 </body>
 </html>
