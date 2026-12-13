@@ -3,23 +3,23 @@
  "schema_version": "1.0.0",
  "base_dataset_version": "v10.6",
  "revision": "v10.6-r2",
- "created_at": "2026-12-13T00:30:00+09:00",
+ "created_at": "2026-12-14T00:40:00+09:00",
  "source_generated_at": "2026-12-12",
  "snapshot": {
   "immutable": true,
-  "snapshot_id": "05f1ff53b6f75b6e692a05259112e4bb",
+  "snapshot_id": "79f4df213ae8442ce109cba7cccda397",
   "files": [
    {
     "path": "data/v10_6_r2/parties.json",
-    "bytes": 979562,
-    "md5": "546d2edaed4d96ca13977a67a3ea2355",
-    "sha256": "d6fe8756d195fa786e547a2ecfd1034d85683bdec1de104e9093be2e58bd7e4b"
+    "bytes": 979795,
+    "md5": "7400353b7a545010d06bc030e1abb4a9",
+    "sha256": "2f4be022dee7ab2c9a051efc6405de2eb7f1472758f6b1f8931d410fb35c4259"
    },
    {
     "path": "data/v10_6_r2/specimens.json",
     "bytes": 3603437,
-    "md5": "1f08a26e31efb2eb20e1d9467efe9438",
-    "sha256": "c5d43e44366114e311d43a97a352a7b615babbc2a9e6796d0ed4bd12d16af0b8"
+    "md5": "245627cd39a97610bc8b6fb77a2711c7",
+    "sha256": "6b123ca37ef5ab48496f3903b8447e07d57c1b415b102f1480a675db813592eb"
    },
    {
     "path": "data/v10_6_r2/tab08.json",
@@ -58,7 +58,7 @@
   "order": "신규 표본은 next 번호부터 순차 부여, 기존 번호 변경·재사용 금지"
  },
  "verification_summary": {
-  "checked_at": "2026-12-13T00:30:00+09:00",
+  "checked_at": "2026-12-14T00:40:00+09:00",
   "total_parties_checked": 298,
   "total_specimens_checked": 1598,
   "total_characters_checked": 142,

@@ -2,7 +2,7 @@
 
 - 데이터셋 버전: `v10.6-r2` (원본 meta.version `v10.6`, revision `v10.6-r2`)
 - 스키마 버전: `1.0.0`
-- 생성: 2026-12-13T00:30:00+09:00
+- 생성: 2026-12-14T00:40:00+09:00
 - 원본: `downloads/cherryburimi_{parties,specimens,tab08}_v10_6.json` (바이트 동일 복사)
 
 ## v10.6-r2 변경(원본 meta.changes_v10_6_r2)

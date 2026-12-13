@@ -3652,7 +3652,7 @@
     {
      "slot_no": 1,
      "character_name": "브룸",
-     "position": "딜러",
+     "position": "서폿",
      "euphoria_state": "미광상",
      "position_status": "VERIFIED",
      "euphoria_status": "VERIFIED",
@@ -3661,7 +3661,7 @@
     {
      "slot_no": 2,
      "character_name": "울리히",
-     "position": "서폿",
+     "position": "딜러",
      "euphoria_state": "1광상",
      "position_status": "VERIFIED",
      "euphoria_status": "VERIFIED",
@@ -3721,7 +3721,7 @@
    "raw_euphoria_characters": [
     "울리히"
    ],
-   "raw_position_note": "원문 roles 병합",
+   "raw_position_note": "원문 roles 병합; 사용자 포지션 정정 2026-12-13: 울리히(1광상) 딜러 · 브룸 서폿 (4.1 한정, raw 값 보존)",
    "raw_euphoria_note": "원문 euphState 병합",
    "euphoria_states_observed": {
     "브룸": [
@@ -11072,7 +11072,7 @@
     {
      "slot_no": 1,
      "character_name": "울리히",
-     "position": "딜러",
+     "position": "서폿",
      "euphoria_state": "1광상",
      "position_status": "VERIFIED",
      "euphoria_status": "VERIFIED",
@@ -11099,7 +11099,7 @@
     {
      "slot_no": 4,
      "character_name": "J",
-     "position": "탱커",
+     "position": "딜러",
      "euphoria_state": "1광상",
      "position_status": "VERIFIED",
      "euphoria_status": "VERIFIED",
@@ -11147,7 +11147,7 @@
     "J",
     "울리히"
    ],
-   "raw_position_note": "원문 roles 병합",
+   "raw_position_note": "원문 roles 병합; 사용자 포지션 정정 2026-12-14: J(1광상) 딜러 · 울리히(1광상) 서폿 (q095 전 표본, raw 값 보존)",
    "raw_euphoria_note": "원문 euphState 병합",
    "euphoria_states_observed": {
     "울리히": [

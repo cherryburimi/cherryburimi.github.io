@@ -3656,7 +3656,7 @@ var P={
     {
      "slot_no": 1,
      "character_name": "브룸",
-     "position": "딜러",
+     "position": "서폿",
      "euphoria_state": "미광상",
      "position_status": "VERIFIED",
      "euphoria_status": "VERIFIED",
@@ -3665,7 +3665,7 @@ var P={
     {
      "slot_no": 2,
      "character_name": "울리히",
-     "position": "서폿",
+     "position": "딜러",
      "euphoria_state": "1광상",
      "position_status": "VERIFIED",
      "euphoria_status": "VERIFIED",
@@ -3725,7 +3725,7 @@ var P={
    "raw_euphoria_characters": [
     "울리히"
    ],
-   "raw_position_note": "원문 roles 병합",
+   "raw_position_note": "원문 roles 병합; 사용자 포지션 정정 2026-12-13: 울리히(1광상) 딜러 · 브룸 서폿 (4.1 한정, raw 값 보존)",
    "raw_euphoria_note": "원문 euphState 병합",
    "euphoria_states_observed": {
     "브룸": [
@@ -11076,7 +11076,7 @@ var P={
     {
      "slot_no": 1,
      "character_name": "울리히",
-     "position": "딜러",
+     "position": "서폿",
      "euphoria_state": "1광상",
      "position_status": "VERIFIED",
      "euphoria_status": "VERIFIED",
@@ -11103,7 +11103,7 @@ var P={
     {
      "slot_no": 4,
      "character_name": "J",
-     "position": "탱커",
+     "position": "딜러",
      "euphoria_state": "1광상",
      "position_status": "VERIFIED",
      "euphoria_status": "VERIFIED",
@@ -11151,7 +11151,7 @@ var P={
     "J",
     "울리히"
    ],
-   "raw_position_note": "원문 roles 병합",
+   "raw_position_note": "원문 roles 병합; 사용자 포지션 정정 2026-12-14: J(1광상) 딜러 · 울리히(1광상) 서폿 (q095 전 표본, raw 값 보존)",
    "raw_euphoria_note": "원문 euphState 병합",
    "euphoria_states_observed": {
     "울리히": [
@@ -59992,7 +59992,7 @@ var S={
     {
      "slot_no": 1,
      "character_name": "울리히",
-     "position": "딜러",
+     "position": "서폿",
      "euphoria_state": "1광상",
      "euphoria_status": "VERIFIED",
      "euphoria_evidence": "소속 파티 슬롯 값 상속(q095 슬롯 1 1광상) — 표본 원문 광상 표기 없음"
@@ -60016,7 +60016,7 @@ var S={
     {
      "slot_no": 4,
      "character_name": "J",
-     "position": "탱커",
+     "position": "딜러",
      "euphoria_state": "1광상",
      "euphoria_status": "VERIFIED",
      "euphoria_evidence": "소속 파티 슬롯 값 상속(q095 슬롯 4 1광상) — 표본 원문 광상 표기 없음"
@@ -79160,7 +79160,7 @@ var S={
     {
      "slot_no": 1,
      "character_name": "울리히",
-     "position": "딜러",
+     "position": "서폿",
      "euphoria_state": "1광상",
      "euphoria_status": "VERIFIED",
      "euphoria_evidence": "소속 파티 슬롯 값 상속(q095 슬롯 1 1광상) — 표본 원문 광상 표기 없음"
@@ -79184,7 +79184,7 @@ var S={
     {
      "slot_no": 4,
      "character_name": "J",
-     "position": "탱커",
+     "position": "딜러",
      "euphoria_state": "1광상",
      "euphoria_status": "VERIFIED",
      "euphoria_evidence": "소속 파티 슬롯 값 상속(q095 슬롯 4 1광상) — 표본 원문 광상 표기 없음"
@@ -88008,7 +88008,7 @@ var S={
     {
      "slot_no": 1,
      "character_name": "울리히",
-     "position": "딜러",
+     "position": "서폿",
      "euphoria_state": "1광상",
      "euphoria_status": "VERIFIED",
      "euphoria_evidence": "소속 파티 슬롯 값 상속(q095 슬롯 1 1광상) — 표본 원문 광상 표기 없음"
@@ -88032,7 +88032,7 @@ var S={
     {
      "slot_no": 4,
      "character_name": "J",
-     "position": "탱커",
+     "position": "딜러",
      "euphoria_state": "1광상",
      "euphoria_status": "VERIFIED",
      "euphoria_evidence": "소속 파티 슬롯 값 상속(q095 슬롯 4 1광상) — 표본 원문 광상 표기 없음"
@@ -118462,7 +118462,7 @@ var S={
     {
      "slot_no": 1,
      "character_name": "브룸",
-     "position": "딜러",
+     "position": "서폿",
      "euphoria_state": "BASE",
      "euphoria_status": "VERIFIED",
      "euphoria_evidence": "표본 원문 광상 표기 ice.mid:q030:4.1:rank17 (버전 4.1, 값 '' → BASE)"
@@ -118470,7 +118470,7 @@ var S={
     {
      "slot_no": 2,
      "character_name": "울리히",
-     "position": "서폿",
+     "position": "딜러",
      "euphoria_state": "1광상",
      "euphoria_status": "VERIFIED",
      "euphoria_evidence": "표본 원문 광상 표기 ice.mid:q030:4.1:rank17 (버전 4.1, 값 '1' → 1광상)"
@@ -124390,7 +124390,7 @@ var S={
     {
      "slot_no": 1,
      "character_name": "울리히",
-     "position": "딜러",
+     "position": "서폿",
      "euphoria_state": "1광상",
      "euphoria_status": "VERIFIED",
      "euphoria_evidence": "소속 파티 슬롯 값 상속(q095 슬롯 1 1광상) — 표본 원문 광상 표기 없음"
@@ -124414,7 +124414,7 @@ var S={
     {
      "slot_no": 4,
      "character_name": "J",
-     "position": "탱커",
+     "position": "딜러",
      "euphoria_state": "1광상",
      "euphoria_status": "VERIFIED",
      "euphoria_evidence": "소속 파티 슬롯 값 상속(q095 슬롯 4 1광상) — 표본 원문 광상 표기 없음"
@@ -124453,7 +124453,7 @@ var S={
     {
      "slot_no": 1,
      "character_name": "울리히",
-     "position": "딜러",
+     "position": "서폿",
      "euphoria_state": "1광상",
      "euphoria_status": "VERIFIED",
      "euphoria_evidence": "소속 파티 슬롯 값 상속(q095 슬롯 1 1광상) — 표본 원문 광상 표기 없음"
@@ -124477,7 +124477,7 @@ var S={
     {
      "slot_no": 4,
      "character_name": "J",
-     "position": "탱커",
+     "position": "딜러",
      "euphoria_state": "1광상",
      "euphoria_status": "VERIFIED",
      "euphoria_evidence": "소속 파티 슬롯 값 상속(q095 슬롯 4 1광상) — 표본 원문 광상 표기 없음"
@@ -124516,7 +124516,7 @@ var S={
     {
      "slot_no": 1,
      "character_name": "울리히",
-     "position": "딜러",
+     "position": "서폿",
      "euphoria_state": "1광상",
      "euphoria_status": "VERIFIED",
      "euphoria_evidence": "소속 파티 슬롯 값 상속(q095 슬롯 1 1광상) — 표본 원문 광상 표기 없음"
@@ -124540,7 +124540,7 @@ var S={
     {
      "slot_no": 4,
      "character_name": "J",
-     "position": "탱커",
+     "position": "딜러",
      "euphoria_state": "1광상",
      "euphoria_status": "VERIFIED",
      "euphoria_evidence": "소속 파티 슬롯 값 상속(q095 슬롯 4 1광상) — 표본 원문 광상 표기 없음"
@@ -124579,7 +124579,7 @@ var S={
     {
      "slot_no": 1,
      "character_name": "울리히",
-     "position": "딜러",
+     "position": "서폿",
      "euphoria_state": "1광상",
      "euphoria_status": "VERIFIED",
      "euphoria_evidence": "소속 파티 슬롯 값 상속(q095 슬롯 1 1광상) — 표본 원문 광상 표기 없음"
@@ -124603,7 +124603,7 @@ var S={
     {
      "slot_no": 4,
      "character_name": "J",
-     "position": "탱커",
+     "position": "딜러",
      "euphoria_state": "1광상",
      "euphoria_status": "VERIFIED",
      "euphoria_evidence": "소속 파티 슬롯 값 상속(q095 슬롯 4 1광상) — 표본 원문 광상 표기 없음"
@@ -150594,7 +150594,7 @@ var T={
 var rec={
 dataset_version:'v10.6-r2',
 schema_version:'1.0.0',
-snapshot:{created_at:'2026-12-13T00:30:00+09:00',snapshot_id:'05f1ff53b6f75b6e692a05259112e4bb',files:[{"path": "data/v10_6_r2/parties.json", "bytes": 979562, "md5": "546d2edaed4d96ca13977a67a3ea2355", "sha256": "d6fe8756d195fa786e547a2ecfd1034d85683bdec1de104e9093be2e58bd7e4b"}, {"path": "data/v10_6_r2/specimens.json", "bytes": 3603437, "md5": "1f08a26e31efb2eb20e1d9467efe9438", "sha256": "c5d43e44366114e311d43a97a352a7b615babbc2a9e6796d0ed4bd12d16af0b8"}, {"path": "data/v10_6_r2/tab08.json", "bytes": 370738, "md5": "d67394c20984c6d90329f5db67eeb2c9", "sha256": "a1088f29ba6d0d775b791a00caca93568309a4255e1a019a2e2058bba8cd2152"}]},
+snapshot:{created_at:'2026-12-14T00:40:00+09:00',snapshot_id:'79f4df213ae8442ce109cba7cccda397',files:[{"path": "data/v10_6_r2/parties.json", "bytes": 979795, "md5": "7400353b7a545010d06bc030e1abb4a9", "sha256": "2f4be022dee7ab2c9a051efc6405de2eb7f1472758f6b1f8931d410fb35c4259"}, {"path": "data/v10_6_r2/specimens.json", "bytes": 3603437, "md5": "245627cd39a97610bc8b6fb77a2711c7", "sha256": "6b123ca37ef5ab48496f3903b8447e07d57c1b415b102f1480a675db813592eb"}, {"path": "data/v10_6_r2/tab08.json", "bytes": 370738, "md5": "d67394c20984c6d90329f5db67eeb2c9", "sha256": "a1088f29ba6d0d775b791a00caca93568309a4255e1a019a2e2058bba8cd2152"}]},
 counts:{parties:(P.parties||[]).length,specimens:(S.specimens||[]).length,characters:(T.characters||[]).length,bosses:(T.bosses||[]).length,unregistered_characters:(T.unregistered_characters||[]).length},
 expected:{parties:298,specimens:1598,characters:142,bosses:29},
 meta:{party:P.meta||{},specimen:S.meta||{},tab08:T.meta||{}},
