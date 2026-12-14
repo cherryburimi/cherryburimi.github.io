@@ -241,8 +241,9 @@ img{display:block;max-width:100%}
 
 .panel{display:none;padding-top:14px}
 .panel[data-active="1"]{display:block}
-/* 탭 전환 뒤 패널 제목이 탭 줄 바로 아래에 오도록 — 런타임 탭 줄 높이를 --tabbar-h 로 받는다 */
-.panel h2.sec,.panel h2,.panel .phead,.panel .apmeta{scroll-margin-top:calc(var(--tabbar-h,65px) + 4px)}
+/* 탭 전환 뒤 패널 제목이 탭 줄 바로 아래에 오도록 — 런타임 탭 줄 높이를 --tabbar-h 로 받는다
+   2026-12-14 r17 — 03은 패널 첫 블록이 하위 탭 줄이라 그 줄에도 같은 여백을 준다 */
+.panel h2.sec,.panel h2,.panel .phead,.panel .apmeta,.panel>.subtabs{scroll-margin-top:calc(var(--tabbar-h,65px) + 4px)}
 
 main{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 
@@ -12241,20 +12242,32 @@ function tabBarH(){
   if(_h) document.documentElement.style.setProperty('--tabbar-h', _h+'px');
   return _h;
 }
-function focusPanelHd(id, doScroll){
+function focusPanelHd(id, doScroll, doFocus){
   var pn=document.getElementById('panel-'+id); if(!pn) return;
   var hd=pn.querySelector('h2.sec, h2, .phead, .apmeta');
   if(!hd){ pn.setAttribute('tabindex','-1'); hd=pn; }
   if(!hd.hasAttribute('tabindex')) hd.setAttribute('tabindex','-1');
-  try{ hd.focus({preventScroll:true}); }catch(e){}
+  /* doFocus=false — 방향키·Home/End 전환은 포커스를 탭 버튼에 그대로 남긴다(r17) */
+  if(doFocus!==false){ try{ hd.focus({preventScroll:true}); }catch(e){} }
   if(!doScroll) return;
+  /* 2026-12-14 r17 — 03은 패널 첫 블록이 하위 탭 줄이다. 제목(.phead)을 기준으로 내리면
+     그 줄이 탭 줄 위로 걸리므로, 위치는 하위 탭 줄을 기준으로 맞춘다(다른 탭은 제목 그대로). */
+  var anch=hd;
+  if(id==='b'){
+    for(var _i=0;_i<pn.children.length;_i++){
+      var _c=pn.children[_i];
+      if(_c.classList && _c.classList.contains('subtabs')){ anch=_c; break; }
+    }
+  }
   /* 탭마다 패널 높이가 달라 브라우저 스크롤 고정(scroll anchoring)이 먼저 위치를 바꿀 수 있으므로
      레이아웃이 확정된 다음 프레임에서 재어 다시 맞춘다 */
   function place(){
     try{ if(window.tabBarShow) window.tabBarShow(); }catch(e){}
     var bh=tabBarH();
-    var r=hd.getBoundingClientRect();
-    if(r.top>=bh && r.top<=bh+24) return;   /* 이미 탭 줄 바로 아래 제목을 보고 있으면 그대로 */
+    var r=anch.getBoundingClientRect();
+    /* 03은 하위 탭 줄이 +4px에 정확히 오도록 허용 폭을 좁게 둔다(제목 기준 탭은 기존 24px 유지) */
+    var _tol=(anch===hd)? 24 : 6;
+    if(r.top>=bh && r.top<=bh+_tol) return;   /* 이미 탭 줄 바로 아래 기준 요소를 보고 있으면 그대로 */
     var top=Math.round(r.top+(window.pageYOffset||0)-bh-4);
     try{ if(window.tabBarHold) window.tabBarHold(500); }catch(e){}
     try{ window.scrollTo(0, Math.max(0, top)); }catch(e){}
@@ -12294,7 +12307,8 @@ function setTab(id, quiet, opt){
       var _hh='#tab0'+(TABNO[id]||1);
       if(String(location.hash||'')!==_hh){ try{ history.pushState({tab:id},'',_hh); }catch(e){} }
     }
-    if(opt.focus!==false) focusPanelHd(id, opt.scroll!==false);
+    /* r17 — 방향키 전환은 포커스를 옮기지 않고 위치만 맞춘다(opt.focus===false, opt.scroll 유지) */
+    if(opt.focus!==false || opt.scroll!==false) focusPanelHd(id, opt.scroll!==false, opt.focus!==false);
   }
 }
 
@@ -13529,12 +13543,15 @@ safeBoot('탭 방향키', function(){
     if(nx<0) return;
     e.preventDefault();
     tabs[nx].focus();
-    setTab(tabs[nx].dataset.tab);
+    /* 2026-12-14 r17 — 포커스를 탭 버튼에 두어 01→…→08→01 연속 순환이 이어진다.
+       클릭·Enter·Space만 click 경로로 들어와 패널 제목으로 포커스가 간다. */
+    setTab(tabs[nx].dataset.tab, false, {focus:false});
     try{ tabs[nx].scrollIntoView({block:'nearest',inline:'nearest'}); }catch(err){}
   });
 });
 safeBoot('탭 줄 숨김', function(){
-  /* 2026-12-14 r16 — 아래로 8px 이상 내리면 숨기고, 위로 8px 이상 올리면 보인다. 맨 위 100px 이내·맨 아래 바운스는 무시 */
+  /* 2026-12-14 r16 — 스크롤 누적값으로 숨김/표시를 전환한다. 맨 위 100px 이내·맨 아래 바운스는 무시
+     2026-12-14 r17 — 임계값 8 → 10px (5px 미세 떨림에는 반응하지 않게) */
   var bar=document.querySelector('nav.tabs'); if(!bar) return;
   var lastY=window.scrollY||window.pageYOffset||0, acc=0, hid=false, holdUntil=0;
   function apply(v){
@@ -13554,8 +13571,8 @@ safeBoot('탭 줄 숨김', function(){
     if(d>0 && y>=maxY-1){ lastY=y; return; }            /* 맨 아래 바운스에서 더 내리는 신호는 무시 */
     if((d>0&&acc<0)||(d<0&&acc>0)) acc=0;               /* 방향이 바뀌면 누적 초기화 */
     acc+=d;
-    if(acc>=8){ apply(true); acc=0; }
-    else if(acc<=-8){ apply(false); acc=0; }
+    if(acc>=10){ apply(true); acc=0; }
+    else if(acc<=-10){ apply(false); acc=0; }
     lastY=y;
   }
   window.addEventListener('scroll', onScroll, {passive:true});
