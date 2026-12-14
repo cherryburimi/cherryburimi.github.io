@@ -14928,7 +14928,7 @@ button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible,
 
   document.addEventListener('pointerdown', function (ev) {
     var seg = segOf(ev);
-    if (!seg) { return; }
+    if (!seg) { hideTip(); return; }   /* 막대 밖(탭·버튼·스크롤)을 누르면 즉시 닫는다 */
     lastTap = Date.now();
     showTip(seg, ev.clientX, ev.clientY);
   }, { passive: true });
