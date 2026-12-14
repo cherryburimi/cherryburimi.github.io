@@ -2798,6 +2798,7 @@ body[data-view="graphinline"] #v85-list,body[data-view="graphinline"] .v85auto,b
   <div id="ice-mn"></div>
   <details class="basis26" id="basis26-mn">
     <summary><span class="bmark">기준</span><span class="bt26">일반은 일반끼리 · 레이드는 레이드끼리 — 03·04 비교</span></summary>
+    <p class="icetblhint b26hint">→ 표가 화면보다 넓습니다. 표를 옆으로 넘겨 보세요.</p>
     <div class="basis26-body" id="basis26-mn-body"></div>
   </details>
   <div class="gslot" id="graph-a2"></div>
@@ -3000,7 +3001,7 @@ body[data-view="graphinline"] #v85-list,body[data-view="graphinline"] .v85auto,b
     <div class="aplist" id="ap-rank"></div>
     <p class="tnote" id="ap-caveat"></p>
     <p class="tnote" id="ap-bias">※ 실측이 없는 칸은 이론·유추 산식을 씁니다. 보스·방별 실측 대비 편향 범위는 0.90~1.40배입니다(그룹 N≥5 24개 기준).</p>
-    <p class="tnote" id="ap-hist">※ 2026-12-13 데이터 정정 — q030 딜러 표기(브룸 → 울리히(1광상))에 따른 수동 앵커 재바인딩(q019 → q004)·딜러 앵커 보정 반영. 라이브 점수 832.5 → 878.7 (87 → 82위). 엔진 구조 전환은 HOLD 유지.</p>
+    <p class="tnote" id="ap-hist">※ 2026-12-13 데이터 정정 — q030 딜러 표기(브룸 → 울리히(1광상))에 따른 수동 앵커 재바인딩(q019 → q004)·딜러 앵커 보정 반영. 라이브 점수 832.5 → 878.7 (87 → 82위). 신규 모델 전환은 검수 중입니다.</p>
     <p class="tnote" id="cand07-hint">※ 하단에서 실측 데이터 기반 추천 파티 조합 42선(N≥3)을 확인할 수 있습니다.</p>
 
     <details class="candbox" id="cand07">
@@ -4273,11 +4274,12 @@ function gMaxOf(rows){
 }
 function gBarHTML(r,max){
   var h='<div class="gbar">', many=(r.segs||[]).length>1;
+  var _pn=(r.name||r.label||'');
   (r.segs||[]).forEach(function(s){
     var pct=max>0? (s.v/max*100) : 0;
     if(pct<0) pct=0;
-    h+='<span class="gseg'+(s.lt?' lt':'')+(r.plain?' plain':'')+((s.virt||r.virt)?' vseg-virt':'')+'" style="flex:0 0 '+pct.toFixed(3)+'%;background:'+s.c+'" title="'
-      +esc((s.lab||'')+' '+fmt(s.v)+'만')+'"></span>';
+    h+='<span class="gseg'+(s.lt?' lt':'')+(r.plain?' plain':'')+((s.virt||r.virt)?' vseg-virt':'')+'" style="flex:0 0 '+pct.toFixed(3)+'%;background:'+s.c+'" data-pname="'
+      +esc(_pn)+'" title="'+esc((s.lab||'')+' '+fmt(s.v)+'만')+'"></span>';
   });
   if(r.miss && r.miss.length){
     h+='<span class="gseg miss" title="'+esc(r.miss.join('·')+' 결손 — 원문 빈칸(0 아님)')+'"></span>';
@@ -4316,8 +4318,8 @@ function gChartHTML(spec){
   h+='<div class="gmain">';
   h+='<div class="glabels">'+rows.map(function(r){
     return '<div class="growlab">'+gFacesHTML(r.faces,{ver:r.ver, euphState:r.euphState, np:r.np, roles:r.roles, names:!!spec.iceNames})
-      +(r.label? '<div class="gname" title="'+esc(r.labelTitle||r.label)+'"><span class="gtx">'+esc(r.label)+'</span>'+(r.miss&&r.miss.length? '<span class="gmiss-tag">결손</span>':'')+'</div>' : (r.ev? '<div class="gev">'+esc(r.ev)+'</div>':''))
-      +((r.label && r.ev)? '<div class="gev">'+esc(r.ev)+'</div>':'')+'</div>'; }).join('')+'</div>';
+      +(r.label? '<div class="gname" title="'+esc(r.labelTitle||r.label)+'"><span class="gtx">'+esc(r.label)+'</span>'+(r.miss&&r.miss.length? '<span class="gmiss-tag">결손</span>':'')+'</div>' : (r.ev? '<div class="gev" title="'+esc(r.ev)+'">'+esc(r.ev)+'</div>':''))
+      +((r.label && r.ev)? '<div class="gev" title="'+esc(r.ev)+'">'+esc(r.ev)+'</div>':'')+'</div>'; }).join('')+'</div>';
   // v11 2·3·4단계 — 판본 칩(.gver)은 02·03(합본 포함)을 비롯한 모든 그래프에서 출력하지 않는다(사용자 지시 2026-12-13 "추가로 02 03에서도 아예 없애").
   // 판본 정보는 행 라벨/부제 텍스트에 그대로 남아 있다.
   var _showVer=false;
@@ -4330,13 +4332,17 @@ function gChartHTML(spec){
       +(r.totNote? '<u>'+esc(r.totNote)+'</u>':'')+'</div>';
   }).join('')+'</div>';
   var _grid=ticks.map(function(f){ return '<i style="left:'+(f*100)+'%"></i>'; }).join('');
+  var _k1='';
   if(spec.grid1000){
     for(var _gv=1000; _gv<max; _gv+=1000){
-      _grid+='<i class="g1000" style="left:'+(_gv/max*100).toFixed(3)+'%"></i>';
+      var _p=(_gv/max*100).toFixed(3);
+      _grid+='<i class="g1000" style="left:'+_p+'%"></i>';
+      _k1+='<span style="left:'+_p+'%" title="'+fmt(_gv)+'만 눈금">'+fmt(_gv)+'</span>';
     }
   }
   h+='<div class="gbars"><div class="glines">'+_grid
-    +'</div>'+rows.map(function(r){ return '<div class="growb">'+gBarHTML(r,max)+'</div>'; }).join('')+'</div>';
+    +'</div>'+rows.map(function(r){ return '<div class="growb">'+gBarHTML(r,max)+'</div>'; }).join('')
+    +(_k1? '<div class="g1kax">'+_k1+'</div>':'')+'</div>';
   h+='</div>';
   h+='<div class="gaxis"><div class="gax">'
     +ticks.map(function(f){ return '<span style="left:'+(f*100)+'%">'+fmt(Math.round(max*f))+'</span>'; }).join('')
@@ -14819,5 +14825,190 @@ button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible,
   .tabs .tab span{font-size:10px}
 }
 </style>
+<style id="p0p1fix20261214">
+/* ═══════════════════════════════════════════════════════════════════════
+   2026-12-14 P0·P1 5건 수정 — 제미나이 총괄 R1 승인안
+   ① 02 레이드 그래프 실측 라벨 겹침 ② 07 개발 용어 ③ 1,000 눈금 대비·숫자
+   ④ 모바일 막대 터치 툴팁 ⑤ 04 환경 스탯 표 가로 스크롤 힌트
+   ※ 파일 맨 끝 블록이므로 같은 우선순위의 기존 규칙을 덮어씁니다.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* ① 02 레이드 그래프: 실측 라벨(.gev)은 초상화 줄 다음 자기 줄에서만, 라벨 칸(126px) 안에서만 그린다.
+      (≤430px 의 .growlab{flex-wrap:nowrap} 는 초상화 4개 1줄용 — 라벨에만 줄바꿈을 허용) */
+.gwrap.g-ev .growlab{flex-wrap:wrap;align-content:center;gap:1px 2px;min-width:0}
+.gwrap.g-ev .growlab .gev{flex:0 0 100%;width:auto;min-width:0;max-width:100%;
+  font-size:9.5px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ③ 1,000 단위 눈금: 밝은 막대 위에서는 어두운 외곽선이, 어두운 막대 위에서는 밝은 빨강이 경계를 만든다 */
+.glines i.g1000{border-left:2px dashed #ff7a68;box-shadow:-1px 0 0 #05070b}
+.g1kax{position:relative;z-index:2;height:14px;margin-top:1px}
+.g1kax span{position:absolute;top:0;transform:translateX(-50%);font-family:var(--f-mono);
+  font-size:8.5px;line-height:14px;letter-spacing:.02em;color:var(--tx-dim);white-space:nowrap}
+.g1kax span:last-child{transform:translateX(-100%)}
+
+/* ④ 막대 터치 툴팁(모바일) — 페이지에 1개만 두고 문서 위임으로 움직인다 */
+#gtip{position:fixed;z-index:1200;left:0;top:0;max-width:min(78vw,320px);padding:8px 11px;
+  border-radius:9px;border:1px solid rgba(201,168,108,.55);background:rgba(11,14,20,.96);
+  color:#f6f1e5;font-family:var(--f-body);font-size:12.5px;line-height:1.45;
+  box-shadow:0 6px 22px rgba(0,0,0,.5);pointer-events:none;opacity:0;
+  transform:translateY(2px);transition:opacity .12s}
+#gtip[data-on="1"]{opacity:1}
+#gtip b{display:block;margin:0 0 2px;font-family:var(--f-mono);font-size:11.5px;
+  font-weight:600;letter-spacing:.02em;color:#f0c774}
+@media (prefers-color-scheme: light){
+  #gtip{background:rgba(251,245,231,.98);color:#2a2317;border-color:rgba(125,92,31,.6);
+    box-shadow:0 6px 20px rgba(70,52,16,.28)}
+  #gtip b{color:#7d5c1f}
+}
+
+/* ⑤ 04 환경 스탯 표 힌트 — 실제로 넘칠 때만(data-ovf=1) 보인다 */
+#basis26-mn .b26hint{display:none;margin:2px 0 4px}
+#basis26-mn[data-ovf="1"] .b26hint{display:block}
+</style>
+<script id="p0p1fix20261214js">
+/* 2026-12-14 P0·P1 5건 — ④ 막대 터치 툴팁 / ③ 1,000 눈금 라벨 겹침 / ⑤ 04 표 힌트 판정
+   모두 문서 단위 1회 등록이라 탭·보기 전환 재렌더에도 리스너가 쌓이지 않는다. */
+(function () {
+  'use strict';
+
+  /* ── ④ 막대 터치 툴팁 ───────────────────────────────────── */
+  var tip = null, tmr = 0, lastTap = 0;
+
+  function ensureTip() {
+    if (tip) return tip;
+    tip = document.createElement('div');
+    tip.id = 'gtip';
+    tip.setAttribute('role', 'tooltip');
+    tip.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(tip);
+    return tip;
+  }
+
+  function hideTip() {
+    if (!tip) return;
+    tip.removeAttribute('data-on');
+    tip.setAttribute('aria-hidden', 'true');
+  }
+
+  function showTip(seg, x, y) {
+    var title = (seg.getAttribute('title') || '').trim();
+    if (!title) return;
+    var pn = (seg.getAttribute('data-pname') || '').trim();
+    ensureTip();
+    tip.textContent = '';
+    if (pn) {
+      var b = document.createElement('b');
+      b.textContent = pn;
+      tip.appendChild(b);
+    }
+    tip.appendChild(document.createTextNode(title));
+    tip.setAttribute('aria-hidden', 'false');
+    tip.setAttribute('data-on', '1');
+
+    var pad = 8;
+    var w = tip.offsetWidth, h = tip.offsetHeight;
+    var vw = window.innerWidth || document.documentElement.clientWidth;
+    var vh = window.innerHeight || document.documentElement.clientHeight;
+    var left = Math.max(pad, Math.min(vw - w - pad, x - w / 2));
+    var top = y - h - 14;
+    if (top < pad) top = y + 18;
+    if (top + h > vh - pad) top = Math.max(pad, vh - h - pad);
+    tip.style.left = Math.round(left) + 'px';
+    tip.style.top = Math.round(top) + 'px';
+
+    clearTimeout(tmr);
+    tmr = setTimeout(hideTip, 4200);
+  }
+
+  function segOf(ev) {
+    var el = ev.target;
+    if (!el || !el.closest) return null;
+    return el.closest('.gseg');
+  }
+
+  document.addEventListener('pointerdown', function (ev) {
+    var seg = segOf(ev);
+    if (!seg) { return; }
+    lastTap = Date.now();
+    showTip(seg, ev.clientX, ev.clientY);
+  }, { passive: true });
+
+  document.addEventListener('click', function (ev) {
+    var seg = segOf(ev);
+    if (!seg) return;
+    if (Date.now() - lastTap < 400) return;   /* 터치에서 이미 표시됨 */
+    var r = seg.getBoundingClientRect();
+    showTip(seg, r.left + r.width / 2, r.top);
+  }, { passive: true });
+
+  window.addEventListener('scroll', hideTip, { passive: true });
+  window.addEventListener('resize', hideTip, { passive: true });
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape') hideTip();
+  });
+
+  /* ── ③ 1,000 눈금 숫자 라벨 겹침 정리 ─────────────────────── */
+  function fitScale() {
+    var rows = document.querySelectorAll('.g1kax');
+    for (var i = 0; i < rows.length; i++) {
+      var sp = rows[i].querySelectorAll('span');
+      var prevRight = -1e9;
+      for (var j = 0; j < sp.length; j++) {
+        sp[j].style.visibility = '';
+        var r = sp[j].getBoundingClientRect();
+        if (!r.width) continue;
+        if (r.left < prevRight + 3) sp[j].style.visibility = 'hidden';
+        else prevRight = r.right;
+      }
+    }
+  }
+
+  var _raf = window.requestAnimationFrame || function (f) { return setTimeout(f, 16); };
+  var _pend = false;
+  function scheduleFit() {
+    if (_pend) return;
+    _pend = true;
+    _raf(function () { _pend = false; fitScale(); });
+  }
+
+  if (typeof window.gChartHTML === 'function') {
+    var _gchart = window.gChartHTML;
+    window.gChartHTML = function () {
+      var out = _gchart.apply(this, arguments);
+      if (out && out.indexOf('g1kax') >= 0) scheduleFit();
+      return out;
+    };
+  }
+  window.addEventListener('resize', scheduleFit, { passive: true });
+  document.addEventListener('click', function (ev) {
+    if (!ev.target || !ev.target.closest) return;
+    if (ev.target.closest('.tab,.subtab,.gzoom,.seg,.dmode,#tabbar')) scheduleFit();
+  }, { passive: true });
+
+  /* ── ⑤ 04 환경 스탯 표(#basis26-mn) 힌트는 넘칠 때만 ───────── */
+  function syncB26() {
+    var d = document.getElementById('basis26-mn');
+    var b = document.getElementById('basis26-mn-body');
+    if (!d || !b) return;
+    var ovf = (b.scrollWidth - b.clientWidth) > 4;
+    d.setAttribute('data-ovf', ovf ? '1' : '0');
+  }
+  var _b26 = document.getElementById('basis26-mn');
+  if (_b26) {
+    _b26.addEventListener('toggle', function () {
+      if (_b26.open) _raf(syncB26);
+    });
+  }
+  window.addEventListener('resize', function () {
+    if (_b26 && _b26.open) syncB26();
+  }, { passive: true });
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { if (_b26 && _b26.open) syncB26(); scheduleFit(); });
+  } else {
+    if (_b26 && _b26.open) syncB26();
+    scheduleFit();
+  }
+})();
+</script>
 </body>
 </html>
