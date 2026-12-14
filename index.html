@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#0b0e14" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#efe5d2" media="(prefers-color-scheme: light)">
 <meta name="application-name" content="리버스1999 DPR">
-<meta name="dataset-version" content="v10.6-r14">
+<meta name="dataset-version" content="v10.6-r17">
 <meta name="dataset-schema-version" content="1.0.0">
 <meta name="apple-mobile-web-app-title" content="리버스1999 DPR">
 <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
@@ -1535,6 +1535,15 @@ body[data-vt="1"] .vsortbar{display:inline-flex}
 
 .ownhint{font-size:10.5px;line-height:1.5;color:var(--tx-faint);margin:2px 0 6px;padding:0 2px}
 .ownhint b{color:var(--gold-hi);font-weight:600}
+.ownrange{font-size:10.5px;line-height:1.5;color:var(--tx-faint);margin:6px 0 2px;padding:0 2px}
+.ownrange b{color:var(--gold-hi);font-weight:600}
+.ioconfirm{margin:8px 0 0;padding:8px 10px;border:1px solid var(--gold);border-radius:8px;background:rgba(201,168,108,.08)}
+.ioconfirm[hidden]{display:none}
+.iocmsg{margin:0 0 6px;font-size:11.5px;line-height:1.5;color:var(--tx)}
+.iocmsg b{color:var(--gold-hi)}
+.iochint{margin:0 0 5px;font-size:10.5px;line-height:1.5;color:var(--tx-faint)}
+#io-backup{min-height:64px;font-size:10.5px}
+#io-apply[data-arm="1"]{border-color:var(--amber);color:var(--amber)}
 .owncard .otaghit{font-size:8px;line-height:1.25;color:var(--tx-faint);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .owncard.outfilter{opacity:.55}
 .owncard.outfilter::after{content:'필터 밖';position:absolute;left:3px;bottom:3px;font-size:7px;line-height:1;padding:1px 3px;border-radius:3px;background:rgba(0,0,0,.45);color:var(--tx-dim)}
@@ -2453,6 +2462,27 @@ body[data-view="graphinline"] #v85-list,body[data-view="graphinline"] .v85auto,b
 </style>
 
 
+<style id="t2b20261215css">
+/* 2팀 권고안 갈래 B (2026-12-15) — 05~08 · 그래프 · UI 마감 전용 스타일 */
+.gslot + .p5-ranknote{margin:2px 0 8px}
+.mixwarn{margin:2px 0 8px;padding:7px 9px;border:1px solid rgba(213,118,74,.45);border-left:3px solid rgba(213,118,74,.75);border-radius:6px;background:rgba(213,118,74,.08);font-size:10.5px;line-height:1.55;color:var(--tx-dim);word-break:keep-all;overflow-wrap:anywhere}
+.mixwarn b{color:var(--amber)}
+.gax.gtop{grid-column:3;position:relative;height:13px;margin:0 0 3px;border-top:0;border-bottom:1px solid var(--line-soft)}
+.gax.gtop span{top:auto;bottom:2px;color:var(--tx-dim)}
+.gax span{white-space:nowrap}
+.gnote{margin:5px 0 0;font-size:9px;line-height:1.55;color:var(--tx-faint)}
+.revid.mmrc{color:var(--gold-hi);border-color:rgba(201,168,108,.45)}
+.revid.s06{color:var(--tx-dim);border-style:dashed}
+.nav-uncl{display:inline-block;margin-left:4px;padding:0 3px;border:1px dashed var(--line-soft);border-radius:3px;font-size:9px;line-height:1.5;color:var(--tx-faint);vertical-align:1px}
+.mast-links{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:8px 0 0;font-size:11px}
+.mast-links a{color:var(--gold-hi);text-decoration:none;border-bottom:1px dotted var(--line-hard)}
+#guide details>summary{list-style:none;cursor:pointer;position:relative;padding-right:20px}
+#guide details>summary::-webkit-details-marker{display:none}
+#guide details>summary::after{content:"+";position:absolute;right:2px;top:-1px;font-family:var(--f-mono);font-size:13px;line-height:1.5;color:var(--gold);transition:transform .15s}
+#guide details[open]>summary::after{content:"−";color:var(--gold-hi)}
+.about-note{margin-top:8px;padding:8px 10px;border:1px dashed var(--line-hard);border-radius:6px;background:rgba(0,0,0,.10);font-size:12px;line-height:1.65;color:var(--tx-dim)}
+.about-note a{color:var(--gold-hi)}
+</style>
 </head>
 <body>
 <noscript><h1>리버스 1999 파티 조합 추천</h1><p>보유 캐릭터만으로 최강 파티를 자동완성하는 리버스 1999 파티 편성기입니다. 레이드 보스별 추천 파티와 DPR·딜량 순위를 한 번에 비교할 수 있습니다. 이 사이트를 이용하려면 자바스크립트를 켜주세요.</p></noscript>
@@ -2476,6 +2506,7 @@ body[data-view="graphinline"] #v85-list,body[data-view="graphinline"] .v85auto,b
   <h1>리버스 1999 파티 조합 추천 · <em>자동완성</em></h1>
   <p class="sub">보유 캐릭터로 찾는 추천 파티 · DPR과 레이드 랭킹 한눈에</p>
   <p class="hero-intro">보유 캐릭터를 등록하면 애정캐가 든 최고 점수 파티를 자동으로 완성해 드립니다. 레이드 보스별 추천 파티와 DPR·딜량 순위까지 함께 비교할 수 있는 리버스 1999 파티 편성기입니다.</p>
+  <p class="mast-links"><a href="#guide">사용법</a><a href="#guide-faq">FAQ</a><a href="#about">소개·출처</a></p>
   <svg class="orn" viewBox="0 0 132 9" aria-hidden="true" fill="none" stroke="currentColor" stroke-width=".8">
     <line x1="0" y1="4.5" x2="52" y2="4.5"/><line x1="80" y1="4.5" x2="132" y2="4.5"/>
     <path d="M66 1 L70 4.5 L66 8 L62 4.5 Z"/><circle cx="56" cy="4.5" r="1"/><circle cx="76" cy="4.5" r="1"/>
@@ -2517,6 +2548,7 @@ body[data-view="graphinline"] #v85-list,body[data-view="graphinline"] .v85auto,b
     <span class="profnote" id="prof-note">본계 — 이 기기에 저장됩니다.</span>
   </div>
   <div class="ownsum" id="own-sum"></div>
+  <p class="ownrange" id="own-range">이 목록은 <b>6성 77 + 배포 5성 2 = 79명</b>입니다 (08 대조표 139 · SSOT 142와 다른 목록)</p>
   <div class="photobar">
     <div class="phrow phrow-photo">
       <button class="photobtn" id="own-photo" type="button">📸 보유 캐릭터 사진 저장</button>
@@ -2565,8 +2597,10 @@ body[data-view="graphinline"] #v85-list,body[data-view="graphinline"] .v85auto,b
   </div>
   <p class="count"><span id="own-count"></span><span id="own-lov"></span></p>
   <div class="obulk" id="own-bulk" role="group" aria-label="보유 일괄 선택">
-    <button class="bulkbtn" type="button" id="own-all">전체 선택</button>
-    <button class="bulkbtn" type="button" id="own-none">전체 해제</button>
+    <button class="bulkbtn" type="button" id="own-all-vis" title="지금 화면에 보이는 캐릭터만(검색·태그·보기 필터 적용) 보유로 표시합니다">보이는 0명 선택</button>
+    <button class="bulkbtn" type="button" id="own-none-vis" title="지금 화면에 보이는 캐릭터만 미보유로 되돌립니다(편성 중·배포 캐릭터 제외)">보이는 0명 해제</button>
+    <button class="bulkbtn" type="button" id="own-all" title="필터와 관계없이 01 로스터 전체(79명)를 보유로 표시합니다">전체 79명 선택</button>
+    <button class="bulkbtn" type="button" id="own-none" title="필터와 관계없이 01 로스터 전체(79명)를 미보유로 되돌립니다(편성 중·배포 캐릭터 제외)">전체 79명 해제</button>
     <button class="bulkbtn undo" type="button" id="own-undo" hidden>되돌리기</button>
     <span class="bulknote" id="own-bulk-note" aria-live="polite"></span>
   </div>
@@ -2612,6 +2646,7 @@ body[data-view="graphinline"] #v85-list,body[data-view="graphinline"] .v85auto,b
   </div>
   <div class="dmode-slot" data-slot="r"></div>
   <p class="snote">※ 이름 옆 <b>(노드 203)</b> = 에지오·카산드라(콜라보) 카드에 붙는 사이트 자체 표기입니다. 확인된 출처는 없습니다.</p>
+  <p class="snote" id="evid-def" hidden><b>실측 표본 중앙값</b> — 그래프 행 아래 <b>실측 N건 · 중앙 X만</b>은 06 실측 표본의 중앙값입니다. 막대의 평균값·기대 딜량과 다른 지표이므로 같은 값으로 보지 마세요.</p>
   <div id="raid-body"></div>
 </section>
 
@@ -2870,7 +2905,6 @@ body[data-view="graphinline"] #v85-list,body[data-view="graphinline"] .v85auto,b
     <button type="button" data-pm="crit" aria-pressed="true">상성 피해 순</button>
     <button type="button" data-pm="nocrit" aria-pressed="false">비상성 피해 순</button>
   </div>
-  <p class="p5-ranknote">순번은 정렬과 관계없이 원래 상성 피해 기준 순위입니다 · 파티 딜비중 합이 99%나 101%로 보이는 것은 개별 값 반올림 차이입니다.</p>
   <div class="banner-wrap">
     <button class="banner-btn" aria-expanded="false" aria-controls="banner-d">
       <span class="bmark">기준</span>
@@ -2899,6 +2933,7 @@ body[data-view="graphinline"] #v85-list,body[data-view="graphinline"] .v85auto,b
   <p class="count"><span id="count-d"></span><span id="range-d"></span></p>
   <div class="dmode-slot" data-slot="d"></div>
   <div class="gslot" id="graph-d"></div>
+  <p class="p5-ranknote">순번은 정렬과 관계없이 원래 상성 피해 기준 순위입니다 · 파티 딜비중 합이 99%나 101%로 보이는 것은 개별 값 반올림 차이입니다.</p>
   <div class="list" id="list-d"></div>
   <details class="foot"><summary>출처 · 판본</summary><ul id="foot-d"></ul></details>
 </section>
@@ -2918,6 +2953,7 @@ body[data-view="graphinline"] #v85-list,body[data-view="graphinline"] .v85auto,b
     <div id="sidx-body"></div>
     <p class="sidnote" style="margin-top:8px">상태값 = 상시(4.1~ 10종) · 통상(그 판 3종) · 공동보도(3.9 한정 3종). 3.85 와 S02 는 같은 판이라 3.85 로 합쳤습니다. 4.2 는 시대의 유물(12/10) · 신화의 유문(12/17) · 생명의 기근(12/24) 3종입니다.</p>
   </details>
+  <p class="mixwarn" id="smixwarn" hidden><b>자동+수동 합산 표시 중</b> — 지금 통계는 자동·수동을 한 집단으로 합친 값입니다. 단일 집단 중앙값이 아니므로, 전투방식에서 <b>수동</b> 또는 <b>자동</b>을 고르면 그 집단만의 통계로 바뀝니다.</p>
   <div class="scards" id="scards"></div>
   <p class="scap" id="scap"></p>
   <p class="snote" id="slink">07 MMR 부록 연동 — 실측 근거가 있는 파티 87/108 · N≥5 48파티 · 실측이 있는 보스 칸은 07 부록 MMR에 그대로 반영됩니다.</p>
@@ -3035,7 +3071,7 @@ body[data-view="graphinline"] #v85-list,body[data-view="graphinline"] .v85auto,b
 <!-- ───────── 01 보유 캐릭터 관리 ───────── -->
 <section class="panel" id="panel-m" role="tabpanel" aria-labelledby="tab-m">
   <p class="phead"><span class="tag gold">비고</span>캐릭터 한·중·영·일 명칭 + 레이드 버전·방 대조<span class="tag normal">로컬 공식자료</span></p>
-  <h2 class="sec"><span>08</span>비고 · 공식명칭 <em class="apnum">캐릭터 139 · 레이드 87행 / 30묶음</em></h2>
+  <h2 class="sec"><span>08</span>비고 · 공식명칭 <em class="apnum">캐릭터 · 레이드</em></h2>
   <p class="apmeta">자료 기준 — 대조표 · 2026-12-14</p>
 
 <!-- ───────── J(1광상) 탱커 병행 규칙 — 표시 전용 기록 카드 (2026-12-14 · 제미나이 총괄 R1 승인 A안) ───────── -->
@@ -3071,8 +3107,8 @@ body[data-view="graphinline"] #v85-list,body[data-view="graphinline"] .v85auto,b
 <details class="vper" id="vper"><summary><b>버전별 기간 — 중섭 / 한섭</b> <span>2026-12-14 기준 · 레이드 판별 시작~다음 판 전날 · 한섭 4.0은 12-17 예정</span></summary><div class="vperbody"><table><thead><tr><th>버전</th><th>중섭</th><th>한섭(글섭)</th><th>근거 캐릭터(출시일)</th></tr></thead><tbody><tr><td><b>4.2</b></td><td>2026-12-10~ (진행 중)</td><td>미출시</td><td>애슐링(중섭 12-10) · 갈라보나 2광상</td></tr><tr><td><b>4.1</b></td><td>2026-11-05~2026-12-09</td><td>미출시</td><td>에블린·페르히타(중섭 11-05) · 울리히 1광상</td></tr><tr><td><b>4.0</b></td><td>2026-09-24~2026-11-04</td><td>2026-12-17~ (예정)</td><td>마녀 릴리아·드레이크(중섭 09-24 / 한섭 12-17 예정)</td></tr><tr><td><b>3.9</b></td><td>2026-08-13~2026-09-23</td><td>2026-11-05~2026-12-16</td><td>나르키소스·헤도네(중섭 08-13 / 한섭 11-05)</td></tr><tr class="vpc"><td><b>3.85</b> <i>콜라보</i></td><td>2026-07-23~ (종료 미확인 · 양 서버 동시)</td><td>2026-07-23~ (종료 미확인 · 양 서버 동시)</td><td>쌍둥이·노라·로페라·윈드송 1광상 — 중섭·글섭 동시 07-23</td></tr><tr><td><b>3.8</b></td><td>2026-06-11~2026-08-12</td><td>2026-09-24~2026-11-04</td><td>에버에코(중섭 06-11) / 코너스톤(글섭 09-24)</td></tr><tr><td><b>3.7</b></td><td>2026-04-30~2026-06-10</td><td>2026-08-13~2026-09-23</td><td>리아논(중섭 04-30)</td></tr><tr><td><b>3.6</b></td><td>2026-04-09~2026-04-29</td><td>2026-07-02~2026-08-12</td><td>이니그마</td></tr><tr><td><b>3.5</b></td><td>2026-03-05~2026-04-08</td><td>2026-05-28~2026-07-01</td><td>라모나·로렌츠 버플</td></tr><tr><td><b>3.4</b></td><td>2026-01-20~2026-03-04</td><td>2026-04-16~2026-05-27</td><td>노사전·정화광·노초결</td></tr><tr><td><b>3.3</b></td><td>2025-12-11~2026-01-19</td><td>2026-03-05~2026-04-15</td><td>마샤·이고르</td></tr><tr><td><b>3.2</b></td><td>2025-10-30~2025-12-10</td><td>2026-01-20~2026-03-04</td><td>베릴·브룸</td></tr></tbody></table><p class="vpernote"><b>서버 기준</b> 중섭(CN)과 한섭(글섭, KR·GL 동일 일정)은 판 진행이 다릅니다. <b>한섭 4.0은 2026-12-17 시작 예정</b>(현재 한섭 3.9 · 2026-11-05~2026-12-16, 4.1 이후는 미출시)이고, <b>3.85는 정규 트랙 밖 콜라보 한정 판</b>으로 중섭·글섭에 2026-07-23 동시 배포됐습니다(종료일 근거 없음). 로페라·윈드송 1광상도 같은 2026-07-23 콜라보 판(<b>3.85 정본</b>, 3.65 표기는 폐기)입니다. 기간 종료일은 다음 정규 판 시작 전날로 계산했고, 근거가 없는 칸은 <b>(미확인)</b>으로 두었습니다.</p><p class="vpernote">출처 — 08 캐릭터 표의 중섭·글섭 출시일(외부 출시일 표, 2026-11-23 검증 표기) + 도감(tab08) 1:1 대조. S01(에지오·카산드라)·S02(노라)는 정규 트랙 밖 콜라보라 표에서 제외했습니다.</p></div></details>
 <details class="vper rot41" id="rot41" open><summary><b>4.1 상시 전환 레이드 — 10종</b> <span>4.1 시작일 (중섭 2026-11-05~ · 한섭 미출시)</span></summary><div class="vperbody"><p class="vpernote"><b>로테이션(상시 전환)은 4.1부터 생긴 기능</b>입니다. 4.0 이하 판에는 상시 개념이 없어 그 판에 열린 보스 3종만 있었고, 4.1부터는 아래 10종이 <b>판과 상관없이 항상</b> 열립니다.</p><p class="vpernote"><b>공동보도(联合报道)</b>는 상시와 다른 개념입니다 — <b>3.9에만</b> 열린 8인 모드이고 창은 2026-09-03 05:00~2026-09-24 04:59, 조사 대상은 급성 선홍증·Ⅱ형 · 신앙의 이동·Ⅱ형 · 한계 초월의 죄수·Ⅱ형 3종입니다. 이 3종은 4.1 상시 10종에도 들어 있지만(3.5·3.6·4.0 통상 이력이 이어짐) <b>공동보도 이력과 상시 개방은 따로 적습니다</b>.</p><div class="rotlist"><div class="rotrow"><div class="rothead"><b>신앙의 이동</b><i>信仰的移位</i><em>Distortion of Faith</em></div><div class="rotper">4.1 시작일 (중섭 2026-11-05~ · 한섭 미출시)</div><div class="rotseason">열렸던 판 3.2 · 3.3 · 3.4</div></div><div class="rotrow"><div class="rothead"><b>신앙의 이동·Ⅱ형</b><i>信仰的移位·Ⅱ型</i><em>Distortion of Faith Type II</em></div><div class="rotper">4.1 시작일 (중섭 2026-11-05~ · 한섭 미출시)</div><div class="rotseason">열렸던 판 3.5 · 3.6 · 3.85 · 4.0 <b style="color:var(--gold,#8a6508)">+ 공동보도 3.9 (2026-09-03 05:00~2026-09-24 04:59)</b></div></div><div class="rotrow"><div class="rothead"><b>탈피의 잔향</b><i>蜕化的残响</i><em>The Cocooned Lament</em></div><div class="rotper">4.1 시작일 (중섭 2026-11-05~ · 한섭 미출시)</div><div class="rotseason">열렸던 판 3.2 · 3.5 · 3.7</div></div><div class="rotrow"><div class="rothead"><b>한계 초월의 죄수</b><i>超限的囚徒</i><em>Captive of Transcendentality</em></div><div class="rotper">4.1 시작일 (중섭 2026-11-05~ · 한섭 미출시)</div><div class="rotseason">열렸던 판 3.2 · 3.3</div></div><div class="rotrow"><div class="rothead"><b>한계 초월의 죄수·Ⅱ형</b><i>超限的囚徒·Ⅱ型</i><em>Captive of Transcendentality Type II</em></div><div class="rotper">4.1 시작일 (중섭 2026-11-05~ · 한섭 미출시)</div><div class="rotseason">열렸던 판 3.6 · 3.7 <b style="color:var(--gold,#8a6508)">+ 공동보도 3.9 (2026-09-03 05:00~2026-09-24 04:59)</b></div></div><div class="rotrow"><div class="rothead"><b>급성 선홍증</b><i>急性猩红症</i><em>Insatiable Bloodsucker</em></div><div class="rotper">4.1 시작일 (중섭 2026-11-05~ · 한섭 미출시)</div><div class="rotseason">열렸던 판 3.3 · 3.4 · 3.5 · 3.8</div></div><div class="rotrow"><div class="rothead"><b>급성 선홍증·Ⅱ형</b><i>急性猩红症·Ⅱ型</i><em>Insatiable Bloodsucker Type II</em></div><div class="rotper">4.1 시작일 (중섭 2026-11-05~ · 한섭 미출시)</div><div class="rotseason">열렸던 판 3.9 <b style="color:var(--gold,#8a6508)">+ 공동보도 3.9 (2026-09-03 05:00~2026-09-24 04:59)</b></div></div><div class="rotrow"><div class="rothead"><b>괴멸의 궤도</b><i>毁灭的履带</i><em>Caterpillar of Destruction</em></div><div class="rotper">4.1 시작일 (중섭 2026-11-05~ · 한섭 미출시)</div><div class="rotseason">열렸던 판 3.4 · 3.6 · 3.85</div></div><div class="rotrow"><div class="rothead"><b>지난날의 영광</b><i>旧日的荣耀</i><em>Glory Days Manifest</em></div><div class="rotper">4.1 시작일 (중섭 2026-11-05~ · 한섭 미출시)</div><div class="rotseason">열렸던 판 3.7 · 3.8 · 3.9</div></div><div class="rotrow"><div class="rothead"><b>태양의 총신</b><i>太阳的宠臣</i><em>The Sun's Thrall</em></div><div class="rotper">4.1 시작일 (중섭 2026-11-05~ · 한섭 미출시)</div><div class="rotseason">열렸던 판 3.8 · 3.9 · 4.0</div></div></div><p class="vpernote">한섭은 4.1 미출시(한섭 최신 3.9 · 4.0은 2026-12-17 예정)라 상시 전환도 아직 없습니다. 표기 정리 — <b>태양의 총신</b>(太阳的宠臣)은 종전 표기 <b>태양의 충신</b>과 같은 보스입니다.</p></div></details>
   <div class="nsub" id="nsub" role="tablist" aria-label="비고 하위 보기">
-    <button type="button" role="tab" data-nm="chars" aria-pressed="true">캐릭터 139</button>
-    <button type="button" role="tab" data-nm="raids" aria-pressed="false">레이드 87행</button>
+    <button type="button" role="tab" data-nm="chars" aria-pressed="true">캐릭터</button>
+    <button type="button" role="tab" data-nm="raids" aria-pressed="false">레이드</button>
   </div>
   <div class="nsearch">
     <input id="nq" type="search" placeholder="한·중·영·일 이름, 버전, 속성 검색" autocomplete="off" aria-label="비고 검색">
@@ -3220,7 +3256,7 @@ body[data-view="graphinline"] #v85-list,body[data-view="graphinline"] .v85auto,b
 </script>
 
     <details class="glbox" id="glossary">
-    <summary>공략 명칭·약어 대조표 <span class="glsub">한국어 · 보편/약칭 · 중국어(간체) · 영어 · 일본어 · 56개</span></summary>
+    <summary>공략 명칭·약어 대조표 <span class="glsub">한국어 · 보편/약칭 · 중국어(간체) · 영어 · 일본어 · <b id="glsub-n">—</b>개</span></summary>
     <p class="glnote">자료 검색·정리에 쓰는 명칭 표입니다. 원문(중국어) 자료와 인게임 한국어 표기를 나란히 두어, 같은 대상을 다른 이름으로 찾아도 이어지게 했습니다.
       출처 — 나무위키 「리버스: 1999/시스템」·「리버스: 1999/의지」, 글로벌 공식 용어(Mane's Bulletin·Euphoria·Psychube·Resonance·Insight·Portray), 캐릭터·보스 대조표(map_139·boss_list).
       빈칸은 확인되지 않은 표기입니다. 리버스 1999에서 쓰지 않는 타 게임식 표현(예: 전0돌)은 넣지 않았습니다.</p>
@@ -3354,7 +3390,16 @@ body[data-view="graphinline"] #v85-list,body[data-view="graphinline"] .v85auto,b
         <label class="iobtn" for="io-filein">파일 선택</label>
         <input type="file" id="io-filein" accept=".json,.txt,application/json,text/plain">
         <label class="iocheck"><input type="checkbox" id="io-replace"><span>이 기기 보유 목록을 지우고 불러오기</span></label>
-        <button class="photoshare" id="io-apply" type="button">불러오기</button>
+        <button class="photoshare" id="io-apply" type="button" data-arm="0">불러오기</button>
+      </div>
+      <div class="ioconfirm" id="io-confirm" hidden>
+        <p class="iocmsg" id="io-confirm-msg"></p>
+        <p class="iochint">지금 기록을 되살릴 수 있도록 아래에 <b>교체 전 백업</b>을 만들었습니다. 복사해 두거나 [백업 파일로 저장]을 누른 뒤, [한 번 더 누르면 교체합니다]를 누르세요.</p>
+        <textarea class="iotext" id="io-backup" readonly spellcheck="false" aria-label="교체 전 백업 JSON"></textarea>
+        <div class="iorow">
+          <button class="photoshare" id="io-backup-copy" type="button">백업 전체 선택</button>
+          <a class="photodl2" id="io-backup-file" href="#" download="리버스1999_보유캐릭터_백업.json">백업 파일로 저장</a>
+        </div>
       </div>
       <p class="iostatus" id="io-status"></p>
     </div>
@@ -3387,7 +3432,7 @@ body[data-view="graphinline"] #v85-list,body[data-view="graphinline"] .v85auto,b
     <li>각 표 상단의 육성 기준·적 스탯 표기를 확인하세요. 검증되지 않은 수치는 적지 마세요.</li>
     <li>DPR은 라운드당 평균 피해량이며, 실제 전투에서는 상성·랜덤 요소로 달라질 수 있습니다.</li>
   </ul>
-  <h2>자주 묻는 질문 (FAQ)</h2>
+  <h2 id="guide-faq">자주 묻는 질문 (FAQ)</h2>
   <details><summary>파티 자동완성이란 무엇인가요?</summary><p>보유한 캐릭터만으로 만들 수 있는 파티 중, 애정캐가 들어간 최고 점수 파티를 위에서부터 차례대로 완성해 주는 기능입니다. 버전(4.2/4.1/4.0)을 고를 수 있고, 없는 캐릭터 대신 쓸 수 있는 대체 파츠도 함께 보여줍니다.</p></details>
   <details><summary>보유 캐릭터는 어떻게 등록하나요?</summary><p>두 가지 방법이 있습니다. 보유 캐릭터 관리 탭에서 직접 체크하거나, 인게임 캐릭터창을 희귀도순으로 나열해 6성 이름이 보이게 캡처한 뒤 제미나이·GPT에 사진과 문장을 함께 올리면 이름 목록이 나옵니다. 그 목록을 붙여넣고 불러오기를 누르면 보유 등록이 됩니다.</p></details>
   <details><summary>레이드 보스별 추천 파티는 어떻게 보나요?</summary><p>보스별 보기에서 보스마다 추천 파티 순위를 확인할 수 있습니다. 보스별 기록과 3보스 합산 랭킹을 함께 보여주고, "보유 캐릭터로 구성 가능한 조합만" 필터를 켜면 지금 가진 캐릭터로 만들 수 있는 조합만 골라볼 수 있습니다.</p></details>
@@ -3402,12 +3447,14 @@ body[data-view="graphinline"] #v85-list,body[data-view="graphinline"] .v85auto,b
   <h2 id="about-title">이 사이트 소개</h2>
   <p><strong>리버스: 1999</strong> 파티 편성을 돕는 웹 도구입니다. 보유 캐릭터를 등록하면 그 안에서 만들 수 있는 파티를 자동으로 완성하고, 레이드 보스별 추천 파티와 파티별 DPR·딜량 순위를 함께 보여 줍니다. 설치는 필요 없고, 등록한 보유 목록은 이 기기에만 저장됩니다.</p>
   <p>수치는 중국 서버(선행 서버)에 공개된 버전별 평가표를 한국어로 정리한 것입니다. 표마다 판본(4.2 / 4.1 / 4.0)과 육성 기준·적 스탯을 적어 두었으니, 게임 판본이 바뀌면 표 상단의 판본 표기를 먼저 확인해 주세요.</p>
-  <p>캐릭터 초상화는 후지위키(<a href="https://res1999.huijiwiki.com/" rel="noopener nofollow" target="_blank">res1999.huijiwiki.com</a>)의 캐릭터 파일을 사용했습니다. 데이터 출처는 샤오홍슈 「폭우과산일기」의 버전별 평가표이며, 원문 표기와 판독 기준을 함께 남겼습니다. 리버스: 1999의 이미지·명칭에 대한 권리는 Bluepoch에 있습니다. 이 사이트는 비공식 팬 도구입니다.</p>
+  <p><b>탭별 출처</b> — 03 명함 DPR·02 레이드 랭킹: 샤오홍슈 「폭우과산일기」 버전별 평가표 / 04 명함 수동 DPR: 「아이스후드」 판본 / 05 풀형상 수동 DPR: 「기린Kt」 2026-09-26 판본 / 06 실측 표본: 유튜브·빌리빌리·레드노트 등 공개 영상의 결산 화면 판독 / 07 MMR 부록: 위 표들과 06 실측을 4루프로 복원한 자체 계산 / 08 비고: 후지위키 캐릭터 도감과 버전별 보스 목록 대조. 각 탭 하단 「출처 · 판본」에도 같은 출처를 적어 두었습니다.</p>
+  <p>캐릭터 초상화는 후지위키(<a href="https://res1999.huijiwiki.com/" rel="noopener nofollow" target="_blank">res1999.huijiwiki.com</a>)의 캐릭터 파일을 사용했습니다. 데이터 출처는 위 탭별 출처이며, 원문 표기와 판독 기준을 함께 남겼습니다. 리버스: 1999의 이미지·명칭에 대한 권리는 Bluepoch에 있습니다.</p>
+  <p class="about-note"><b>이 사이트는 비공식 팬 도구입니다</b> — 게임사(Bluepoch)와 제휴·후원 관계가 없고, 게임 화면·평가표를 정리한 2차 자료입니다. 수치가 원문과 다르거나 화면이 잘못 보이면 <a href="https://github.com/cherryburimi/cherryburimi.github.io/issues" rel="noopener" target="_blank">오류 신고(GitHub Issues)</a>에 탭 이름·화면·원문 링크를 적어 주세요. 확인되는 대로 표와 판독 기준을 고칩니다.</p>
 </section>
 
 <footer class="pfoot">
   <p class="sig">Reverse : 1999 · DPR Archive</p>
-  <p class="sigmeta" id="deploy-meta">데이터 v10.6-r14 · 배포 9f37899 · 화면 갱신 2026-12-14</p>
+  <p class="sigmeta" id="deploy-meta">데이터 v10.6-r17 · 배포 9f37899 · 화면 갱신 2026-12-15</p>
 </footer>
 
 </div>
@@ -3508,6 +3555,28 @@ function fmtV(v){
 }
 
 function fmtKind(v, virt){ return virt? fmtV(v) : fmt(v); }
+
+/* P2-14 (갈래 A 전담) — 표시용 숫자 포맷터 단일화.
+   기존 fmt/fmt1/num/apFmt 호출부는 이번 회차에 바꾸지 않고(2차 이관),
+   새로 쓰는 표기만 이 함수를 쓴다. 값의 반올림 규칙은 fmt(만 단위 소수 1자리)와 같다. */
+function formatNumberUnified(v, opt){
+  var o=opt||{};
+  var dec=(o.dec==null)? 1 : o.dec;
+  if(v==null || isNaN(Number(v))) return (o.na==null? '—' : String(o.na));
+  var n=Number(v);
+  if(o.group===false) return (dec? (Math.round(n*Math.pow(10,dec))/Math.pow(10,dec)).toFixed(dec) : String(Math.round(n)));
+  if(dec===1) return fmt(n);
+  if(dec===0) return fmtV(n);
+  var p=Math.pow(10,dec);
+  return grpKR(Math.round(n*p), dec);
+}
+try{ window.formatNumberUnified=formatNumberUnified; }catch(e){}
+
+/* A5 — 평점 산식 표기 교정(÷300만 → ÷3만).
+   원본 데이터(#data JSON)는 손대지 않고 화면에 그릴 때만 문구를 바꾼다. 계산은 건드리지 않는다. */
+function fixDivLabel(s){
+  return String(s==null? '':s).replace(/÷\s*300\s*만/g, '÷3만');
+}
 
 var NW_FONT="'JetBrains Mono',ui-monospace,'SFMono-Regular',monospace";
 
@@ -3973,8 +4042,8 @@ function renderBanner(env){
     var li=document.createElement('li');
     var i=line.indexOf('—');
     if(i>0){
-      li.innerHTML='<b>'+esc(line.slice(0,i).trim())+'</b>'+esc(line.slice(i+1).trim());
-    } else { li.textContent=line; }
+      li.innerHTML='<b>'+esc(fixDivLabel(line.slice(0,i).trim()))+'</b>'+esc(fixDivLabel(line.slice(i+1).trim()));
+    } else { li.textContent=fixDivLabel(line); }
     ul.appendChild(li);
   });
   $('#banner-tiny-'+env).textContent = env==='a'
@@ -4288,19 +4357,42 @@ function gMaxOf(rows){
   (rows||[]).forEach(function(r){ if((r.total||0)>max) max=r.total; });
   return max;
 }
+/* 2026-12-15 (2팀 갈래 B B7) — 숫자 표기 단일화.
+   갈래 A 가 신설하는 formatNumberUnified 가 있으면 그대로 호출하고, 없으면(단독 스테이징) 같은 규칙으로 대체한다.
+   적용은 신규·수정 표기부터(기존 fmt1/apFmt 호출부 전량 교체는 2차 · 제미나이 R2 확정). */
+function fmtU(v, digits){
+  if (v == null || v === '' || isNaN(Number(v))) return '—';
+  var n = Number(v);
+  var d = (digits == null) ? (Number.isInteger(n) ? 0 : 1) : digits;
+  try {
+    /* 갈래 A의 formatNumberUnified(v, opt)는 opt가 옵션 객체다 — {dec:n} 으로 넘겨야 소수 자릿수가 맞는다. */
+    if (typeof formatNumberUnified === 'function') {
+      var r = formatNumberUnified(n, { dec: d });
+      if (r != null && r !== '') return String(r);
+    }
+  } catch (e) { }
+  return n.toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d });
+}
+/* 이 앱 본체는 즉시 실행 함수 안이므로, 다른 <script> 블록(06·08 렌더러)도 쓰도록 전역에 하나만 노출한다. */
+try { window.fmtU = fmtU; } catch (e) { }
 function gBarHTML(r,max){
-  var h='<div class="gbar">', many=(r.segs||[]).length>1;
-  var _pn=(r.name||r.label||'');
+  /* 2026-12-15 (B6) — 구간 값에 그 파티 총합 대비 비중(%)을 병기하고, 막대 한 줄을 키보드 포커스 1칸으로 둔다 */
+  var h='', _pn=(r.name||r.label||''), _tot=Number(r.total)||0, _tt=[];
   (r.segs||[]).forEach(function(s){
     var pct=max>0? (s.v/max*100) : 0;
     if(pct<0) pct=0;
+    var sh=_tot>0? (s.v/_tot*100) : 0;
+    var lab=(s.lab||'')+' '+fmt(s.v)+'만'+(sh>0? ' ('+sh.toFixed(1)+'%)':'');
+    _tt.push(lab);
     h+='<span class="gseg'+(s.lt?' lt':'')+(r.plain?' plain':'')+((s.virt||r.virt)?' vseg-virt':'')+'" style="flex:0 0 '+pct.toFixed(3)+'%;background:'+s.c+'" data-pname="'
-      +esc(_pn)+'" title="'+esc((s.lab||'')+' '+fmt(s.v)+'만')+'"></span>';
+      +esc(_pn)+'" title="'+esc(lab)+'"></span>';
   });
   if(r.miss && r.miss.length){
     h+='<span class="gseg miss" title="'+esc(r.miss.join('·')+' 결손 — 원문 빈칸(0 아님)')+'"></span>';
+    _tt.push('결손 '+r.miss.join('·'));
   }
-  return h+'</div>';
+  var _t=(_pn? _pn+' — ':'')+_tt.join(' · ');
+  return '<div class="gbar" tabindex="0" role="img" aria-label="'+esc(_t)+'" title="'+esc(_t)+'">'+h+'</div>';
 }
 function gChartHTML(spec){
   if(!spec) return '';
@@ -4311,9 +4403,12 @@ function gChartHTML(spec){
   if(spec.bosses && spec.bosses.length){
     try{ bossPhotoPreloadAll(spec.bosses); }catch(e){}
   }
-  var max=gMaxOfL(rows);
+  /* 2026-12-15 (B6) — 눈금은 카드별 최댓값이 아니라 같은 보기의 전체 최댓값(공통·공수 스케일)을 쓴다 */
+  var max=(spec.maxAll>0)? Number(spec.maxAll) : gMaxOfL(rows);
   if(!(max>0)) return '<div class="gwrap gnone"><b>수치가 없습니다</b><p>이 자료에는 그래프로 그릴 구간 수치가 없습니다.</p></div>';
   var ticks=[0,0.25,0.5,0.75,1];
+  /* 위·아래 같은 눈금. 마지막 눈금에 단위(만)를 붙이고, 상단에도 한 줄 더 그린다. */
+  function axTicks(){ return ticks.map(function(f){ return '<span style="left:'+(f*100)+'%">'+fmt(Math.round(max*f))+(f===1? '만':'')+'</span>'; }).join(''); }
   
   var _nw=(spec.c01 && rows.length)? nwRule(rows.map(function(r){ return {v:(r.total||0), virt:!!r.virt}; }), 10.5) : null;
   
@@ -4332,6 +4427,7 @@ function gChartHTML(spec){
     +(spec.kind? '<i class="gk">'+esc(spec.kind)+'</i>' : '')+'</div>';
   
   h+='<div class="gmain">';
+  h+='<div class="gax gtop" aria-hidden="true">'+axTicks()+'</div>';
   h+='<div class="glabels">'+rows.map(function(r){
     return '<div class="growlab">'+gFacesHTML(r.faces,{ver:r.ver, euphState:r.euphState, np:r.np, roles:r.roles, names:!!spec.iceNames})
       +(r.label? '<div class="gname" title="'+esc(r.labelTitle||r.label)+'"><span class="gtx">'+esc(r.label)+'</span>'+(r.miss&&r.miss.length? '<span class="gmiss-tag">결손</span>':'')+'</div>' : (r.ev? '<div class="gev" title="'+esc(r.ev)+'">'+esc(r.ev)+'</div>':''))
@@ -4360,9 +4456,7 @@ function gChartHTML(spec){
     +'</div>'+rows.map(function(r){ return '<div class="growb">'+gBarHTML(r,max)+'</div>'; }).join('')
     +(_k1? '<div class="g1kax">'+_k1+'</div>':'')+'</div>';
   h+='</div>';
-  h+='<div class="gaxis"><div class="gax">'
-    +ticks.map(function(f){ return '<span style="left:'+(f*100)+'%">'+fmt(Math.round(max*f))+'</span>'; }).join('')
-    +'</div></div>';
+  h+='<div class="gaxis"><div class="gax">'+axTicks()+'</div></div>';
   /* P1-11 — 턴 구간 막대에는 1턴~10턴 눈금과 범례를 붙인다(색 = 턴, 밝을수록 초반) */
   var _tseen={}, _titems=[];
   rows.forEach(function(r){ (r.segs||[]).forEach(function(sg){
@@ -4381,6 +4475,8 @@ function gChartHTML(spec){
     h+='<div class="glegend">'+_leg.map(function(x){ return '<i><s style="background:'+x[1]+'"></s>'+x[0]+'</i>'; }).join('')
       +'<i><s style="border:1px dashed rgba(206,176,118,.45);background:transparent"></s>결손 — 원문 빈칸(0 아님)</i></div>';
   }
+  h+='<p class="gnote">축 단위 = 만(10,000) · 위·아래 같은 눈금 · 막대 안 숫자는 그 파티 총합 대비 비중(%)입니다'
+    +(spec.maxAll? ' · 눈금은 검색·필터와 무관한 전체 최댓값 기준(공통 스케일)' : '')+'</p>';
   return h+'</div>';
 }
 function gMaxOfL(rows){
@@ -4443,7 +4539,9 @@ function gRangeHTML(spec){
   var lines=[0,500,1000,1500,2000,2500,3000].map(function(v){
     return '<i'+(v===1000||v===2000? ' class="g1000"':'')+' style="left:'+pct(v).toFixed(3)+'%"></i>';
   }).join('');
-  h+='<div class="gmain"><div class="glabels">'
+  h+='<div class="gmain">'
+    +'<div class="gax gtop" aria-hidden="true">'+[0,1000,2000,3000].map(function(v){ return '<span style="left:'+pct(v).toFixed(3)+'%">'+fmt(v)+(v===3000? '만':'')+'</span>'; }).join('')+'</div>'
+    +'<div class="glabels">'
     +rows.map(function(r){ return '<div class="growlab">'+gFacesHTML(r.faces,{ver:r.ver, euphState:r.euphState, np:r.np})+'</div>'; }).join('')
     +'</div>';
   h+='<div class="gtots">'+rows.map(function(r){
@@ -4464,7 +4562,7 @@ function gRangeHTML(spec){
     }).join('')+'</div>';
   h+='</div>';
   h+='<div class="gaxis"><div class="gax">'
-    +[0,1000,2000,3000].map(function(v){ return '<span style="left:'+pct(v).toFixed(3)+'%">'+fmt(v)+'</span>'; }).join('')
+    +[0,1000,2000,3000].map(function(v){ return '<span style="left:'+pct(v).toFixed(3)+'%">'+fmt(v)+(v===3000? '만':'')+'</span>'; }).join('')
     +'</div></div>';
   h+='<p class="gnote">환산 기준: 100점 = 1,500만 점 / 표준편차 = √(분산) 만 점. 가운데 점 = 대표값, 좌우 선분 = ±1σ.</p>';
   return h+'</div>';
@@ -4674,9 +4772,12 @@ function raidBossSpec(v,k,opt){
       rank:r.rank, origRank:(r.e&&r.e.rank)||null, ver:r.v, np:false};
   });
   var md=(RV.mode==='manual'?'레이드 수동':'레이드 자동');
+  /* A4 — 그래프 머리의 파티 수에도 행/파티를 구분해 적는다(gChartHTML은 다른 갈래 소유라 건드리지 않고 sub로 넘김) */
+  var _seen={}, _np=0;
+  rows.forEach(function(r){ var _kk=bossTeamKey(r.faces||[]); if(_kk && !_seen[_kk]){ _seen[_kk]=1; _np++; } });
   
   return {title:'레이드 · '+bossName(b)+' · '+roomLabel(i),
-    sub:esc(v)+' · '+(RV.mode==='manual'?'수동':'자동'),
+    sub:esc(v)+' · '+(RV.mode==='manual'?'수동':'자동')+' · '+rows.length+'행',
     kind:'방별 총 피해 그래프 (1·2·3번방 누적)',
     hdr:{mode:md, ctx:esc(v)+' '+roomLabel(i)+' '+bossName(b)},
     img:(b&&b.image)||'', boss:bossName(b),
@@ -4693,8 +4794,11 @@ function raidSumSpec(){
     var b=bossAt(RV.ver,i);
     if(b) bs.push({no:i+1, name:bossName(b), img:b.image||''});
   }
+  /* A4 — 합산 그래프 머리에도 행/파티를 적는다 */
+  var _srows=raidRowsSum(RV.ver).rows, _seen={}, _np=0;
+  _srows.forEach(function(r){ var _tm=(r.kind==='virt')?((r.p&&r.p.members)||[]):(r.tm||[]); var _kk=bossTeamKey(_tm); if(_kk && !_seen[_kk]){ _seen[_kk]=1; _np++; } });
   return {title:'레이드 합산 · '+RV.ver+' · '+(RV.mode==='manual'?'수동':'자동'),
-    sub:'1·2·3번방 누적',
+    sub:'1·2·3번방 누적 · '+_srows.length+'행',
     kind:'방별 총 피해 그래프 (1·2·3번방 누적)',
     hdr:{mode:(RV.mode==='manual'?'레이드 수동':'레이드 자동'), ctx:RV.ver+'버전 합산'},
     bosses:bs,
@@ -4770,7 +4874,7 @@ function gMergeVirt(rows, env){
   list.forEach(function(x,i){ x.r.rank=i+1; if(x.virt) x.r.virt=true; });
   return list.map(function(x){ return x.r; });
 }
-function graphSpec(){
+function graphSpecRaw(){
   var modeLab=(gModeOn()==='turn')? '턴당 데미지 누적' : '데미지 비율 누적';
   
   var KIND_RATIO='데미지 비율 그래프 (자리별 딜 비중)';
@@ -4813,6 +4917,31 @@ function graphSpec(){
   if(CURTAB==='o') return {none:{title:'보유 캐릭터는 그래프 탭이 없습니다', body:'01 보유 캐릭터는 카드 목록과 사진 저장으로 확인해 주세요. 파티 DPR·레이드 탭에서 그래프를 볼 수 있습니다.'}};
   if(CURTAB==='x') return {none:{title:'부록 탭은 순위표로만 봅니다', body:'4인 고정 파티 MMR(분야별 · 1,000점 출발)이 있습니다. 사진으로 저장하면 총점·분야 MMR·초상화 배지까지 한 장에 담깁니다.'}};
   return {none:{title:'이 탭에는 그래프 자료가 없습니다', body:'파티 DPR·레이드 탭에서 그래프를 볼 수 있습니다.'}};
+}
+/* 2026-12-15 (2팀 갈래 B B6) — 카드 안 막대 눈금을 '필터와 무관한 전체 최댓값'으로 고정한다(공통·공수 스케일).
+   같은 보기에서 검색·태그·보유 필터를 바꿔도 눈금이 흔들리지 않아 카드끼리·상태끼리 비교가 된다. */
+var GMAXC = {}, G_FREE_OWN = false;
+function gUnfilteredMax(build){
+  var keys = ['a','b','bm','br','d','mn','rd'], saved = {};
+  keys.forEach(function(k){ if(view[k]){ saved[k]=view[k]; view[k]={q:'', chips:[], only:false}; } });
+  G_FREE_OWN = true;
+  var m = 0;
+  try { m = gMaxOfL(build() || []); } catch (e) { m = 0; }
+  finally { keys.forEach(function(k){ if(saved[k]) view[k]=saved[k]; }); G_FREE_OWN = false; }
+  return m;
+}
+function graphSpec(){
+  var spec = graphSpecRaw();
+  try {
+    if (spec && !spec.none && spec.kind !== 'range') {
+      var key = ['g', CURTAB, SUB.a || '', SUB.b || '', RV.view || '', RV.vtab || '', RV.ver || '', PM.metric, RV.mode || ''].join('|');
+      if (!(key in GMAXC)) {
+        GMAXC[key] = gUnfilteredMax(function(){ var s2 = graphSpecRaw(); return (s2 && s2.rows) || []; });
+      }
+      if (GMAXC[key] > 0) spec.maxAll = GMAXC[key];
+    }
+  } catch (e) { }
+  return spec;
 }
 
 function bindGraphZoom(host){
@@ -5196,6 +5325,7 @@ function renderManBanner(sub){
     String(src.banner||'').split('\n').forEach(function(line){
       line=line.trim(); if(!line) return;
       line=line.replace(/^■\s*/,'');
+      line=fixDivLabel(line);
       var li=document.createElement('li');
       var i=line.indexOf('—');
       if(i>0){ li.innerHTML='<b>'+esc(line.slice(0,i).trim())+'</b>'+esc(line.slice(i+1).trim()); }
@@ -5436,6 +5566,7 @@ function setDetail(mode) {
   }catch(e){}
   if (CURTAB === 'r') renderRaidBody();   
   applyDetail();
+  try{ syncHash(); }catch(e){}
 }
 
 function archCounts(teams){
@@ -5892,6 +6023,7 @@ function applyRoute(env){
 
 var IV={mn:'all', rd:'all'};     
 var IV_ALL='all';
+var ICE_LAST={};   /* A6 — '카드로 보기'에서 돌아올 때 되살릴 판본 기억 */
 var IV_TREND={mn:false, rd:false};
 var IV_BAS={};                    
 
@@ -6309,7 +6441,11 @@ function renderIceBar(env){
     return;
   }
   var c=iceCombined(env);
+  var _cards=!IV[env];   /* A6 — 보기 방식은 IV(판본)와 분리하고, 판본 없음 상태를 '카드로 보기'로 본다 */
   var h='<span class="ibl">판본</span>';
+  if(_cards){
+    h+='<span class="icehint">지금은 <b>카드로 보기(초상화)</b>입니다 — 판본별 표·카드를 보려면 [판본 자료]를 누르세요.</span>';
+  }else{
   h+='<select class="icesel" id="icesel-'+env+'" aria-label="Icehood 게시 날짜(판본) 선택">';
   
   var latest=a[0];
@@ -6317,17 +6453,38 @@ function renderIceBar(env){
     +esc(c? c.rows.length : 0)+'파티 · 판본 '+esc(c? c.np : 0)+'개</option>';
   h+='<option value="'+latest.p+'"'+(IV[env]===latest.p?' selected':'')+'>최신 판본 ('
     +esc(verLab(iceVerShort(latest)))+' · '+esc(latest.date)+') · '+esc(latest.rows.length)+'파티</option>';
-  h+='<option value=""'+(IV[env]?'':' selected')+'>카드로 보기 — 초상화</option>';
   a.forEach(function(t){
     if(t.p===latest.p) return;      
     h+='<option value="'+t.p+'"'+(IV[env]===t.p?' selected':'')+'>'+t.date+' · '+esc(verLab(iceVerShort(t)))+' · '+esc(t.rows.length)+'파티</option>';
   });
   h+='</select>';
   h+='<span class="icehint">합본 = 같은 파티는 최신 판본 값</span>';
+  }
+  /* A6 — 보기 방식(판본 자료 / 카드로 보기)은 판본 select에서 빠도 별도 토글로 둔다 */
+  h+='<span class="seg sm icevw" id="icevw-'+env+'" role="group" aria-label="보기 방식">'
+    +'<button type="button" data-icevw="data" aria-pressed="'+(_cards?'false':'true')+'">판본 자료</button>'
+    +'<button type="button" data-icevw="cards" aria-pressed="'+(_cards?'true':'false')+'">카드로 보기</button></span>';
   host.innerHTML=h;
   var sel=$('#icesel-'+env,host);
   if(sel && sel.addEventListener){
     sel.addEventListener('change', function(){ setIce(env, sel.value); });
+  }
+  var vw=$('#icevw-'+env,host);
+  if(vw){
+    vw.onclick=function(e){
+      var b=(e.target&&e.target.closest)? e.target.closest('button[data-icevw]') : null;
+      if(!b) return;
+      var want=b.getAttribute('data-icevw');
+      if(want==='cards'){
+        if(IV[env]){ ICE_LAST[env]=IV[env]; setIce(env,''); }
+        else renderIceBar(env);
+        return;
+      }
+      var back=ICE_LAST[env] || IV_ALL;
+      var tbls=iceTables(env);
+      if(!tbls.some(function(t){ return t.p===back; })) back=IV_ALL;
+      setIce(env, back);
+    };
   }
 }
 function setIce(env,p){
@@ -6816,6 +6973,8 @@ var RV = {
   mode: sget('raid_mode', 'auto'),
   view: sget('raid_view', 'boss'),
   ver: sget('raid_ver', '4.1'),
+  verB: sget('raid_ver_boss', sget('raid_ver', '4.1')),
+  verV: sget('raid_ver_ver', sget('raid_ver', '4.1')),
   room: sget('raid_room', '0'),
   bossPick: sget('raid_boss_pick', ''),
   verBoss: sget('raid_verboss', 'b1'),
@@ -6880,6 +7039,22 @@ function fixRaidVer() {
   var vs = vers();
   if (!vs.length) return;
   if (vs.indexOf(RV.ver) < 0) { RV.ver = vs[0]; sset('raid_ver', RV.ver); }
+  /* A4 — 판본 기억은 보기(버전별/보스별)마다 따로 둔다 */
+  if (RV.view === 'ver') { RV.verV = RV.ver; sset('raid_ver_ver', RV.verV); }
+  else { RV.verB = RV.ver; sset('raid_ver_boss', RV.verB); }
+}
+/* A4 — 보기를 바꿀 때 그 보기가 마지막으로 보던 판본으로 되돌린다(자료 기준 동기화).
+   예전에는 RV.ver 하나를 같이 써서 버전별에서 3.8을 고르고 보스별로 돌아오면 자료 기준이 3.8로 남았다. */
+function raidViewSwitch(next){
+  if(next!=='boss' && next!=='ver') return;
+  if(RV.view===next){ return; }
+  if(RV.view==='ver') RV.verV=RV.ver; else RV.verB=RV.ver;
+  RV.view=next; sset('raid_view', RV.view);
+  RV.ver = (next==='ver')? (RV.verV||RV.ver) : (RV.verB||RV.ver);
+  sset('raid_ver', RV.ver);
+  fixRaidVer();
+  syncSeg(); renderRaidBanner(); renderRaidBody();
+  try{ syncHash(); }catch(e){}
 }
 function verEntries(v, mode) {
   var x = D.raid.versions[v] && D.raid.versions[v][mode || RV.mode];
@@ -7139,6 +7314,21 @@ function raidVirtualSum(v){
 }
 
 function rowVal(r){ return (r.sc != null) ? r.sc : (r.total || 0); }
+/* A4 — 02 파티 수 라벨: 행(화면 카드) · 파티(4인 조합) · 기록(이전 버전 같은 보스 기록 포함)을 구분해 적는다 */
+function raidCountLabel(rows, curVer, srcV){
+  rows = rows || [];
+  var seen = {}, nP = 0, nRec = 0;
+  rows.forEach(function(r){
+    nRec += 1 + ((r.same && r.same.length) || 0);
+    var tm = (r.kind === 'virt') ? ((r.p && r.p.members) || []) : (r.tm || []);
+    var kk = bossTeamKey(tm);
+    if(kk && !seen[kk]){ seen[kk] = 1; nP++; }
+  });
+  var s = rows.length + '행 · 파티 ' + (nP || rows.length);
+  if(nRec > rows.length) s += ' · 기록 포함 ' + nRec + '건';
+  else if((srcV || []).length) s += ' · ' + srcV.join('·') + ' 기록 포함';
+  return s;
+}
 function rowTeamKey(r){
   if(r.kind === 'real'){
     if(r.tm) return bossTeamKey(r.tm);                          
@@ -7339,7 +7529,7 @@ function bossRankView(v, k, opt) {
   rows.forEach(function (r) { if(r.kind !== 'real') return; if (!byV[r.v]) { byV[r.v] = 0; } byV[r.v]++; });
   if (merge) bossSrcList(v, i).forEach(function (s) { if (!s.base) srcV.push(s.v); });
   h += '<p class="count"><span>' + esc(bossName(b)) + ' · ' + esc(v) + ' · '
-    + (rvVirtual() && nVirt ? (nReal + '개 + 가상 ' + nVirt + '개 = ' + rows.length + '개 파티') : (rows.length + '개 파티'))
+    + (rvVirtual() && nVirt ? (nReal + '개 + 가상 ' + nVirt + '개 = ' + rows.length + '개 파티') : raidCountLabel(rows, v, srcV))
     + '</span><span>' + (RV.mode === 'manual' ? '수동' : '자동') + '</span></p>';
   if (srcV.length) {
     h += '<p class="mergebar">이전 버전 기록 합산 — ' + esc(v) + ' <b>' + (byV[v] || 0) + '</b>파티'
@@ -7406,15 +7596,19 @@ function bossTilesInner(list, picked, opt) {
   opt = opt || {};
   var merge = opt.merge !== false;
   return list.map(function (b) {
-    var bb = bossAt(b.v, b.i), k = ROOMS[b.i], n = 0, prev = [];
+    var bb = bossAt(b.v, b.i), k = ROOMS[b.i], n = 0, prev = [], _seen = {}, nParty = 0;
     (merge ? bossSrcList(b.v, b.i) : [{ v: b.v, i: b.i, k: k, base: true }]).forEach(function (s) {
-      n += verEntries(s.v, RV.mode).filter(function (e) { return e.scores && e.scores[s.k] != null; }).length;
+      verEntries(s.v, RV.mode).filter(function (e) { return e.scores && e.scores[s.k] != null; }).forEach(function(e){
+        n++;
+        var _tk = bossTeamKey((e.teams || {})[s.k] || []);
+        if(_tk && !_seen[_tk]){ _seen[_tk] = 1; nParty++; }
+      });
       if (!s.base && prev.indexOf(s.v) < 0) prev.push(s.v);
     });
-    return '<button class="bosstile" data-boss="' + b.id + '" aria-pressed="' + (b.id === picked ? 'true' : 'false') + '">'
+    return '<button class="bosstile" data-boss="' + b.id + '" aria-pressed="' + (b.id === picked ? 'true' : 'false') + '" title="행 = 화면에 나오는 카드 수 · 파티 = 4인 조합 수 · 기록 포함 = 같은 보스의 이전 버전 기록을 함께 세었을 때">'
       + '<span class="bv">' + esc(b.v) + '</span>'
       + (bb.image ? '<img src="' + esc(bb.image) + '" alt="' + esc(bossName(bb)) + '" loading="lazy" decoding="async">' : '<span class="bnoimg"></span>')
-      + '<b class="bn">' + esc(bossName(bb)) + '</b><i class="bc">' + roomLabel(b.i) + ' · ' + n + '파티</i>'
+      + '<b class="bn">' + esc(bossName(bb)) + '</b><i class="bc">' + roomLabel(b.i) + ' · ' + n + '행' + (nParty? ' · ' + nParty + '파티' : '') + '</i>'
       + (prev.length ? '<i class="bx">' + esc(prev.join('·')) + ' 기록 포함</i>' : '')
       + '</button>';
   }).join('');
@@ -7560,7 +7754,7 @@ function sumView() {
   var M = raidRowsSum(RV.ver);
   M.rows = raidSortRows(M.rows);
   var h = '<p class="count"><span>' + esc(RV.ver) + ' · '
-    + (rvVirtual() && M.nVirt ? (M.nReal + '개 조합 + 가상 ' + M.nVirt + '개 = ' + M.rows.length + '개 · 합산') : (list.length + '개 조합 · 합산'))
+    + (rvVirtual() && M.nVirt ? (M.nReal + '개 조합 + 가상 ' + M.nVirt + '개 = ' + M.rows.length + '개 · 합산') : ((list.length + '개 조합') + ' · ' + raidCountLabel(M.rows) + ' · 합산'))
     + (oOn('r') ? (' · 보유 기준' + (oBorrow('r') ? ' · 대여 1명까지' : '')) : '') + '</span><span>' + (RV.mode === 'manual' ? '수동' : '자동') + '</span></p>';
   if (!all.length) return h + '<p class="empty-note">이 버전·모드 기록이 없습니다.</p>';
   if (!list.length) return h + '<p class="empty-note">보유 캐릭터로 구성할 수 있는 조합이 없습니다.<br>「친구 대여 포함」을 켜거나 보유 캐릭터를 늘려 보세요.</p>';
@@ -7914,6 +8108,11 @@ function renderRaidBody() {
   var h = raidTagChips() + (_sortOn? raidSortBar() : '') + ((RV.view === 'boss') ? bossView() : (RV.view === 'char' ? charView() : verView()));
   host.innerHTML = h;
   bindGraphZoom(host);
+  /* A4 — 그래프에 '실측 N건 · 중앙 X만' 배지가 있을 때만 정의 한 줄을 보인다 */
+  try{
+    var _ed=$('#evid-def');
+    if(_ed) _ed.hidden = !host.querySelector('.gev');
+  }catch(e){}
   
   $$('.bsum', host).forEach(function (b) {
     b.onclick = function () {
@@ -7931,7 +8130,7 @@ function renderRaidBody() {
   $$('.rsbtn', host).forEach(function (b) {
     b.onclick = function () {
       var s = b.getAttribute('data-rsort'); if (!s) return;
-      RV.sort = s; sset('raid_sort', s); renderRaidBody();
+      RV.sort = s; sset('raid_sort', s); renderRaidBody(); try{ syncHash(); }catch(e){}
     };
   });
   var tc = $('#chips-raid', host);
@@ -7949,6 +8148,8 @@ function renderRaidBody() {
     var b = e.target.closest('.chip'); if (!b) return;
     RV.ver = b.getAttribute('data-ver'); sset('raid_ver', RV.ver);
     if (!verEntries(RV.ver).length) fixRaidVer();
+    if(RV.view==='ver') RV.verV=RV.ver; else RV.verB=RV.ver;
+    sset('raid_ver_ver', RV.verV); sset('raid_ver_boss', RV.verB);
     syncSeg(); renderRaidBanner(); renderRaidBody();
   };
   
@@ -8183,6 +8384,7 @@ function ioOpen(mode){
   }
   m.setAttribute('data-open','1');
   try{ if(document.body) document.body.style.overflow='hidden'; }catch(e){}
+  try{ ioApplyArmReset(); }catch(e){}
 }
 function ioClose(){
   var m=$('#io-modal'); if(m) m.setAttribute('data-open','0');
@@ -8227,7 +8429,7 @@ function ioCopyText(txt, done){
 }
 function ioCopyPrompt(){ ioCopyText(IO_AI_PROMPT); }
 function ioApply(){
-  var ta=$('#io-text'), st=$('#io-status'), cb=$('#io-replace');
+  var ta=$('#io-text'), st=$('#io-status'), cb=$('#io-replace'), ap=$('#io-apply');
   if(!ta) return;
   var res=ownImportParse(ta.value);
   if(!res.ok){ if(st) st.textContent=res.msg||'내용을 읽지 못했습니다.'; return; }
@@ -8236,12 +8438,43 @@ function ioApply(){
       +(res.bad.length? ' (모르는 이름: '+res.bad.slice(0,4).join(', ')+')':'');
     return;
   }
-  var r=ownImportApply(res, !!(cb && cb.checked));
+  /* A3 — [교체]는 지금 보유·애정캐·즐겨찾기를 통째로 지운다(ownImportApply가 REC.o/l/f를 바로 비움).
+     그래서 바로 바꾸지 않고 ① 삭제 건수 표시 ② 교체 전 백업 JSON 표시 후 두 번째 누름에서만 교체한다. */
+  var replace=!!(cb && cb.checked);
+  if(replace && (!ap || ap.getAttribute('data-arm')!=='1')){ ioConfirmPre(res); return; }
+  if(ap){ ap.setAttribute('data-arm','0'); ap.textContent='불러오기'; }
+  var _cb2=$('#io-confirm'); if(_cb2) _cb2.hidden=true;
+  var r=ownImportApply(res, replace);
   renderOwn(); reapplyAll();
   var msg='보유 '+r.total+'명'+(r.lov? ' · 애정캐 '+r.lov+'명':'')+(r.fav? ' · 즐겨찾기 '+r.fav+'개':'')+'을 이 기기에 넣었습니다.';
   if(res.bad.length) msg+=' 이름 '+(res.named||0)+'개 중 '+res.bad.length+'개는 몰라서 건너뛰었습니다 — '+res.bad.slice(0,6).join(', ')+(res.bad.length>6? ' …':'');
   msg+=' (배포 캐릭터 2명은 항상 보유)';
   if(st) st.textContent=msg;
+}
+function ioApplyArmReset(){
+  var ap=$('#io-apply'), box=$('#io-confirm');
+  if(ap){ ap.setAttribute('data-arm','0'); ap.textContent='불러오기'; }
+  if(box) box.hidden=true;
+}
+function ioConfirmPre(res){
+  var box=$('#io-confirm'), msg=$('#io-confirm-msg'), bk=$('#io-backup'), st=$('#io-status'), ap=$('#io-apply');
+  var obj=ownExportObj(), txt=ownExportText();
+  var nOwn=(obj.own||[]).length, nLov=Object.keys(obj.lov||{}).length, nFav=(obj.fav||[]).length;
+  var nNew=res.ids.length, nNewLov=Object.keys(res.lov||{}).length;
+  if(msg) msg.innerHTML='교체하면 지금 이 프로필의 보유 <b>'+nOwn+'명</b> · 애정캐 <b>'+nLov+'명</b>'
+    +(nFav? ' · 즐겨찾기 <b>'+nFav+'개</b>':'')+' 기록이 삭제됩니다. 새로 넣을 목록은 <b>'+nNew+'명</b>'
+    +(nNewLov? ' · 애정캐 '+nNewLov+'명':'')+'입니다.';
+  if(bk) bk.value=txt;
+  if(box) box.hidden=false;
+  var a=$('#io-backup-file');
+  if(a){
+    try{
+      var u=URL.createObjectURL(new Blob([txt],{type:'application/json'}));
+      a.href=u; a.setAttribute('download','리버스1999_보유캐릭터_백업.json');
+    }catch(e){ a.href='#'; }
+  }
+  if(ap){ ap.setAttribute('data-arm','1'); ap.textContent='한 번 더 누르면 교체합니다'; }
+  if(st) st.textContent='교체 전 확인 단계입니다 — 아래 백업을 보관한 뒤 [한 번 더 누르면 교체합니다]를 누르세요.';
 }
 function bindOwnIO(){
   var ex=$('#own-export'), im=$('#own-import');
@@ -8252,6 +8485,13 @@ function bindOwnIO(){
   var cp=$('#io-copy'); if(cp) cp.onclick=ioCopy;
   var ac=$('#io-ai-copy'); if(ac) ac.onclick=ioCopyPrompt;
   var ap=$('#io-apply'); if(ap) ap.onclick=ioApply;
+  /* A3 — 교체 확인 단계는 입력·체크가 바뀌거나 모달을 다시 열면 처음으로 돌아간다 */
+  var cb2=$('#io-replace'); if(cb2) cb2.onchange=function(){ try{ ioApplyArmReset(); }catch(e){} };
+  var ta2=$('#io-text'); if(ta2) ta2.addEventListener('input', function(){ try{ ioApplyArmReset(); }catch(e){} });
+  var bcp=$('#io-backup-copy');
+  if(bcp) bcp.onclick=function(){ var t=$('#io-backup'); if(!t) return; try{ t.focus(); t.select(); }catch(e){} };
+  var bcf=$('#io-backup-file');
+  if(bcf) bcf.addEventListener('click', function(){ try{ var t=$('#io-backup'); if(t && t.select) t.select(); }catch(e){} });
   var fi=$('#io-filein');
   if(fi) fi.onchange=function(){
     var f=fi.files && fi.files[0]; if(!f) return;
@@ -8413,6 +8653,8 @@ function ownMissOf(names){
 }
 
 function teamOwn(names, key){
+  /* 2026-12-15 (B6) — 공통 스케일 계산 중에는 보유 필터를 끈다(눈금은 전체 자료 기준) */
+  if (typeof G_FREE_OWN === 'boolean' && G_FREE_OWN) return {ok:true, miss:[], ids:[]};
   var k=key||'a', r=ownMissOf(names);
   if(!oOn(k)) return {ok:true, miss:[], ids:r.ids};
   return {ok:(r.miss.length===0 || (oBorrow(k) && r.miss.length===1)), miss:r.miss, ids:r.ids};
@@ -10204,6 +10446,8 @@ function renderOwn(){
   $$('.fbar[data-fbar="o"] .fbtn[data-sort]').forEach(function(b){
     b.setAttribute('aria-pressed', b.getAttribute('data-sort')===OV.sort? 'true':'false');
   });
+  try{ ownBulkLabelSync(); }catch(e){}
+  try{ ownUndoToggle(); }catch(e){}
 }
 
 var OWN_PHOTO_IMGS={};
@@ -10968,7 +11212,34 @@ function bindOwnPhoto(){
 
 function ownUndoToggle(){
   var bu=$('#own-undo'); if(!bu) return;
-  bu.hidden = !(PT.undo && PT.undo.prof===PROF);
+  var on=!!(PT.undo && PT.undo.prof===PROF);
+  bu.hidden=!on;
+  if(!on){ bu.textContent='되돌리기'; return; }
+  var n=(PT.undo.ids||[]).length;
+  bu.textContent=(PT.undo.label||'되돌리기')+' ('+n+'명)';
+}
+/* A1 — 되돌리기 기록의 수명: 개별 편집·프로필 전환·탭 재진입·다른 일괄 조작에서 바로 만료된다 */
+function ownUndoExpire(why){
+  if(!PT.undo) return false;
+  PT.undo=null;
+  try{ ownUndoToggle(); }catch(e){}
+  if(why){
+    try{
+      var n=$('#own-bulk-note');
+      if(n && String(n.textContent||'').indexOf('되돌릴 수 없습니다')<0) n.textContent=why+' — 이전 되돌리기 기록은 만료되었습니다';
+    }catch(e){}
+  }
+  return true;
+}
+function ownBulkLabelSync(){
+  try{
+    var vis=ownFiltered().length, tot=(OWN.chars||[]).length;
+    var a=$('#own-all-vis'), none=$('#own-none-vis'), all=$('#own-all'), alln=$('#own-none');
+    if(a) a.textContent='보이는 '+vis+'명 선택';
+    if(none) none.textContent='보이는 '+vis+'명 해제';
+    if(all) all.textContent='전체 '+tot+'명 선택';
+    if(alln) alln.textContent='전체 '+tot+'명 해제';
+  }catch(e){}
 }
 function bindOwn(){
   var dr=$('#dev-reset');
@@ -11011,6 +11282,8 @@ function bindOwn(){
     var on2=!ownOn(cid);
     
     if(!on2 && (PARTY_LOCK_IDS||[]).indexOf(cid)>=0){ ownLockNotice(card); return; }
+    /* A1 — 개별 편집이 들어오면 직전 일괄 해제 스냅샷은 낡은 상태가 되므로 조용히 만료한다 */
+    try{ ownUndoExpire(); }catch(e){}
     setOwn(cid, on2);
     try{ partyDefCacheBust(); }catch(e){}    
     
@@ -11022,13 +11295,40 @@ function bindOwn(){
   };
   
   var bulkAll=$('#own-all'), bulkNone=$('#own-none');
+  var bulkAllVis=$('#own-all-vis'), bulkNoneVis=$('#own-none-vis');
   function bulkSay(msg){ var n=$('#own-bulk-note'); if(n) n.textContent=msg; }
+  /* A2 — 필터된 화면 기준 일괄 선택. 예전 #own-all은 필터를 무시하고 로스터 전체를 골라
+     "전력 1명만 보이는 화면에서 전체 선택 → 78명 보유"가 됐다. 이제 보이는 범위와 전체를 분리한다. */
+  function bulkVisIds(){ return ownFiltered().map(function(c){ return c.id; }); }
+  if(bulkAllVis) bulkAllVis.onclick=function(){
+    var ids=bulkVisIds(), n=0, freeN=0;
+    ids.forEach(function(id){ if(isFreeOwn(id)){ freeN++; return; } if(!ownOn(id)){ setOwn(id,true); n++; } });
+    try{ partyDefCacheBust(); }catch(e){}
+    renderOwn(); try{ reapplyAll(); }catch(e){}
+    bulkSay(n? ('보이는 '+ids.length+'명 중 '+n+'명을 보유로 표시했습니다 (필터 범위)')
+             : ('보이는 '+ids.length+'명이 이미 모두 보유 상태입니다'+(freeN? ' · 배포 '+freeN+'명 유지':'')));
+  };
   if(bulkAll) bulkAll.onclick=function(){
     var n=0;
     OWN.chars.forEach(function(c){ if(!ownOn(c.id)){ setOwn(c.id,true); n++; } });
     try{ partyDefCacheBust(); }catch(e){}
     renderOwn(); try{ reapplyAll(); }catch(e){}
-    bulkSay(n? n+'명을 보유로 표시했습니다 (전원 보유)' : '이미 전원 보유 상태입니다');
+    bulkSay(n? n+'명을 보유로 표시했습니다 (전체 '+(OWN.chars||[]).length+'명 기준)' : '이미 전원 보유 상태입니다');
+  };
+  if(bulkNoneVis) bulkNoneVis.onclick=function(){
+    var ids=bulkVisIds(), locks=partyOccupiedIds(null)||[], skipF=0, skipL=0, n=0, snap=[];
+    ids.forEach(function(id){ if(ownOn(id)) snap.push(id); });
+    ids.forEach(function(id){
+      if(isFreeOwn(id)){ if(ownOn(id)) skipF++; return; }
+      if(locks.indexOf(id)>=0){ if(ownOn(id)) skipL++; return; }
+      if(ownOn(id)){ setOwn(id,false); n++; }
+    });
+    if(!n){ bulkSay('보이는 캐릭터 중 이미 전부 미보유 상태입니다'+(skipL? ' · 편성 중 '+skipL+'명 제외':'')+(skipF? ' · 배포 '+skipF+'명 유지':'')); return; }
+    PT.undo={ prof:PROF, ids:snap, label:'보이는 '+ids.length+'명 해제 되돌리기' };
+    try{ partyDefCacheBust(); }catch(e){}
+    renderOwn(); try{ reapplyAll(); }catch(e){}
+    bulkSay('보이는 '+ids.length+'명 중 '+n+'명을 미보유로 되돌렸습니다'+(skipL? ' · 편성 중 '+skipL+'명 제외':'')+(skipF? ' · 배포 '+skipF+'명 유지':''));
+    ownUndoToggle();
   };
   if(bulkNone) bulkNone.onclick=function(){
     var locks=partyOccupiedIds(null)||[], skipF=0, skipL=0, n=0, snap=[];
@@ -11039,7 +11339,7 @@ function bindOwn(){
       if(ownOn(c.id)){ setOwn(c.id,false); n++; }
     });
     if(!n){ bulkSay('이미 전부 미보유 상태입니다'+(skipL? ' · 편성 중 '+skipL+'명 제외':'')+(skipF? ' · 배포 '+skipF+'명 유지':'')); return; }
-    PT.undo={ prof:PROF, ids:snap };
+    PT.undo={ prof:PROF, ids:snap, label:'전체 해제 되돌리기' };
     try{ partyDefCacheBust(); }catch(e){}
     renderOwn(); try{ reapplyAll(); }catch(e){}
     bulkSay(n+'명을 미보유로 되돌렸습니다'+(skipL? ' · 편성 중 '+skipL+'명 제외':'')+(skipF? ' · 배포 '+skipF+'명 유지':''));
@@ -11221,7 +11521,7 @@ function bindFBars(){
       else if(f==='borrow'){ var t2=ovfTab(id); t2.borrow=!t2.borrow; sset('ownf.'+id+'.borrow',t2.borrow?'1':'0'); }
       else if(f==='lovtop'){ var t3=ovfTab(id); t3.lovtop=!t3.lovtop; }
       else if(f==='virtual'){ try{ REC.rv=rvVirtual()?0:1; recSave(); }catch(e){} }
-      else if(f==='vt'){ VT_ON=!VT_ON; renderVirt(); }
+      else if(f==='vt'){ VT_ON=!VT_ON; renderVirt(); try{ syncHash(); }catch(e){} }
       else if(f==='reset'){ resetTab(id); syncFBars(); return; }
       syncFBars(); reapplyAll();
     };
@@ -11244,6 +11544,12 @@ function reapplyAll(){
 
 function resetTab(id){
   /* P1-2: 보유·대여·애정캐 필터도 기본값으로 되돌린다(예전에는 q/chips/only만 초기화해 0/24에서 빠져나올 수 없었다) */
+  /* A8 — 필터 초기화는 보이는 필터만 되돌리지 않는다. 가상값(VT_ON)·02 가상값(REC.rv)·
+     정렬(VSORT·RV.sort·OV.sort)·보기까지 같이 기본값으로 돌려야 '초기화'라는 말과 동작이 같아진다. */
+  try{ VT_ON=false; sset('virt_sort','tab'); VSORT='tab'; }catch(e){}
+  try{ REC.rv=0; recSave(); }catch(e){}
+  try{ RV.sort='score'; sset('raid_sort','score'); }catch(e){}
+  try{ if(id==='o'){ OV.sort='base'; sset('own_sort','base'); } }catch(e){}
   if(['a','b','bm','br','mn','rd','d','r'].indexOf(id)>=0){
     var _rx=ovfTab(id); _rx.on=false; _rx.borrow=true; _rx.lovtop=false;
     sset('ownf.'+id+'.on','0'); sset('ownf.'+id+'.borrow','1');
@@ -11293,8 +11599,13 @@ function resetTab(id){
     sset('own_q',''); sset('own_view','all'); sset('own_attr',[]); sset('own_sort','base');
     sset('own_tags',[]);
     var qi=$('#q-own'); if(qi) qi.value='';
+    /* A1 — 탭 재진입/초기화에서는 직전 일괄 해제 스냅샷을 버린다 */
+    try{ ownUndoExpire(); }catch(e){}
     renderOwn();
   }
+  /* A8 — 가상값·정렬을 방금 되돌렸으므로 화면도 그 상태로 다시 그린다 */
+  try{ syncVirtBtns(); }catch(e){}
+  if(id==='bm'||id==='br'||id==='mn'||id==='rd'){ try{ renderVirt(); }catch(e){} }
 }
 
 
@@ -11309,7 +11620,7 @@ function apRatioParse(s){
   return {m:50, a:50};
 }
 var AP_R=(function(){ try{ return apRatioParse(REC && REC.ap); }catch(e){ return {m:50, a:50}; } })();
-function apRatioText(){ return '수동 '+AP_R.m+'% : 자동 '+AP_R.a+'%'; }
+function apRatioText(){ return '자동 '+AP_R.a+'% : 수동 '+AP_R.m+'%'; }
 function apRatioSave(){
   try{ REC.ap=AP_R.m+':'+AP_R.a; recSave(); }catch(e){}
 }
@@ -11475,7 +11786,7 @@ function apCoverBadge(p){
   }catch(e){}
   var out='';
   if(cm+ca>0){
-    out='<i class="revid cov" title="실측이 있는 보스 칸 수 — 나머지 칸은 이론·유추">실측 수동 '+cm+'칸·자동 '+ca+'칸'+(n? ' (표본 '+n+'건)':'')+'</i>';
+    out='<i class="revid cov mmrc" title="MMR 실측 칸 — 이 파티의 버전×레이드 칸 중 실측 기록이 있는 칸 수(나머지 칸은 이론·유추)">MMR 실측 칸 · 수동 '+cm+'칸·자동 '+ca+'칸'+(n? ' (표본 '+n+'건)':'')+'</i>';
   }else{
     out='<i class="revid inf" title="이 축들은 실측 기록이 없어 이론·유추값입니다">전면 유추(실측 0건)</i>';
   }
@@ -11551,7 +11862,8 @@ function apReviewBadge(p){
   if(d!=null) top=d;
   if(v!=null && (top==null || v>top)) top=v;
   if(top==null || top<=1.2) return '';
-  return Number(top).toFixed(1)+'×';
+  /* 2026-12-15 (B4) — 배지에 '검토' 지표임을 명시(값은 툴팁·아래 설명에). 판정 기준 1.2배 초과는 apwn 설명과 같다. */
+  return '검토';
 }
 function apListHTML(){
   var all=apRows(), rows=apRowsLovOnly(all), h='';
@@ -11597,11 +11909,12 @@ function apGroupSet(g){
 
 function apRatioHTML(){
   var h='<div class="apratio2">';
-  h+='<div class="apr-btns" role="group" aria-label="수동·자동 비율">';
-  [['amax','자동 최대','100:0'], ['aminus','자동 5%','+5%'], ['base','기본','50:50'],
-   ['mminus','수동 5%','+5%'], ['mmax','수동 최대','0:100']].forEach(function(b){
+  h+='<div class="apr-btns" role="group" aria-label="자동·수동 비율">';
+  [['amax','자동 최대','100:0','자동 100% · 수동 0%'], ['aminus','자동 +5%','+5%','자동 +5%p'],
+   ['base','기본','50:50','자동 50% · 수동 50%'], ['mminus','수동 +5%','+5%','수동 +5%p'],
+   ['mmax','수동 최대','0:100','수동 100% · 자동 0%']].forEach(function(b){
     var on=(b[0]==='base' && AP_R.m===50) || (b[0]==='amax' && AP_R.a===100) || (b[0]==='mmax' && AP_R.m===100);
-    h+='<button type="button" class="apr" data-r="'+b[0]+'" aria-pressed="'+(on?'true':'false')+'">'
+    h+='<button type="button" class="apr" data-r="'+b[0]+'" aria-pressed="'+(on?'true':'false')+'" aria-label="'+esc(b[3])+'" title="'+esc(b[3])+'">'
       +esc(b[1])+'<small>'+esc(b[2])+'</small></button>';
   });
   h+='</div>';
@@ -12187,6 +12500,7 @@ function setSub(top,sub,quiet){
     IV.mn=A41.save.mn; IV.rd=A41.save.rd; A41.save=null;
   }
   SUB[top]=sub; if(!quiet) sset('sub_'+top,sub);
+  try{ syncHash(); }catch(e){}
   var nav=$('#subtabs-'+top);
   if(nav) $$('.subtab',nav).forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.sub===sub?'true':'false'); });
   
@@ -12230,8 +12544,58 @@ function syncPhoto(){
   bar.setAttribute('data-photo', on? '1':'0');
 }
 var TABNO={o:1,r:2,b:3,a:4,d:5,n:6,x:7,m:8};
+/* A8 — 해시에 하위 탭·02 보기/모드·공통 보기(간략/자세히/그래프)·정렬을 실어
+   링크로 같은 화면을 재현할 수 있게 한다. 기존 #tab0N 형식은 그대로 읽는다(하위 호환). */
+var HASH_LOCK=false;
+function hashQueryOf(id){
+  var q=[];
+  function add(k,v){ if(v!=null && v!=='') q.push(k+'='+encodeURIComponent(v)); }
+  try{
+    if(id==='b') add('sub', SUB.b);
+    if(id==='a') add('sub', SUB.a);
+    if(id==='r'){ add('view', RV.view); add('mode', RV.mode); add('sort', RV.sort||'score'); }
+    add('dm', dmEff());
+    if(VT_ON) add('vt','1');
+    if(rvVirtual()) add('rv','1');
+  }catch(e){}
+  return q.length? ('?'+q.join('&')) : '';
+}
+function hashForTab(id){ return '#tab0'+(TABNO[id]||1)+hashQueryOf(id); }
+function hashParams(){
+  var out={}, h=String(location.hash||'');
+  var i=h.indexOf('?'); if(i<0) return out;
+  h.slice(i+1).split('&').forEach(function(kv){
+    if(!kv) return;
+    var p=kv.split('='), k=p[0], v=p.length>1? p[1] : '';
+    try{ out[k]=decodeURIComponent(v); }catch(e){ out[k]=v; }
+  });
+  return out;
+}
+function applyHashParams(p, id){
+  if(!p || !Object.keys(p).length) return false;
+  var did=false;
+  try{
+    if((id==='b'||id==='a') && p.sub){ setSub(id, p.sub, true); did=true; }
+    if(id==='r'){
+      if(p.view && p.view!==RV.view){ raidViewSwitch(p.view); did=true; }
+      if(p.mode && p.mode!==RV.mode){ RV.mode=p.mode; sset('raid_mode',RV.mode); fixRaidVer(); syncSeg(); renderRaidBanner(); renderRaidBody(); did=true; }
+      if(p.sort && p.sort!==(RV.sort||'score')){ RV.sort=p.sort; sset('raid_sort',RV.sort); renderRaidBody(); did=true; }
+    }
+    if(p.dm && p.dm!==dmEff()){ setDetail(p.dm); did=true; }
+    if(p.vt==='1' && !VT_ON){ VT_ON=true; renderVirt(); did=true; }
+    if(p.rv==='1' && !rvVirtual()){ try{ REC.rv=1; recSave(); }catch(e){} reapplyAll(); did=true; }
+  }catch(e){}
+  return did;
+}
+function syncHash(){
+  try{
+    if(HASH_LOCK) return;
+    var h=hashForTab(CURTAB);
+    if(String(location.hash||'')!==h){ history.replaceState({tab:CURTAB},'',h); }
+  }catch(e){}
+}
 function tabFromHash(){
-  var m=String((location.hash||'')).match(/^#tab0([1-8])$/);
+  var m=String((location.hash||'')).match(/^#tab0([1-8])(\?|$)/);
   if(!m) return '';
   for(var k in TABNO){ if(TABNO[k]===Number(m[1])) return k; }
   return '';
@@ -12277,6 +12641,8 @@ function focusPanelHd(id, doScroll, doFocus){
 }
 function setTab(id, quiet, opt){
   opt=opt||{};
+  /* A8 — 상태를 맞추는 동안 setSub/setDetail이 해시를 덮지 않도록 잠근다(링크의 하위 탭·보기·정렬 보존) */
+  var _lockPrev=HASH_LOCK; HASH_LOCK=true;
   
   if(['a','b','d','r','o','x','n','m'].indexOf(id)<0) id='o';   
   CURTAB=id;
@@ -12295,12 +12661,14 @@ function setTab(id, quiet, opt){
   if(id==='a'||id==='b'){ setSub(id,SUB[id],quiet); }
   if(id==='d'){ buildP5(); applyP5(); }
   if(id==='r'){ syncSeg(); renderRaidBanner(); renderRaidBody(); }
-  if(id==='o'){ renderOwn(); }
+  if(id==='o'){ try{ ownUndoExpire(); }catch(e){} renderOwn(); }
   if(id==='x'){ renderX(); }
   if(id==='n' && window.renderSample){ window.renderSample(); }
   if(id==='m' && window.renderNotes){ window.renderNotes(); }
   syncFBars();
   syncGraph();
+  /* A8 — 링크로 넘어온 하위 탭·보기·정렬을 적용하고(opt.hashState===false면 건너뜀), 그 결과를 해시에 다시 반영한다 */
+  if(opt.hashState!==false){ try{ applyHashParams(hashParams(), id); }catch(e){} }
   if(!quiet){
     /* 2026-12-14 r16 — 탭 전환을 히스토리에 남긴다(뒤로가기로 이전 탭 복귀). 같은 탭·같은 해시면 기록하지 않는다 */
     if(opt.history!==false){
@@ -12310,6 +12678,8 @@ function setTab(id, quiet, opt){
     /* r17 — 방향키 전환은 포커스를 옮기지 않고 위치만 맞춘다(opt.focus===false, opt.scroll 유지) */
     if(opt.focus!==false || opt.scroll!==false) focusPanelHd(id, opt.scroll!==false, opt.focus!==false);
   }
+  HASH_LOCK=_lockPrev;
+  try{ syncHash(); }catch(e){}
 }
 
 
@@ -13467,8 +13837,7 @@ $('#raid-mode').onclick=function(e){
 };
 $('#raid-view').onclick=function(e){
   var b=e.target.closest('button'); if(!b) return;
-  RV.view=b.dataset.view; sset('raid_view',RV.view);
-  syncSeg(); renderRaidBody();
+  raidViewSwitch(b.dataset.view);
 };
 
 ['a','b'].forEach(function(env){
@@ -13684,7 +14053,7 @@ function notePhotoCanvas(page) {
   var FLAG = { r: '반올림', d: '중복 가능', s: 'SSS', z: '전원0 공란', e: '버전 추정', u: '파티 미확인' };
 
   function fmt1(v) { return (v == null || isNaN(Number(v))) ? '—' : Number(v).toFixed(1); }
-  function num(v) { return (v == null || isNaN(Number(v))) ? '—' : Number(v).toLocaleString('ko-KR'); }
+  function num(v) { return (typeof window.fmtU === 'function') ? window.fmtU(v, 0) : ((v == null || isNaN(Number(v))) ? '—' : Number(v).toLocaleString('ko-KR')); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function fmtMed(v) { return (Math.abs(v) >= 1e5) ? (Math.round(v / 1e4) + '만') : fmt1(v); }
 
@@ -13748,9 +14117,9 @@ function notePhotoCanvas(page) {
     var st = stat(vals);
     function card(l, v, u) { return '<div class="scard"><em>' + l + '</em><b>' + (v == null ? '—' : v) + (u ? '<u>' + u + '</u>' : '') + '</b></div>'; }
     host.innerHTML = st
-      ? card('표본 N', num(st.n), '건') + card('중앙값', fmt1(st.med), '만') + card('상위 30%', fmt1(st.t30), '만')
+      ? card('표본 N', num(st.n), '건') + card('중앙값', fmt1(st.med), '만') + card('상위 30% 평균', fmt1(st.t30), '만')
         + card('IQR', fmt1(st.iqr), '만') + card('최고 (이상치 포함)', fmt1(st.max), '만')
-      : card('표본 N', '0', '건') + card('중앙값', null) + card('상위 30%', null) + card('IQR', null) + card('최고 (이상치 포함)', null);
+      : card('표본 N', '0', '건') + card('중앙값', null) + card('상위 30% 평균', null) + card('IQR', null) + card('최고 (이상치 포함)', null);
     var cap = document.getElementById('scap');
     if (cap) {
       var out = list.filter(function (r) { return r[9].indexOf('s') >= 0 && r[9].indexOf('z') >= 0; }).length;
@@ -13761,6 +14130,7 @@ function notePhotoCanvas(page) {
         + (SEL.dedup === '1' ? ' (전체 기준 ' + num(allv) + '행, 중복 ' + num(dd) + '행 제외, 점수 없음 ' + num(list.length - (st ? st.n : 0)) + '건)' : '')
         + (out ? ' · SSS·전원0 공란 <b>' + out + '</b>건은 최고·상위 30%를 끌어올립니다' : '')
         + (unk ? ' · 파티 미확인 <b>' + unk + '</b>건' : '')
+        + ' · <b>상위 30% 평균</b> = 상위 ceil(N×0.3)건 평균'
         
         + (function () {
             var hi = list.filter(function (r) { return r[4] != null && r[4] >= 9000; }).length;
@@ -13994,6 +14364,7 @@ function notePhotoCanvas(page) {
     var list = sel();
     syncSortBar();
     renderCards(list); renderList(list);
+    var _mw = document.getElementById('smixwarn'); if (_mw) _mw.hidden = !!SEL.mode;
   }
   window.renderSample = render;
 
@@ -14091,7 +14462,7 @@ function notePhotoCanvas(page) {
     if (e.m) parts.push('수동 ' + e.m[0] + '건 중앙 ' + fmt1(e.m[1]));
     if (e.a) parts.push('자동 ' + e.a[0] + '건 중앙 ' + fmt1(e.a[1]));
     var boost = (p.mmrMinf && e.m && e.m[0] >= 5) || (p.mmrAinf && e.a && e.a[0] >= 5);
-    return '<i class="revid" title="06 실측 표본 — 같은 4인 파티의 실측 기록">' + (boost ? '실측 보강 · ' : '실측 ') + parts.join(' · ') + '</i>';
+    return '<i class="revid s06" title="06 동일 구성 기록 — 06 실측 표본에 같은 4인 파티 기록이 있습니다(MMR 실측 칸과 다른 지표)">06 동일 구성 기록 · ' + (boost ? '보강 · ' : '') + parts.join(' · ') + '</i>';
   };
 
   
@@ -14113,7 +14484,7 @@ function notePhotoCanvas(page) {
   'use strict';
   var N = null, ST = { mode: 'chars', filter: 'all', q: '', limit: 60 };
   var FL = {
-    chars: [['all', '전체'], ['incomplete', '미기재·누락'], ['jp', '일본 미출시'], ['lim', '한정'], ['std', '상시']],
+    chars: [['all', '전체'], ['incomplete', '미기재·누락'], ['jp', '일본 미출시'], ['lim', '한정'], ['uncl', '미분류'], ['std', '상시']],
     raids: [['all', '전체'], ['det', '상세 보유'], ['miss', '한·영 미기재'], ['new', '4.0 이후']]
   };
   function esc(s) {
@@ -14122,9 +14493,16 @@ function notePhotoCanvas(page) {
     });
   }
   function data() {
-    if (N) return N;
+    /* 2026-12-15 (B1) — ssot.js 가 DOMContentLoaded 에서 #noteData 를 정본으로 다시 쓴다.
+       캐시(N)가 SSOT 캐릭터 수와 어긋나면 다시 읽어 139 로 굳지 않게 한다. */
+    if (N) {
+      try {
+        var sc = (window.SSOT && window.SSOT.count) || 0;
+        if (!sc || !N.meta || N.meta.chars === sc) return N;
+      } catch (e) { return N; }
+    }
     var el = document.getElementById('noteData');
-    if (!el) return null;
+    if (!el) return N || null;
     try { N = JSON.parse(el.textContent); } catch (e) { N = null; }
     return N;
   }
@@ -14144,6 +14522,8 @@ function notePhotoCanvas(page) {
       if (f === 'jp' && c.jf !== 2) return false;
       if (f === 'lim' && !/한정/.test(c.av || '')) return false;
       if (f === 'std' && c.av !== '상시') return false;
+      /* 2026-12-15 (B2) — 상시/한정이 비어 있는 4.2 3명(오갈·보제토·글린두르)은 '미분류' */
+      if (f === 'uncl' && c.av && (c.av === '상시' || /한정/.test(c.av))) return false;
       /*SSOT1-search08*/ return qhit([c.ko, c.zh, c.en, c.ja, c.ver, c.attr, c.av, c.vid, c.r + '성', c.aka || ''], q);
     });
   }
@@ -14187,11 +14567,12 @@ function notePhotoCanvas(page) {
       + '<i>글섭</i><b' + (gl ? '' : ' class="na"') + '>' + (gl || '미출시') + '</b></div>';
   }
   function rowChar(c) {
-    var meta = [(c.r ? c.r + '성' : ''), c.attr, c.ver, c.av].filter(Boolean).join(' · ');
+    var meta = [(c.r ? c.r + '성' : ''), c.attr, c.ver, (c.av || '')].filter(Boolean).join(' · ');
+    var uncl = !c.av;   /* 상시·한정 미확인 → meta 옆에 '미분류' 태그로 한 번만 표기(중복 표기 방지) */
     var jp = c.jf === 2 ? '<b class="na">일본 미출시</b>' : (c.ja ? '<b>' + esc(c.ja) + '</b>' : '<b class="na">—</b>');
     return '<article class="nrow"><div class="nidx">' + faceHTML(c.ko) + esc(c.i) + (c.vid ? '<br>' + esc(c.vid) : '<br><span class="na">코드 미확인</span>') + '</div>'
       + '<div class="nmain"><div class="nko">' + esc(c.ko) + '</div>'
-      + '<div class="nmeta">' + esc(meta) + '</div>'
+      + '<div class="nmeta">' + esc(meta) + (uncl ? ' <span class="nav-uncl" title="상시·한정 구분이 아직 확인되지 않은 캐릭터입니다(4.2 신규)">미분류</span>' : '') + '</div>'
       + dateLine(c)
       + '<div class="nlang"><i>中</i><b>' + (c.zh ? esc(c.zh) : '<span class="na">—</span>') + '</b>'
       + '<i>EN</i><b>' + (c.en ? esc(c.en) : '<span class="na">—</span>') + '</b>'
@@ -14263,9 +14644,21 @@ function notePhotoCanvas(page) {
   function syncImg() {
     
   }
+  function syncHead() {
+    var d = data(); if (!d) return;
+    var bun = 0;
+    try { var ix = JSON.parse(document.getElementById('raidIndexData').textContent); bun = ((ix && ix.bundles) || []).length; } catch (e) { bun = 0; }
+    var em = document.querySelector('#panel-m h2.sec em');
+    if (em) em.textContent = '캐릭터 ' + (d.chars || []).length + ' · 레이드 ' + (d.raids || []).length + '행' + (bun ? ' / ' + bun + '묶음' : '');
+    var bc = document.querySelector('#nsub button[data-nm="chars"]');
+    if (bc) bc.textContent = '캐릭터 ' + (d.chars || []).length;
+    var br = document.querySelector('#nsub button[data-nm="raids"]');
+    if (br) br.textContent = '레이드 ' + (d.raids || []).length + '행';
+  }
   function render() {
     syncImg();
     var d = data(); if (!d) return;
+    syncHead();
     var all = list();
     var host = document.getElementById('nlist'); if (!host) return;
     var slice = all.slice(0, ST.limit);
@@ -14453,6 +14846,9 @@ function notePhotoCanvas(page) {
   var box=document.getElementById('glossary'); if(!box) return;
   var q=document.getElementById('glq'), cnt=document.getElementById('glcount');
   var rows=[].slice.call(box.querySelectorAll('div.glrow'));
+  /* 2026-12-15 (B2) — 대조표 개수는 하드코딩 대신 실제 div.glrow 수로 채운다 */
+  var glsubN=document.getElementById('glsub-n');
+  if(glsubN) glsubN.textContent=String(rows.length);
   var heads=[].slice.call(box.querySelectorAll('div.glcat'));
   var btns=[].slice.call(box.querySelectorAll('.glbar button[data-gcat]'));
   var cat='전체';
@@ -14740,7 +15136,7 @@ mfilters select,.mfilters input{}
 .cbasis b{color:inherit}
 </style>
 <script>
-/* v11 1단계 — 08 비고의 적재 데이터셋 패널. window.PICKLE_DATASET_REGISTRY['v10.6-r13'] 를
+/* v11 1단계 — 08 비고의 적재 데이터셋 패널. window.PICKLE_DATASET_REGISTRY['v10.6-r17'] 를
    실제로 읽어 건수·표본 번호·연결·노딜러를 화면에서 다시 계산해 표시한다. */
 (function () {
   'use strict';
@@ -14750,7 +15146,7 @@ mfilters select,.mfilters input{}
     var host = document.getElementById('ds-body'), badge = document.getElementById('ds-badge'), verdict = document.getElementById('ds-verdict');
     if (!host) return;
     var reg = window.PICKLE_DATASET_REGISTRY || {};
-    var d = reg['v10.6-r13'] || reg['v10.6-r8'] || reg['v10.6-r2'];
+    var d = reg['v10.6-r17'] || reg['v10.6-r13'] || reg['v10.6-r8'] || reg['v10.6-r2'];
     if (!d) {
       badge.textContent = '불러오기 실패';
       host.innerHTML = '<p class="dsnote">data/v10_6_r2/dataset.js 를 읽지 못했습니다. 같은 폴더 구조로 배포했는지 확인해 주세요.</p>';
@@ -14855,7 +15251,7 @@ mfilters select,.mfilters input{}
   function init() {
     var host = document.getElementById('snew-body'); if (!host) return;
     var reg = window.PICKLE_DATASET_REGISTRY || {};
-    var d = reg['v10.6-r13'] || reg['v10.6-r8'] || reg['v10.6-r2'];
+    var d = reg['v10.6-r17'] || reg['v10.6-r13'] || reg['v10.6-r8'] || reg['v10.6-r2'];
     if (!d) { host.innerHTML = '<p class="snote">적재 데이터셋을 읽지 못했습니다.</p>'; return; }
     var rows = (d.specimens || []).filter(function (s) { return TYPES[s.sample_type]; });
     rows.sort(function (a, b) { return a.sample_id < b.sample_id ? -1 : (a.sample_id > b.sample_id ? 1 : 0); });
@@ -15077,7 +15473,7 @@ button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible,
   function segOf(ev) {
     var el = ev.target;
     if (!el || !el.closest) return null;
-    return el.closest('.gseg');
+    return el.closest('.gseg') || el.closest('.gbar');
   }
 
   document.addEventListener('pointerdown', function (ev) {
@@ -15094,6 +15490,20 @@ button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible,
     var r = seg.getBoundingClientRect();
     showTip(seg, r.left + r.width / 2, r.top);
   }, { passive: true });
+
+  /* 2026-12-15 (B6) — 키보드 접근: 막대 줄(tabindex=0)에 포커스하거나 Enter/Space 로 같은 툴팁을 띄운다 */
+  document.addEventListener('focusin', function (ev) {
+    var seg = segOf(ev); if (!seg) return;
+    var r = seg.getBoundingClientRect();
+    showTip(seg, r.left + r.width / 2, r.top);
+  });
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key !== 'Enter' && ev.key !== ' ') return;
+    var seg = segOf(ev); if (!seg) return;
+    ev.preventDefault();
+    var r = seg.getBoundingClientRect();
+    showTip(seg, r.left + r.width / 2, r.top);
+  });
 
   window.addEventListener('scroll', hideTip, { passive: true });
   window.addEventListener('resize', hideTip, { passive: true });
@@ -15208,6 +15618,17 @@ button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible,
     if (_b26 && _b26.open) syncB26();
     scheduleFit();
   }
+})();
+</script>
+<script id="t2bdeploy20261215js">
+/* 2026-12-15 (B7) — <meta name="dataset-version"> 과 푸터 '데이터 vX' 표기를 한 곳(푸터)에서 맞춘다. */
+(function(){ 'use strict';
+  var el=document.getElementById('deploy-meta'); if(!el) return;
+  var m=document.querySelector('meta[name="dataset-version"]');
+  var t=String(el.textContent||''), mm=t.match(/데이터\s+([^\s·]+)/);
+  if(!mm) return;
+  el.setAttribute('data-version', mm[1]);
+  if(m && m.getAttribute('content')!==mm[1]) m.setAttribute('content', mm[1]);
 })();
 </script>
 </body>

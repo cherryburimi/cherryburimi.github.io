@@ -1,11 +1,11 @@
 {
- "dataset_version": "v10.6-r13",
+ "dataset_version": "v10.6-r17",
  "schema_version": "1.1.0",
  "base_dataset_version": "v10.6",
- "base_revision": "v10.6-r12",
- "revision": "v10.6-r13",
- "created_at": "2026-12-14T18:55:00+09:00",
- "source_generated_at": "2026-12-14",
+ "base_revision": "v10.6-r16",
+ "revision": "v10.6-r17",
+ "created_at": "2026-12-15T08:05:00+09:00",
+ "source_generated_at": "2026-12-15",
  "source_collection": "downloads/cherryburimi_specimens_v10_6.json (1,612행)",
  "user_confirmed_batch": {
   "date": "2026-12-14",
@@ -99,42 +99,54 @@
  },
  "snapshot": {
   "immutable": true,
-  "snapshot_id": "1a5eb56ff6544bc0654ba055ba4b7a28",
+  "snapshot_id": "3bb3389412d2fc571df9d1e3c18aa5de",
   "files": [
    {
     "path": "data/v10_6_r2/parties.json",
-    "bytes": 1060668,
-    "md5": "550b334de8872bbf852eeb1f00d9ea9e",
-    "sha256": "67c6047230fb6757aab4edf6cbd4895073591dda85d9cd0116a0a20383383b09"
+    "bytes": 1106398,
+    "md5": "a950dae565e8ccb8324720aa847574ed",
+    "sha256": "d16e218d5207fc419367aa343554ad7606f432b5c1f1ff42483a346a8f84d504"
    },
    {
     "path": "data/v10_6_r2/specimens.json",
-    "bytes": 4064434,
-    "md5": "acfad07ee9c10b0b16fcd1f162f4e151",
-    "sha256": "7fd90959897d829e52204134cb93333aabaf465703993a85d871dbc905974f09"
+    "bytes": 4630956,
+    "md5": "976ac3ef8f92a0913a223b328a537a1f",
+    "sha256": "3ce8241fc2a182e0af5a66d85d97ce97faa660953d0af1a25e69eb4f71a09184"
    },
    {
     "path": "data/v10_6_r2/tab08.json",
-    "bytes": 374107,
-    "md5": "a545d318252c0c9a062acd2b076325fc",
-    "sha256": "288f2cf29b1160bed9f8099fc81165432b8f865897389c1a6eaa7cc5e0391360"
+    "bytes": 388520,
+    "md5": "ee0e396de17499c5ec5b019d0155b108",
+    "sha256": "98b2af55ab2d0594043e3045d82941135d7405367b757a29d882f3b02d15cd9f"
+   },
+   {
+    "path": "data/v10_6_r2/raid_parties.json",
+    "bytes": 182954,
+    "md5": "78dd6e40587e7b4c472aa67d3d1cedfb",
+    "sha256": "c001d103135a60cb427887276c7a6092181de7e7238ce4c318504d0668448b71"
    }
   ]
  },
  "loader": "data/v10_6_r2/dataset.js",
  "counts": {
-  "parties": 320,
-  "parties_in_file": 320,
-  "specimens": 1631,
+  "parties": 323,
+  "parties_in_file": 323,
+  "specimens": 1632,
   "characters": 142,
   "bosses": 29,
-  "unregistered_characters": 4
+  "unregistered_characters": 4,
+  "parties_active": 285,
+  "parties_deleted": 38,
+  "raid_parties": 175,
+  "raid_ranking_specimens": 175,
+  "rollup_excluded": 10,
+  "specimens_with_rooms": 21
  },
  "specimen_numbering": {
   "pattern": "SMP-####",
   "first": "SMP-0001",
-  "last": "SMP-1631",
-  "next": "SMP-1632",
+  "last": "SMP-1632",
+  "next": "SMP-1633",
   "reuse_forbidden": true,
   "renumber_forbidden": true
  },
@@ -755,5 +767,168 @@
    "specimens.json": "b7e69765406efd22af7c95cc73c64f23",
    "parties.json": "22ae680507d1cf1e9f36da94c3101056"
   }
+ },
+ "raid_parties": {
+  "path": "data/v10_6_r2/raid_parties.json",
+  "schema": "raid-subparty v1",
+  "count": 175,
+  "next_id": "RP-0176",
+  "id_rule": "RP-0001~ 표본 번호 오름차순 · 표본 1건당 1건",
+  "rule": "레이드 랭킹 표본 1:1 · 표본은 파티 데이터에 내장하지 않는다(로드 시 파생 뷰)"
+ },
+ "r16_apply": {
+  "date": "2026-12-15",
+  "ledger_before": "v10.6-r13 (파티 320·활성 319·표본 1,631)",
+  "ledger_after": "v10.6-r16 (파티 323·활성 288·표본 1,631·레이드용 파티 174)",
+  "source": "표본 검증 대장 2026-12-14 승인 45건(work/ledger_state_20261215.json) + 레이드용 파티 하위 구조(제미나이 R2 승인)",
+  "workspace": "work/ledger_apply_r16/out/ (patch_log.json · verify_results.json · CHANGES.md)",
+  "applied_rows": [
+   "D-7020",
+   "E-SMP-1631",
+   "K-154-J",
+   "R-ARCA-MATILDA",
+   "R-B1-OTHER",
+   "R-B1-Q029",
+   "R-B2-9",
+   "R-DUPVSCORR",
+   "R-K187",
+   "R-K232-ROSTER",
+   "R-K279",
+   "R-S2-CORR",
+   "R-SMP-1568-SCORE",
+   "V-SMP-1218"
+  ],
+  "counts": {
+   "corrections": 57,
+   "party_redefinitions": 28,
+   "moves": 23,
+   "merges": 28,
+   "created_parties": [
+    "K-298",
+    "K-299",
+    "K-300"
+   ],
+   "deleted_parties": [
+    "q052",
+    "q067-base",
+    "q111-base",
+    "q117",
+    "K-154",
+    "K-187",
+    "K-210",
+    "K-214",
+    "K-215",
+    "K-216",
+    "K-223",
+    "K-224",
+    "K-228",
+    "K-230",
+    "K-231",
+    "K-232",
+    "K-233",
+    "K-234",
+    "K-235",
+    "K-236",
+    "K-237",
+    "K-238",
+    "K-239",
+    "K-240",
+    "K-241",
+    "K-242",
+    "K-243",
+    "K-246",
+    "K-248",
+    "K-259",
+    "K-277",
+    "K-297",
+    "q000-base",
+    "K-224-b",
+    "q004-lucy"
+   ]
+  },
+  "not_applied": [
+   "D-AUTOMERGE 표본 제거 19·이관 8·내부 중복 2 (사용자 모름)",
+   "R-S8-4 · R-ROWASSIGN · R-42-BV1ZN · D-843 · N-EUPH-K202 · N-COMP-625 (사용자 모름)",
+   "C-149894 · C-149893 (원장 표본 없음 — 카페 후보 행)",
+   "N-SRV-RAID (원장에 영상 제목 없음 — 다음 수집 회차)",
+   "D-PARTYNAME 이름 55·계열 51·보스명 170 (레이드 파티 데이터는 다른 기준 — 일괄 치환 미적용)"
+  ],
+  "gemini": "R1 전건 승인(2026-12-15) · work/ledger_apply_r16/logs/r1_response.md",
+  "backup": "data/v10_6_r2/backup/r16_pre/"
+ },
+ "r17_apply": {
+  "date": "2026-12-15",
+  "ledger_before": "v10.6-r16 (파티 323·활성 288·표본 1,631·RP 174)",
+  "ledger_after": "v10.6-r17 (파티 323·활성 285·표본 1632·RP 175)",
+  "source": "행별 단독 캡처·미확인 재조사(work/row_capture_audit_20261215) 결과 중 사용자 승인 1~4건",
+  "workspace": "work/ledger_apply_r17/out/ (patch_log.json · verify_results.json · CHANGES.md)",
+  "applied": [
+   "N-EUPH-K202 — K-202 4인·포지션·광상 정정(레굴루스 딜러 2광상·코펠리아) 후 q020 병합",
+   "R-S8-4 — SMP-1543·1545·1546·1548 4인 정정(K-124→v119 · K-127→v114 병합)",
+   "R-42-BV1ZN — SMP-1632 수동 등록(q011 편입 · RP-0175)",
+   "V-UNK — 판 후보 7건 확정 · SMP-1583 서버 KR→CN · SMP-1582 모드 수동→자동"
+  ],
+  "counts": {
+   "corrections": 12,
+   "party_redefinitions": 5,
+   "fixes": 19,
+   "moves": 5,
+   "merges": 3,
+   "created_samples": [
+    "SMP-1632"
+   ],
+   "created_raid": [
+    "RP-0175"
+   ],
+   "deleted_parties": [
+    "q052",
+    "q067-base",
+    "q111-base",
+    "q117",
+    "K-124",
+    "K-127",
+    "K-154",
+    "K-187",
+    "K-202",
+    "K-210",
+    "K-214",
+    "K-215",
+    "K-216",
+    "K-223",
+    "K-224",
+    "K-228",
+    "K-230",
+    "K-231",
+    "K-232",
+    "K-233",
+    "K-234",
+    "K-235",
+    "K-236",
+    "K-237",
+    "K-238",
+    "K-239",
+    "K-240",
+    "K-241",
+    "K-242",
+    "K-243",
+    "K-246",
+    "K-248",
+    "K-259",
+    "K-277",
+    "K-297",
+    "q000-base",
+    "K-224-b",
+    "q004-lucy"
+   ]
+  },
+  "not_applied": [
+   "SMP-1576·1592·1593 (판 확정 보류 — 일시/보스 첫 출시 어긋남)",
+   "SMP-1581·1584·1585 (판 기간표 3.2~4.2 밖)",
+   "SMP-1582 점수 불일치(원장 1282.4 vs 화면 1,004.8만) — 제미나이 Q7: 후속 회차",
+   "SMP-0325 boss_name 이형(태양의 충신→태양의 총신) — 제미나이 Q8: 별도 값 정정 회차",
+   "SMP-1548 드루비스 광상 2광상 후보 — 제미나이 Q6: 근거 보강 후 재판정"
+  ],
+  "gemini": "R1 전건 승인 8/8(2026-12-15) · work/ledger_apply_r17/logs/r1_response.md",
+  "backup": "data/v10_6_r2/backup/r17_pre/"
  }
 }

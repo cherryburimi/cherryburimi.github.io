@@ -322,6 +322,22 @@
   window.SSOT = api;
   window.SSOTD = function (x) { try { return disp(x); } catch (e) { return x; } };
   try { wireDom(); } catch (e) {}
+  /* 2026-12-15 (2팀 갈래 B B1) — 이 파일은 정적 마크업(#noteData 13670행)보다 앞에서 실행된다.
+     첫 실행에서는 #noteData 가 아직 없어 08 목록 재작성이 실패하므로, DOMContentLoaded 에서 한 번 더 실행한다.
+     이 리스너는 08 렌더러(14110행)의 DOMContentLoaded 리스너보다 먼저 등록되므로,
+     08 은 이미 정본(142)으로 다시 쓴 #noteData 를 읽는다. */
+  function wireDomLater() { try { wireDom(); } catch (e) {} }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wireDomLater);
+  else wireDomLater();
+  /* 마지막 안전망 — 다른 스크립트가 #noteData 를 되돌린 경우까지 덮는다(멱등). */
+  window.addEventListener('load', function () {
+    try {
+      var el = document.getElementById('noteData');
+      if (!el) return;
+      var j = JSON.parse(el.textContent);
+      if (!j || !j.meta || j.meta.chars !== chars.length) wireDomLater();
+    } catch (e) {}
+  });
   try {
     window.__ssotFaceBg = function (nm, variant) { return bg(nm, variant); };
     window.__ssotFaceKey = function (nm, variant) { return faceKey(nm, variant); };

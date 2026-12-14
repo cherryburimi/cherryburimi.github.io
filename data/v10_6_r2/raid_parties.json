@@ -1,0 +1,7717 @@
+{
+ "meta": {
+  "generated_at": "2026-12-15",
+  "kind": "raid-parties",
+  "schema": "raid-subparty v1",
+  "counts": {
+   "raid_parties": 175,
+   "raid_ranking_samples": 175,
+   "parents": 98
+  },
+  "id_rule": "RP-0001~ 표본 번호 오름차순 · 표본 1건당 1건",
+  "field_rule": "파티 속성만. 점수·출처·표본 메타 금지",
+  "next_id": "RP-0176"
+ },
+ "raid_parties": [
+  {
+   "raid_party_id": "RP-0001",
+   "sample_id": "SMP-0281",
+   "parent_party_id": "K-132",
+   "parent_basis": "self",
+   "version": "3.8",
+   "mode": "자동",
+   "rank": 13,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "은빛 이글",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "은빛 이글",
+     "position": "딜러",
+     "euphoria_state": null
+    },
+    {
+     "slot_no": 2,
+     "character_name": "카론",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "이니그마",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "리아논:BASE|은빛 이글:UNK|이니그마:BASE|카론:BASE",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 3
+  },
+  {
+   "raid_party_id": "RP-0002",
+   "sample_id": "SMP-0285",
+   "parent_party_id": "K-134",
+   "parent_basis": "self",
+   "version": "3.8",
+   "mode": "자동",
+   "rank": 16,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "안조 날라",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "안조 날라",
+     "position": "딜러",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "카론",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "이니그마",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "리아논:BASE|안조 날라:1광상|이니그마:BASE|카론:BASE",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0003",
+   "sample_id": "SMP-0289",
+   "parent_party_id": "K-135",
+   "parent_basis": "self",
+   "version": "3.8",
+   "mode": "자동",
+   "rank": 23,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "레콜레타",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "레콜레타",
+     "position": "딜러",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "카론",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "이니그마",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "레콜레타:1광상|리아논:BASE|이니그마:BASE|카론:BASE",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0004",
+   "sample_id": "SMP-0293",
+   "parent_party_id": "K-136",
+   "parent_basis": "self",
+   "version": "3.8",
+   "mode": "자동",
+   "rank": 24,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "이고르",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "이고르",
+     "position": "딜러",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "카론",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "이니그마",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "리아논:BASE|이고르:BASE|이니그마:BASE|카론:BASE",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0005",
+   "sample_id": "SMP-0296",
+   "parent_party_id": "K-157",
+   "parent_basis": "self",
+   "version": "3.8",
+   "mode": "자동",
+   "rank": 25,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "바르카롤라",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "바르카롤라",
+     "position": "딜러",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "키페리나",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "투스 페어리",
+     "position": "서폿",
+     "euphoria_state": "1광상"
+    }
+   ],
+   "party_signature": "리아논:BASE|바르카롤라:BASE|키페리나:BASE|투스 페어리:1광상",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0006",
+   "sample_id": "SMP-0298",
+   "parent_party_id": "K-169",
+   "parent_basis": "self",
+   "version": "3.8",
+   "mode": "자동",
+   "rank": 11,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "히사베스",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "히사베스",
+     "position": "딜러",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "카론",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "이니그마",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "리아논:BASE|이니그마:BASE|카론:BASE|히사베스:1광상",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0007",
+   "sample_id": "SMP-0302",
+   "parent_party_id": "K-172",
+   "parent_basis": "self",
+   "version": "3.8",
+   "mode": "자동",
+   "rank": 19,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "센티널",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "센티널",
+     "position": "딜러",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "카론",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "이니그마",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "리아논:BASE|센티널:BASE|이니그마:BASE|카론:BASE",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0008",
+   "sample_id": "SMP-0309",
+   "parent_party_id": "K-188",
+   "parent_basis": "self",
+   "version": "3.8",
+   "mode": "자동",
+   "rank": 9,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "베릴",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "베릴",
+     "position": "딜러",
+     "euphoria_state": null
+    },
+    {
+     "slot_no": 2,
+     "character_name": "이졸데",
+     "position": "서폿",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "로렌츠 버터플라이",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "J",
+     "position": "탱커",
+     "euphoria_state": "1광상"
+    }
+   ],
+   "party_signature": "J:1광상|로렌츠 버터플라이:BASE|베릴:UNK|이졸데:1광상",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 3
+  },
+  {
+   "raid_party_id": "RP-0009",
+   "sample_id": "SMP-0311",
+   "parent_party_id": "K-189",
+   "parent_basis": "self",
+   "version": "3.8",
+   "mode": "자동",
+   "rank": 9,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "베릴",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "베릴",
+     "position": "딜러",
+     "euphoria_state": null
+    },
+    {
+     "slot_no": 2,
+     "character_name": "이졸데",
+     "position": "서폿",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "J",
+     "position": "탱커",
+     "euphoria_state": "1광상"
+    }
+   ],
+   "party_signature": "J:1광상|리아논:BASE|베릴:UNK|이졸데:1광상",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 3
+  },
+  {
+   "raid_party_id": "RP-0010",
+   "sample_id": "SMP-0319",
+   "parent_party_id": "K-195",
+   "parent_basis": "self",
+   "version": "3.8",
+   "mode": "자동",
+   "rank": 18,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "머큐리아",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "머큐리아",
+     "position": "딜러",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "카론",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "이니그마",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "리아논:BASE|머큐리아:1광상|이니그마:BASE|카론:BASE",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0011",
+   "sample_id": "SMP-0323",
+   "parent_party_id": "K-201",
+   "parent_basis": "self",
+   "version": "3.8",
+   "mode": "자동",
+   "rank": 3,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": null,
+   "fixed_dealer_source": "card_dealer_label",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "미스 스트레인저",
+     "position": "딜러",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "브룸",
+     "position": "딜러",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "에버에코",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "리아논:BASE|미스 스트레인저:BASE|브룸:BASE|에버에코:BASE",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0012",
+   "sample_id": "SMP-0331",
+   "parent_party_id": "K-205",
+   "parent_basis": "self",
+   "version": "3.8",
+   "mode": "자동",
+   "rank": 24,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "이고르",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "이고르",
+     "position": "딜러",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "몰디르",
+     "position": "서폿",
+     "euphoria_state": null
+    },
+    {
+     "slot_no": 3,
+     "character_name": "로페라",
+     "position": "서폿",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "에버에코",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "로페라:1광상|몰디르:UNK|에버에코:BASE|이고르:BASE",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 3
+  },
+  {
+   "raid_party_id": "RP-0013",
+   "sample_id": "SMP-0333",
+   "parent_party_id": "q004-base",
+   "parent_basis": "self",
+   "version": "3.8",
+   "mode": "자동",
+   "rank": 14,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "울리히",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "울리히",
+     "position": "딜러",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "카론",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "이니그마",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "리아논:BASE|울리히:BASE|이니그마:BASE|카론:BASE",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0014",
+   "sample_id": "SMP-0337",
+   "parent_party_id": "q018",
+   "parent_basis": "self",
+   "version": "3.8",
+   "mode": "자동",
+   "rank": 3,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "미스 스트레인저",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "미스 스트레인저",
+     "position": "딜러",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "카론",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "이니그마",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "리아논:BASE|미스 스트레인저:BASE|이니그마:BASE|카론:BASE",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0015",
+   "sample_id": "SMP-0340",
+   "parent_party_id": "q019",
+   "parent_basis": "self",
+   "version": "3.8",
+   "mode": "자동",
+   "rank": 2,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "브룸",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "브룸",
+     "position": "딜러",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "카론",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "이니그마",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "리아논:BASE|브룸:BASE|이니그마:BASE|카론:BASE",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0016",
+   "sample_id": "SMP-0344",
+   "parent_party_id": "q027",
+   "parent_basis": "self",
+   "version": "3.8",
+   "mode": "자동",
+   "rank": 17,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "노사전",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "노사전",
+     "position": "딜러",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "투스 페어리",
+     "position": "서폿",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "키페리나",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "노사전:BASE|리아논:BASE|키페리나:BASE|투스 페어리:1광상",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0017",
+   "sample_id": "SMP-0348",
+   "parent_party_id": "q028",
+   "parent_basis": "self",
+   "version": "3.8",
+   "mode": "자동",
+   "rank": 25,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "바르카롤라",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "바르카롤라",
+     "position": "딜러",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "알레프",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "키페리나",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "리아논:BASE|바르카롤라:BASE|알레프:BASE|키페리나:BASE",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0018",
+   "sample_id": "SMP-0351",
+   "parent_party_id": "q029",
+   "parent_basis": "self",
+   "version": "3.8",
+   "mode": "자동",
+   "rank": 7,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "루시",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "루시",
+     "position": "딜러",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "카론",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "이니그마",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "루시:1광상|리아논:BASE|이니그마:BASE|카론:BASE",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0019",
+   "sample_id": "SMP-0352",
+   "parent_party_id": "q029",
+   "parent_basis": "self",
+   "version": "3.8",
+   "mode": "자동",
+   "rank": 8,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "루시",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "루시",
+     "position": "딜러",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "카론",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "이니그마",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "루시:1광상|리아논:BASE|이니그마:BASE|카론:BASE",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0020",
+   "sample_id": "SMP-0357",
+   "parent_party_id": "q031",
+   "parent_basis": "self",
+   "version": "3.8",
+   "mode": "자동",
+   "rank": 10,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "노티카",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "노티카",
+     "position": "딜러",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "제멜바이스",
+     "position": "서폿",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "루부스카",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "노티카:1광상|루부스카:BASE|리아논:BASE|제멜바이스:1광상",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0021",
+   "sample_id": "SMP-0364",
+   "parent_party_id": "q037",
+   "parent_basis": "self",
+   "version": "3.8",
+   "mode": "자동",
+   "rank": 27,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "라모나",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "라모나",
+     "position": "딜러",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "윌로우",
+     "position": "서폿",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "튜즈데이",
+     "position": "서폿",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "마샤",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "라모나:BASE|마샤:BASE|윌로우:1광상|튜즈데이:1광상",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0022",
+   "sample_id": "SMP-0368",
+   "parent_party_id": "q042",
+   "parent_basis": "self",
+   "version": "3.8",
+   "mode": "자동",
+   "rank": 6,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "양월",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "양월",
+     "position": "딜러",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "정화광",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "J",
+     "position": "탱커",
+     "euphoria_state": "1광상"
+    }
+   ],
+   "party_signature": "J:1광상|리아논:BASE|양월:1광상|정화광:BASE",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0023",
+   "sample_id": "SMP-0371",
+   "parent_party_id": "q043",
+   "parent_basis": "self",
+   "version": "3.8",
+   "mode": "자동",
+   "rank": 1,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "코르부스",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "코르부스",
+     "position": "딜러",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "카론",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "이니그마",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "리아논:BASE|이니그마:BASE|카론:BASE|코르부스:BASE",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0024",
+   "sample_id": "SMP-0373",
+   "parent_party_id": "q047",
+   "parent_basis": "self",
+   "version": "3.8",
+   "mode": "자동",
+   "rank": 1,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "코르부스",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "코르부스",
+     "position": "딜러",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "플러터 페이지",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "이니그마",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "리아논:BASE|이니그마:BASE|코르부스:BASE|플러터 페이지:BASE",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0025",
+   "sample_id": "SMP-0376",
+   "parent_party_id": "q057",
+   "parent_basis": "self",
+   "version": "3.8",
+   "mode": "자동",
+   "rank": 12,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "J",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "J",
+     "position": "딜러",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "이졸데",
+     "position": "서폿",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "멜라니아",
+     "position": "서폿",
+     "euphoria_state": "1광상"
+    }
+   ],
+   "party_signature": "J:1광상|리아논:BASE|멜라니아:1광상|이졸데:1광상",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0026",
+   "sample_id": "SMP-0378",
+   "parent_party_id": "q059",
+   "parent_basis": "self",
+   "version": "3.8",
+   "mode": "자동",
+   "rank": 26,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "스파토데아",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "스파토데아",
+     "position": "딜러",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "이졸데",
+     "position": "서폿",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "로렌츠 버터플라이",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "마샤",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "로렌츠 버터플라이:BASE|마샤:BASE|스파토데아:1광상|이졸데:1광상",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0027",
+   "sample_id": "SMP-0382",
+   "parent_party_id": "q082",
+   "parent_basis": "self",
+   "version": "3.8",
+   "mode": "자동",
+   "rank": 9,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "베릴",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "베릴",
+     "position": "딜러",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "이졸데",
+     "position": "서폿",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "플러터 페이지",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "마샤",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "마샤:BASE|베릴:BASE|이졸데:1광상|플러터 페이지:BASE",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0028",
+   "sample_id": "SMP-0384",
+   "parent_party_id": "q095-base",
+   "parent_basis": "self",
+   "version": "3.8",
+   "mode": "자동",
+   "rank": 12,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "J",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "울리히",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "카론",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "J",
+     "position": "딜러",
+     "euphoria_state": "1광상"
+    }
+   ],
+   "party_signature": "J:1광상|리아논:BASE|울리히:BASE|카론:BASE",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0029",
+   "sample_id": "SMP-0387",
+   "parent_party_id": "q107",
+   "parent_basis": "self",
+   "version": "3.8",
+   "mode": "자동",
+   "rank": 15,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "정화광",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "정화광",
+     "position": "딜러",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "카론",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "이니그마",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "리아논:BASE|이니그마:BASE|정화광:BASE|카론:BASE",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0030",
+   "sample_id": "SMP-0569",
+   "parent_party_id": "K-132",
+   "parent_basis": "self",
+   "version": "3.9",
+   "mode": "자동",
+   "rank": 15,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "은빛 이글",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "은빛 이글",
+     "position": "딜러",
+     "euphoria_state": null
+    },
+    {
+     "slot_no": 2,
+     "character_name": "카론",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "이니그마",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "리아논:BASE|은빛 이글:UNK|이니그마:BASE|카론:BASE",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 3
+  },
+  {
+   "raid_party_id": "RP-0031",
+   "sample_id": "SMP-0571",
+   "parent_party_id": "K-146",
+   "parent_basis": "self",
+   "version": "3.9",
+   "mode": "자동",
+   "rank": 16,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "J",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "J",
+     "position": "딜러",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "플러터 페이지",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "로페라",
+     "position": "서폿",
+     "euphoria_state": "1광상"
+    }
+   ],
+   "party_signature": "J:1광상|로페라:1광상|리아논:BASE|플러터 페이지:BASE",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0032",
+   "sample_id": "SMP-0574",
+   "parent_party_id": "K-157",
+   "parent_basis": "self",
+   "version": "3.9",
+   "mode": "자동",
+   "rank": 27,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "바르카롤라",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "바르카롤라",
+     "position": "딜러",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "키페리나",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "투스 페어리",
+     "position": "서폿",
+     "euphoria_state": "1광상"
+    }
+   ],
+   "party_signature": "리아논:BASE|바르카롤라:BASE|키페리나:BASE|투스 페어리:1광상",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0033",
+   "sample_id": "SMP-0576",
+   "parent_party_id": "K-169",
+   "parent_basis": "self",
+   "version": "3.9",
+   "mode": "자동",
+   "rank": 13,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "히사베스",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "히사베스",
+     "position": "딜러",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "카론",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "이니그마",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "리아논:BASE|이니그마:BASE|카론:BASE|히사베스:1광상",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0034",
+   "sample_id": "SMP-0578",
+   "parent_party_id": "K-172",
+   "parent_basis": "self",
+   "version": "3.9",
+   "mode": "자동",
+   "rank": 26,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "센티널",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "센티널",
+     "position": "딜러",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "카론",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "이니그마",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "리아논:BASE|센티널:BASE|이니그마:BASE|카론:BASE",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0035",
+   "sample_id": "SMP-0582",
+   "parent_party_id": "K-173",
+   "parent_basis": "self",
+   "version": "3.9",
+   "mode": "자동",
+   "rank": 31,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "A 나이트",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "A 나이트",
+     "position": "딜러",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "카론",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "이니그마",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "A 나이트:1광상|리아논:BASE|이니그마:BASE|카론:BASE",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0036",
+   "sample_id": "SMP-0585",
+   "parent_party_id": "K-188",
+   "parent_basis": "self",
+   "version": "3.9",
+   "mode": "자동",
+   "rank": 18,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "베릴",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "베릴",
+     "position": "딜러",
+     "euphoria_state": null
+    },
+    {
+     "slot_no": 2,
+     "character_name": "이졸데",
+     "position": "서폿",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "로렌츠 버터플라이",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "J",
+     "position": "탱커",
+     "euphoria_state": "1광상"
+    }
+   ],
+   "party_signature": "J:1광상|로렌츠 버터플라이:BASE|베릴:UNK|이졸데:1광상",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 3
+  },
+  {
+   "raid_party_id": "RP-0037",
+   "sample_id": "SMP-0588",
+   "parent_party_id": "K-189",
+   "parent_basis": "self",
+   "version": "3.9",
+   "mode": "자동",
+   "rank": 18,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "베릴",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "베릴",
+     "position": "딜러",
+     "euphoria_state": null
+    },
+    {
+     "slot_no": 2,
+     "character_name": "이졸데",
+     "position": "서폿",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "J",
+     "position": "탱커",
+     "euphoria_state": "1광상"
+    }
+   ],
+   "party_signature": "J:1광상|리아논:BASE|베릴:UNK|이졸데:1광상",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 3
+  },
+  {
+   "raid_party_id": "RP-0038",
+   "sample_id": "SMP-0590",
+   "parent_party_id": "K-190",
+   "parent_basis": "self",
+   "version": "3.9",
+   "mode": "자동",
+   "rank": 19,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "정화광",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "정화광",
+     "position": "딜러",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "플러터 페이지",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "J",
+     "position": "탱커",
+     "euphoria_state": "1광상"
+    }
+   ],
+   "party_signature": "J:1광상|리아논:BASE|정화광:BASE|플러터 페이지:BASE",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0039",
+   "sample_id": "SMP-0592",
+   "parent_party_id": "K-191",
+   "parent_basis": "self",
+   "version": "3.9",
+   "mode": "자동",
+   "rank": 22,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "누아르",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "누아르",
+     "position": "딜러",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "히사베스",
+     "position": "서폿",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "J",
+     "position": "탱커",
+     "euphoria_state": "1광상"
+    }
+   ],
+   "party_signature": "J:1광상|누아르:1광상|리아논:BASE|히사베스:1광상",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0040",
+   "sample_id": "SMP-0597",
+   "parent_party_id": "K-193",
+   "parent_basis": "self",
+   "version": "3.9",
+   "mode": "자동",
+   "rank": 25,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "카산드라",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "카산드라",
+     "position": "딜러",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "카론",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "이니그마",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "리아논:BASE|이니그마:BASE|카론:BASE|카산드라:BASE",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0041",
+   "sample_id": "SMP-0600",
+   "parent_party_id": "K-194",
+   "parent_basis": "self",
+   "version": "3.9",
+   "mode": "자동",
+   "rank": 28,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "정화광",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "정화광",
+     "position": "딜러",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "플러터 페이지",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "이니그마",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "리아논:BASE|이니그마:BASE|정화광:BASE|플러터 페이지:BASE",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0042",
+   "sample_id": "SMP-0607",
+   "parent_party_id": "K-196",
+   "parent_basis": "self",
+   "version": "3.9",
+   "mode": "자동",
+   "rank": 30,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "스파토데아",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "스파토데아",
+     "position": "딜러",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "로렌츠 버터플라이",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "이졸데",
+     "position": "서폿",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "나르키소스",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "나르키소스:BASE|로렌츠 버터플라이:BASE|스파토데아:1광상|이졸데:1광상",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0043",
+   "sample_id": "SMP-0610",
+   "parent_party_id": "q003",
+   "parent_basis": "self",
+   "version": "3.9",
+   "mode": "자동",
+   "rank": 2,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "코펠리아",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "코펠리아",
+     "position": "딜러",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "헤도네",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "에버에코",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "리아논:BASE|에버에코:BASE|코펠리아:BASE|헤도네:BASE",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0044",
+   "sample_id": "SMP-0614",
+   "parent_party_id": "q029-base",
+   "parent_basis": "merge_plan",
+   "version": "3.9",
+   "mode": "자동",
+   "rank": 20,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "루시",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "루시",
+     "position": "딜러",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "카론",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "이니그마",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "루시:BASE|리아논:BASE|이니그마:BASE|카론:BASE",
+   "composition_basis": "direct",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0045",
+   "sample_id": "SMP-0615",
+   "parent_party_id": "q004-base",
+   "parent_basis": "self",
+   "version": "3.9",
+   "mode": "자동",
+   "rank": 21,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "울리히",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "울리히",
+     "position": "딜러",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "카론",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "이니그마",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "리아논:BASE|울리히:BASE|이니그마:BASE|카론:BASE",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0046",
+   "sample_id": "SMP-0622",
+   "parent_party_id": "q006",
+   "parent_basis": "self",
+   "version": "3.9",
+   "mode": "자동",
+   "rank": 1,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "쌍둥이",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "쌍둥이",
+     "position": "딜러",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "헤도네",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "코펠리아",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "에버에코",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "쌍둥이:BASE|에버에코:BASE|코펠리아:BASE|헤도네:BASE",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0047",
+   "sample_id": "SMP-0626",
+   "parent_party_id": "q009",
+   "parent_basis": "self",
+   "version": "3.9",
+   "mode": "자동",
+   "rank": 5,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "이고르",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "이고르",
+     "position": "딜러",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "로페라",
+     "position": "서폿",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "몰디르",
+     "position": "서폿",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "나르키소스",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "나르키소스:BASE|로페라:1광상|몰디르:1광상|이고르:BASE",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0048",
+   "sample_id": "SMP-0630",
+   "parent_party_id": "q010",
+   "parent_basis": "self",
+   "version": "3.9",
+   "mode": "자동",
+   "rank": 22,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "누아르",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "누아르",
+     "position": "딜러",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "히사베스",
+     "position": "서폿",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "나르키소스",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "나르키소스:BASE|누아르:1광상|리아논:BASE|히사베스:1광상",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0049",
+   "sample_id": "SMP-0639",
+   "parent_party_id": "q020",
+   "parent_basis": "self",
+   "version": "3.9",
+   "mode": "자동",
+   "rank": 8,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "레굴루스",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "레굴루스",
+     "position": "딜러",
+     "euphoria_state": "2광상"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "코펠리아",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "에버에코",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "레굴루스:2광상|리아논:BASE|에버에코:BASE|코펠리아:BASE",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0050",
+   "sample_id": "SMP-0646",
+   "parent_party_id": "q028",
+   "parent_basis": "self",
+   "version": "3.9",
+   "mode": "자동",
+   "rank": 27,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "바르카롤라",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "바르카롤라",
+     "position": "딜러",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "알레프",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "키페리나",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "리아논:BASE|바르카롤라:BASE|알레프:BASE|키페리나:BASE",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0051",
+   "sample_id": "SMP-0651",
+   "parent_party_id": "q031",
+   "parent_basis": "self",
+   "version": "3.9",
+   "mode": "자동",
+   "rank": 11,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "노티카",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "노티카",
+     "position": "딜러",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "제멜바이스",
+     "position": "서폿",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "루부스카",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "노티카:1광상|루부스카:BASE|리아논:BASE|제멜바이스:1광상",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0052",
+   "sample_id": "SMP-0653",
+   "parent_party_id": "q036",
+   "parent_basis": "self",
+   "version": "3.9",
+   "mode": "자동",
+   "rank": 7,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "코너스톤",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "코너스톤",
+     "position": "딜러",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "플러터 페이지",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "J",
+     "position": "탱커",
+     "euphoria_state": "1광상"
+    }
+   ],
+   "party_signature": "J:1광상|리아논:BASE|코너스톤:BASE|플러터 페이지:BASE",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0053",
+   "sample_id": "SMP-0657",
+   "parent_party_id": "q039",
+   "parent_basis": "self",
+   "version": "3.9",
+   "mode": "자동",
+   "rank": 1,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "쌍둥이",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "쌍둥이",
+     "position": "딜러",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "헤도네",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "에버에코",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "리아논:BASE|쌍둥이:BASE|에버에코:BASE|헤도네:BASE",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0054",
+   "sample_id": "SMP-0659",
+   "parent_party_id": "q042",
+   "parent_basis": "self",
+   "version": "3.9",
+   "mode": "자동",
+   "rank": 9,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "양월",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "양월",
+     "position": "딜러",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "정화광",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "J",
+     "position": "탱커",
+     "euphoria_state": "1광상"
+    }
+   ],
+   "party_signature": "J:1광상|리아논:BASE|양월:1광상|정화광:BASE",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0055",
+   "sample_id": "SMP-0666",
+   "parent_party_id": "q046",
+   "parent_basis": "self",
+   "version": "3.9",
+   "mode": "자동",
+   "rank": 13,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "히사베스",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "히사베스",
+     "position": "딜러",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "몰디르",
+     "position": "서폿",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "나르키소스",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "나르키소스:BASE|리아논:BASE|몰디르:1광상|히사베스:1광상",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0056",
+   "sample_id": "SMP-0674",
+   "parent_party_id": "q059",
+   "parent_basis": "self",
+   "version": "3.9",
+   "mode": "자동",
+   "rank": 30,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "스파토데아",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "스파토데아",
+     "position": "딜러",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "이졸데",
+     "position": "서폿",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "로렌츠 버터플라이",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "마샤",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "로렌츠 버터플라이:BASE|마샤:BASE|스파토데아:1광상|이졸데:1광상",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0057",
+   "sample_id": "SMP-0677",
+   "parent_party_id": "q066",
+   "parent_basis": "self",
+   "version": "3.9",
+   "mode": "자동",
+   "rank": 4,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "레콜레타",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "레콜레타",
+     "position": "딜러",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "몰디르",
+     "position": "서폿",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "나르키소스",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "나르키소스:BASE|레콜레타:1광상|리아논:BASE|몰디르:1광상",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0058",
+   "sample_id": "SMP-0681",
+   "parent_party_id": "q071",
+   "parent_basis": "self",
+   "version": "3.9",
+   "mode": "자동",
+   "rank": 17,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "윈드송",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "윈드송",
+     "position": "딜러",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "플러터 페이지",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "6",
+     "position": "서폿",
+     "euphoria_state": "1광상"
+    }
+   ],
+   "party_signature": "6:1광상|리아논:BASE|윈드송:1광상|플러터 페이지:BASE",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0059",
+   "sample_id": "SMP-0683",
+   "parent_party_id": "q095-base",
+   "parent_basis": "self",
+   "version": "3.9",
+   "mode": "자동",
+   "rank": 16,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "J",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "울리히",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "카론",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "J",
+     "position": "딜러",
+     "euphoria_state": "1광상"
+    }
+   ],
+   "party_signature": "J:1광상|리아논:BASE|울리히:BASE|카론:BASE",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0060",
+   "sample_id": "SMP-0685",
+   "parent_party_id": "q096",
+   "parent_basis": "self",
+   "version": "3.9",
+   "mode": "자동",
+   "rank": 11,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "노티카",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "노티카",
+     "position": "딜러",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "제멜바이스",
+     "position": "서폿",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "나르키소스",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "나르키소스:BASE|노티카:1광상|리아논:BASE|제멜바이스:1광상",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0061",
+   "sample_id": "SMP-0688",
+   "parent_party_id": "q098",
+   "parent_basis": "self",
+   "version": "3.9",
+   "mode": "자동",
+   "rank": 15,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "은빛 이글",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "은빛 이글",
+     "position": "딜러",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "몰디르",
+     "position": "서폿",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "나르키소스",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "나르키소스:BASE|리아논:BASE|몰디르:1광상|은빛 이글:BASE",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0062",
+   "sample_id": "SMP-0691",
+   "parent_party_id": "q105",
+   "parent_basis": "self",
+   "version": "3.9",
+   "mode": "자동",
+   "rank": 25,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "카산드라",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "카산드라",
+     "position": "딜러",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "몰디르",
+     "position": "서폿",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "나르키소스",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "나르키소스:BASE|리아논:BASE|몰디르:1광상|카산드라:BASE",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0063",
+   "sample_id": "SMP-0693",
+   "parent_party_id": "q107",
+   "parent_basis": "self",
+   "version": "3.9",
+   "mode": "자동",
+   "rank": 23,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "정화광",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "정화광",
+     "position": "딜러",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "카론",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "이니그마",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "리아논:BASE|이니그마:BASE|정화광:BASE|카론:BASE",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0064",
+   "sample_id": "SMP-0714",
+   "parent_party_id": "q020",
+   "parent_basis": "merge_plan",
+   "version": "3.9",
+   "mode": "수동",
+   "rank": 14,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "레굴루스",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "레굴루스",
+     "position": "딜러",
+     "euphoria_state": "2광상"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "미광상"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "코펠리아",
+     "position": "서폿",
+     "euphoria_state": "미광상"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "에버에코",
+     "position": "탱커",
+     "euphoria_state": "미광상"
+    }
+   ],
+   "party_signature": "레굴루스:2광상|리아논:BASE|에버에코:BASE|코펠리아:BASE",
+   "composition_basis": "direct",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0065",
+   "sample_id": "SMP-0752",
+   "parent_party_id": "K-169",
+   "parent_basis": "self",
+   "version": "3.85",
+   "mode": "자동",
+   "rank": 11,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "히사베스",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "히사베스",
+     "position": "딜러",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "카론",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "이니그마",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "리아논:BASE|이니그마:BASE|카론:BASE|히사베스:1광상",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0066",
+   "sample_id": "SMP-0759",
+   "parent_party_id": "K-193",
+   "parent_basis": "self",
+   "version": "3.85",
+   "mode": "자동",
+   "rank": 19,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "카산드라",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "카산드라",
+     "position": "딜러",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "카론",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "이니그마",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "리아논:BASE|이니그마:BASE|카론:BASE|카산드라:BASE",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0067",
+   "sample_id": "SMP-0763",
+   "parent_party_id": "K-194",
+   "parent_basis": "self",
+   "version": "3.85",
+   "mode": "자동",
+   "rank": 20,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "정화광",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "정화광",
+     "position": "딜러",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "플러터 페이지",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "이니그마",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "리아논:BASE|이니그마:BASE|정화광:BASE|플러터 페이지:BASE",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0068",
+   "sample_id": "SMP-0767",
+   "parent_party_id": "K-198",
+   "parent_basis": "self",
+   "version": "3.85",
+   "mode": "자동",
+   "rank": 1,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "쌍둥이",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "쌍둥이",
+     "position": "딜러",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "코펠리아",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "J",
+     "position": "탱커",
+     "euphoria_state": "1광상"
+    }
+   ],
+   "party_signature": "J:1광상|리아논:BASE|쌍둥이:BASE|코펠리아:BASE",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0069",
+   "sample_id": "SMP-0772",
+   "parent_party_id": "K-200",
+   "parent_basis": "self",
+   "version": "3.85",
+   "mode": "자동",
+   "rank": 18,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "코펠리아",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "코펠리아",
+     "position": "딜러",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "이졸데",
+     "position": "서폿",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "에버에코",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "리아논:BASE|에버에코:BASE|이졸데:1광상|코펠리아:BASE",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0070",
+   "sample_id": "SMP-0776",
+   "parent_party_id": "q004-base",
+   "parent_basis": "self",
+   "version": "3.85",
+   "mode": "자동",
+   "rank": 14,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "울리히",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "울리히",
+     "position": "딜러",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "카론",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "이니그마",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "리아논:BASE|울리히:BASE|이니그마:BASE|카론:BASE",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0071",
+   "sample_id": "SMP-0780",
+   "parent_party_id": "q018",
+   "parent_basis": "self",
+   "version": "3.85",
+   "mode": "자동",
+   "rank": 10,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "미스 스트레인저",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "미스 스트레인저",
+     "position": "딜러",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "카론",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "이니그마",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "리아논:BASE|미스 스트레인저:BASE|이니그마:BASE|카론:BASE",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0072",
+   "sample_id": "SMP-0787",
+   "parent_party_id": "q020",
+   "parent_basis": "self",
+   "version": "3.85",
+   "mode": "자동",
+   "rank": 12,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "레굴루스",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "레굴루스",
+     "position": "딜러",
+     "euphoria_state": "2광상"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "코펠리아",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "에버에코",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "레굴루스:2광상|리아논:BASE|에버에코:BASE|코펠리아:BASE",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0073",
+   "sample_id": "SMP-0791",
+   "parent_party_id": "q027",
+   "parent_basis": "self",
+   "version": "3.85",
+   "mode": "자동",
+   "rank": 2,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "노사전",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "노사전",
+     "position": "딜러",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "투스 페어리",
+     "position": "서폿",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "키페리나",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "노사전:BASE|리아논:BASE|키페리나:BASE|투스 페어리:1광상",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0074",
+   "sample_id": "SMP-0795",
+   "parent_party_id": "q029",
+   "parent_basis": "self",
+   "version": "3.85",
+   "mode": "자동",
+   "rank": 7,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "루시",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "루시",
+     "position": "딜러",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "카론",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "이니그마",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "루시:1광상|리아논:BASE|이니그마:BASE|카론:BASE",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0075",
+   "sample_id": "SMP-0799",
+   "parent_party_id": "q031",
+   "parent_basis": "self",
+   "version": "3.85",
+   "mode": "자동",
+   "rank": 13,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "노티카",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "노티카",
+     "position": "딜러",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "제멜바이스",
+     "position": "서폿",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "루부스카",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "노티카:1광상|루부스카:BASE|리아논:BASE|제멜바이스:1광상",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0076",
+   "sample_id": "SMP-0803",
+   "parent_party_id": "q036",
+   "parent_basis": "self",
+   "version": "3.85",
+   "mode": "자동",
+   "rank": 3,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "코너스톤",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "코너스톤",
+     "position": "딜러",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "플러터 페이지",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "J",
+     "position": "탱커",
+     "euphoria_state": "1광상"
+    }
+   ],
+   "party_signature": "J:1광상|리아논:BASE|코너스톤:BASE|플러터 페이지:BASE",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0077",
+   "sample_id": "SMP-0810",
+   "parent_party_id": "q043",
+   "parent_basis": "self",
+   "version": "3.85",
+   "mode": "자동",
+   "rank": 9,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "코르부스",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "코르부스",
+     "position": "딜러",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "카론",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "이니그마",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "리아논:BASE|이니그마:BASE|카론:BASE|코르부스:BASE",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0078",
+   "sample_id": "SMP-0814",
+   "parent_party_id": "q061",
+   "parent_basis": "self",
+   "version": "3.85",
+   "mode": "자동",
+   "rank": 1,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "쌍둥이",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "쌍둥이",
+     "position": "딜러",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "코펠리아",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "에버에코",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "리아논:BASE|쌍둥이:BASE|에버에코:BASE|코펠리아:BASE",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0079",
+   "sample_id": "SMP-0817",
+   "parent_party_id": "q070",
+   "parent_basis": "self",
+   "version": "3.85",
+   "mode": "자동",
+   "rank": 8,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "이고르",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "이고르",
+     "position": "딜러",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "로페라",
+     "position": "서폿",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "J",
+     "position": "탱커",
+     "euphoria_state": "1광상"
+    }
+   ],
+   "party_signature": "J:1광상|로페라:1광상|리아논:BASE|이고르:BASE",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0080",
+   "sample_id": "SMP-0821",
+   "parent_party_id": "q095-base",
+   "parent_basis": "self",
+   "version": "3.85",
+   "mode": "자동",
+   "rank": 5,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "J",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "울리히",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "카론",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "J",
+     "position": "딜러",
+     "euphoria_state": "1광상"
+    }
+   ],
+   "party_signature": "J:1광상|리아논:BASE|울리히:BASE|카론:BASE",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0081",
+   "sample_id": "SMP-0998",
+   "parent_party_id": "K-140",
+   "parent_basis": "self",
+   "version": "4.0",
+   "mode": "자동",
+   "rank": 21,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "라모나",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "라모나",
+     "position": "딜러",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "튜즈데이",
+     "position": "서폿",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "윌로우",
+     "position": "서폿",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "에버에코",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "라모나:BASE|에버에코:BASE|윌로우:1광상|튜즈데이:1광상",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0082",
+   "sample_id": "SMP-1000",
+   "parent_party_id": "K-146",
+   "parent_basis": "self",
+   "version": "4.0",
+   "mode": "자동",
+   "rank": 15,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "J",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "J",
+     "position": "딜러",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "플러터 페이지",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "로페라",
+     "position": "서폿",
+     "euphoria_state": "1광상"
+    }
+   ],
+   "party_signature": "J:1광상|로페라:1광상|리아논:BASE|플러터 페이지:BASE",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0083",
+   "sample_id": "SMP-1005",
+   "parent_party_id": "K-158",
+   "parent_basis": "self",
+   "version": "4.0",
+   "mode": "자동",
+   "rank": 17,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "바르카롤라",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "바르카롤라",
+     "position": "딜러",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "레굴루스",
+     "position": "서폿",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "키페리나",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "레굴루스:1광상|리아논:BASE|바르카롤라:BASE|키페리나:BASE",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0084",
+   "sample_id": "SMP-1007",
+   "parent_party_id": "K-166",
+   "parent_basis": "self",
+   "version": "4.0",
+   "mode": "자동",
+   "rank": 23,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "37",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "37",
+     "position": "딜러",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "플러터 페이지",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "키페리나",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "37:1광상|리아논:BASE|키페리나:BASE|플러터 페이지:BASE",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0085",
+   "sample_id": "SMP-1011",
+   "parent_party_id": "K-175",
+   "parent_basis": "self",
+   "version": "4.0",
+   "mode": "자동",
+   "rank": 1,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "베릴",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "베릴",
+     "position": "딜러",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "드레이크",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "이졸데",
+     "position": "서폿",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "J",
+     "position": "탱커",
+     "euphoria_state": "1광상"
+    }
+   ],
+   "party_signature": "J:1광상|드레이크:BASE|베릴:1광상|이졸데:1광상",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0086",
+   "sample_id": "SMP-1013",
+   "parent_party_id": "K-176",
+   "parent_basis": "self",
+   "version": "4.0",
+   "mode": "자동",
+   "rank": 1,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "베릴",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "베릴",
+     "position": "딜러",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "드레이크",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "에버에코",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "드레이크:BASE|리아논:BASE|베릴:1광상|에버에코:BASE",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0087",
+   "sample_id": "SMP-1016",
+   "parent_party_id": "K-178",
+   "parent_basis": "self",
+   "version": "4.0",
+   "mode": "자동",
+   "rank": 5,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "베릴",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "베릴",
+     "position": "딜러",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "마틸다",
+     "position": "서폿",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "플러터 페이지",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "에버에코",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "마틸다:1광상|베릴:1광상|에버에코:BASE|플러터 페이지:BASE",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0088",
+   "sample_id": "SMP-1018",
+   "parent_party_id": "K-179",
+   "parent_basis": "self",
+   "version": "4.0",
+   "mode": "자동",
+   "rank": 6,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "코펠리아",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "코펠리아",
+     "position": "딜러",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "헤도네",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "마샤",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "리아논:BASE|마샤:BASE|코펠리아:BASE|헤도네:BASE",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0089",
+   "sample_id": "SMP-1020",
+   "parent_party_id": "K-180",
+   "parent_basis": "self",
+   "version": "4.0",
+   "mode": "자동",
+   "rank": 31,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "스파토데아",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "스파토데아",
+     "position": "딜러",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "이졸데",
+     "position": "서폿",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "드레이크",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "나르키소스",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "나르키소스:BASE|드레이크:BASE|스파토데아:1광상|이졸데:1광상",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0090",
+   "sample_id": "SMP-1023",
+   "parent_party_id": "q003",
+   "parent_basis": "self",
+   "version": "4.0",
+   "mode": "자동",
+   "rank": 6,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "코펠리아",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "코펠리아",
+     "position": "딜러",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "헤도네",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "에버에코",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "리아논:BASE|에버에코:BASE|코펠리아:BASE|헤도네:BASE",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0091",
+   "sample_id": "SMP-1031",
+   "parent_party_id": "q009",
+   "parent_basis": "self",
+   "version": "4.0",
+   "mode": "자동",
+   "rank": 7,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "이고르",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "이고르",
+     "position": "딜러",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "로페라",
+     "position": "서폿",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "몰디르",
+     "position": "서폿",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "나르키소스",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "나르키소스:BASE|로페라:1광상|몰디르:1광상|이고르:BASE",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0092",
+   "sample_id": "SMP-1034",
+   "parent_party_id": "q010",
+   "parent_basis": "self",
+   "version": "4.0",
+   "mode": "자동",
+   "rank": 26,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "누아르",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "누아르",
+     "position": "딜러",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "히사베스",
+     "position": "서폿",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "나르키소스",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "나르키소스:BASE|누아르:1광상|리아논:BASE|히사베스:1광상",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0093",
+   "sample_id": "SMP-1038",
+   "parent_party_id": "q014",
+   "parent_basis": "self",
+   "version": "4.0",
+   "mode": "자동",
+   "rank": 11,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "미스 스트레인저",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "미스 스트레인저",
+     "position": "딜러",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "몰디르",
+     "position": "서폿",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "나르키소스",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "나르키소스:BASE|리아논:BASE|몰디르:1광상|미스 스트레인저:BASE",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0094",
+   "sample_id": "SMP-1042",
+   "parent_party_id": "q015",
+   "parent_basis": "self",
+   "version": "4.0",
+   "mode": "자동",
+   "rank": 5,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "베릴",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "베릴",
+     "position": "딜러",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "플러터 페이지",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "마틸다",
+     "position": "서폿",
+     "euphoria_state": "2광상"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "마샤",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "마샤:BASE|마틸다:2광상|베릴:1광상|플러터 페이지:BASE",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0095",
+   "sample_id": "SMP-1045",
+   "parent_party_id": "q019",
+   "parent_basis": "self",
+   "version": "4.0",
+   "mode": "자동",
+   "rank": 10,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "브룸",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "브룸",
+     "position": "딜러",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "카론",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "이니그마",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "리아논:BASE|브룸:BASE|이니그마:BASE|카론:BASE",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0096",
+   "sample_id": "SMP-1049",
+   "parent_party_id": "q020",
+   "parent_basis": "self",
+   "version": "4.0",
+   "mode": "자동",
+   "rank": 13,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "레굴루스",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "레굴루스",
+     "position": "딜러",
+     "euphoria_state": "2광상"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "코펠리아",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "에버에코",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "레굴루스:2광상|리아논:BASE|에버에코:BASE|코펠리아:BASE",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0097",
+   "sample_id": "SMP-1056",
+   "parent_party_id": "q027",
+   "parent_basis": "self",
+   "version": "4.0",
+   "mode": "자동",
+   "rank": 12,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "노사전",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "노사전",
+     "position": "딜러",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "투스 페어리",
+     "position": "서폿",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "키페리나",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "노사전:BASE|리아논:BASE|키페리나:BASE|투스 페어리:1광상",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0098",
+   "sample_id": "SMP-1060",
+   "parent_party_id": "q029",
+   "parent_basis": "self",
+   "version": "4.0",
+   "mode": "자동",
+   "rank": 24,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "루시",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "루시",
+     "position": "딜러",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "카론",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "이니그마",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "루시:1광상|리아논:BASE|이니그마:BASE|카론:BASE",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0099",
+   "sample_id": "SMP-1064",
+   "parent_party_id": "q036",
+   "parent_basis": "self",
+   "version": "4.0",
+   "mode": "자동",
+   "rank": 14,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "코너스톤",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "코너스톤",
+     "position": "딜러",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "플러터 페이지",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "J",
+     "position": "탱커",
+     "euphoria_state": "1광상"
+    }
+   ],
+   "party_signature": "J:1광상|리아논:BASE|코너스톤:BASE|플러터 페이지:BASE",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0100",
+   "sample_id": "SMP-1071",
+   "parent_party_id": "q042",
+   "parent_basis": "self",
+   "version": "4.0",
+   "mode": "자동",
+   "rank": 4,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "양월",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "양월",
+     "position": "딜러",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "정화광",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "J",
+     "position": "탱커",
+     "euphoria_state": "1광상"
+    }
+   ],
+   "party_signature": "J:1광상|리아논:BASE|양월:1광상|정화광:BASE",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0101",
+   "sample_id": "SMP-1075",
+   "parent_party_id": "q043",
+   "parent_basis": "self",
+   "version": "4.0",
+   "mode": "자동",
+   "rank": 16,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "코르부스",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "코르부스",
+     "position": "딜러",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "카론",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "이니그마",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "리아논:BASE|이니그마:BASE|카론:BASE|코르부스:BASE",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0102",
+   "sample_id": "SMP-1077",
+   "parent_party_id": "q044",
+   "parent_basis": "self",
+   "version": "4.0",
+   "mode": "자동",
+   "rank": 9,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "안조 날라",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "안조 날라",
+     "position": "딜러",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "몰디르",
+     "position": "서폿",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "나르키소스",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "나르키소스:BASE|리아논:BASE|몰디르:1광상|안조 날라:1광상",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0103",
+   "sample_id": "SMP-1081",
+   "parent_party_id": "q046",
+   "parent_basis": "self",
+   "version": "4.0",
+   "mode": "자동",
+   "rank": 19,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "히사베스",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "히사베스",
+     "position": "딜러",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "몰디르",
+     "position": "서폿",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "나르키소스",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "나르키소스:BASE|리아논:BASE|몰디르:1광상|히사베스:1광상",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0104",
+   "sample_id": "SMP-1085",
+   "parent_party_id": "q047",
+   "parent_basis": "self",
+   "version": "4.0",
+   "mode": "자동",
+   "rank": 16,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "코르부스",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "코르부스",
+     "position": "딜러",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "플러터 페이지",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "이니그마",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "리아논:BASE|이니그마:BASE|코르부스:BASE|플러터 페이지:BASE",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0105",
+   "sample_id": "SMP-1088",
+   "parent_party_id": "q051",
+   "parent_basis": "self",
+   "version": "4.0",
+   "mode": "자동",
+   "rank": 18,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "윈드송",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "윈드송",
+     "position": "딜러",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "플러터 페이지",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "6",
+     "position": "서폿",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "J",
+     "position": "탱커",
+     "euphoria_state": "1광상"
+    }
+   ],
+   "party_signature": "6:1광상|J:1광상|윈드송:1광상|플러터 페이지:BASE",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0106",
+   "sample_id": "SMP-1092",
+   "parent_party_id": "q066",
+   "parent_basis": "self",
+   "version": "4.0",
+   "mode": "자동",
+   "rank": 8,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "레콜레타",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "레콜레타",
+     "position": "딜러",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "몰디르",
+     "position": "서폿",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "나르키소스",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "나르키소스:BASE|레콜레타:1광상|리아논:BASE|몰디르:1광상",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0107",
+   "sample_id": "SMP-1096",
+   "parent_party_id": "q069",
+   "parent_basis": "self",
+   "version": "4.0",
+   "mode": "자동",
+   "rank": 7,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "이고르",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "이고르",
+     "position": "딜러",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "로페라",
+     "position": "서폿",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "나르키소스",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "나르키소스:BASE|로페라:1광상|리아논:BASE|이고르:BASE",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0108",
+   "sample_id": "SMP-1098",
+   "parent_party_id": "q096",
+   "parent_basis": "self",
+   "version": "4.0",
+   "mode": "자동",
+   "rank": 20,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "노티카",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "노티카",
+     "position": "딜러",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "제멜바이스",
+     "position": "서폿",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "나르키소스",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "나르키소스:BASE|노티카:1광상|리아논:BASE|제멜바이스:1광상",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0109",
+   "sample_id": "SMP-1108",
+   "parent_party_id": "q103",
+   "parent_basis": "self",
+   "version": "4.0",
+   "mode": "자동",
+   "rank": 17,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "바르카롤라",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "바르카롤라",
+     "position": "딜러",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "37",
+     "position": "서폿",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "키페리나",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "37:1광상|리아논:BASE|바르카롤라:BASE|키페리나:BASE",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0110",
+   "sample_id": "SMP-1110",
+   "parent_party_id": "q105",
+   "parent_basis": "self",
+   "version": "4.0",
+   "mode": "자동",
+   "rank": 27,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "카산드라",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "카산드라",
+     "position": "딜러",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "몰디르",
+     "position": "서폿",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "나르키소스",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "나르키소스:BASE|리아논:BASE|몰디르:1광상|카산드라:BASE",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0111",
+   "sample_id": "SMP-1117",
+   "parent_party_id": "q107",
+   "parent_basis": "self",
+   "version": "4.0",
+   "mode": "자동",
+   "rank": 28,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "정화광",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "정화광",
+     "position": "딜러",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "카론",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "이니그마",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "리아논:BASE|이니그마:BASE|정화광:BASE|카론:BASE",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0112",
+   "sample_id": "SMP-1121",
+   "parent_party_id": "q108",
+   "parent_basis": "self",
+   "version": "4.0",
+   "mode": "자동",
+   "rank": 32,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "센티널",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "센티널",
+     "position": "딜러",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "몰디르",
+     "position": "서폿",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "나르키소스",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "나르키소스:BASE|리아논:BASE|몰디르:1광상|센티널:BASE",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0113",
+   "sample_id": "SMP-1125",
+   "parent_party_id": "q109",
+   "parent_basis": "self",
+   "version": "4.0",
+   "mode": "자동",
+   "rank": 31,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "스파토데아",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "스파토데아",
+     "position": "딜러",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "이졸데",
+     "position": "서폿",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "나르키소스",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "나르키소스:BASE|리아논:BASE|스파토데아:1광상|이졸데:1광상",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0114",
+   "sample_id": "SMP-1298",
+   "parent_party_id": "q002",
+   "parent_basis": "self",
+   "version": "4.1",
+   "mode": "자동",
+   "rank": 7,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "에블린",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "에블린",
+     "position": "딜러",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "갈기 모래",
+     "position": "서폿",
+     "euphoria_state": "2광상"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "센츄리온",
+     "position": "서폿",
+     "euphoria_state": "2광상"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "J",
+     "position": "탱커",
+     "euphoria_state": "1광상"
+    }
+   ],
+   "party_signature": "J:1광상|갈기 모래:2광상|센츄리온:2광상|에블린:BASE",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0115",
+   "sample_id": "SMP-1305",
+   "parent_party_id": "q004",
+   "parent_basis": "self",
+   "version": "4.1",
+   "mode": "자동",
+   "rank": 4,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "울리히",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "울리히",
+     "position": "딜러",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "카론",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "이니그마",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "리아논:BASE|울리히:1광상|이니그마:BASE|카론:BASE",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0116",
+   "sample_id": "SMP-1312",
+   "parent_party_id": "q009",
+   "parent_basis": "self",
+   "version": "4.1",
+   "mode": "자동",
+   "rank": 6,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "이고르",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "이고르",
+     "position": "딜러",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "로페라",
+     "position": "서폿",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "몰디르",
+     "position": "서폿",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "나르키소스",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "나르키소스:BASE|로페라:1광상|몰디르:1광상|이고르:BASE",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0117",
+   "sample_id": "SMP-1316",
+   "parent_party_id": "q014",
+   "parent_basis": "self",
+   "version": "4.1",
+   "mode": "자동",
+   "rank": 16,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "미스 스트레인저",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "미스 스트레인저",
+     "position": "딜러",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "몰디르",
+     "position": "서폿",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "나르키소스",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "나르키소스:BASE|리아논:BASE|몰디르:1광상|미스 스트레인저:BASE",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0118",
+   "sample_id": "SMP-1320",
+   "parent_party_id": "q015",
+   "parent_basis": "self",
+   "version": "4.1",
+   "mode": "자동",
+   "rank": 9,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "베릴",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "베릴",
+     "position": "딜러",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "플러터 페이지",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "마틸다",
+     "position": "서폿",
+     "euphoria_state": "2광상"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "마샤",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "마샤:BASE|마틸다:2광상|베릴:1광상|플러터 페이지:BASE",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0119",
+   "sample_id": "SMP-1324",
+   "parent_party_id": "q019",
+   "parent_basis": "self",
+   "version": "4.1",
+   "mode": "자동",
+   "rank": 17,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "브룸",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "브룸",
+     "position": "딜러",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "카론",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "이니그마",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "리아논:BASE|브룸:BASE|이니그마:BASE|카론:BASE",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0120",
+   "sample_id": "SMP-1328",
+   "parent_party_id": "q020",
+   "parent_basis": "self",
+   "version": "4.1",
+   "mode": "자동",
+   "rank": 20,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "레굴루스",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "레굴루스",
+     "position": "딜러",
+     "euphoria_state": "2광상"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "코펠리아",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "에버에코",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "레굴루스:2광상|리아논:BASE|에버에코:BASE|코펠리아:BASE",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0121",
+   "sample_id": "SMP-1332",
+   "parent_party_id": "q027",
+   "parent_basis": "self",
+   "version": "4.1",
+   "mode": "자동",
+   "rank": 13,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "노사전",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "노사전",
+     "position": "딜러",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "투스 페어리",
+     "position": "서폿",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "키페리나",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "노사전:BASE|리아논:BASE|키페리나:BASE|투스 페어리:1광상",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0122",
+   "sample_id": "SMP-1336",
+   "parent_party_id": "q036",
+   "parent_basis": "self",
+   "version": "4.1",
+   "mode": "자동",
+   "rank": 18,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "코너스톤",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "코너스톤",
+     "position": "딜러",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "플러터 페이지",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "J",
+     "position": "탱커",
+     "euphoria_state": "1광상"
+    }
+   ],
+   "party_signature": "J:1광상|리아논:BASE|코너스톤:BASE|플러터 페이지:BASE",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0123",
+   "sample_id": "SMP-1340",
+   "parent_party_id": "q038",
+   "parent_basis": "self",
+   "version": "4.1",
+   "mode": "자동",
+   "rank": 5,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "베릴",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "베릴",
+     "position": "딜러",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "드레이크",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "J",
+     "position": "탱커",
+     "euphoria_state": "1광상"
+    }
+   ],
+   "party_signature": "J:1광상|드레이크:BASE|리아논:BASE|베릴:1광상",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0124",
+   "sample_id": "SMP-1347",
+   "parent_party_id": "q044",
+   "parent_basis": "self",
+   "version": "4.1",
+   "mode": "자동",
+   "rank": 25,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "안조 날라",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "안조 날라",
+     "position": "딜러",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "몰디르",
+     "position": "서폿",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "나르키소스",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "나르키소스:BASE|리아논:BASE|몰디르:1광상|안조 날라:1광상",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0125",
+   "sample_id": "SMP-1351",
+   "parent_party_id": "q046",
+   "parent_basis": "self",
+   "version": "4.1",
+   "mode": "자동",
+   "rank": 23,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "히사베스",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "히사베스",
+     "position": "딜러",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "몰디르",
+     "position": "서폿",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "나르키소스",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "나르키소스:BASE|리아논:BASE|몰디르:1광상|히사베스:1광상",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0126",
+   "sample_id": "SMP-1355",
+   "parent_party_id": "q051",
+   "parent_basis": "self",
+   "version": "4.1",
+   "mode": "자동",
+   "rank": 27,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "윈드송",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "윈드송",
+     "position": "딜러",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "플러터 페이지",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "6",
+     "position": "서폿",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "J",
+     "position": "탱커",
+     "euphoria_state": "1광상"
+    }
+   ],
+   "party_signature": "6:1광상|J:1광상|윈드송:1광상|플러터 페이지:BASE",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0127",
+   "sample_id": "SMP-1358",
+   "parent_party_id": "q066",
+   "parent_basis": "self",
+   "version": "4.1",
+   "mode": "자동",
+   "rank": 10,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "레콜레타",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "레콜레타",
+     "position": "딜러",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "몰디르",
+     "position": "서폿",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "나르키소스",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "나르키소스:BASE|레콜레타:1광상|리아논:BASE|몰디르:1광상",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0128",
+   "sample_id": "SMP-1362",
+   "parent_party_id": "q051",
+   "parent_basis": "merge_plan",
+   "version": "4.1",
+   "mode": "자동",
+   "rank": 27,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "윈드송",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "J",
+     "position": "탱커",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "6",
+     "position": "서폿",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "플러터 페이지",
+     "position": "서폿",
+     "euphoria_state": "미광상"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "윈드송",
+     "position": "딜러",
+     "euphoria_state": "1광상"
+    }
+   ],
+   "party_signature": "6:1광상|J:1광상|윈드송:1광상|플러터 페이지:BASE",
+   "composition_basis": "direct",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0129",
+   "sample_id": "SMP-1367",
+   "parent_party_id": "q079",
+   "parent_basis": "self",
+   "version": "4.1",
+   "mode": "자동",
+   "rank": 3,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "사냥 훈장의 마녀 릴리아",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "사냥 훈장의 마녀 릴리아",
+     "position": "딜러",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "37",
+     "position": "서폿",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "페르히타",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "37:1광상|리아논:BASE|사냥 훈장의 마녀 릴리아:BASE|페르히타:BASE",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0130",
+   "sample_id": "SMP-1371",
+   "parent_party_id": "q092",
+   "parent_basis": "self",
+   "version": "4.1",
+   "mode": "자동",
+   "rank": 11,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "코르부스",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "코르부스",
+     "position": "딜러",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "울리히",
+     "position": "서폿",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "이니그마",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "리아논:BASE|울리히:1광상|이니그마:BASE|코르부스:BASE",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0131",
+   "sample_id": "SMP-1375",
+   "parent_party_id": "q093",
+   "parent_basis": "self",
+   "version": "4.1",
+   "mode": "자동",
+   "rank": 12,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": null,
+   "fixed_dealer_source": "card_dealer_label",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "누아르",
+     "position": "딜러",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "은빛 이글",
+     "position": "딜러",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "나르키소스",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "나르키소스:BASE|누아르:1광상|리아논:BASE|은빛 이글:BASE",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0132",
+   "sample_id": "SMP-1382",
+   "parent_party_id": "q095",
+   "parent_basis": "self",
+   "version": "4.1",
+   "mode": "자동",
+   "rank": 15,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "J",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "울리히",
+     "position": "서폿",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "카론",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "J",
+     "position": "딜러",
+     "euphoria_state": "1광상"
+    }
+   ],
+   "party_signature": "J:1광상|리아논:BASE|울리히:1광상|카론:BASE",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0133",
+   "sample_id": "SMP-1389",
+   "parent_party_id": "q098",
+   "parent_basis": "self",
+   "version": "4.1",
+   "mode": "자동",
+   "rank": 21,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "은빛 이글",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "은빛 이글",
+     "position": "딜러",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "몰디르",
+     "position": "서폿",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "나르키소스",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "나르키소스:BASE|리아논:BASE|몰디르:1광상|은빛 이글:BASE",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0134",
+   "sample_id": "SMP-1393",
+   "parent_party_id": "q100",
+   "parent_basis": "self",
+   "version": "4.1",
+   "mode": "자동",
+   "rank": 24,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "37",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "37",
+     "position": "딜러",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "갈기 모래",
+     "position": "서폿",
+     "euphoria_state": "2광상"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "페르히타",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "37:1광상|갈기 모래:2광상|리아논:BASE|페르히타:BASE",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0135",
+   "sample_id": "SMP-1397",
+   "parent_party_id": "q101",
+   "parent_basis": "self",
+   "version": "4.1",
+   "mode": "자동",
+   "rank": 26,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "머큐리아",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "머큐리아",
+     "position": "딜러",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "몰디르",
+     "position": "서폿",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "나르키소스",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "나르키소스:BASE|리아논:BASE|머큐리아:1광상|몰디르:1광상",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0136",
+   "sample_id": "SMP-1401",
+   "parent_party_id": "q103",
+   "parent_basis": "self",
+   "version": "4.1",
+   "mode": "자동",
+   "rank": 28,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "바르카롤라",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "바르카롤라",
+     "position": "딜러",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "37",
+     "position": "서폿",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "키페리나",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "37:1광상|리아논:BASE|바르카롤라:BASE|키페리나:BASE",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0137",
+   "sample_id": "SMP-1405",
+   "parent_party_id": "q104",
+   "parent_basis": "self",
+   "version": "4.1",
+   "mode": "자동",
+   "rank": 29,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "라모나",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "라모나",
+     "position": "딜러",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "튜즈데이",
+     "position": "서폿",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "윌로우",
+     "position": "서폿",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "페르히타",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "라모나:BASE|윌로우:1광상|튜즈데이:1광상|페르히타:BASE",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0138",
+   "sample_id": "SMP-1412",
+   "parent_party_id": "q106",
+   "parent_basis": "self",
+   "version": "4.1",
+   "mode": "자동",
+   "rank": 31,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "A 나이트",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "A 나이트",
+     "position": "딜러",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "몰디르",
+     "position": "서폿",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "나르키소스",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "A 나이트:1광상|나르키소스:BASE|리아논:BASE|몰디르:1광상",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0139",
+   "sample_id": "SMP-1416",
+   "parent_party_id": "q107",
+   "parent_basis": "self",
+   "version": "4.1",
+   "mode": "자동",
+   "rank": 32,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "정화광",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "정화광",
+     "position": "딜러",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "카론",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "이니그마",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "리아논:BASE|이니그마:BASE|정화광:BASE|카론:BASE",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0140",
+   "sample_id": "SMP-1420",
+   "parent_party_id": "q108",
+   "parent_basis": "self",
+   "version": "4.1",
+   "mode": "자동",
+   "rank": 33,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "센티널",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "센티널",
+     "position": "딜러",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "몰디르",
+     "position": "서폿",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "나르키소스",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "나르키소스:BASE|리아논:BASE|몰디르:1광상|센티널:BASE",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0141",
+   "sample_id": "SMP-1424",
+   "parent_party_id": "q109",
+   "parent_basis": "self",
+   "version": "4.1",
+   "mode": "자동",
+   "rank": 34,
+   "room": "1·2·3번방",
+   "room_code": "b1+b2+b3",
+   "boss_name": null,
+   "fixed_dealer": "스파토데아",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "스파토데아",
+     "position": "딜러",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "이졸데",
+     "position": "서폿",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "나르키소스",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "나르키소스:BASE|리아논:BASE|스파토데아:1광상|이졸데:1광상",
+   "composition_basis": "derived",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0142",
+   "sample_id": "SMP-1599",
+   "parent_party_id": "N-001",
+   "parent_basis": "self",
+   "version": "4.2",
+   "mode": "수동",
+   "rank": null,
+   "room": "1번방",
+   "room_code": "b1",
+   "boss_name": "시대의 유물",
+   "fixed_dealer": "센티널",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "센티널",
+     "position": "딜러",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "루부스카",
+     "position": "탱커",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "애슐링",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "루부스카:1광상|리아논:BASE|센티널:BASE|애슐링:BASE",
+   "composition_basis": "direct",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0143",
+   "sample_id": "SMP-1600",
+   "parent_party_id": "q000",
+   "parent_basis": "merge_plan",
+   "version": "4.2",
+   "mode": "수동",
+   "rank": null,
+   "room": "1번방",
+   "room_code": "b1",
+   "boss_name": "시대의 유물",
+   "fixed_dealer": "노티카",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "노티카",
+     "position": "딜러",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "제멜바이스",
+     "position": "서폿",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "루부스카",
+     "position": "탱커",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "애슐링",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "노티카:1광상|루부스카:1광상|애슐링:BASE|제멜바이스:1광상",
+   "composition_basis": "direct",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0144",
+   "sample_id": "SMP-1601",
+   "parent_party_id": "q006",
+   "parent_basis": "self",
+   "version": "4.2",
+   "mode": "수동",
+   "rank": null,
+   "room": "1번방",
+   "room_code": "b1",
+   "boss_name": "시대의 유물",
+   "fixed_dealer": "쌍둥이",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "쌍둥이",
+     "position": "딜러",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "코펠리아",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "에버에코",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "헤도네",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "쌍둥이:BASE|에버에코:BASE|코펠리아:BASE|헤도네:BASE",
+   "composition_basis": "direct",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0145",
+   "sample_id": "SMP-1602",
+   "parent_party_id": "q031-e4",
+   "parent_basis": "self",
+   "version": "4.2",
+   "mode": "수동",
+   "rank": null,
+   "room": "1번방",
+   "room_code": "b1",
+   "boss_name": "시대의 유물",
+   "fixed_dealer": "노티카",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "노티카",
+     "position": "딜러",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "제멜바이스",
+     "position": "서폿",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "루부스카",
+     "position": "탱커",
+     "euphoria_state": "1광상"
+    }
+   ],
+   "party_signature": "노티카:1광상|루부스카:1광상|리아논:BASE|제멜바이스:1광상",
+   "composition_basis": "direct",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0146",
+   "sample_id": "SMP-1603",
+   "parent_party_id": "q022-e4",
+   "parent_basis": "self",
+   "version": "4.0",
+   "mode": null,
+   "rank": null,
+   "room": "1번방",
+   "room_code": "b1",
+   "boss_name": "탄환의 겨울",
+   "fixed_dealer": "사냥 훈장의 마녀 릴리아",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "사냥 훈장의 마녀 릴리아",
+     "position": "딜러",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "37",
+     "position": "서폿",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "J",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "37:1광상|J:BASE|리아논:BASE|사냥 훈장의 마녀 릴리아:BASE",
+   "composition_basis": "direct",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0147",
+   "sample_id": "SMP-1604",
+   "parent_party_id": "q022-base",
+   "parent_basis": "self",
+   "version": "4.0",
+   "mode": null,
+   "rank": null,
+   "room": "1번방",
+   "room_code": "b1",
+   "boss_name": "탄환의 겨울",
+   "fixed_dealer": "사냥 훈장의 마녀 릴리아",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "사냥 훈장의 마녀 릴리아",
+     "position": "딜러",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "37",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "J",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "37:BASE|J:BASE|리아논:BASE|사냥 훈장의 마녀 릴리아:BASE",
+   "composition_basis": "direct",
+   "position_known": 4,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0148",
+   "sample_id": "SMP-1605",
+   "parent_party_id": "q066",
+   "parent_basis": "self",
+   "version": "4.0",
+   "mode": null,
+   "rank": null,
+   "room": "2번방",
+   "room_code": "b2",
+   "boss_name": "태양의 충신",
+   "fixed_dealer": "레콜레타",
+   "fixed_dealer_source": "card_dealer_label",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "레콜레타",
+     "position": null,
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "몰디르",
+     "position": "서폿",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "리아논",
+     "position": null,
+     "euphoria_state": null
+    },
+    {
+     "slot_no": 4,
+     "character_name": "나르키소스",
+     "position": null,
+     "euphoria_state": null
+    }
+   ],
+   "party_signature": "나르키소스:UNK|레콜레타:1광상|리아논:UNK|몰디르:1광상",
+   "composition_basis": "direct",
+   "position_known": 1,
+   "euphoria_known": 2
+  },
+  {
+   "raid_party_id": "RP-0149",
+   "sample_id": "SMP-1606",
+   "parent_party_id": "q041",
+   "parent_basis": "self",
+   "version": "4.0",
+   "mode": null,
+   "rank": null,
+   "room": "3번방",
+   "room_code": "b3",
+   "boss_name": "신앙의 이동·Ⅱ형",
+   "fixed_dealer": "J",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "레콜레타",
+     "position": null,
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "몰디르",
+     "position": "서폿",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "리아논",
+     "position": null,
+     "euphoria_state": null
+    },
+    {
+     "slot_no": 4,
+     "character_name": "J",
+     "position": "딜러",
+     "euphoria_state": "1광상"
+    }
+   ],
+   "party_signature": "J:1광상|레콜레타:1광상|리아논:UNK|몰디르:1광상",
+   "composition_basis": "direct",
+   "position_known": 2,
+   "euphoria_known": 3
+  },
+  {
+   "raid_party_id": "RP-0150",
+   "sample_id": "SMP-1607",
+   "parent_party_id": "q009",
+   "parent_basis": "self",
+   "version": "4.0",
+   "mode": null,
+   "rank": null,
+   "room": "1번방",
+   "room_code": "b1",
+   "boss_name": "탄환의 겨울",
+   "fixed_dealer": "이고르",
+   "fixed_dealer_source": "card_dealer_label",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "이고르",
+     "position": null,
+     "euphoria_state": null
+    },
+    {
+     "slot_no": 2,
+     "character_name": "로페라",
+     "position": "서폿",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "몰디르",
+     "position": "서폿",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "나르키소스",
+     "position": null,
+     "euphoria_state": null
+    }
+   ],
+   "party_signature": "나르키소스:UNK|로페라:1광상|몰디르:1광상|이고르:UNK",
+   "composition_basis": "direct",
+   "position_known": 2,
+   "euphoria_known": 2
+  },
+  {
+   "raid_party_id": "RP-0151",
+   "sample_id": "SMP-1608",
+   "parent_party_id": "q069",
+   "parent_basis": "self",
+   "version": "4.0",
+   "mode": null,
+   "rank": null,
+   "room": "3번방",
+   "room_code": "b3",
+   "boss_name": "신앙의 이동·Ⅱ형",
+   "fixed_dealer": "이고르",
+   "fixed_dealer_source": "card_dealer_label",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "이고르",
+     "position": null,
+     "euphoria_state": null
+    },
+    {
+     "slot_no": 2,
+     "character_name": "로페라",
+     "position": "서폿",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "리아논",
+     "position": null,
+     "euphoria_state": null
+    },
+    {
+     "slot_no": 4,
+     "character_name": "나르키소스",
+     "position": null,
+     "euphoria_state": null
+    }
+   ],
+   "party_signature": "나르키소스:UNK|로페라:1광상|리아논:UNK|이고르:UNK",
+   "composition_basis": "direct",
+   "position_known": 1,
+   "euphoria_known": 1
+  },
+  {
+   "raid_party_id": "RP-0152",
+   "sample_id": "SMP-1609",
+   "parent_party_id": "q014",
+   "parent_basis": "self",
+   "version": "4.0",
+   "mode": null,
+   "rank": null,
+   "room": "1번방",
+   "room_code": "b1",
+   "boss_name": "탄환의 겨울",
+   "fixed_dealer": "미스 스트레인저",
+   "fixed_dealer_source": "card_dealer_label",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "미스 스트레인저",
+     "position": null,
+     "euphoria_state": null
+    },
+    {
+     "slot_no": 2,
+     "character_name": "리아논",
+     "position": null,
+     "euphoria_state": null
+    },
+    {
+     "slot_no": 3,
+     "character_name": "몰디르",
+     "position": "서폿",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "나르키소스",
+     "position": null,
+     "euphoria_state": null
+    }
+   ],
+   "party_signature": "나르키소스:UNK|리아논:UNK|몰디르:1광상|미스 스트레인저:UNK",
+   "composition_basis": "direct",
+   "position_known": 1,
+   "euphoria_known": 1
+  },
+  {
+   "raid_party_id": "RP-0153",
+   "sample_id": "SMP-1610",
+   "parent_party_id": "N-003",
+   "parent_basis": "self",
+   "version": "4.0",
+   "mode": null,
+   "rank": null,
+   "room": "3번방",
+   "room_code": "b3",
+   "boss_name": "신앙의 이동·Ⅱ형",
+   "fixed_dealer": "미스 스트레인저",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "미스 스트레인저",
+     "position": "딜러",
+     "euphoria_state": null
+    },
+    {
+     "slot_no": 2,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": null
+    },
+    {
+     "slot_no": 3,
+     "character_name": "브룸",
+     "position": "서폿",
+     "euphoria_state": null
+    },
+    {
+     "slot_no": 4,
+     "character_name": "J",
+     "position": "탱커",
+     "euphoria_state": "1광상"
+    }
+   ],
+   "party_signature": "J:1광상|리아논:UNK|미스 스트레인저:UNK|브룸:UNK",
+   "composition_basis": "direct",
+   "position_known": 4,
+   "euphoria_known": 1
+  },
+  {
+   "raid_party_id": "RP-0154",
+   "sample_id": "SMP-1611",
+   "parent_party_id": "K-152",
+   "parent_basis": "self",
+   "version": "4.0",
+   "mode": null,
+   "rank": null,
+   "room": "2번방",
+   "room_code": "b2",
+   "boss_name": "태양의 충신",
+   "fixed_dealer": "누아르",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "누아르",
+     "position": "딜러",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "6",
+     "position": "서폿",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "몰디르",
+     "position": "서폿",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "나르키소스",
+     "position": null,
+     "euphoria_state": null
+    }
+   ],
+   "party_signature": "6:1광상|나르키소스:UNK|누아르:1광상|몰디르:1광상",
+   "composition_basis": "direct",
+   "position_known": 3,
+   "euphoria_known": 3
+  },
+  {
+   "raid_party_id": "RP-0155",
+   "sample_id": "SMP-1612",
+   "parent_party_id": "N-004",
+   "parent_basis": "self",
+   "version": "4.0",
+   "mode": null,
+   "rank": null,
+   "room": "3번방",
+   "room_code": "b3",
+   "boss_name": "신앙의 이동·Ⅱ형",
+   "fixed_dealer": "누아르",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "누아르",
+     "position": "딜러",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": null
+    },
+    {
+     "slot_no": 3,
+     "character_name": "안조 날라",
+     "position": "서폿",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "J",
+     "position": "탱커",
+     "euphoria_state": "1광상"
+    }
+   ],
+   "party_signature": "J:1광상|누아르:1광상|리아논:UNK|안조 날라:1광상",
+   "composition_basis": "direct",
+   "position_known": 4,
+   "euphoria_known": 3
+  },
+  {
+   "raid_party_id": "RP-0156",
+   "sample_id": "SMP-1613",
+   "parent_party_id": "N-005",
+   "parent_basis": "self",
+   "version": "4.0",
+   "mode": "자동",
+   "rank": 2,
+   "room": "2번방",
+   "room_code": "b2",
+   "boss_name": "태양의 총신",
+   "fixed_dealer": "베릴",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "베릴",
+     "position": "딜러",
+     "euphoria_state": "미광상"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "J",
+     "position": null,
+     "euphoria_state": "미광상"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "드레이크",
+     "position": null,
+     "euphoria_state": "미광상"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "리아논",
+     "position": null,
+     "euphoria_state": "미광상"
+    }
+   ],
+   "party_signature": "J:BASE|드레이크:BASE|리아논:BASE|베릴:BASE",
+   "composition_basis": "direct",
+   "position_known": 1,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0157",
+   "sample_id": "SMP-1614",
+   "parent_party_id": "N-006",
+   "parent_basis": "self",
+   "version": "3.7",
+   "mode": "수동",
+   "rank": 20,
+   "room": "2번방",
+   "room_code": "b2",
+   "boss_name": "한계 초월의 죄수·Ⅱ형",
+   "fixed_dealer": "아르고스",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "아르고스",
+     "position": "딜러",
+     "euphoria_state": "미광상"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "리아논",
+     "position": null,
+     "euphoria_state": "미광상"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "이니그마",
+     "position": null,
+     "euphoria_state": "미광상"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "카론",
+     "position": null,
+     "euphoria_state": "미광상"
+    }
+   ],
+   "party_signature": "리아논:BASE|아르고스:BASE|이니그마:BASE|카론:BASE",
+   "composition_basis": "direct",
+   "position_known": 1,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0158",
+   "sample_id": "SMP-1615",
+   "parent_party_id": "N-006",
+   "parent_basis": "self",
+   "version": "3.7",
+   "mode": "수동",
+   "rank": 20,
+   "room": "3번방",
+   "room_code": "b3",
+   "boss_name": "탈피의 잔향",
+   "fixed_dealer": "아르고스",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "아르고스",
+     "position": "딜러",
+     "euphoria_state": "미광상"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "리아논",
+     "position": null,
+     "euphoria_state": "미광상"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "이니그마",
+     "position": null,
+     "euphoria_state": "미광상"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "카론",
+     "position": null,
+     "euphoria_state": "미광상"
+    }
+   ],
+   "party_signature": "리아논:BASE|아르고스:BASE|이니그마:BASE|카론:BASE",
+   "composition_basis": "direct",
+   "position_known": 1,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0159",
+   "sample_id": "SMP-1616",
+   "parent_party_id": "K-172",
+   "parent_basis": "self",
+   "version": "3.7",
+   "mode": "수동",
+   "rank": 19,
+   "room": "2번방",
+   "room_code": "b2",
+   "boss_name": "한계 초월의 죄수·Ⅱ형",
+   "fixed_dealer": "센티널",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "센티널",
+     "position": "딜러",
+     "euphoria_state": "미광상"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "리아논",
+     "position": null,
+     "euphoria_state": "미광상"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "이니그마",
+     "position": null,
+     "euphoria_state": "미광상"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "카론",
+     "position": null,
+     "euphoria_state": "미광상"
+    }
+   ],
+   "party_signature": "리아논:BASE|센티널:BASE|이니그마:BASE|카론:BASE",
+   "composition_basis": "direct",
+   "position_known": 1,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0160",
+   "sample_id": "SMP-1617",
+   "parent_party_id": "K-172",
+   "parent_basis": "self",
+   "version": "3.7",
+   "mode": "수동",
+   "rank": 19,
+   "room": "3번방",
+   "room_code": "b3",
+   "boss_name": "탈피의 잔향",
+   "fixed_dealer": "센티널",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "센티널",
+     "position": "딜러",
+     "euphoria_state": "미광상"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "리아논",
+     "position": null,
+     "euphoria_state": "미광상"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "이니그마",
+     "position": null,
+     "euphoria_state": "미광상"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "카론",
+     "position": null,
+     "euphoria_state": "미광상"
+    }
+   ],
+   "party_signature": "리아논:BASE|센티널:BASE|이니그마:BASE|카론:BASE",
+   "composition_basis": "direct",
+   "position_known": 1,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0161",
+   "sample_id": "SMP-1618",
+   "parent_party_id": "q004-base",
+   "parent_basis": "self",
+   "version": "3.7",
+   "mode": "수동",
+   "rank": 13,
+   "room": "2번방",
+   "room_code": "b2",
+   "boss_name": "한계 초월의 죄수·Ⅱ형",
+   "fixed_dealer": "울리히",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "울리히",
+     "position": "딜러",
+     "euphoria_state": "미광상"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "카론",
+     "position": null,
+     "euphoria_state": "미광상"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "리아논",
+     "position": null,
+     "euphoria_state": "미광상"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "이니그마",
+     "position": null,
+     "euphoria_state": "미광상"
+    }
+   ],
+   "party_signature": "리아논:BASE|울리히:BASE|이니그마:BASE|카론:BASE",
+   "composition_basis": "direct",
+   "position_known": 1,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0162",
+   "sample_id": "SMP-1619",
+   "parent_party_id": "q004-base",
+   "parent_basis": "self",
+   "version": "3.7",
+   "mode": "수동",
+   "rank": 13,
+   "room": "3번방",
+   "room_code": "b3",
+   "boss_name": "탈피의 잔향",
+   "fixed_dealer": "울리히",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "울리히",
+     "position": "딜러",
+     "euphoria_state": "미광상"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "카론",
+     "position": null,
+     "euphoria_state": "미광상"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "리아논",
+     "position": null,
+     "euphoria_state": "미광상"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "이니그마",
+     "position": null,
+     "euphoria_state": "미광상"
+    }
+   ],
+   "party_signature": "리아논:BASE|울리히:BASE|이니그마:BASE|카론:BASE",
+   "composition_basis": "direct",
+   "position_known": 1,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0163",
+   "sample_id": "SMP-1620",
+   "parent_party_id": "q039",
+   "parent_basis": "self",
+   "version": "4.0",
+   "mode": "자동",
+   "rank": null,
+   "room": "2번방",
+   "room_code": "b2",
+   "boss_name": "태양의 총신",
+   "fixed_dealer": "쌍둥이",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "쌍둥이",
+     "position": "딜러",
+     "euphoria_state": "미광상"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "리아논",
+     "position": null,
+     "euphoria_state": "미광상"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "헤도네",
+     "position": null,
+     "euphoria_state": "미광상"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "에버에코",
+     "position": null,
+     "euphoria_state": "미광상"
+    }
+   ],
+   "party_signature": "리아논:BASE|쌍둥이:BASE|에버에코:BASE|헤도네:BASE",
+   "composition_basis": "direct",
+   "position_known": 1,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0164",
+   "sample_id": "SMP-1621",
+   "parent_party_id": "q029-base",
+   "parent_basis": "self",
+   "version": "3.8",
+   "mode": "자동",
+   "rank": null,
+   "room": "2번방",
+   "room_code": "b2",
+   "boss_name": "지난날의 영광",
+   "fixed_dealer": "루시",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "루시",
+     "position": "딜러",
+     "euphoria_state": "미광상"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "리아논",
+     "position": null,
+     "euphoria_state": "미광상"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "이니그마",
+     "position": null,
+     "euphoria_state": "미광상"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "카론",
+     "position": null,
+     "euphoria_state": "미광상"
+    }
+   ],
+   "party_signature": "루시:BASE|리아논:BASE|이니그마:BASE|카론:BASE",
+   "composition_basis": "direct",
+   "position_known": 1,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0165",
+   "sample_id": "SMP-1622",
+   "parent_party_id": "q029-base",
+   "parent_basis": "self",
+   "version": "3.8",
+   "mode": "자동",
+   "rank": null,
+   "room": "3번방",
+   "room_code": "b3",
+   "boss_name": "급성 선홍증",
+   "fixed_dealer": "루시",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "루시",
+     "position": "딜러",
+     "euphoria_state": "미광상"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "리아논",
+     "position": null,
+     "euphoria_state": "미광상"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "이니그마",
+     "position": null,
+     "euphoria_state": "미광상"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "카론",
+     "position": null,
+     "euphoria_state": "미광상"
+    }
+   ],
+   "party_signature": "루시:BASE|리아논:BASE|이니그마:BASE|카론:BASE",
+   "composition_basis": "direct",
+   "position_known": 1,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0166",
+   "sample_id": "SMP-1623",
+   "parent_party_id": "N-007",
+   "parent_basis": "self",
+   "version": "3.8",
+   "mode": "자동",
+   "rank": null,
+   "room": "1번방",
+   "room_code": "b1",
+   "boss_name": "태양의 총신",
+   "fixed_dealer": "노사전",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "노사전",
+     "position": "딜러",
+     "euphoria_state": "미광상"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "리아논",
+     "position": null,
+     "euphoria_state": "미광상"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "투스 페어리",
+     "position": null,
+     "euphoria_state": "미광상"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "키페리나",
+     "position": null,
+     "euphoria_state": "미광상"
+    }
+   ],
+   "party_signature": "노사전:BASE|리아논:BASE|키페리나:BASE|투스 페어리:BASE",
+   "composition_basis": "direct",
+   "position_known": 1,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0167",
+   "sample_id": "SMP-1624",
+   "parent_party_id": "N-008",
+   "parent_basis": "self",
+   "version": "4.0",
+   "mode": "자동",
+   "rank": null,
+   "room": "3번방",
+   "room_code": "b3",
+   "boss_name": "신앙의 이동·Ⅱ형",
+   "fixed_dealer": "레굴루스",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "레굴루스",
+     "position": "딜러",
+     "euphoria_state": "미광상"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "리아논",
+     "position": null,
+     "euphoria_state": "미광상"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "코펠리아",
+     "position": null,
+     "euphoria_state": "미광상"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "에버에코",
+     "position": null,
+     "euphoria_state": "미광상"
+    }
+   ],
+   "party_signature": "레굴루스:BASE|리아논:BASE|에버에코:BASE|코펠리아:BASE",
+   "composition_basis": "direct",
+   "position_known": 1,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0168",
+   "sample_id": "SMP-1625",
+   "parent_party_id": "N-007",
+   "parent_basis": "self",
+   "version": "3.8",
+   "mode": "자동",
+   "rank": null,
+   "room": "2번방",
+   "room_code": "b2",
+   "boss_name": "지난날의 영광",
+   "fixed_dealer": "노사전",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "노사전",
+     "position": "딜러",
+     "euphoria_state": "미광상"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "리아논",
+     "position": null,
+     "euphoria_state": "미광상"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "투스 페어리",
+     "position": null,
+     "euphoria_state": "미광상"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "키페리나",
+     "position": null,
+     "euphoria_state": "미광상"
+    }
+   ],
+   "party_signature": "노사전:BASE|리아논:BASE|키페리나:BASE|투스 페어리:BASE",
+   "composition_basis": "direct",
+   "position_known": 1,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0169",
+   "sample_id": "SMP-1626",
+   "parent_party_id": "N-007",
+   "parent_basis": "self",
+   "version": "3.8",
+   "mode": "자동",
+   "rank": null,
+   "room": "3번방",
+   "room_code": "b3",
+   "boss_name": "급성 선홍증",
+   "fixed_dealer": "노사전",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "노사전",
+     "position": "딜러",
+     "euphoria_state": "미광상"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "리아논",
+     "position": null,
+     "euphoria_state": "미광상"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "투스 페어리",
+     "position": null,
+     "euphoria_state": "미광상"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "키페리나",
+     "position": null,
+     "euphoria_state": "미광상"
+    }
+   ],
+   "party_signature": "노사전:BASE|리아논:BASE|키페리나:BASE|투스 페어리:BASE",
+   "composition_basis": "direct",
+   "position_known": 1,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0170",
+   "sample_id": "SMP-1627",
+   "parent_party_id": "B2-001",
+   "parent_basis": "self",
+   "version": "4.1",
+   "mode": "자동",
+   "rank": 27,
+   "room": "1번방",
+   "room_code": "b1",
+   "boss_name": "신화의 유문",
+   "fixed_dealer": "라모나",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "튜즈데이",
+     "position": null,
+     "euphoria_state": "미광상"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "윌로우",
+     "position": null,
+     "euphoria_state": "미광상"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "라모나",
+     "position": "딜러",
+     "euphoria_state": "미광상"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "마샤",
+     "position": null,
+     "euphoria_state": "미광상"
+    }
+   ],
+   "party_signature": "라모나:BASE|마샤:BASE|윌로우:BASE|튜즈데이:BASE",
+   "composition_basis": "direct",
+   "position_known": 1,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0171",
+   "sample_id": "SMP-1628",
+   "parent_party_id": "B2-002",
+   "parent_basis": "self",
+   "version": "4.1",
+   "mode": "자동",
+   "rank": 19,
+   "room": "1번방",
+   "room_code": "b1",
+   "boss_name": "신화의 유문",
+   "fixed_dealer": "37",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "37",
+     "position": "딜러",
+     "euphoria_state": "미광상"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "카론",
+     "position": null,
+     "euphoria_state": "미광상"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "리아논",
+     "position": null,
+     "euphoria_state": "미광상"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "페르히타",
+     "position": null,
+     "euphoria_state": "미광상"
+    }
+   ],
+   "party_signature": "37:BASE|리아논:BASE|카론:BASE|페르히타:BASE",
+   "composition_basis": "direct",
+   "position_known": 1,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0172",
+   "sample_id": "SMP-1629",
+   "parent_party_id": "B2-003",
+   "parent_basis": "self",
+   "version": "4.1",
+   "mode": "자동",
+   "rank": 8,
+   "room": "1번방",
+   "room_code": "b1",
+   "boss_name": "신화의 유문",
+   "fixed_dealer": "누아르",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "나르키소스",
+     "position": null,
+     "euphoria_state": "미광상"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "리아논",
+     "position": null,
+     "euphoria_state": "미광상"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "히사베스",
+     "position": null,
+     "euphoria_state": "미광상"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "누아르",
+     "position": "딜러",
+     "euphoria_state": "미광상"
+    }
+   ],
+   "party_signature": "나르키소스:BASE|누아르:BASE|리아논:BASE|히사베스:BASE",
+   "composition_basis": "direct",
+   "position_known": 1,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0173",
+   "sample_id": "SMP-1630",
+   "parent_party_id": "B2-001",
+   "parent_basis": "self",
+   "version": "4.1",
+   "mode": "자동",
+   "rank": 25,
+   "room": "2번방",
+   "room_code": "b2",
+   "boss_name": "사유의 표상",
+   "fixed_dealer": "라모나",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "튜즈데이",
+     "position": null,
+     "euphoria_state": "미광상"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "윌로우",
+     "position": null,
+     "euphoria_state": "미광상"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "라모나",
+     "position": "딜러",
+     "euphoria_state": "미광상"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "마샤",
+     "position": null,
+     "euphoria_state": "미광상"
+    }
+   ],
+   "party_signature": "라모나:BASE|마샤:BASE|윌로우:BASE|튜즈데이:BASE",
+   "composition_basis": "direct",
+   "position_known": 1,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0174",
+   "sample_id": "SMP-1631",
+   "parent_party_id": "B2-004",
+   "parent_basis": "self",
+   "version": "4.1",
+   "mode": "자동",
+   "rank": null,
+   "room": "1번방",
+   "room_code": "b1",
+   "boss_name": "신화의 유문",
+   "fixed_dealer": "에지오 아디토레",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "에지오 아디토레",
+     "position": "딜러",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "카산드라",
+     "position": null,
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "리아논",
+     "position": null,
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "나르키소스",
+     "position": null,
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "나르키소스:BASE|리아논:BASE|에지오 아디토레:BASE|카산드라:BASE",
+   "composition_basis": "direct",
+   "position_known": 1,
+   "euphoria_known": 4
+  },
+  {
+   "raid_party_id": "RP-0175",
+   "sample_id": "SMP-1632",
+   "parent_party_id": "q011",
+   "parent_basis": "self",
+   "version": "4.2",
+   "mode": "수동",
+   "rank": null,
+   "room": "1번방",
+   "room_code": "b1",
+   "boss_name": "시대의 유물",
+   "fixed_dealer": "루시",
+   "fixed_dealer_source": "member_position",
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "루시",
+     "position": "딜러",
+     "euphoria_state": "1광상"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "울리히",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "카론",
+     "position": "서폿",
+     "euphoria_state": "BASE"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "이니그마",
+     "position": "탱커",
+     "euphoria_state": "BASE"
+    }
+   ],
+   "party_signature": "루시:1광상|울리히:BASE|이니그마:BASE|카론:BASE",
+   "composition_basis": "direct",
+   "position_known": 4,
+   "euphoria_known": 4
+  }
+ ]
+}
