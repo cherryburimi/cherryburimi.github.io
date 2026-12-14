@@ -1,38 +1,131 @@
 {
- "dataset_version": "v10.6-r2",
- "schema_version": "1.0.0",
+ "dataset_version": "v10.6-r13",
+ "schema_version": "1.1.0",
  "base_dataset_version": "v10.6",
- "revision": "v10.6-r2",
- "created_at": "2026-12-14T00:40:00+09:00",
- "source_generated_at": "2026-12-12",
+ "base_revision": "v10.6-r12",
+ "revision": "v10.6-r13",
+ "created_at": "2026-12-14T18:55:00+09:00",
+ "source_generated_at": "2026-12-14",
+ "source_collection": "downloads/cherryburimi_specimens_v10_6.json (1,612행)",
+ "user_confirmed_batch": {
+  "date": "2026-12-14",
+  "source": "표본 검증 대장 · 리버스 1999 (a57f99ee-930d-47ea-a14d-32d7504fc771) v14_manual_* 33키",
+  "applied": [
+   "SMP-1603",
+   "SMP-1604",
+   "F-빌라",
+   "F-누아르",
+   "F-윈드송",
+   "F-스파토데아",
+   "F-멜라니아",
+   "F-울리히",
+   "F-레굴루스",
+   "D-N-003",
+   "D-N-004",
+   "D-K-206",
+   "G-COMP-K206",
+   "G-COMP-q000base",
+   "G-EUPH-CONFLICT",
+   "E-K-160-몰디르",
+   "E-K-149-드레이크",
+   "E-q117-에지오아디토레",
+   "E-K-213-에지오아디토레",
+   "E-K-248-마틸다(모름·유지)",
+   "E-K-263-이고르(모름·유지)",
+   "E-K-271-로렌츠버플",
+   "H-1603-1604",
+   "H-0088",
+   "H-0089",
+   "H-0249",
+   "H-0438",
+   "H-0715",
+   "H-0717",
+   "H-0719",
+   "H-0829",
+   "H-1191",
+   "H-1260",
+   "H-B-3.8-3.32"
+  ],
+  "unresolved": [
+   "E-K-248-마틸다",
+   "E-K-263-이고르",
+   "K-202 레굴루스 계열",
+   "한메이(K-206-b)"
+  ],
+  "gemini_approval": "work/v10_6_r5/logs/r1_response.md (R1 Q1~Q13 전면 승인)"
+ },
+ "server_field": {
+  "codes": {
+   "CN": "중섭",
+   "KR": "한섭",
+   "GL": "글섭(한섭 그룹)",
+   "JP": "일섭",
+   "null": "미상"
+  },
+  "filled": {
+   "CN": 484,
+   "unknown": 141
+  },
+  "corrected": {
+   "SMP-0416~0442": "KR→CN",
+   "SMP-0438": "KR 유지"
+  }
+ },
+ "composition_basis": {
+  "direct": 14,
+  "party_row": 973,
+  "derived": 625,
+  "note": "direct=원문 4인 직접 확인 / party_row=원문 파티 행 상속(준검증) / derived=표·라벨 해석(추론·재판독 대상)"
+ },
+ "version_periods": "tab08.json version_periods (중섭·한섭, 2026-12-14)",
+ "registered_parties": [
+  "q000-base",
+  "N-001",
+  "N-003",
+  "N-004",
+  "K-206-b",
+  "K-217-b",
+  "K-224-b",
+  "q104-b",
+  "q013-base",
+  "q022-base",
+  "q022-e4",
+  "q031-e4",
+  "q076-e2",
+  "q121-base"
+ ],
+ "merged_parties": {
+  "K-216": "q098"
+ },
  "snapshot": {
   "immutable": true,
-  "snapshot_id": "79f4df213ae8442ce109cba7cccda397",
+  "snapshot_id": "1a5eb56ff6544bc0654ba055ba4b7a28",
   "files": [
    {
     "path": "data/v10_6_r2/parties.json",
-    "bytes": 979795,
-    "md5": "7400353b7a545010d06bc030e1abb4a9",
-    "sha256": "2f4be022dee7ab2c9a051efc6405de2eb7f1472758f6b1f8931d410fb35c4259"
+    "bytes": 1060668,
+    "md5": "550b334de8872bbf852eeb1f00d9ea9e",
+    "sha256": "67c6047230fb6757aab4edf6cbd4895073591dda85d9cd0116a0a20383383b09"
    },
    {
     "path": "data/v10_6_r2/specimens.json",
-    "bytes": 3603437,
-    "md5": "245627cd39a97610bc8b6fb77a2711c7",
-    "sha256": "6b123ca37ef5ab48496f3903b8447e07d57c1b415b102f1480a675db813592eb"
+    "bytes": 4064434,
+    "md5": "acfad07ee9c10b0b16fcd1f162f4e151",
+    "sha256": "7fd90959897d829e52204134cb93333aabaf465703993a85d871dbc905974f09"
    },
    {
     "path": "data/v10_6_r2/tab08.json",
-    "bytes": 370738,
-    "md5": "d67394c20984c6d90329f5db67eeb2c9",
-    "sha256": "a1088f29ba6d0d775b791a00caca93568309a4255e1a019a2e2058bba8cd2152"
+    "bytes": 374107,
+    "md5": "a545d318252c0c9a062acd2b076325fc",
+    "sha256": "288f2cf29b1160bed9f8099fc81165432b8f865897389c1a6eaa7cc5e0391360"
    }
   ]
  },
  "loader": "data/v10_6_r2/dataset.js",
  "counts": {
-  "parties": 298,
-  "specimens": 1598,
+  "parties": 320,
+  "parties_in_file": 320,
+  "specimens": 1631,
   "characters": 142,
   "bosses": 29,
   "unregistered_characters": 4
@@ -40,8 +133,8 @@
  "specimen_numbering": {
   "pattern": "SMP-####",
   "first": "SMP-0001",
-  "last": "SMP-1598",
-  "next": "SMP-1599",
+  "last": "SMP-1631",
+  "next": "SMP-1632",
   "reuse_forbidden": true,
   "renumber_forbidden": true
  },
@@ -58,9 +151,9 @@
   "order": "신규 표본은 next 번호부터 순차 부여, 기존 번호 변경·재사용 금지"
  },
  "verification_summary": {
-  "checked_at": "2026-12-14T00:40:00+09:00",
-  "total_parties_checked": 298,
-  "total_specimens_checked": 1598,
+  "checked_at": "2026-12-14T12:40:00+09:00",
+  "total_parties_checked": 310,
+  "total_specimens_checked": 1612,
   "total_characters_checked": 142,
   "total_bosses_checked": 29,
   "duplicate_specimen_nos": 0,
@@ -69,17 +162,598 @@
   "zero_dealer_parties": 0,
   "bidirectional_link_mismatches": 0,
   "duplicate_party_ids": 0,
-  "next_specimen_no": "SMP-1599",
+  "bad_slot_count_parties": 0,
+  "merged_into_invalid": 0,
+  "next_specimen_no": "SMP-1613",
   "snapshot_files_md5_ok": true,
   "counts_match": true,
   "numbering_match": true,
   "links_match": true,
   "logical_deleted": {
-   "parties": [],
+   "parties": [
+    "K-216"
+   ],
    "specimens": []
   },
-  "merged_into_invalid": 0,
   "verification_passed": true,
   "failures": []
+ },
+ "user_confirmed_batch_r6": {
+  "date": "2026-12-14",
+  "source": "표본 검증 대장 · 리버스 1999 (a57f99ee-930d-47ea-a14d-32d7504fc771) 사용자 입력 8건",
+  "applied": [
+   "N-VER-365 (3.85만 정본 · 3.65 폐기)",
+   "N-SRV-KR40 (한섭 4.0 2026-12-17 예정)",
+   "N-POS-SMP-0088 정화광 서폿",
+   "N-POS-SMP-0249 레콜레타 딜러",
+   "N-POS-SMP-0715 로페라 탱커",
+   "N-POS-SMP-0719 레콜레타 딜러",
+   "N-POS-SMP-1191 로페라 서폿",
+   "N-POS-SMP-1260 에지오 아디토레 서폿"
+  ],
+  "gemini_approval": "work/v10_6_r6/logs/r1_response.md (R1 Q1~Q12 전면 승인)"
+ },
+ "version_corrections_r6": {
+  "SMP-0251": "3.7→3.8",
+  "SMP-0403": "3.8→3.7",
+  "SMP-0404": "3.8→3.7",
+  "SMP-1192": "4.0→3.8",
+  "basis": "원문 게시일 + 판별 로테이션 (work/v10_6_r6/rotation_report.md)"
+ },
+ "server_corrections_r6": {
+  "count": 21,
+  "from": "KR",
+  "to": "CN",
+  "basis": "아카라이브 184466738·184954699 (태그 중섭 · 4.0 콘텐츠)"
+ },
+ "rotation": {
+  "since": "4.1",
+  "cn_start": "2026-11-05",
+  "kr_release": null,
+  "permanent_10": 10
+ },
+ "files": [
+  {
+   "path": "data/v10_6_r2/parties.json",
+   "bytes": 1061900,
+   "md5": "bc15eae866ee3e9d844435ce91a2106f",
+   "sha256": "3291ed88130e35071b5d4b5c9e56fa1977c96676972ea461c03473d199ac2e90"
+  },
+  {
+   "path": "data/v10_6_r2/specimens.json",
+   "bytes": 4089642,
+   "md5": "2269e82c3ee1a677bcab577a1a9c196e",
+   "sha256": "e3e97e4c652f59d7143a28bde839fcac9d6e82143b9dc0a943db494b81d9ec38"
+  },
+  {
+   "path": "data/v10_6_r2/tab08.json",
+   "bytes": 375451,
+   "md5": "db967cc3effe1ad236ebf251b7a4f6a4",
+   "sha256": "8650ce7fd645ff805e44930a9d86196f17ae16a353af91406c11658f16f435f7"
+  }
+ ],
+ "dealer_conflicts_r7": {
+  "applied": [
+   "I-K168 유지(히사베스)",
+   "I-K186 J 딜러 + 안조 날라 서폿",
+   "I-K275 J 딜러 + 안조 날라 서폿",
+   "I-K282 J 딜러 + 안조 날라 서폿 + 계열 추공",
+   "I-K283 J 딜러 + 안조 날라 서폿 + 자료 오류 표기"
+  ],
+  "pending": [
+   "K-154 안조 날라-브룸-J 1광상 — 조건부 규칙, 사용자 확인 대기(K-283 계열도 확인 대기)"
+  ],
+  "gemini_approval": "work/v10_6_r6/logs/r1b_response.md"
+ },
+ "clear_time_version_pass": {
+  "date": "2026-12-14",
+  "approved": 14,
+  "mono_confirmed": 5,
+  "out_of_table": [
+   "SMP-1583",
+   "SMP-1585"
+  ],
+  "server_pending": [
+   "SMP-1587",
+   "SMP-1590",
+   "SMP-1595",
+   "SMP-1596",
+   "SMP-1597"
+  ],
+  "rule": "레이드 결과창이 있는 원문은 게시·업로드 시각이 아니라 결과창 안의 클리어 시각으로 서버·판을 판정 (2026-12-14 사용자 지시) — 판독 불가면 미확인",
+  "gemini_approval": "work/v10_7_r2/logs/r1_response.md"
+ },
+ "changes_v10_6_r9": {
+  "date": "2026-12-14",
+  "scope": "3회차 4갈래 병합 — 신규 표본 14건 등록 + 신규 파티 4건(N-005~N-008)",
+  "specimens": [
+   "SMP-1613",
+   "SMP-1614",
+   "SMP-1615",
+   "SMP-1616",
+   "SMP-1617",
+   "SMP-1618",
+   "SMP-1619",
+   "SMP-1620",
+   "SMP-1621",
+   "SMP-1622",
+   "SMP-1623",
+   "SMP-1624",
+   "SMP-1625",
+   "SMP-1626"
+  ],
+  "parties_new": [
+   "N-005",
+   "N-006",
+   "N-007",
+   "N-008"
+  ],
+  "party_links": {
+   "SMP-1616": "K-172",
+   "SMP-1617": "K-172",
+   "SMP-1618": "q004-base",
+   "SMP-1619": "q004-base",
+   "SMP-1620": "q039",
+   "SMP-1621": "q029-base",
+   "SMP-1622": "q029-base"
+  },
+  "approval": "work/evidence_webp/gemini-r8-response.md (R2 [협업 종료 선언])",
+  "exceptions": [
+   "C6_ROTATION 미적용(4.1 상시 보스) — 기존 원장 452건과 동일 조건, R2 승인"
+  ],
+  "not_modified": [
+   "dataset.js",
+   "miniapp 배포",
+   "GitHub"
+  ]
+ },
+ "snapshot_r9": {
+  "files": [
+   {
+    "path": "data/v10_6_r2/specimens.json",
+    "bytes": 4155884,
+    "md5": "6d57c006594f2b408be5c32a72eb5f5d"
+   },
+   {
+    "path": "data/v10_6_r2/parties.json",
+    "bytes": 1075432,
+    "md5": "8c3b931985aeaf3ab00b5c0101538b73"
+   },
+   {
+    "path": "data/v10_6_r2/tab08.json",
+    "bytes": 375451,
+    "md5": "db967cc3effe1ad236ebf251b7a4f6a4"
+   }
+  ],
+  "note": "r8 snapshot 블록은 그대로 보존(이력). r9 현재 해시는 이 블록에 기록."
+ },
+ "changes_v10_6_r10": {
+  "approved_by": "사용자 #28133(2026-12-14) + 제미나이 총괄 R1(2026-12-14)",
+  "corrections": [
+   {
+    "sample_id": "SMP-0416",
+    "field": "boss_name",
+    "from": "신앙의 이동",
+    "to": "신앙의 이동·Ⅱ형"
+   },
+   {
+    "sample_id": "SMP-0423",
+    "field": "boss_name",
+    "from": "신앙의 이동",
+    "to": "신앙의 이동·Ⅱ형"
+   },
+   {
+    "sample_id": "SMP-0427",
+    "field": "boss_name",
+    "from": "신앙의 이동",
+    "to": "신앙의 이동·Ⅱ형"
+   },
+   {
+    "sample_id": "SMP-0435",
+    "field": "boss_name",
+    "from": "신앙의 이동",
+    "to": "신앙의 이동·Ⅱ형"
+   },
+   {
+    "sample_id": "SMP-0442",
+    "field": "boss_name",
+    "from": "신앙의 이동",
+    "to": "신앙의 이동·Ⅱ형"
+   },
+   {
+    "sample_id": "SMP-1621",
+    "field": "version",
+    "from": "4.0",
+    "to": "3.8"
+   },
+   {
+    "sample_id": "SMP-1622",
+    "field": "version",
+    "from": "4.0",
+    "to": "3.8"
+   },
+   {
+    "sample_id": "SMP-1623",
+    "field": "version",
+    "from": "4.0",
+    "to": "3.8"
+   },
+   {
+    "sample_id": "SMP-1624",
+    "field": "boss_name",
+    "from": "신앙의 이동",
+    "to": "신앙의 이동·Ⅱ형"
+   },
+   {
+    "sample_id": "SMP-1625",
+    "field": "version",
+    "from": "4.0",
+    "to": "3.8"
+   },
+   {
+    "sample_id": "SMP-1626",
+    "field": "version",
+    "from": "4.0",
+    "to": "3.8"
+   }
+  ],
+  "new_samples": 0,
+  "pending": {
+   "roster_conflict": [
+    "SMP-0614",
+    "SMP-0616",
+    "SMP-0617",
+    "SMP-0618"
+   ],
+   "note": "148300 TOP20(딜러 露西) 카드 원문 4인 = 이니그마·루시·카론·리아논. 원장은 울리히로 기록 — 원장 값 미수정."
+  },
+  "not_modified": [
+   "dataset.js(미니앱 배포)",
+   "GitHub"
+  ],
+  "validator": {
+   "tool": "work/tools/validate_new_sample.py (읽기 전용 실행, v1.2)",
+   "ledger_all": {
+    "command": "specimens.json --allow-existing",
+    "fail": 6944,
+    "warn": 3041,
+    "C6_ROTATION": 0,
+    "before": {
+     "C6_ROTATION": 10
+    },
+    "remain_legacy": {
+     "C1_REQUIRED": 5947,
+     "C3_EUPH_CONFLICT": 729,
+     "C4_BOSS_CANON": 171,
+     "C8_DEALER": 97
+    },
+    "note": "잔여 FAIL은 r9 이전 원장 기존 표기 문제(이번 회차 범위 밖)"
+   },
+   "corrected11": {
+    "file": "work/evidence_webp/ledger_r10_corrected11.json",
+    "fail": 6,
+    "warn": 17,
+    "fail_codes": {
+     "C1_REQUIRED(captures 누락)": 5,
+     "C8_DEALER(SMP-0435 딜러 2명)": 1
+    },
+    "C6_ROTATION": 0,
+    "note": "정정 대상 11건의 C6·보스명·판 검사는 전부 통과. 남은 FAIL은 기존 원장 표기"
+   },
+   "checked_at": "2026-12-14T17:44:26+09:00"
+  }
+ },
+ "snapshot_r10": {
+  "files": [
+   {
+    "path": "data/v10_6_r2/specimens.json",
+    "bytes": 4157426,
+    "md5": "4eae29066a59b4f74976a00b49fc8ffb"
+   },
+   {
+    "path": "data/v10_6_r2/parties.json",
+    "bytes": 1075432,
+    "md5": "8c3b931985aeaf3ab00b5c0101538b73"
+   },
+   {
+    "path": "data/v10_6_r2/tab08.json",
+    "bytes": 388520,
+    "md5": "ee0e396de17499c5ec5b019d0155b108"
+   }
+  ],
+  "note": "r9 snapshot 블록 보존(이력). r10 반영 후 현재 해시."
+ },
+ "changes_v10_6_r11": {
+  "date": "2026-12-14",
+  "scope": "5회차 마무리 — roster_conflict 4건 정정+파티 분리, score_conflict 1건 정정. 신규 표본 0건",
+  "approved_by": "제미나이 총괄 R1(2026-12-14, gemini-r11-response.md)",
+  "roster_corrections": [
+   {
+    "sample_ids": [
+     "SMP-0614",
+     "SMP-0616",
+     "SMP-0617",
+     "SMP-0618"
+    ],
+    "before": {
+     "party_id": "q004-base",
+     "members": [
+      "울리히",
+      "카론",
+      "리아논",
+      "이니그마"
+     ],
+     "basis": "derived"
+    },
+    "after": {
+     "party_id": "q004-lucy",
+     "members": [
+      "루시",
+      "카론",
+      "리아논",
+      "이니그마"
+     ],
+     "basis": "direct"
+    },
+    "evidence": "카페 148300 TOP20 방별 조합 카드 인쇄 이름 哑谜·露西·卡戎·小瑞安依 (work/evidence_webp/cafe/148300/16~18.webp)"
+   }
+  ],
+  "parties_new": [
+   "q004-lucy"
+  ],
+  "party_split": {
+   "from": "q004-base",
+   "to": "q004-lucy",
+   "sample_ids": [
+    "SMP-0614",
+    "SMP-0616",
+    "SMP-0617",
+    "SMP-0618"
+   ],
+   "rule": "SOP §7-1 4인 조합이 다르면 별도 파티"
+  },
+  "score_corrections": [
+   {
+    "sample_id": "SMP-1475",
+    "field": "score",
+    "before": 2147.7,
+    "after": 2148.9,
+    "total_damage": 21489295,
+    "evidence": "영상 新纪录 21,489,295 · 제목 2148w",
+    "capture": "work/evidence_webp/rescan_r2v2/BV1bvy5zDEPZ/res_01_494s.webp"
+   }
+  ],
+  "score_conflict_closed": [
+   {
+    "sample_id": "SMP-1538",
+    "ledger": 1954.4,
+    "screen": 19543913,
+    "note": "4회차 판독 19,357,000은 오독 — 같은 프레임 19,543,913 = 1954.4 원장 일치. 클리어 시각 2026-11-28 12:13:27",
+    "capture": "work/evidence_webp/rescan_r2v2/BV1HH1KzHEJu/det_156s.webp"
+   }
+  ],
+  "new_samples": 0,
+  "pending": {
+   "new_candidates": [
+    {
+     "article": "149894",
+     "rank": 17,
+     "comp": "木·即兴咒语",
+     "total": 8007.7,
+     "reason": "방별 카드 1장(b1)만 남아 3인 인쇄 + 딜러가 캐릭터명 아닌 닉네임 → 4인 미확인(partial_3of4)"
+    },
+    {
+     "article": "149893",
+     "rank": 37,
+     "comp": "未锈铠",
+     "reason": "방별 카드 3장 모두 3인 인쇄 + 딜러 닉네임 → 4인 미확인(partial_3of4)"
+    }
+   ],
+   "youtube_version": "유튜브 판독 클리어 시각으로 판·서버 판정이 가능한 3편(SMP-1558·1559·1598)은 server 표기 문제로 이번 회차 원장 미반영"
+  },
+  "not_modified": [
+   "dataset.js(미니앱 배포)",
+   "GitHub Pages",
+   "miniapps/reverse1999-dpr/index.html",
+   "work/_reverse1999-raid-data/raid_data.json"
+  ]
+ },
+ "snapshot_r11": {
+  "files": [
+   "specimens.json",
+   "parties.json",
+   "manifest.json"
+  ],
+  "note": "r10 snapshot 블록 보존(이력). r11 반영 후 현재 해시.",
+  "md5": {
+   "specimens.json": "33c1e4a688262c8f97b948b32dad8d66",
+   "parties.json": "73a4f4a0664348f12bae2323560c7a36",
+   "manifest.json": "35dd24477732e659ab9ab852a22a5a11"
+  }
+ },
+ "changes_v10_6_r12": {
+  "date": "2026-12-14",
+  "scope": "6회차 — 유튜브 남은 4편 판독 완료 + 판 확정 3건 + score_conflict 해소 1건. 신규 표본 0건",
+  "approved_by": "제미나이 총괄 R1 승인 (2026-12-14, work/evidence_webp/gemini-r13-response.md) · 사용자 [#28507]",
+  "version_confirmations": [
+   {
+    "sample_id": "SMP-1598",
+    "before": {
+     "version": "미상",
+     "server": "CN",
+     "vv": null
+    },
+    "after": {
+     "version": "3.6",
+     "vv": "CLEAR_TIME"
+    },
+    "clear_time": "2026-04-26 16:17:51",
+    "server": "CN"
+   },
+   {
+    "sample_id": "SMP-1559",
+    "before": {
+     "version": "미상",
+     "server": "GL",
+     "vv": null
+    },
+    "after": {
+     "version": "3.2",
+     "vv": "CLEAR_TIME"
+    },
+    "clear_time": "2026-01-21 10:01:29",
+    "server": "GL"
+   },
+   {
+    "sample_id": "SMP-1558",
+    "before": {
+     "version": "미상",
+     "server": "GL",
+     "vv": null
+    },
+    "after": {
+     "version": "3.2",
+     "vv": "CLEAR_TIME"
+    },
+    "clear_time": "2026-02-04 09:44:24",
+    "server": "GL"
+   }
+  ],
+  "score_conflict_closed": [
+   {
+    "sample_id": "SMP-1575",
+    "ledger": 662.6,
+    "screen": 6626408,
+    "note": "썸네일 665.5(6,655,310)는 전투 중 러닝 스코어 — 최종 New Record 6,626,408 = 662.6 원장 일치"
+   }
+  ],
+  "video_scan": [
+   {
+    "sample_id": "SMP-1576",
+    "vid": "gc0c6gelvpg",
+    "score_screen": 7177674,
+    "frame": "work/evidence_webp/youtube/gc0c6gelvpg/end_frame.webp"
+   },
+   {
+    "sample_id": "SMP-1575",
+    "vid": "jg9VOkRopOA",
+    "score_screen": 6626408,
+    "frame": "work/evidence_webp/youtube/jg9VOkRopOA/end_frame.webp"
+   },
+   {
+    "sample_id": "SMP-0625",
+    "vid": "QpTyHWOtGEE",
+    "score_screen": 27319158,
+    "frame": "work/evidence_webp/youtube/QpTyHWOtGEE/end_frame.webp"
+   },
+   {
+    "sample_id": "SMP-1565",
+    "vid": "kR_KJrLTdjk",
+    "score_screen": 12431519,
+    "frame": "work/evidence_webp/youtube/kR_KJrLTdjk/end_frame.webp"
+   }
+  ],
+  "youtube_status": "12/12편 판독 완료 — 클리어 시각 확보 5편(SMP-1598·1559·1558·1538 외), UNREADABLE 7편",
+  "new_samples": 0,
+  "not_modified": [
+   "dataset.js(미니앱 배포)",
+   "GitHub Pages",
+   "miniapps/reverse1999-dpr/index.html",
+   "tab08.json",
+   "ssot.js",
+   "work/_reverse1999-raid-data/raid_data.json"
+  ],
+  "backup": "data/v10_6_r2/backup/r12_pre/ (specimens·parties·manifest·CHANGELOG + md5_pre_r12.json)"
+ },
+ "snapshot_r12": {
+  "files": [
+   "specimens.json",
+   "parties.json",
+   "manifest.json"
+  ],
+  "note": "r11 snapshot 블록 보존(이력). r12 반영 후 현재 해시.",
+  "md5": {
+   "specimens.json": "9ba580836bda4fe08fd218b1fa8f9944",
+   "parties.json": "73a4f4a0664348f12bae2323560c7a36",
+   "manifest.json": "fe570073e9da60c02d0399bdc4f00328"
+  }
+ },
+ "changes_v10_6_r13": {
+  "date": "2026-12-14",
+  "scope": "6회차 후속 — batch2 신규 5건(SMP-1627~1631) 합류 + 신규 파티 4개(B2-001~B2-004)",
+  "approved_by": "제미나이 총괄 R1 추가 승인 (work/evidence_webp/gemini-r14-response.md) · batch2 R2 (work/new_samples_20261214_batch2/logs/r2_response.md) · 사용자 [#28548]",
+  "source": "work/new_samples_20261214_batch2/new_samples_batch2.json (읽기 전용 원본 — 값 복사)",
+  "new_samples": [
+   "SMP-1627",
+   "SMP-1628",
+   "SMP-1629",
+   "SMP-1630",
+   "SMP-1631"
+  ],
+  "new_parties": [
+   {
+    "party_id": "B2-001",
+    "party_name": "라모나 파티",
+    "sample_ids": [
+     "SMP-1627",
+     "SMP-1630"
+    ],
+    "split_from": "q037",
+    "party_archetype": null
+   },
+   {
+    "party_id": "B2-002",
+    "party_name": "37 파티",
+    "sample_ids": [
+     "SMP-1628"
+    ],
+    "split_from": null,
+    "party_archetype": null
+   },
+   {
+    "party_id": "B2-003",
+    "party_name": "누아르 파티",
+    "sample_ids": [
+     "SMP-1629"
+    ],
+    "split_from": "q010",
+    "party_archetype": null
+   },
+   {
+    "party_id": "B2-004",
+    "party_name": "에지오 아디토레 파티",
+    "sample_ids": [
+     "SMP-1631"
+    ],
+    "split_from": null,
+    "party_archetype": null
+   }
+  ],
+  "held": {
+   "score_supplement_candidates": "61건 — batch2 R2 결정대로 동결(원장 미반영), work/new_samples_20261214_batch2/score_supplement_candidates.csv",
+   "deferred_4_2": "BV1ZNCoz7Ero(시대의 유물 1352.8만) — 모드 미상으로 등록 보류, SMP-1632 번호만 예약"
+  },
+  "not_modified": [
+   "dataset.js(미니앱 배포)",
+   "GitHub Pages",
+   "miniapps/reverse1999-dpr/index.html",
+   "tab08.json",
+   "ssot.js",
+   "work/_reverse1999-raid-data/raid_data.json",
+   "work/new_samples_20261214_batch2/(원본·증거 캡처)"
+  ],
+  "backup": "data/v10_6_r2/backup/r13_pre/ (specimens·parties·manifest·CHANGELOG + md5_pre_r13.json)"
+ },
+ "snapshot_r13": {
+  "files": [
+   "specimens.json",
+   "parties.json",
+   "manifest.json"
+  ],
+  "note": "r11·r12 snapshot 블록 보존(이력). r13 반영 후 현재 해시. manifest.json은 자기 자신의 md5를 담을 수 없어 제외 — 직전(r12) manifest 해시는 backup/r13_pre/md5_pre_r13.json 참조.",
+  "md5": {
+   "specimens.json": "b7e69765406efd22af7c95cc73c64f23",
+   "parties.json": "22ae680507d1cf1e9f36da94c3101056"
+  }
  }
 }

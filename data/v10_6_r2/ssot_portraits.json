@@ -1,0 +1,88 @@
+{
+ "meta": {
+  "built": "2026-12-14",
+  "tile": 128,
+  "cols": 6,
+  "rows": 6,
+  "note": "후지위키 공식 초상화(228×524)의 머리 영역을 정사각 128px 로 잘라 아틀라스로 묶었다. 통찰이 위키에 없는 16명은 initial 로 대체한다.",
+  "source": "work/tools/character_portraits_huiji.json"
+ },
+ "sheets": {
+  "initial": [
+   {
+    "s": "ai1",
+    "file": "portraits_ssot/ai1.webp",
+    "cols": 6,
+    "rows": 6,
+    "tile": 128,
+    "count": 36,
+    "bytes": 209292
+   },
+   {
+    "s": "ai2",
+    "file": "portraits_ssot/ai2.webp",
+    "cols": 6,
+    "rows": 6,
+    "tile": 128,
+    "count": 36,
+    "bytes": 209472
+   },
+   {
+    "s": "ai3",
+    "file": "portraits_ssot/ai3.webp",
+    "cols": 6,
+    "rows": 6,
+    "tile": 128,
+    "count": 36,
+    "bytes": 201716
+   },
+   {
+    "s": "ai4",
+    "file": "portraits_ssot/ai4.webp",
+    "cols": 6,
+    "rows": 6,
+    "tile": 128,
+    "count": 34,
+    "bytes": 176488
+   }
+  ],
+  "insight": [
+   {
+    "s": "as1",
+    "file": "portraits_ssot/as1.webp",
+    "cols": 6,
+    "rows": 6,
+    "tile": 128,
+    "count": 36,
+    "bytes": 150754
+   },
+   {
+    "s": "as2",
+    "file": "portraits_ssot/as2.webp",
+    "cols": 6,
+    "rows": 6,
+    "tile": 128,
+    "count": 36,
+    "bytes": 165132
+   },
+   {
+    "s": "as3",
+    "file": "portraits_ssot/as3.webp",
+    "cols": 6,
+    "rows": 6,
+    "tile": 128,
+    "count": 36,
+    "bytes": 151636
+   },
+   {
+    "s": "as4",
+    "file": "portraits_ssot/as4.webp",
+    "cols": 6,
+    "rows": 6,
+    "tile": 128,
+    "count": 20,
+    "bytes": 115146
+   }
+  ]
+ }
+}

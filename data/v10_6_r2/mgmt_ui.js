@@ -30,7 +30,7 @@
   /* ── 데이터 준비 ─────────────────────────────────────────────────────── */
   function boot() {
     var reg = window.PICKLE_DATASET_REGISTRY || {};
-    var d = reg['v10.6-r2'];
+    var d = reg['v10.6-r3'] || reg['v10.6-r2'];
     if (!d) { $('mgmt-badge').textContent = '데이터 로드 실패'; $('m-list').innerHTML = '<p class="mempty">data/v10_6_r2/dataset.js 를 읽지 못했습니다.</p>'; return; }
     DATASET = {
       parties: d.parties || [], specimens: d.specimens || [],

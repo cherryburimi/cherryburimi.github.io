@@ -24,7 +24,7 @@
   var STATE_KEY = 'pickle.v11.mgmt.v1';
   var NUM_RE = /^SMP-(\d{4,})$/;
   var FIRST_NO = 1;
-  var SEED_LAST = 1598;
+  var SEED_LAST = 1612;
 
   /* ── 번호 유틸 ─────────────────────────────────────────────────────────── */
   function pad(n) { var s = String(n); while (s.length < 4) s = '0' + s; return 'SMP-' + s; }
