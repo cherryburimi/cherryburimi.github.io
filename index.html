@@ -14948,9 +14948,13 @@ button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible,
   });
 
   /* ── ③ 1,000 눈금 숫자 라벨 겹침 정리 ─────────────────────── */
+  var _ro = (typeof ResizeObserver === 'function')
+    ? new ResizeObserver(function () { scheduleFit(); }) : null;
+
   function fitScale() {
     var rows = document.querySelectorAll('.g1kax');
     for (var i = 0; i < rows.length; i++) {
+      if (_ro && !rows[i].__kro) { rows[i].__kro = 1; _ro.observe(rows[i]); }
       var sp = rows[i].querySelectorAll('span');
       var prevRight = -1e9;
       for (var j = 0; j < sp.length; j++) {
@@ -14969,6 +14973,9 @@ button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible,
     if (_pend) return;
     _pend = true;
     _raf(function () { _pend = false; fitScale(); });
+    /* 렌더가 한 프레임 뒤에 끝나는 경우까지 덮는다(모바일 패널이 늦게 레이아웃되는 경우) */
+    setTimeout(fitScale, 180);
+    setTimeout(fitScale, 620);
   }
 
   if (typeof window.gChartHTML === 'function') {
