@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#0b0e14" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#efe5d2" media="(prefers-color-scheme: light)">
 <meta name="application-name" content="리버스1999 DPR">
-<meta name="dataset-version" content="v10.6-r13">
+<meta name="dataset-version" content="v10.6-r14">
 <meta name="dataset-schema-version" content="1.0.0">
 <meta name="apple-mobile-web-app-title" content="리버스1999 DPR">
 <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
@@ -202,6 +202,7 @@ img{display:block;max-width:100%}
 
 .tabs{
   display:flex;flex-wrap:wrap;gap:4px;margin:16px 0 0;padding:0;list-style:none;
+  position:sticky;top:0;z-index:70;background:var(--ink);border-bottom:1px solid var(--line-soft);
 }
 .tab{
   flex:0 0 auto;min-width:0;position:relative;min-height:40px;
@@ -237,7 +238,7 @@ img{display:block;max-width:100%}
 .panel{display:none;padding-top:14px}
 .panel[data-active="1"]{display:block}
 
-main{padding-bottom:96px}   
+main{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 
 
 .banner-wrap{margin:0 0 12px;border:1px solid var(--line-soft);background:var(--panel3)}
@@ -2500,6 +2501,7 @@ body[data-view="graphinline"] #v85-list,body[data-view="graphinline"] .v85auto,b
 <section id="graph-view" aria-live="polite"></section>
 <!-- ───────── 01 명함 수동 ───────── -->
 <section class="panel" id="panel-o" role="tabpanel" aria-labelledby="tab-o" data-active="1">
+  <p class="apmeta">자료 기준 — v4.2 / v4.1 / v4.0 (선택)</p>
   <div class="profbar" id="prof-bar" role="group" aria-label="보유 기록 프로필">
     <span class="proflab">프로필</span>
     <button class="profbtn" type="button" data-prof="main" aria-pressed="true">본계</button>
@@ -2566,6 +2568,7 @@ body[data-view="graphinline"] #v85-list,body[data-view="graphinline"] .v85auto,b
 </section>
 <!-- ───────── 06 실측 표본 (v8.7) ───────── -->
 <section class="panel" id="panel-r" role="tabpanel" aria-labelledby="tab-r">
+  <p class="apmeta">자료 기준 — v4.1 · 2026-12-07</p>
   <div class="banner-wrap">
     <button class="banner-btn" aria-expanded="false" aria-controls="banner-r">
       <span class="bmark">기준</span>
@@ -2608,6 +2611,7 @@ body[data-view="graphinline"] #v85-list,body[data-view="graphinline"] .v85auto,b
 
 <!-- ───────── 07 MMR 부록 — 4인 고정 파티 순위 (1,000점 만점) ───────── -->
 <section class="panel" id="panel-b" role="tabpanel" aria-labelledby="tab-b">
+  <p class="apmeta">자료 기준 — v4.2 · 2026-12-12</p>
   <div class="subtabs" id="subtabs-b" role="tablist" aria-label="명함 DPR 하위 자료">
     <button class="subtab" role="tab" data-sub="bm" aria-pressed="true"><b class="t-normal">수동일반</b><small>(폭우과산일기 · 일반 10턴)</small></button>
     <button class="subtab" role="tab" data-sub="br" aria-pressed="false"><b class="t-raid">수동레이드</b><small>(폭우과산일기 · 레이드 15턴)</small></button>
@@ -2752,6 +2756,7 @@ body[data-view="graphinline"] #v85-list,body[data-view="graphinline"] .v85auto,b
 <section class="panel" id="panel-a" role="tabpanel" aria-labelledby="tab-a" data-active="0">
   <!-- 2026-12-09 부민님 지시 — 4.1~ 신환경을 앞에 둔다(기본 선택 = 일반 4.1~).
        10턴 수동은 03 명함 DPR 로 옮겼으므로 이 탭에는 아이스후드 자료만 남는다. -->
+  <p class="apmeta">자료 기준 — v4.1 · 2026-12-08</p>
   <div class="subtabs" id="subtabs-a" role="tablist" aria-label="명함 수동 하위 자료">
     <button class="subtab" role="tab" data-sub="a4" aria-pressed="true"><b class="t-normal">일반 4.1~</b><small>(아이스후드 · 신환경)</small></button>
     <button class="subtab" role="tab" data-sub="a5" aria-pressed="false"><b class="t-raid">레이드 4.1~</b><small>(아이스후드 · 신환경)</small></button>
@@ -2853,6 +2858,7 @@ body[data-view="graphinline"] #v85-list,body[data-view="graphinline"] .v85auto,b
      2026-12-09 부민님 지시 — `수동일반` · `수동레이드` · `자동` 3개 하위 탭.
      `수동일반` = 일반 환경 DPR(턴당) × 10턴 총 피해 / `수동레이드` = 레이드 환경 DPR(턴당) × 15턴 총 피해. -->
 <section class="panel" id="panel-d" role="tabpanel" aria-labelledby="tab-d">
+  <p class="apmeta">자료 기준 — v4.0 · 2026-09-26</p>
   <p class="phead"><span class="tag gold">기린Kt 분석</span>전원 5형상(풀형상) · 공명 15(조율) · 21~23턴 장기전 · 상성 대 비상성 총피해 · 2026-09-26 판본</p>
   <p class="basline" id="bas-d"></p>
   <p class="icebasis">육성 기준: 전원 5형상(풀형상) · 공명 15(조율) · 21~23턴 장기전 · 상성 우위 대 비상성 / 적 스탯: 방어 1,100 / 치명타 방어 30% / 피해 감소 50%</p>
@@ -2897,8 +2903,9 @@ body[data-view="graphinline"] #v85-list,body[data-view="graphinline"] .v85auto,b
 <section class="panel" id="panel-n" role="tabpanel" aria-labelledby="tab-n">
   <p class="phead"><span class="tag gold">실측 표본</span>리버스: 1999 레이드 원천 1041건 + 후보 24 + 해외 12<span class="tag normal">자동·수동 분리</span></p>
   <h2 class="sec"><span>06</span>실측 표본 <em class="apnum">1,077행 (중복 제외 985행)</em></h2>
+  <p class="apmeta">자료 기준 — 최신 4.2 · 2026-12-14</p>
   <p class="sechint">레이드 점수 원천 기록을 그대로 보여 줍니다. <b>편입</b> = 02탭 보스 칸에서 온 기록, <b>신규</b> = 02탭에 없던 실측, <b>후보</b> = 검증 대기, <b>해외</b> = JP·GL 서버. 점수는 만 단위(소수 1자리)이고 <b>중앙값·상위 30%</b>는 중복 제거 기준입니다. 자동과 수동은 절대 합산하지 마세요.</p>
-  <p class="cbasis" id="cbasis"><b>구성 근거</b> — 원문 직접 <b>14</b> · 원문 파티 행 상속(준검증) <b>973</b> · 추론·해석 <b>625</b>. 점수는 실측값 그대로이고, 4인 구성의 근거 등급만 구분한 것입니다(추론 625건은 재판독 대상 · 08 적재 패널 참조).</p>
+  <p class="cbasis" id="cbasis"><b>구성 근거</b> — 표본 원장 <b>1,612</b>건 = 원문 직접 <b>14</b> · 파티 행 상속(준검증) <b>973</b> · 추론·해석 <b>625</b> (2026-12-14 신규 14건 SMP-1599~1612 포함 · 통계 제외) / 화면 <b>1,077</b>행은 별도 집계 — 원천 1,041 + 후보 24 + 해외 12 → 중복 92 제외 985 → 점수 없음 2 제외 <b>983</b>. 두 수는 같은 표가 아닙니다.</p>
   <div class="dmode-slot" data-slot="n"></div>
   <div class="sflt" id="sflt"></div>
   <details class="sidx" id="sidx">
@@ -2915,7 +2922,7 @@ body[data-view="graphinline"] #v85-list,body[data-view="graphinline"] .v85auto,b
     <button type="button" data-ss="score" data-dir="-1" aria-pressed="true" title="점수 높은 순">점수↓</button>
     <button type="button" data-ss="score" data-dir="1" aria-pressed="false" title="점수 낮은 순">점수↑</button>
     <button type="button" data-ss="n" aria-pressed="false" title="파티 실측 표본 수 많은 순">표본N</button>
-    <button type="button" data-ss="out" aria-pressed="false" title="SSS·전원 0형상 공란 이상치를 목록에서 뺍니다">이상치 제외</button>
+    <button type="button" data-ss="out" aria-pressed="false" title="SSS·전원0 공란과 9,000만 이상 행을 목록에서 뺍니다">이상치 제외</button>
   </div>
   <div id="slist"></div>
   <button type="button" class="smore" id="smore" hidden>더 보기</button>
@@ -2924,7 +2931,7 @@ body[data-view="graphinline"] #v85-list,body[data-view="graphinline"] .v85auto,b
     <div id="snew-body"><p class="snote">적재 데이터셋을 읽는 중입니다…</p></div>
   </details>
   <details class="sg" id="sgroup"><summary>버전 · 보스 · 전투방식별 대표값 <i style="font-style:normal;color:var(--tx-faint)">(79그룹 · 중복 제외)</i></summary><div class="sgtwrap" id="sgtbody"></div></details>
-  <p class="snote">※ 출처 링크는 원본 영상입니다. <b>[미확정]</b>·‘해당 캐릭터 없음’이 포함된 파티는 후보 편입에서 빠지고 표에만 남습니다. SSS·전원 0형상 공란 4건은 이상치로 따로 표시합니다.</p>
+  <p class="snote">※ 출처 링크는 원본 영상입니다. <b>[미확정]</b>·‘해당 캐릭터 없음’이 포함된 파티는 후보 편입에서 빠지고 표에만 남습니다. SSS·전원0 공란 4건은 최고·상위 30%를 끌어올리고, 9,000만 이상 행은 목록 맨 뒤에 둘니다.</p>
 </section>
 
 <!-- ───────── 08 비고 — 공식명칭 대조 (v8.8 · 2026-12-11) ───────── -->
@@ -2932,6 +2939,7 @@ body[data-view="graphinline"] #v85-list,body[data-view="graphinline"] .v85auto,b
   <p class="phead"><span class="tag gold">4인 고정 파티</span>버전 3보스 합산 Z-score MMR · 1,000 기준<span class="tag normal">수동·자동 비율</span></p>
   <div class="block">
     <h2 class="sec"><span>07</span>4인 고정 파티 MMR <em class="apnum">1,000 기준 · 4루프 복원</em></h2>
+    <p class="apmeta">자료 기준 — M1 기준 · 2026-12-13</p>
 <style id="vt07css">
 /* 07탭 v14 읽기전용 어댑터 카드 — 표시 전용. 선택자는 전부 #vt07 안으로 스코프. */
 #vt07{margin:10px 0 12px;border:1px dashed var(--line-hard);border-radius:10px;background:var(--panel3);overflow:hidden}
@@ -3001,7 +3009,7 @@ body[data-view="graphinline"] #v85-list,body[data-view="graphinline"] .v85auto,b
     <div class="aplist" id="ap-rank"></div>
     <p class="tnote" id="ap-caveat"></p>
     <p class="tnote" id="ap-bias">※ 실측이 없는 칸은 이론·유추 산식을 씁니다. 보스·방별 실측 대비 편향 범위는 0.90~1.40배입니다(그룹 N≥5 24개 기준).</p>
-    <p class="tnote" id="ap-hist">※ 2026-12-13 데이터 정정 — q030 딜러 표기(브룸 → 울리히(1광상))에 따른 수동 앵커 재바인딩(q019 → q004)·딜러 앵커 보정 반영. 라이브 점수 832.5 → 878.7 (87 → 82위). 신규 모델 전환은 검수 중입니다.</p>
+    <p class="tnote" id="ap-hist">※ 2026-12-13 데이터 정정 — q030 딜러 표기(브룸 → 울리히(1광상))에 따른 수동 앵커 재바인딩(q019 → q004)·딜러 앵커 보정 반영. 라이브 점수 <span class="nw">832.5 → 878.7 (87 → 82위)</span>. 신규 모델 전환은 검수 중입니다.</p>
     <p class="tnote" id="cand07-hint">※ 하단에서 실측 데이터 기반 추천 파티 조합 42선(N≥3)을 확인할 수 있습니다.</p>
 
     <details class="candbox" id="cand07">
@@ -3024,6 +3032,7 @@ body[data-view="graphinline"] #v85-list,body[data-view="graphinline"] .v85auto,b
 <section class="panel" id="panel-m" role="tabpanel" aria-labelledby="tab-m">
   <p class="phead"><span class="tag gold">비고</span>캐릭터 한·중·영·일 명칭 + 레이드 버전·방 대조<span class="tag normal">로컬 공식자료</span></p>
   <h2 class="sec"><span>08</span>비고 · 공식명칭 <em class="apnum">캐릭터 139 · 레이드 87행 / 30묶음</em></h2>
+  <p class="apmeta">자료 기준 — 대조표 · 2026-12-14</p>
 
 <!-- ───────── J(1광상) 탱커 병행 규칙 — 표시 전용 기록 카드 (2026-12-14 · 제미나이 총괄 R1 승인 A안) ───────── -->
 <style id="jtankcss">
@@ -3394,6 +3403,7 @@ body[data-view="graphinline"] #v85-list,body[data-view="graphinline"] .v85auto,b
 
 <footer class="pfoot">
   <p class="sig">Reverse : 1999 · DPR Archive</p>
+  <p class="sigmeta" id="deploy-meta">데이터 v10.6-r14 · 배포 PENDING · 화면 갱신 2026-12-14</p>
 </footer>
 
 </div>
@@ -4227,6 +4237,8 @@ function faceBgPx(name){
   return '--fc:'+(f.c||0)+';--fr:'+(f.r||0)+';--fco:'+(f.cols||1)+';--fro:'+(f.rows||1)
     +';background-image:url('+faceSrc(f)+');';
 }
+/* 2026-12-14 — 06 표본 행 초상화가 같은 아틀라스 계산식을 쓰도록 읽기 전용으로 노출 */
+try{ window.faceBgPx=faceBgPx; window.koNameOf=koName; }catch(e){}
 function gFacesHTML(names, opt){
   var arr=(names||[]).filter(function(n){ return !!n; }).slice(0,4);
   if(!arr.length) return '<span class="gface unk">?</span>';
@@ -5370,8 +5382,8 @@ function toggleCard(card){
 var DM = sget('detail_mode', 'graph');
 if (['simple', 'detail', 'graph'].indexOf(DM) < 0) DM = 'graph';
 /* P1-6③ — 05는 진입 기본을 '자세히'(랭킹 표)로 두고, 보기 방식 기억값도 05 전용으로 분리한다 */
-var RV_DM = sget('raid_dm', 'detail');
-if (['detail', 'graph', 'simple'].indexOf(RV_DM) < 0) RV_DM = 'detail';
+var RV_DM = sget('raid_dm', 'graph');
+if (['detail', 'graph', 'simple'].indexOf(RV_DM) < 0) RV_DM = 'graph';
 
 function dmEff(){
   if (CURTAB === 'r') return (RV_DM === 'simple') ? 'detail' : RV_DM;
@@ -12213,6 +12225,13 @@ function syncPhoto(){
   var on=(CURTAB==='o') || CURTAB==='x' || CURTAB==='n' || CURTAB==='m' || iceOn || (dmEff()==='graph' && modeTabs(CURTAB));
   bar.setAttribute('data-photo', on? '1':'0');
 }
+var TABNO={o:1,r:2,b:3,a:4,d:5,n:6,x:7,m:8};
+function tabFromHash(){
+  var m=String((location.hash||'')).match(/^#tab0([1-8])$/);
+  if(!m) return '';
+  for(var k in TABNO){ if(TABNO[k]===Number(m[1])) return k; }
+  return '';
+}
 function setTab(id, quiet){
   
   if(['a','b','d','r','o','x','n','m'].indexOf(id)<0) id='o';   
@@ -12238,8 +12257,23 @@ function setTab(id, quiet){
   if(id==='m' && window.renderNotes){ window.renderNotes(); }
   syncFBars();
   syncGraph();
-  if(window.scrollY>0 && document.activeElement && document.activeElement.classList.contains('tab')){
-    document.querySelector('main').scrollIntoView({block:'start'});
+  if(!quiet){
+    /* 2026-12-14 — 해시 저장(#tab0X) + 탭 바 아래로 제목 위치 맞춤(맨 위로 튀지 않게) */
+    var _no=TABNO[id]||1;
+    try{ history.replaceState(null,'','#tab0'+_no); }catch(e){}
+    var _pn=document.getElementById('panel-'+id);
+    var _hd=_pn? _pn.querySelector('h2,.phead,.apmeta'):null;
+    if(!_hd && _pn){ _pn.setAttribute('tabindex','-1'); _hd=_pn; }
+    if(_hd){
+      if(!_hd.hasAttribute('tabindex')) _hd.setAttribute('tabindex','-1');
+      try{ _hd.focus({preventScroll:true}); }catch(e){}
+    }
+    var _bar=document.querySelector('nav.tabs');
+    var _bh=_bar? Math.round(_bar.getBoundingClientRect().height):0;
+    if(window.scrollY>100 && _hd){
+      var _pt=_hd.getBoundingClientRect().top+(window.pageYOffset||0)-_bh-8;
+      window.scrollTo(0, Math.max(0, Math.round(_pt)));
+    }
   }
 }
 
@@ -13479,8 +13513,15 @@ safeBoot('탭 방향키', function(){
     try{ tabs[nx].scrollIntoView({block:'nearest',inline:'nearest'}); }catch(err){}
   });
 });
+safeBoot('탭 해시', function(){
+  window.addEventListener('hashchange', function(){
+    var id=tabFromHash(); if(!id || id===CURTAB) return;
+    setTab(id, true);
+    try{ window.scrollTo(0,0); }catch(e){}
+  });
+});
 safeBoot('맨 위로', bindToTop);
-safeBoot('복원', function(){ setTab(sget('tab','o'), true); });   
+safeBoot('복원', function(){ setTab(tabFromHash() || sget('tab','o'), true); if(tabFromHash()) try{ window.scrollTo(0,0); }catch(e){} });
 safeBoot('점검', bootFallbackNotice);
 }
 
@@ -13636,8 +13677,8 @@ function notePhotoCanvas(page) {
     function card(l, v, u) { return '<div class="scard"><em>' + l + '</em><b>' + (v == null ? '—' : v) + (u ? '<u>' + u + '</u>' : '') + '</b></div>'; }
     host.innerHTML = st
       ? card('표본 N', num(st.n), '건') + card('중앙값', fmt1(st.med), '만') + card('상위 30%', fmt1(st.t30), '만')
-        + card('IQR', fmt1(st.iqr), '만') + card('최고', fmt1(st.max), '만')
-      : card('표본 N', '0', '건') + card('중앙값', null) + card('상위 30%', null) + card('IQR', null) + card('최고', null);
+        + card('IQR', fmt1(st.iqr), '만') + card('최고 (이상치 포함)', fmt1(st.max), '만')
+      : card('표본 N', '0', '건') + card('중앙값', null) + card('상위 30%', null) + card('IQR', null) + card('최고 (이상치 포함)', null);
     var cap = document.getElementById('scap');
     if (cap) {
       var out = list.filter(function (r) { return r[9].indexOf('s') >= 0 && r[9].indexOf('z') >= 0; }).length;
@@ -13646,14 +13687,25 @@ function notePhotoCanvas(page) {
       var allv = list.length + dd;
       cap.innerHTML = '<b>' + (SEL.dedup === '1' ? '중복 제외' : '중복 포함') + '</b> 기준 · 표본 ' + num(st ? st.n : 0) + '건'
         + (SEL.dedup === '1' ? ' (전체 기준 ' + num(allv) + '행, 중복 ' + num(dd) + '행 제외, 점수 없음 ' + num(list.length - (st ? st.n : 0)) + '건)' : '')
-        + (out ? ' · 이상치(SSS·전원0 공란) <b>' + out + '</b>건은 최고·상위 30%를 끌어올립니다' : '')
+        + (out ? ' · SSS·전원0 공란 <b>' + out + '</b>건은 최고·상위 30%를 끌어올립니다' : '')
         + (unk ? ' · 파티 미확인 <b>' + unk + '</b>건' : '')
         
         + (function () {
+            var hi = list.filter(function (r) { return r[4] != null && r[4] >= 9000; }).length;
             var on = list.filter(isOut).length;
             if (!on) return '';
-            return ' · <b>이상치 ' + num(on) + '건</b>은 목록 맨 뒤로 보냅니다'
-              + (st ? '(최고 ' + fmt1(st.max) + '만)' : '') + (SEL.hideout ? ' — 지금은 [이상치 제외] 상태' : ' — [더 보기]로 확인');
+            var extra = Math.max(0, on - hi);
+            var first = null;
+            if (!SEL.hideout) {
+              var ord = ordered(list);
+              for (var i = 0; i < ord.length; i++) { if (ord[i][4] != null) { first = ord[i][4]; break; } }
+            }
+            return ' · 목록 맨 뒤로 보내는 <b>' + num(on) + '건</b>('
+                + (hi ? '9,000만 이상 ' + num(hi) + '건' : '')
+                + (hi && extra ? ' + ' : '') + (extra ? 'SSS·전원0 공란 ' + num(extra) + '건' : '') + ')'
+              + (st ? ' — 최고 ' + fmt1(st.max) + '만은 그중 1건입니다' : '')
+              + (first != null ? '(그래서 첫 항목이 ' + fmt1(first) + '만)' : '')
+              + (SEL.hideout ? ' — 지금은 [이상치 제외] 상태' : ' — [더 보기]로 확인');
           })();
     }
   }
@@ -13699,12 +13751,27 @@ function notePhotoCanvas(page) {
     if (o) return '<span class="pnm ' + esc(o.t || '') + '"><span class="tx" title="02에 없는 조합 — 대표 딜러 + 체계 템플릿">' + esc(o.n) + '</span><span class="bd">' + (o.t === 'red' ? '딜러 미포함' : (o.t === 'yellow' ? '딜러 미확인' : '템플릿')) + '</span></span>';
     return '<span class="pnm unk"><span class="tx">파티명 미확인</span></span>';
   }
+  function sfacesHTML(mem) {
+    /* 2026-12-14 — 06 표본 행 4인 20px 아틀라스 초상화(01~05와 같은 .gface 컴포넌트 재사용)
+       새 <img>·추가 다운로드 0(CSS 배경 = 고정 박스 → CLS 0). 전체 이름은 title·aria-label. */
+    if (!mem || mem.length !== 4) return '';
+    var h = '', i, n, bg, nm;
+    for (i = 0; i < 4; i++) {
+      n = mem[i];
+      if (!n || /^(미상|한메이|로쿠카|리이카|아그니마)$/.test(n)) return '';
+      bg = (window.faceBgPx ? window.faceBgPx(n) : null); nm = (window.koNameOf ? window.koNameOf(n) : n) || n;
+      h += bg ? ('<span class="gface" style="' + bg + '" title="' + esc(nm) + '" aria-label="' + esc(nm) + '"></span>')
+              : ('<span class="gface unk" title="' + esc(nm) + '">' + esc(String(nm).charAt(0)) + '</span>');
+    }
+    return '<span class="sfaces">' + h + '</span>';
+  }
   function rowHTML(r) {
     var fl = (r[9] || '').split('').map(function (c) { return FLAG[c] ? '<i class="sflag">' + FLAG[c] + '</i>' : ''; }).join('');
     var st = '<i class="sflag p">' + (TITLE[r[7]] || r[7]) + '</i>';
     var src = r[10] ? ' · <a href="' + esc(r[10]) + '" target="_blank" rel="noopener">출처</a>' : '';
+    var mm = String(r[8] || '').split('|').filter(Boolean);
     return '<article class="srow"><span class="ssc">' + fmt1(r[4]) + '<em>만</em></span><span class="smain">'
-      + pnameHTML(r) + '<b>' + (window.SSOTD ? SSOTD : function(x){return x;})(String(r[8] || '').split('|').filter(Boolean).join(' · '))/*SSOT1-disp06*/ + '</b><span>' + esc(r[1]) + ' · ' + esc(r[2]) + ' · ' + esc(r[3])
+      + sfacesHTML(mm) + pnameHTML(r) + '<b>' + (window.SSOTD ? SSOTD : function(x){return x;})(String(r[8] || '').split('|').filter(Boolean).join(' · '))/*SSOT1-disp06*/ + '</b><span>' + esc(r[1]) + ' · ' + esc(r[2]) + ' · ' + esc(r[3])
       + ' · ' + esc(r[6]) + src + '</span>' + psyLine(r) + st + fl + '</span></article>';
   }
   
@@ -14865,6 +14932,21 @@ button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible,
 #basis26-mn .b26hint{display:none;margin:2px 0 4px}
 #basis26-mn[data-ovf="1"] .b26hint{display:block}
 </style>
+<style id="v106r15css">
+/* 2026-12-14 사이트 통합 수정 — 제미나이 R1 승인안
+   A-2 03 눈금 360px 이하 2,000 간격  /  A-4 07 안내문 숫자 nowrap
+   B-4 탭별 자료 기준 배지  /  B-5 푸터 데이터·배포 줄  /  C-4 06 표본 행 4인 초상화(20px) */
+.apmeta{margin:2px 0 9px;font-family:var(--f-mono);font-size:9px;line-height:1.6;
+  letter-spacing:.05em;color:var(--tx-faint);word-break:keep-all}
+#ap-hist .nw{white-space:nowrap}
+@media (max-width:360px){
+  .g1kax span:nth-child(even){display:none!important}
+}
+.pfoot .sigmeta{margin:1px 0 0;font-family:var(--f-mono);font-size:8.5px;line-height:1.6;
+  letter-spacing:.02em;color:var(--tx-faint);text-align:center;word-break:break-all}
+.srow .smain .sfaces{display:flex;gap:2px;margin:0 0 3px;height:20px;font-size:0;line-height:0}
+.srow .smain .sfaces .gface{display:block;width:20px;height:20px;--fs:20px;border-radius:3px;margin:0}
+</style>
 <script id="p0p1fix20261214js">
 /* 2026-12-14 P0·P1 5건 — ④ 막대 터치 툴팁 / ③ 1,000 눈금 라벨 겹침 / ⑤ 04 표 힌트 판정
    모두 문서 단위 1회 등록이라 탭·보기 전환 재렌더에도 리스너가 쌓이지 않는다. */
@@ -15010,9 +15092,12 @@ button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible,
     _pend = true;
     _raf(function () { _pend = false; fitScale(); fitAxis(); });
     /* 렌더가 한 프레임 뒤에 끝나는 경우까지 덮는다(모바일 패널이 늦게 레이아웃되는 경우) */
+    _raf(function () { _raf(function () { fitScale(); fitAxis(); }); });
     setTimeout(function () { fitScale(); fitAxis(); }, 180);
     setTimeout(function () { fitScale(); fitAxis(); }, 620);
   }
+  /* 폰트 로드 뒤 글자 폭이 바뀌면 겹침 판정이 어긋난다 → 한 번 더 판정(2026-12-14 R1) */
+  if (document.fonts && document.fonts.ready && document.fonts.ready.then) document.fonts.ready.then(function () { scheduleFit(); });
 
   if (typeof window.gChartHTML === 'function') {
     var _gchart = window.gChartHTML;
