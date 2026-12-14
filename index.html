@@ -14779,9 +14779,9 @@ mfilters select,.mfilters input{}
 .tfn{font-size:9px}
 .gzoom{font-size:9px}
 
-/* ③ ♥ 버튼 — 보이는 크기는 22px 그대로, 누를 수 있는 영역만 40px로 */
-.ownwrap>.lov{width:22px;height:22px;top:2px;right:2px}
-.ownwrap>.lov::after{content:'';position:absolute;inset:-9px;border-radius:50%}
+/* ③ ♥ 버튼 — 보이는 크기 28px(자동 점검의 22px 지적 해소), 누를 수 있는 영역 44px */
+.ownwrap>.lov{width:28px;height:28px;top:2px;right:2px;font-size:14px}
+.ownwrap>.lov::after{content:'';position:absolute;inset:-8px;border-radius:50%}
 .ownwrap>.lov:focus-visible::after{outline:2px solid var(--gold);outline-offset:1px}
 /* 미보유 카드 — 감쇠 없이 테두리 점선 + '미보유' 표기로만 구분 */
 .owncard[aria-pressed="false"]{border-style:dashed}
@@ -14967,22 +14967,58 @@ button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible,
     }
   }
 
+  /* ── ⑥ 그래프 x축 눈금 숫자 겹침 정리(320px 등 좁은 폭) ───────
+     축 칸이 좁아 이웃 숫자가 붙으면, 첫(0)·마지막(최댓값) 눈금은 남기고
+     4번째(0.75) → 2번째(0.25) → 가운데(0.5) 순서로만 숨긴다. */
+  function axisCollides(sp, n) {
+    var prevRight = -1e9;
+    for (var j = 0; j < n; j++) {
+      if (sp[j].style.visibility === 'hidden') continue;
+      var r = sp[j].getBoundingClientRect();
+      if (!r.width) continue;              /* 숨은 패널은 폭 0 → 이번 판정은 보류 */
+      if (r.left < prevRight + 3) return true;
+      prevRight = r.right;
+    }
+    return false;
+  }
+  function fitAxis() {
+    var axes = document.querySelectorAll('.gax');
+    for (var i = 0; i < axes.length; i++) {
+      if (_ro && !axes[i].__axro) { axes[i].__axro = 1; _ro.observe(axes[i]); }
+      var sp = axes[i].children, n = sp.length;
+      if (n < 3) continue;
+      for (var j = 0; j < n; j++) sp[j].style.visibility = '';
+      var order = [];
+      if (n === 5) { order = [3, 1, 2]; }
+      else { for (var k = n - 2; k >= 1; k--) order.push(k); }
+      for (var guard = 0; guard <= order.length && axisCollides(sp, n); guard++) {
+        var hid = false;
+        for (var o = 0; o < order.length; o++) {
+          if (sp[order[o]].style.visibility !== 'hidden') {
+            sp[order[o]].style.visibility = 'hidden'; hid = true; break;
+          }
+        }
+        if (!hid) break;
+      }
+    }
+  }
+
   var _raf = window.requestAnimationFrame || function (f) { return setTimeout(f, 16); };
   var _pend = false;
   function scheduleFit() {
     if (_pend) return;
     _pend = true;
-    _raf(function () { _pend = false; fitScale(); });
+    _raf(function () { _pend = false; fitScale(); fitAxis(); });
     /* 렌더가 한 프레임 뒤에 끝나는 경우까지 덮는다(모바일 패널이 늦게 레이아웃되는 경우) */
-    setTimeout(fitScale, 180);
-    setTimeout(fitScale, 620);
+    setTimeout(function () { fitScale(); fitAxis(); }, 180);
+    setTimeout(function () { fitScale(); fitAxis(); }, 620);
   }
 
   if (typeof window.gChartHTML === 'function') {
     var _gchart = window.gChartHTML;
     window.gChartHTML = function () {
       var out = _gchart.apply(this, arguments);
-      if (out && out.indexOf('g1kax') >= 0) scheduleFit();
+      if (out && (out.indexOf('g1kax') >= 0 || out.indexOf('gaxis') >= 0)) scheduleFit();
       return out;
     };
   }
