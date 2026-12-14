@@ -203,7 +203,11 @@ img{display:block;max-width:100%}
 .tabs{
   display:flex;flex-wrap:wrap;gap:4px;margin:16px 0 0;padding:0;list-style:none;
   position:sticky;top:0;z-index:70;background:var(--ink);border-bottom:1px solid var(--line-soft);
+  transition:transform .2s ease;will-change:transform;
 }
+/* 2026-12-14 r16 — 아래로 스크롤하면 탭 줄을 위로 감싸고 위로 올리면 다시 보인다(translateY만, display:none 금지 → 흐름 높이 유지) */
+.tabs[data-hidden="1"]:not(:focus-within){transform:translateY(-100%)}
+@media (prefers-reduced-motion:reduce){ .tabs{transition:none} }
 .tab{
   flex:0 0 auto;min-width:0;position:relative;min-height:40px;
   padding:7px 10px 8px;
@@ -237,6 +241,8 @@ img{display:block;max-width:100%}
 
 .panel{display:none;padding-top:14px}
 .panel[data-active="1"]{display:block}
+/* 탭 전환 뒤 패널 제목이 탭 줄 바로 아래에 오도록 — 런타임 탭 줄 높이를 --tabbar-h 로 받는다 */
+.panel h2.sec,.panel h2,.panel .phead,.panel .apmeta{scroll-margin-top:calc(var(--tabbar-h,65px) + 4px)}
 
 main{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 
@@ -2568,7 +2574,6 @@ body[data-view="graphinline"] #v85-list,body[data-view="graphinline"] .v85auto,b
 </section>
 <!-- ───────── 06 실측 표본 (v8.7) ───────── -->
 <section class="panel" id="panel-r" role="tabpanel" aria-labelledby="tab-r">
-  <p class="apmeta">자료 기준 — v4.1 · 2026-12-07</p>
   <div class="banner-wrap">
     <button class="banner-btn" aria-expanded="false" aria-controls="banner-r">
       <span class="bmark">기준</span>
@@ -2611,7 +2616,6 @@ body[data-view="graphinline"] #v85-list,body[data-view="graphinline"] .v85auto,b
 
 <!-- ───────── 07 MMR 부록 — 4인 고정 파티 순위 (1,000점 만점) ───────── -->
 <section class="panel" id="panel-b" role="tabpanel" aria-labelledby="tab-b">
-  <p class="apmeta">자료 기준 — v4.2 · 2026-12-12</p>
   <div class="subtabs" id="subtabs-b" role="tablist" aria-label="명함 DPR 하위 자료">
     <button class="subtab" role="tab" data-sub="bm" aria-pressed="true"><b class="t-normal">수동일반</b><small>(폭우과산일기 · 일반 10턴)</small></button>
     <button class="subtab" role="tab" data-sub="br" aria-pressed="false"><b class="t-raid">수동레이드</b><small>(폭우과산일기 · 레이드 15턴)</small></button>
@@ -2858,7 +2862,6 @@ body[data-view="graphinline"] #v85-list,body[data-view="graphinline"] .v85auto,b
      2026-12-09 부민님 지시 — `수동일반` · `수동레이드` · `자동` 3개 하위 탭.
      `수동일반` = 일반 환경 DPR(턴당) × 10턴 총 피해 / `수동레이드` = 레이드 환경 DPR(턴당) × 15턴 총 피해. -->
 <section class="panel" id="panel-d" role="tabpanel" aria-labelledby="tab-d">
-  <p class="apmeta">자료 기준 — v4.0 · 2026-09-26</p>
   <p class="phead"><span class="tag gold">기린Kt 분석</span>전원 5형상(풀형상) · 공명 15(조율) · 21~23턴 장기전 · 상성 대 비상성 총피해 · 2026-09-26 판본</p>
   <p class="basline" id="bas-d"></p>
   <p class="icebasis">육성 기준: 전원 5형상(풀형상) · 공명 15(조율) · 21~23턴 장기전 · 상성 우위 대 비상성 / 적 스탯: 방어 1,100 / 치명타 방어 30% / 피해 감소 50%</p>
@@ -12232,7 +12235,35 @@ function tabFromHash(){
   for(var k in TABNO){ if(TABNO[k]===Number(m[1])) return k; }
   return '';
 }
-function setTab(id, quiet){
+function tabBarH(){
+  var _b=document.querySelector('nav.tabs');
+  var _h=_b? Math.round(_b.getBoundingClientRect().height):0;
+  if(_h) document.documentElement.style.setProperty('--tabbar-h', _h+'px');
+  return _h;
+}
+function focusPanelHd(id, doScroll){
+  var pn=document.getElementById('panel-'+id); if(!pn) return;
+  var hd=pn.querySelector('h2.sec, h2, .phead, .apmeta');
+  if(!hd){ pn.setAttribute('tabindex','-1'); hd=pn; }
+  if(!hd.hasAttribute('tabindex')) hd.setAttribute('tabindex','-1');
+  try{ hd.focus({preventScroll:true}); }catch(e){}
+  if(!doScroll) return;
+  /* 탭마다 패널 높이가 달라 브라우저 스크롤 고정(scroll anchoring)이 먼저 위치를 바꿀 수 있으므로
+     레이아웃이 확정된 다음 프레임에서 재어 다시 맞춘다 */
+  function place(){
+    try{ if(window.tabBarShow) window.tabBarShow(); }catch(e){}
+    var bh=tabBarH();
+    var r=hd.getBoundingClientRect();
+    if(r.top>=bh && r.top<=bh+24) return;   /* 이미 탭 줄 바로 아래 제목을 보고 있으면 그대로 */
+    var top=Math.round(r.top+(window.pageYOffset||0)-bh-4);
+    try{ if(window.tabBarHold) window.tabBarHold(500); }catch(e){}
+    try{ window.scrollTo(0, Math.max(0, top)); }catch(e){}
+  }
+  if(window.requestAnimationFrame) requestAnimationFrame(function(){ requestAnimationFrame(place); });
+  else place();
+}
+function setTab(id, quiet, opt){
+  opt=opt||{};
   
   if(['a','b','d','r','o','x','n','m'].indexOf(id)<0) id='o';   
   CURTAB=id;
@@ -12258,22 +12289,12 @@ function setTab(id, quiet){
   syncFBars();
   syncGraph();
   if(!quiet){
-    /* 2026-12-14 — 해시 저장(#tab0X) + 탭 바 아래로 제목 위치 맞춤(맨 위로 튀지 않게) */
-    var _no=TABNO[id]||1;
-    try{ history.replaceState(null,'','#tab0'+_no); }catch(e){}
-    var _pn=document.getElementById('panel-'+id);
-    var _hd=_pn? _pn.querySelector('h2,.phead,.apmeta'):null;
-    if(!_hd && _pn){ _pn.setAttribute('tabindex','-1'); _hd=_pn; }
-    if(_hd){
-      if(!_hd.hasAttribute('tabindex')) _hd.setAttribute('tabindex','-1');
-      try{ _hd.focus({preventScroll:true}); }catch(e){}
+    /* 2026-12-14 r16 — 탭 전환을 히스토리에 남긴다(뒤로가기로 이전 탭 복귀). 같은 탭·같은 해시면 기록하지 않는다 */
+    if(opt.history!==false){
+      var _hh='#tab0'+(TABNO[id]||1);
+      if(String(location.hash||'')!==_hh){ try{ history.pushState({tab:id},'',_hh); }catch(e){} }
     }
-    var _bar=document.querySelector('nav.tabs');
-    var _bh=_bar? Math.round(_bar.getBoundingClientRect().height):0;
-    if(window.scrollY>100 && _hd){
-      var _pt=_hd.getBoundingClientRect().top+(window.pageYOffset||0)-_bh-8;
-      window.scrollTo(0, Math.max(0, Math.round(_pt)));
-    }
+    if(opt.focus!==false) focusPanelHd(id, opt.scroll!==false);
   }
 }
 
@@ -13491,7 +13512,6 @@ safeBoot('히어로 바로가기', function(){
       if(!id) return;
       if(e && e.preventDefault) e.preventDefault();
       try{ setTab(id); }catch(err){}
-      try{ window.scrollTo(0, 0); }catch(err){}
     });
   });
 });
@@ -13513,12 +13533,47 @@ safeBoot('탭 방향키', function(){
     try{ tabs[nx].scrollIntoView({block:'nearest',inline:'nearest'}); }catch(err){}
   });
 });
+safeBoot('탭 줄 숨김', function(){
+  /* 2026-12-14 r16 — 아래로 8px 이상 내리면 숨기고, 위로 8px 이상 올리면 보인다. 맨 위 100px 이내·맨 아래 바운스는 무시 */
+  var bar=document.querySelector('nav.tabs'); if(!bar) return;
+  var lastY=window.scrollY||window.pageYOffset||0, acc=0, hid=false, holdUntil=0;
+  function apply(v){
+    if(v===hid) return;
+    hid=v;
+    bar.setAttribute('data-hidden', v?'1':'0');
+    if(!v) tabBarH();
+  }
+  window.tabBarShow=function(){ acc=0; apply(false); };
+  window.tabBarHold=function(ms){ holdUntil=Date.now()+(ms||500); };
+  function onScroll(){
+    var y=window.scrollY||window.pageYOffset||0;
+    var maxY=Math.max(0, (document.documentElement.scrollHeight||0)-window.innerHeight);
+    if(Date.now()<holdUntil){ lastY=y; acc=0; return; }   /* 탭 전환으로 우리가 옮긴 스크롤은 숨김 판정에서 뺀다 */
+    if(y<=100){ acc=0; apply(false); lastY=y; return; }
+    var d=y-lastY;
+    if(d>0 && y>=maxY-1){ lastY=y; return; }            /* 맨 아래 바운스에서 더 내리는 신호는 무시 */
+    if((d>0&&acc<0)||(d<0&&acc>0)) acc=0;               /* 방향이 바뀌면 누적 초기화 */
+    acc+=d;
+    if(acc>=8){ apply(true); acc=0; }
+    else if(acc<=-8){ apply(false); acc=0; }
+    lastY=y;
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('resize', function(){ tabBarH(); if(window.scrollY<=100) apply(false); });
+  tabBarH();
+});
 safeBoot('탭 해시', function(){
-  window.addEventListener('hashchange', function(){
-    var id=tabFromHash(); if(!id || id===CURTAB) return;
-    setTab(id, true);
-    try{ window.scrollTo(0,0); }catch(e){}
-  });
+  /* 2026-12-14 r16 — 뒤로가기(popstate)·해시 변경(hashchange)에서 해시에 맞는 탭을 고른다. 해시가 없거나 잘못되면 01 */
+  function nav(){
+    if(String(location.hash||'')==='#ovf') return;      /* 가로 넘침 점검용 디버그 해시는 탭과 무관 */
+    var id=tabFromHash()||'o';
+    if(id===CURTAB) return;
+    setTab(id, true, {history:false, focus:false});
+    try{ sset('tab',id); }catch(e){}
+    tabBarH();
+  }
+  window.addEventListener('popstate', nav);
+  window.addEventListener('hashchange', nav);
 });
 safeBoot('맨 위로', bindToTop);
 safeBoot('복원', function(){ setTab(tabFromHash() || sget('tab','o'), true); if(tabFromHash()) try{ window.scrollTo(0,0); }catch(e){} });
