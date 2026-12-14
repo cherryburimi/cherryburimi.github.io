@@ -142,7 +142,7 @@
    "party_euphoria2/gemini-r1-response.md (Q7 승인 · 표본 상태 원칙) · gemini-r2-response.md (Q10 안 B 상속 4건)",
    "party_euphoria2/gemini-r4-response.md (Q7 표본 무변경 · 109항 체계 유지)"
   ],
-  "revision": "r17-1",
+  "revision": "r18-1",
   "changes_v10_6_r2": [
    "센츄리온 1광상 계열 정정(변위→술식) — 표본 센츄리온 구성원 22명 전부 2광상(변위)이라 euphoria_archetype·match 값 변화 0",
    "다른 표본 필드 무변경(재계산 결과 동일)"
@@ -190,6 +190,14 @@
    "SMP-1543·1545·1546·1548 4인 정정(3.3 체계표 인쇄)",
    "SMP-1632 신규 등록(4.2 중섭 · 수동 · 13,528,771)",
    "SMP-1565·1568·1570·1574·1575·1582·1583 버전 확정 / SMP-1583 서버 CN / SMP-1582 모드 자동"
+  ],
+  "row_capture_count": 70,
+  "changes_v10_6_r18": [
+   "SMP-1200 딜러 상성 True→False(몰디르 확정)",
+   "SMP-0020 4인 정정(결과창 카드 직접 판독)",
+   "SMP-1160·SMP-1579 dealer_afflatus_status CONFLICT→VERIFIED",
+   "SMP-1228·1229·1230 카페 17위 근거 병기",
+   "표본 70건 row_capture(행 단일 캡처) 메타"
   ]
  },
  "specimens": [
@@ -1705,7 +1713,7 @@
    "source_urls": [
     "https://www.bilibili.com/video/BV1QXBcBJEiV"
    ],
-   "note": "원본 status=신규, flags=없음, dup=0, src=R; 레이드명·순위·총피해는 원본 행에 없음; 딜러 루시(지능) vs 보스 약점 ['야수'] → 상성 X",
+   "note": "원본 status=신규, flags=없음, dup=0, src=R; 레이드명·순위·총피해는 원본 행에 없음; 딜러 루시(지능) vs 보스 약점 ['야수'] → 상성 X | R18 R-B2-9-RECHECK: 결과창 카드 4인 직접 판독 — 원장 4인(루시·코르부스·브룸·이고르)을 카드대로 정정. 슬롯은 딜러>서폿>탱커 규칙으로 재배열(결과창 인쇄 순서는 마샤·카론·플러터 페이지·루시). 마샤·카론·플러터 페이지는 tab08 1·2광상 NOT_IMPLEMENTED → 미광상, 루시 1광상은 기존 USER_CONFIRMED 유지",
    "source_record_id": "sampleData:C-259",
    "verification_status": "VERIFIED",
    "extra_scores": {},
@@ -1720,38 +1728,46 @@
      "slot_no": 1,
      "character_name": "루시",
      "position": "딜러",
+     "position_status": "USER_CONFIRMED",
+     "position_source": "card_direct",
      "euphoria_state": "1광상",
      "euphoria_status": "USER_CONFIRMED",
-     "euphoria_evidence": "사용자 규칙(2026-12-14): 루시 1광상 기본값 · 표본 판 3.3 ≥ 광상 출시 2.8"
+     "euphoria_evidence": "R-B2-9-RECHECK — 빌리빌리 BV1QXBcBJEiV 결과창 13,216,511 · 17위 · 2025-12-19 04:26:50 = 원장 1,321.7(같은 클리어) — 카드 4장 확대 판독 + 프로젝트 정본 초상화 대조(마샤 3127 · 카론 3128 · 플러터 페이지 3105 · 루시 3086)"
     },
     {
      "slot_no": 2,
-     "character_name": "코르부스",
-     "position": "딜러",
-     "euphoria_state": "BASE",
+     "character_name": "카론",
+     "position": "서폿",
+     "position_status": "VERIFIED",
+     "position_source": "card_direct",
+     "euphoria_state": "미광상",
      "euphoria_status": "VERIFIED",
-     "euphoria_evidence": "탭08: 코르부스 1광상 미구현(CN·KR·GL·JP 모두) → 미광상"
+     "euphoria_evidence": "R-B2-9-RECHECK — 빌리빌리 BV1QXBcBJEiV 결과창 13,216,511 · 17위 · 2025-12-19 04:26:50 = 원장 1,321.7(같은 클리어) — 카드 4장 확대 판독 + 프로젝트 정본 초상화 대조(마샤 3127 · 카론 3128 · 플러터 페이지 3105 · 루시 3086)"
     },
     {
      "slot_no": 3,
-     "character_name": "브룸",
+     "character_name": "플러터 페이지",
      "position": "서폿",
-     "euphoria_state": "BASE",
+     "position_status": "VERIFIED",
+     "position_source": "card_direct",
+     "euphoria_state": "미광상",
      "euphoria_status": "VERIFIED",
-     "euphoria_evidence": "탭08: 브룸 1광상 미구현(CN·KR·GL·JP 모두) → 미광상"
+     "euphoria_evidence": "R-B2-9-RECHECK — 빌리빌리 BV1QXBcBJEiV 결과창 13,216,511 · 17위 · 2025-12-19 04:26:50 = 원장 1,321.7(같은 클리어) — 카드 4장 확대 판독 + 프로젝트 정본 초상화 대조(마샤 3127 · 카론 3128 · 플러터 페이지 3105 · 루시 3086)"
     },
     {
      "slot_no": 4,
-     "character_name": "이고르",
-     "position": "서폿",
-     "euphoria_state": "BASE",
+     "character_name": "마샤",
+     "position": "탱커",
+     "position_status": "VERIFIED",
+     "position_source": "card_direct",
+     "euphoria_state": "미광상",
      "euphoria_status": "VERIFIED",
-     "euphoria_evidence": "탭08: 이고르 1광상 미구현(CN·KR·GL·JP 모두) → 미광상"
+     "euphoria_evidence": "R-B2-9-RECHECK — 빌리빌리 BV1QXBcBJEiV 결과창 13,216,511 · 17위 · 2025-12-19 04:26:50 = 원장 1,321.7(같은 클리어) — 카드 4장 확대 판독 + 프로젝트 정본 초상화 대조(마샤 3127 · 카론 3128 · 플러터 페이지 3105 · 루시 3086)"
     }
    ],
-   "composition_basis": "party_row",
-   "composition_evidence": "원문 표본 행에는 딜러만 있고 4인은 원문 파티 행(sampleData 파티) 구성 상속",
-   "composition_direct": false,
+   "composition_basis": "direct",
+   "composition_evidence": "R-B2-9-RECHECK 승인 정정 — 빌리빌리 BV1QXBcBJEiV 결과창 13,216,511 · 17위 · 2025-12-19 04:26:50 = 원장 1,321.7(같은 클리어) — 카드 4장 확대 판독 + 프로젝트 정본 초상화 대조(마샤 3127 · 카론 3128 · 플러터 페이지 3105 · 루시 3086)",
+   "composition_direct": true,
    "assigned_party_id": "K-263",
    "is_raid_ranking": false,
    "raid_party_id": null,
@@ -2283,7 +2299,19 @@
    "rollup_excluded": false,
    "duplicate_of": null,
    "position_known": 4,
-   "euphoria_known": 4
+   "euphoria_known": 4,
+   "row_capture": {
+    "table": "p18.mid_rounds",
+    "row": 2,
+    "file": "work/row_capture_audit_20261215/rows/table/p18_mid_rounds_row02.webp",
+    "printed_total": 1672,
+    "printed_avg": 167,
+    "match": "score",
+    "rank_agrees": true,
+    "print_label": "(원문 灰娜) 전력 팀",
+    "basis": "원장 rank = 인쇄 행",
+    "source_item": "R-B1-UNREAD"
+   }
   },
   {
    "sample_id": "SMP-0028",
@@ -2438,7 +2466,19 @@
    "rollup_excluded": false,
    "duplicate_of": null,
    "position_known": 4,
-   "euphoria_known": 4
+   "euphoria_known": 4,
+   "row_capture": {
+    "table": "p17.long_rounds",
+    "row": 5,
+    "file": "work/row_capture_audit_20261215/rows/table/p17_long_rounds_row05.webp",
+    "printed_total": 3067,
+    "printed_avg": 153,
+    "match": "score",
+    "rank_agrees": true,
+    "print_label": "(원문 灰娜) 전력 팀",
+    "basis": "원장 rank = 인쇄 행",
+    "source_item": "R-B1-UNREAD"
+   }
   },
   {
    "sample_id": "SMP-0030",
@@ -2591,7 +2631,19 @@
    "rollup_excluded": false,
    "duplicate_of": null,
    "position_known": 4,
-   "euphoria_known": 4
+   "euphoria_known": 4,
+   "row_capture": {
+    "table": "p18.mid_rounds",
+    "row": 1,
+    "file": "work/row_capture_audit_20261215/rows/table/p18_mid_rounds_row01.webp",
+    "printed_total": 2083,
+    "printed_avg": 208,
+    "match": "score",
+    "rank_agrees": true,
+    "print_label": "양월 팀(정화광)",
+    "basis": "원장 rank = 인쇄 행",
+    "source_item": "R-B1-UNREAD"
+   }
   },
   {
    "sample_id": "SMP-0032",
@@ -2666,7 +2718,19 @@
    "rollup_excluded": false,
    "duplicate_of": null,
    "position_known": 4,
-   "euphoria_known": 4
+   "euphoria_known": 4,
+   "row_capture": {
+    "table": "p17.long_rounds",
+    "row": 1,
+    "file": "work/row_capture_audit_20261215/rows/table/p17_long_rounds_row01.webp",
+    "printed_total": 4564,
+    "printed_avg": 217,
+    "match": "score",
+    "rank_agrees": true,
+    "print_label": "양월 팀(정화광)",
+    "basis": "원장 rank = 인쇄 행",
+    "source_item": "R-B1-UNREAD"
+   }
   },
   {
    "sample_id": "SMP-0033",
@@ -2741,7 +2805,19 @@
    "rollup_excluded": false,
    "duplicate_of": null,
    "position_known": 4,
-   "euphoria_known": 4
+   "euphoria_known": 4,
+   "row_capture": {
+    "table": "p18.long_rounds",
+    "row": 2,
+    "file": "work/row_capture_audit_20261215/rows/table/p18_long_rounds_row02.webp",
+    "printed_total": 4455,
+    "printed_avg": 212,
+    "match": "score",
+    "rank_agrees": true,
+    "print_label": "양월 팀(정화광)",
+    "basis": "원장 rank = 인쇄 행",
+    "source_item": "R-B1-UNREAD"
+   }
   },
   {
    "sample_id": "SMP-0034",
@@ -2817,7 +2893,19 @@
    "rollup_excluded": false,
    "duplicate_of": null,
    "position_known": 4,
-   "euphoria_known": 4
+   "euphoria_known": 4,
+   "row_capture": {
+    "table": "p17.long_rounds",
+    "row": 3,
+    "file": "work/row_capture_audit_20261215/rows/table/p17_long_rounds_row03.webp",
+    "printed_total": 3666,
+    "printed_avg": 172,
+    "match": "score",
+    "rank_agrees": true,
+    "print_label": "양월 팀(구판)",
+    "basis": "원장 rank = 인쇄 행",
+    "source_item": "R-B1-UNREAD"
+   }
   },
   {
    "sample_id": "SMP-0035",
@@ -2893,7 +2981,19 @@
    "rollup_excluded": false,
    "duplicate_of": null,
    "position_known": 4,
-   "euphoria_known": 4
+   "euphoria_known": 4,
+   "row_capture": {
+    "table": "p18.long_rounds",
+    "row": 3,
+    "file": "work/row_capture_audit_20261215/rows/table/p18_long_rounds_row03.webp",
+    "printed_total": 3752,
+    "printed_avg": 179,
+    "match": "score",
+    "rank_agrees": true,
+    "print_label": "양월 팀(구판)",
+    "basis": "원장 rank = 인쇄 행",
+    "source_item": "R-B1-UNREAD"
+   }
   },
   {
    "sample_id": "SMP-0036",
@@ -2973,7 +3073,19 @@
    "rollup_excluded": false,
    "duplicate_of": null,
    "position_known": 4,
-   "euphoria_known": 4
+   "euphoria_known": 4,
+   "row_capture": {
+    "table": "p18.mid_rounds",
+    "row": 8,
+    "file": "work/row_capture_audit_20261215/rows/table/p18_mid_rounds_row08.webp",
+    "printed_total": 864,
+    "printed_avg": 108,
+    "match": "score",
+    "rank_agrees": true,
+    "print_label": "노티카 신혈 팀",
+    "basis": "원장 rank = 인쇄 행",
+    "source_item": "R-B1-UNREAD"
+   }
   },
   {
    "sample_id": "SMP-0037",
@@ -3126,7 +3238,19 @@
    "rollup_excluded": false,
    "duplicate_of": null,
    "position_known": 4,
-   "euphoria_known": 4
+   "euphoria_known": 4,
+   "row_capture": {
+    "table": "p18.long_rounds",
+    "row": 8,
+    "file": "work/row_capture_audit_20261215/rows/table/p18_long_rounds_row08.webp",
+    "printed_total": null,
+    "printed_avg": null,
+    "match": "label_rank",
+    "rank_agrees": true,
+    "print_label": "노티카 신혈 팀",
+    "basis": "인쇄 점수 없는 행 — 팀 라벨·rank로 확정",
+    "source_item": "R-B1-UNREAD"
+   }
   },
   {
    "sample_id": "SMP-0039",
@@ -3212,7 +3336,19 @@
    "rollup_excluded": false,
    "duplicate_of": null,
    "position_known": 4,
-   "euphoria_known": 4
+   "euphoria_known": 4,
+   "row_capture": {
+    "table": "p18.mid_rounds",
+    "row": 3,
+    "file": "work/row_capture_audit_20261215/rows/table/p18_mid_rounds_row03.webp",
+    "printed_total": 1384,
+    "printed_avg": 154,
+    "match": "score",
+    "rank_agrees": true,
+    "print_label": "나무 계시 팀(구판)",
+    "basis": "원장 rank = 인쇄 행",
+    "source_item": "R-B1-UNREAD"
+   }
   },
   {
    "sample_id": "SMP-0040",
@@ -3379,7 +3515,19 @@
    "rollup_excluded": false,
    "duplicate_of": null,
    "position_known": 4,
-   "euphoria_known": 4
+   "euphoria_known": 4,
+   "row_capture": {
+    "table": "p17.long_rounds",
+    "row": 6,
+    "file": "work/row_capture_audit_20261215/rows/table/p17_long_rounds_row06.webp",
+    "printed_total": 2866,
+    "printed_avg": 137,
+    "match": "score",
+    "rank_agrees": true,
+    "print_label": "나무 계시 팀(구판)",
+    "basis": "원장 rank = 인쇄 행",
+    "source_item": "R-B1-UNREAD"
+   }
   },
   {
    "sample_id": "SMP-0042",
@@ -3548,7 +3696,19 @@
    "rollup_excluded": false,
    "duplicate_of": null,
    "position_known": 4,
-   "euphoria_known": 4
+   "euphoria_known": 4,
+   "row_capture": {
+    "table": "p18.mid_rounds",
+    "row": 5,
+    "file": "work/row_capture_audit_20261215/rows/table/p18_mid_rounds_row05.webp",
+    "printed_total": 1285,
+    "printed_avg": 143,
+    "match": "score",
+    "rank_agrees": true,
+    "print_label": "별 계시 팀(구판)",
+    "basis": "원장 rank = 인쇄 행",
+    "source_item": "R-B1-UNREAD"
+   }
   },
   {
    "sample_id": "SMP-0044",
@@ -3707,7 +3867,19 @@
    "rollup_excluded": false,
    "duplicate_of": null,
    "position_known": 4,
-   "euphoria_known": 4
+   "euphoria_known": 4,
+   "row_capture": {
+    "table": "p17.long_rounds",
+    "row": 4,
+    "file": "work/row_capture_audit_20261215/rows/table/p17_long_rounds_row04.webp",
+    "printed_total": 3389,
+    "printed_avg": 154,
+    "match": "score",
+    "rank_agrees": true,
+    "print_label": "별 계시 팀(구판)",
+    "basis": "원장 rank = 인쇄 행",
+    "source_item": "R-B1-UNREAD"
+   }
   },
   {
    "sample_id": "SMP-0046",
@@ -3862,7 +4034,19 @@
    "rollup_excluded": false,
    "duplicate_of": null,
    "position_known": 4,
-   "euphoria_known": 4
+   "euphoria_known": 4,
+   "row_capture": {
+    "table": "p18.mid_rounds",
+    "row": 6,
+    "file": "work/row_capture_audit_20261215/rows/table/p18_mid_rounds_row06.webp",
+    "printed_total": 1270,
+    "printed_avg": 141,
+    "match": "score",
+    "rank_agrees": true,
+    "print_label": "여광 팀(구판)",
+    "basis": "원장 rank = 인쇄 행",
+    "source_item": "R-B1-UNREAD"
+   }
   },
   {
    "sample_id": "SMP-0048",
@@ -4015,7 +4199,19 @@
    "rollup_excluded": false,
    "duplicate_of": null,
    "position_known": 4,
-   "euphoria_known": 4
+   "euphoria_known": 4,
+   "row_capture": {
+    "table": "p18.long_rounds",
+    "row": 7,
+    "file": "work/row_capture_audit_20261215/rows/table/p18_long_rounds_row07.webp",
+    "printed_total": null,
+    "printed_avg": null,
+    "match": "label_rank",
+    "rank_agrees": true,
+    "print_label": "여광 팀(광상 전)",
+    "basis": "인쇄 점수 없는 행 — 팀 라벨·rank로 확정",
+    "source_item": "R-B1-UNREAD"
+   }
   },
   {
    "sample_id": "SMP-0050",
@@ -4095,7 +4291,19 @@
    "rollup_excluded": false,
    "duplicate_of": null,
    "position_known": 4,
-   "euphoria_known": 4
+   "euphoria_known": 4,
+   "row_capture": {
+    "table": "p18.mid_rounds",
+    "row": 4,
+    "file": "work/row_capture_audit_20261215/rows/table/p18_mid_rounds_row04.webp",
+    "printed_total": 1234,
+    "printed_avg": 154,
+    "match": "score",
+    "rank_agrees": true,
+    "print_label": "브룸 전력 팀",
+    "basis": "원장 rank = 인쇄 행",
+    "source_item": "R-B1-UNREAD"
+   }
   },
   {
    "sample_id": "SMP-0051",
@@ -4255,7 +4463,19 @@
    "rollup_excluded": false,
    "duplicate_of": null,
    "position_known": 4,
-   "euphoria_known": 4
+   "euphoria_known": 4,
+   "row_capture": {
+    "table": "p18.mid_rounds",
+    "row": 7,
+    "file": "work/row_capture_audit_20261215/rows/table/p18_mid_rounds_row07.webp",
+    "printed_total": 911,
+    "printed_avg": 114,
+    "match": "score",
+    "rank_agrees": true,
+    "print_label": "코르부스 전력 팀",
+    "basis": "원장 rank = 인쇄 행",
+    "source_item": "R-B1-UNREAD"
+   }
   },
   {
    "sample_id": "SMP-0053",
@@ -4415,7 +4635,19 @@
    "rollup_excluded": false,
    "duplicate_of": null,
    "position_known": 4,
-   "euphoria_known": 4
+   "euphoria_known": 4,
+   "row_capture": {
+    "table": "p18.mid_rounds",
+    "row": 9,
+    "file": "work/row_capture_audit_20261215/rows/table/p18_mid_rounds_row09.webp",
+    "printed_total": 919,
+    "printed_avg": 102,
+    "match": "score",
+    "rank_agrees": true,
+    "print_label": "탄환 팀",
+    "basis": "원장 rank = 인쇄 행",
+    "source_item": "R-B1-UNREAD"
+   }
   },
   {
    "sample_id": "SMP-0055",
@@ -4579,7 +4811,19 @@
    "rollup_excluded": false,
    "duplicate_of": null,
    "position_known": 4,
-   "euphoria_known": 4
+   "euphoria_known": 4,
+   "row_capture": {
+    "table": "p18.mid_rounds",
+    "row": 10,
+    "file": "work/row_capture_audit_20261215/rows/table/p18_mid_rounds_row10.webp",
+    "printed_total": 1006,
+    "printed_avg": 100,
+    "match": "score",
+    "rank_agrees": true,
+    "print_label": "승급 팀",
+    "basis": "원장 rank = 인쇄 행",
+    "source_item": "R-B1-UNREAD"
+   }
   },
   {
    "sample_id": "SMP-0057",
@@ -4743,7 +4987,19 @@
    "rollup_excluded": false,
    "duplicate_of": null,
    "position_known": 4,
-   "euphoria_known": 4
+   "euphoria_known": 4,
+   "row_capture": {
+    "table": "p18.mid_rounds",
+    "row": 11,
+    "file": "work/row_capture_audit_20261215/rows/table/p18_mid_rounds_row11.webp",
+    "printed_total": 868,
+    "printed_avg": 96,
+    "match": "score",
+    "rank_agrees": true,
+    "print_label": "코르부스 전력 팀(구판)",
+    "basis": "원장 rank = 인쇄 행",
+    "source_item": "R-B1-UNREAD"
+   }
   },
   {
    "sample_id": "SMP-0059",
@@ -4898,7 +5154,19 @@
    "rollup_excluded": false,
    "duplicate_of": null,
    "position_known": 4,
-   "euphoria_known": 4
+   "euphoria_known": 4,
+   "row_capture": {
+    "table": "p18.long_rounds",
+    "row": 1,
+    "file": "work/row_capture_audit_20261215/rows/table/p18_long_rounds_row01.webp",
+    "printed_total": 4539,
+    "printed_avg": 216,
+    "match": "score",
+    "rank_agrees": true,
+    "print_label": "코르부스 전력 팀(화환)",
+    "basis": "원장 rank = 인쇄 행",
+    "source_item": "R-B1-UNREAD"
+   }
   },
   {
    "sample_id": "SMP-0061",
@@ -5380,7 +5648,19 @@
    "rollup_excluded": false,
    "duplicate_of": null,
    "position_known": 4,
-   "euphoria_known": 4
+   "euphoria_known": 4,
+   "row_capture": {
+    "table": "p16.mid",
+    "row": 2,
+    "file": "work/row_capture_audit_20261215/rows/table/p16_mid_row02.webp",
+    "printed_total": 1520,
+    "printed_avg": 169,
+    "match": "score",
+    "rank_agrees": true,
+    "print_label": "여광 팀(나비)",
+    "basis": "원장 rank = 인쇄 행",
+    "source_item": "R-B1-UNREAD"
+   }
   },
   {
    "sample_id": "SMP-0067",
@@ -5456,7 +5736,19 @@
    "rollup_excluded": false,
    "duplicate_of": null,
    "position_known": 4,
-   "euphoria_known": 4
+   "euphoria_known": 4,
+   "row_capture": {
+    "table": "p16.long",
+    "row": 3,
+    "file": "work/row_capture_audit_20261215/rows/table/p16_long_row03.webp",
+    "printed_total": 3970,
+    "printed_avg": 189,
+    "match": "score",
+    "rank_agrees": true,
+    "print_label": "여광 팀(나비)",
+    "basis": "원장 rank = 인쇄 행",
+    "source_item": "R-B1-UNREAD"
+   }
   },
   {
    "sample_id": "SMP-0068",
@@ -5529,7 +5821,19 @@
    "rollup_excluded": false,
    "duplicate_of": null,
    "position_known": 4,
-   "euphoria_known": 4
+   "euphoria_known": 4,
+   "row_capture": {
+    "table": "p16.mid",
+    "row": 3,
+    "file": "work/row_capture_audit_20261215/rows/table/p16_mid_row03.webp",
+    "printed_total": 1672,
+    "printed_avg": 167,
+    "match": "score",
+    "rank_agrees": true,
+    "print_label": "(원문 灰娜) 전력 팀",
+    "basis": "원장 rank = 인쇄 행",
+    "source_item": "R-B1-UNREAD"
+   }
   },
   {
    "sample_id": "SMP-0069",
@@ -5604,7 +5908,19 @@
    "rollup_excluded": false,
    "duplicate_of": null,
    "position_known": 4,
-   "euphoria_known": 4
+   "euphoria_known": 4,
+   "row_capture": {
+    "table": "p16.long",
+    "row": 7,
+    "file": "work/row_capture_audit_20261215/rows/table/p16_long_row07.webp",
+    "printed_total": 3067,
+    "printed_avg": 153,
+    "match": "score",
+    "rank_agrees": true,
+    "print_label": "(원문 灰娜) 전력 팀",
+    "basis": "원장 rank = 인쇄 행",
+    "source_item": "R-B1-UNREAD"
+   }
   },
   {
    "sample_id": "SMP-0070",
@@ -5677,7 +5993,19 @@
    "rollup_excluded": false,
    "duplicate_of": null,
    "position_known": 4,
-   "euphoria_known": 4
+   "euphoria_known": 4,
+   "row_capture": {
+    "table": "p16.mid",
+    "row": 1,
+    "file": "work/row_capture_audit_20261215/rows/table/p16_mid_row01.webp",
+    "printed_total": 1829,
+    "printed_avg": 183,
+    "match": "score",
+    "rank_agrees": true,
+    "print_label": "양월 팀(정화광)",
+    "basis": "원장 rank = 인쇄 행",
+    "source_item": "R-B1-UNREAD"
+   }
   },
   {
    "sample_id": "SMP-0071",
@@ -5752,7 +6080,19 @@
    "rollup_excluded": false,
    "duplicate_of": null,
    "position_known": 4,
-   "euphoria_known": 4
+   "euphoria_known": 4,
+   "row_capture": {
+    "table": "p16.long",
+    "row": 1,
+    "file": "work/row_capture_audit_20261215/rows/table/p16_long_row01.webp",
+    "printed_total": 4619,
+    "printed_avg": 220,
+    "match": "score",
+    "rank_agrees": true,
+    "print_label": "양월 팀",
+    "basis": "원장 rank = 인쇄 행",
+    "source_item": "R-B1-UNREAD"
+   }
   },
   {
    "sample_id": "SMP-0072",
@@ -5828,7 +6168,19 @@
    "rollup_excluded": false,
    "duplicate_of": null,
    "position_known": 4,
-   "euphoria_known": 4
+   "euphoria_known": 4,
+   "row_capture": {
+    "table": "p16.long",
+    "row": 4,
+    "file": "work/row_capture_audit_20261215/rows/table/p16_long_row04.webp",
+    "printed_total": 3666,
+    "printed_avg": 172,
+    "match": "score",
+    "rank_agrees": true,
+    "print_label": "양월 팀(구판)",
+    "basis": "원장 rank = 인쇄 행",
+    "source_item": "R-B1-UNREAD"
+   }
   },
   {
    "sample_id": "SMP-0073",
@@ -5901,7 +6253,19 @@
    "rollup_excluded": false,
    "duplicate_of": null,
    "position_known": 4,
-   "euphoria_known": 4
+   "euphoria_known": 4,
+   "row_capture": {
+    "table": "p16.mid",
+    "row": 9,
+    "file": "work/row_capture_audit_20261215/rows/table/p16_mid_row09.webp",
+    "printed_total": 864,
+    "printed_avg": 108,
+    "match": "score",
+    "rank_agrees": true,
+    "print_label": "노티카 신혈 팀",
+    "basis": "원장 rank = 인쇄 행",
+    "source_item": "R-B1-UNREAD"
+   }
   },
   {
    "sample_id": "SMP-0074",
@@ -5980,7 +6344,19 @@
    "rollup_excluded": false,
    "duplicate_of": null,
    "position_known": 4,
-   "euphoria_known": 4
+   "euphoria_known": 4,
+   "row_capture": {
+    "table": "p16.mid",
+    "row": 4,
+    "file": "work/row_capture_audit_20261215/rows/table/p16_mid_row04.webp",
+    "printed_total": 1383,
+    "printed_avg": 154,
+    "match": "score",
+    "rank_agrees": true,
+    "print_label": "나무 계시 팀(구판)",
+    "basis": "원장 rank = 인쇄 행",
+    "source_item": "R-B1-UNREAD"
+   }
   },
   {
    "sample_id": "SMP-0075",
@@ -6061,7 +6437,19 @@
    "rollup_excluded": false,
    "duplicate_of": null,
    "position_known": 4,
-   "euphoria_known": 4
+   "euphoria_known": 4,
+   "row_capture": {
+    "table": "p16.long",
+    "row": 8,
+    "file": "work/row_capture_audit_20261215/rows/table/p16_long_row08.webp",
+    "printed_total": 2866,
+    "printed_avg": 137,
+    "match": "score",
+    "rank_agrees": true,
+    "print_label": "나무 계시 팀(구판)",
+    "basis": "원장 rank = 인쇄 행",
+    "source_item": "R-B1-UNREAD"
+   }
   },
   {
    "sample_id": "SMP-0076",
@@ -6136,7 +6524,19 @@
    "rollup_excluded": false,
    "duplicate_of": null,
    "position_known": 4,
-   "euphoria_known": 4
+   "euphoria_known": 4,
+   "row_capture": {
+    "table": "p16.mid",
+    "row": 6,
+    "file": "work/row_capture_audit_20261215/rows/table/p16_mid_row06.webp",
+    "printed_total": 1285,
+    "printed_avg": 143,
+    "match": "score",
+    "rank_agrees": true,
+    "print_label": "별 계시 팀(구판)",
+    "basis": "원장 rank = 인쇄 행",
+    "source_item": "R-B1-UNREAD"
+   }
   },
   {
    "sample_id": "SMP-0077",
@@ -6213,7 +6613,19 @@
    "rollup_excluded": false,
    "duplicate_of": null,
    "position_known": 4,
-   "euphoria_known": 4
+   "euphoria_known": 4,
+   "row_capture": {
+    "table": "p16.long",
+    "row": 6,
+    "file": "work/row_capture_audit_20261215/rows/table/p16_long_row06.webp",
+    "printed_total": 3389,
+    "printed_avg": 154,
+    "match": "score",
+    "rank_agrees": true,
+    "print_label": "별 계시 팀(구판)",
+    "basis": "원장 rank = 인쇄 행",
+    "source_item": "R-B1-UNREAD"
+   }
   },
   {
    "sample_id": "SMP-0078",
@@ -6286,7 +6698,19 @@
    "rollup_excluded": false,
    "duplicate_of": null,
    "position_known": 4,
-   "euphoria_known": 4
+   "euphoria_known": 4,
+   "row_capture": {
+    "table": "p16.mid",
+    "row": 7,
+    "file": "work/row_capture_audit_20261215/rows/table/p16_mid_row07.webp",
+    "printed_total": 1270,
+    "printed_avg": 141,
+    "match": "score",
+    "rank_agrees": true,
+    "print_label": "여광 팀(구판)",
+    "basis": "원장 rank = 인쇄 행",
+    "source_item": "R-B1-UNREAD"
+   }
   },
   {
    "sample_id": "SMP-0079",
@@ -6361,7 +6785,19 @@
    "rollup_excluded": false,
    "duplicate_of": null,
    "position_known": 4,
-   "euphoria_known": 4
+   "euphoria_known": 4,
+   "row_capture": {
+    "table": "p16.long",
+    "row": 5,
+    "file": "work/row_capture_audit_20261215/rows/table/p16_long_row05.webp",
+    "printed_total": 3385,
+    "printed_avg": 161,
+    "match": "score",
+    "rank_agrees": true,
+    "print_label": "여광 팀(구판·마샤)",
+    "basis": "원장 rank = 인쇄 행",
+    "source_item": "R-B1-UNREAD"
+   }
   },
   {
    "sample_id": "SMP-0080",
@@ -6434,7 +6870,19 @@
    "rollup_excluded": false,
    "duplicate_of": null,
    "position_known": 4,
-   "euphoria_known": 4
+   "euphoria_known": 4,
+   "row_capture": {
+    "table": "p16.mid",
+    "row": 5,
+    "file": "work/row_capture_audit_20261215/rows/table/p16_mid_row05.webp",
+    "printed_total": 1234,
+    "printed_avg": 154,
+    "match": "score",
+    "rank_agrees": true,
+    "print_label": "브룸 전력 팀",
+    "basis": "원장 rank = 인쇄 행",
+    "source_item": "R-B1-UNREAD"
+   }
   },
   {
    "sample_id": "SMP-0081",
@@ -6507,7 +6955,19 @@
    "rollup_excluded": false,
    "duplicate_of": null,
    "position_known": 4,
-   "euphoria_known": 4
+   "euphoria_known": 4,
+   "row_capture": {
+    "table": "p16.mid",
+    "row": 8,
+    "file": "work/row_capture_audit_20261215/rows/table/p16_mid_row08.webp",
+    "printed_total": 911,
+    "printed_avg": 114,
+    "match": "score",
+    "rank_agrees": true,
+    "print_label": "코르부스 전력 팀",
+    "basis": "원장 rank = 인쇄 행",
+    "source_item": "R-B1-UNREAD"
+   }
   },
   {
    "sample_id": "SMP-0082",
@@ -6580,7 +7040,19 @@
    "rollup_excluded": false,
    "duplicate_of": null,
    "position_known": 4,
-   "euphoria_known": 4
+   "euphoria_known": 4,
+   "row_capture": {
+    "table": "p16.mid",
+    "row": 10,
+    "file": "work/row_capture_audit_20261215/rows/table/p16_mid_row10.webp",
+    "printed_total": 919,
+    "printed_avg": 102,
+    "match": "score",
+    "rank_agrees": true,
+    "print_label": "탄환 팀",
+    "basis": "원장 rank = 인쇄 행",
+    "source_item": "R-B1-UNREAD"
+   }
   },
   {
    "sample_id": "SMP-0083",
@@ -6657,7 +7129,19 @@
    "rollup_excluded": false,
    "duplicate_of": null,
    "position_known": 4,
-   "euphoria_known": 4
+   "euphoria_known": 4,
+   "row_capture": {
+    "table": "p16.mid",
+    "row": 11,
+    "file": "work/row_capture_audit_20261215/rows/table/p16_mid_row11.webp",
+    "printed_total": 1006,
+    "printed_avg": 100,
+    "match": "score",
+    "rank_agrees": true,
+    "print_label": "승급 팀",
+    "basis": "원장 rank = 인쇄 행",
+    "source_item": "R-B1-UNREAD"
+   }
   },
   {
    "sample_id": "SMP-0084",
@@ -6730,7 +7214,19 @@
    "rollup_excluded": false,
    "duplicate_of": null,
    "position_known": 4,
-   "euphoria_known": 4
+   "euphoria_known": 4,
+   "row_capture": {
+    "table": "p16.mid",
+    "row": 12,
+    "file": "work/row_capture_audit_20261215/rows/table/p16_mid_row12.webp",
+    "printed_total": 868,
+    "printed_avg": 96,
+    "match": "score",
+    "rank_agrees": true,
+    "print_label": "코르부스 전력 팀(구판)",
+    "basis": "원장 rank = 인쇄 행",
+    "source_item": "R-B1-UNREAD"
+   }
   },
   {
    "sample_id": "SMP-0085",
@@ -6805,7 +7301,19 @@
    "rollup_excluded": false,
    "duplicate_of": null,
    "position_known": 4,
-   "euphoria_known": 4
+   "euphoria_known": 4,
+   "row_capture": {
+    "table": "p16.long",
+    "row": 2,
+    "file": "work/row_capture_audit_20261215/rows/table/p16_long_row02.webp",
+    "printed_total": 4539,
+    "printed_avg": 216,
+    "match": "score",
+    "rank_agrees": true,
+    "print_label": "코르부스 전력 팀(화환)",
+    "basis": "원장 rank = 인쇄 행",
+    "source_item": "R-B1-UNREAD"
+   }
   },
   {
    "sample_id": "SMP-0086",
@@ -7311,7 +7819,19 @@
    "rollup_excluded": false,
    "duplicate_of": null,
    "position_known": 4,
-   "euphoria_known": 4
+   "euphoria_known": 4,
+   "row_capture": {
+    "table": "p13.long",
+    "row": 12,
+    "file": "work/row_capture_audit_20261215/rows/table/p13_long_row12.webp",
+    "printed_total": 2542,
+    "printed_avg": 121,
+    "match": "score",
+    "rank_agrees": true,
+    "print_label": "루시 전력 팀",
+    "basis": "원장 rank = 인쇄 행",
+    "source_item": "R-B1-UNREAD"
+   }
   },
   {
    "sample_id": "SMP-0092",
@@ -7543,7 +8063,19 @@
    "rollup_excluded": false,
    "duplicate_of": null,
    "position_known": 4,
-   "euphoria_known": 4
+   "euphoria_known": 4,
+   "row_capture": {
+    "table": "p13.long",
+    "row": 5,
+    "file": "work/row_capture_audit_20261215/rows/table/p13_long_row05.webp",
+    "printed_total": 3970,
+    "printed_avg": 189,
+    "match": "score",
+    "rank_agrees": true,
+    "print_label": "여광 팀(광상 전)",
+    "basis": "원장 rank = 인쇄 행",
+    "source_item": "R-B1-UNREAD"
+   }
   },
   {
    "sample_id": "SMP-0095",
@@ -7698,7 +8230,19 @@
    "rollup_excluded": false,
    "duplicate_of": null,
    "position_known": 4,
-   "euphoria_known": 4
+   "euphoria_known": 4,
+   "row_capture": {
+    "table": "p13.long",
+    "row": 8,
+    "file": "work/row_capture_audit_20261215/rows/table/p13_long_row08.webp",
+    "printed_total": 3076,
+    "printed_avg": 154,
+    "match": "score",
+    "rank_agrees": true,
+    "print_label": "레콜레타 전력 팀",
+    "basis": "원장 rank = 인쇄 행",
+    "source_item": "R-B1-UNREAD"
+   }
   },
   {
    "sample_id": "SMP-0097",
@@ -7853,7 +8397,19 @@
    "rollup_excluded": false,
    "duplicate_of": null,
    "position_known": 4,
-   "euphoria_known": 4
+   "euphoria_known": 4,
+   "row_capture": {
+    "table": "p13.long",
+    "row": 10,
+    "file": "work/row_capture_audit_20261215/rows/table/p13_long_row10.webp",
+    "printed_total": 3067,
+    "printed_avg": 153,
+    "match": "score",
+    "rank_agrees": true,
+    "print_label": "(원문 灰娜) 전력 팀",
+    "basis": "원장 rank = 인쇄 행",
+    "source_item": "R-B1-UNREAD"
+   }
   },
   {
    "sample_id": "SMP-0099",
@@ -8083,7 +8639,19 @@
    "rollup_excluded": false,
    "duplicate_of": null,
    "position_known": 4,
-   "euphoria_known": 4
+   "euphoria_known": 4,
+   "row_capture": {
+    "table": "p13.long",
+    "row": 3,
+    "file": "work/row_capture_audit_20261215/rows/table/p13_long_row03.webp",
+    "printed_total": 4619,
+    "printed_avg": 220,
+    "match": "score",
+    "rank_agrees": true,
+    "print_label": "양월 팀",
+    "basis": "원장 rank = 인쇄 행",
+    "source_item": "R-B1-UNREAD"
+   }
   },
   {
    "sample_id": "SMP-0102",
@@ -8318,7 +8886,19 @@
    "rollup_excluded": false,
    "duplicate_of": null,
    "position_known": 4,
-   "euphoria_known": 4
+   "euphoria_known": 4,
+   "row_capture": {
+    "table": "p13.long",
+    "row": 2,
+    "file": "work/row_capture_audit_20261215/rows/table/p13_long_row02.webp",
+    "printed_total": 5222,
+    "printed_avg": 249,
+    "match": "score",
+    "rank_agrees": true,
+    "print_label": "코르부스 전력 팀",
+    "basis": "원장 rank = 인쇄 행",
+    "source_item": "R-B1-UNREAD"
+   }
   },
   {
    "sample_id": "SMP-0105",
@@ -8394,7 +8974,19 @@
    "rollup_excluded": false,
    "duplicate_of": null,
    "position_known": 4,
-   "euphoria_known": 4
+   "euphoria_known": 4,
+   "row_capture": {
+    "table": "p13.long",
+    "row": 6,
+    "file": "work/row_capture_audit_20261215/rows/table/p13_long_row06.webp",
+    "printed_total": 3666,
+    "printed_avg": 172,
+    "match": "score",
+    "rank_agrees": true,
+    "print_label": "양월 팀(구판)",
+    "basis": "원장 rank = 인쇄 행",
+    "source_item": "R-B1-UNREAD"
+   }
   },
   {
    "sample_id": "SMP-0106",
@@ -8549,7 +9141,19 @@
    "rollup_excluded": false,
    "duplicate_of": null,
    "position_known": 4,
-   "euphoria_known": 4
+   "euphoria_known": 4,
+   "row_capture": {
+    "table": "p13.long",
+    "row": 7,
+    "file": "work/row_capture_audit_20261215/rows/table/p13_long_row07.webp",
+    "printed_total": 3381,
+    "printed_avg": 161,
+    "match": "score",
+    "rank_agrees": true,
+    "print_label": "스파토데아 팀",
+    "basis": "원장 rank = 인쇄 행",
+    "source_item": "R-B1-UNREAD"
+   }
   },
   {
    "sample_id": "SMP-0108",
@@ -8796,7 +9400,19 @@
    "rollup_excluded": false,
    "duplicate_of": null,
    "position_known": 4,
-   "euphoria_known": 4
+   "euphoria_known": 4,
+   "row_capture": {
+    "table": "p13.long",
+    "row": 11,
+    "file": "work/row_capture_audit_20261215/rows/table/p13_long_row11.webp",
+    "printed_total": 2866,
+    "printed_avg": 137,
+    "match": "score",
+    "rank_agrees": true,
+    "print_label": "나무 계시 팀(구판)",
+    "basis": "원장 rank = 인쇄 행",
+    "source_item": "R-B1-UNREAD"
+   }
   },
   {
    "sample_id": "SMP-0111",
@@ -9036,7 +9652,19 @@
    "rollup_excluded": false,
    "duplicate_of": null,
    "position_known": 4,
-   "euphoria_known": 4
+   "euphoria_known": 4,
+   "row_capture": {
+    "table": "p13.long",
+    "row": 9,
+    "file": "work/row_capture_audit_20261215/rows/table/p13_long_row09.webp",
+    "printed_total": 3389,
+    "printed_avg": 154,
+    "match": "score",
+    "rank_agrees": true,
+    "print_label": "별 계시 팀(구판)",
+    "basis": "원장 rank = 인쇄 행",
+    "source_item": "R-B1-UNREAD"
+   }
   },
   {
    "sample_id": "SMP-0114",
@@ -9428,7 +10056,19 @@
    "rollup_excluded": false,
    "duplicate_of": null,
    "position_known": 4,
-   "euphoria_known": 4
+   "euphoria_known": 4,
+   "row_capture": {
+    "table": "p13.long",
+    "row": 4,
+    "file": "work/row_capture_audit_20261215/rows/table/p13_long_row04.webp",
+    "printed_total": 4539,
+    "printed_avg": 216,
+    "match": "score",
+    "rank_agrees": true,
+    "print_label": "코르부스 전력 팀(화환 커버)",
+    "basis": "원장 rank = 인쇄 행",
+    "source_item": "R-B1-UNREAD"
+   }
   },
   {
    "sample_id": "SMP-0119",
@@ -9663,7 +10303,19 @@
    "rollup_excluded": false,
    "duplicate_of": null,
    "position_known": 4,
-   "euphoria_known": 4
+   "euphoria_known": 4,
+   "row_capture": {
+    "table": "p09.long",
+    "row": 18,
+    "file": "work/row_capture_audit_20261215/rows/table/p09_long_row18.webp",
+    "printed_total": 2542,
+    "printed_avg": 121,
+    "match": "score",
+    "rank_agrees": true,
+    "print_label": "루시 전력 팀",
+    "basis": "원장 rank = 인쇄 행",
+    "source_item": "R-B1-UNREAD"
+   }
   },
   {
    "sample_id": "SMP-0122",
@@ -9976,7 +10628,19 @@
    "rollup_excluded": false,
    "duplicate_of": null,
    "position_known": 4,
-   "euphoria_known": 4
+   "euphoria_known": 4,
+   "row_capture": {
+    "table": "p09.long",
+    "row": 9,
+    "file": "work/row_capture_audit_20261215/rows/table/p09_long_row09.webp",
+    "printed_total": 3967,
+    "printed_avg": 189,
+    "match": "score",
+    "rank_agrees": true,
+    "print_label": "여광 팀(광상 전)",
+    "basis": "원장 rank = 인쇄 행",
+    "source_item": "R-B1-UNREAD"
+   }
   },
   {
    "sample_id": "SMP-0126",
@@ -10207,7 +10871,19 @@
    "rollup_excluded": false,
    "duplicate_of": null,
    "position_known": 4,
-   "euphoria_known": 4
+   "euphoria_known": 4,
+   "row_capture": {
+    "table": "p09.long",
+    "row": 6,
+    "file": "work/row_capture_audit_20261215/rows/table/p09_long_row06.webp",
+    "printed_total": 4393,
+    "printed_avg": 220,
+    "match": "score",
+    "rank_agrees": true,
+    "print_label": "그레이스 전력 팀",
+    "basis": "원장 rank = 인쇄 행",
+    "source_item": "R-B1-UNREAD"
+   }
   },
   {
    "sample_id": "SMP-0129",
@@ -10448,7 +11124,19 @@
    "rollup_excluded": false,
    "duplicate_of": null,
    "position_known": 4,
-   "euphoria_known": 4
+   "euphoria_known": 4,
+   "row_capture": {
+    "table": "p09.long",
+    "row": 7,
+    "file": "work/row_capture_audit_20261215/rows/table/p09_long_row07.webp",
+    "printed_total": 4321,
+    "printed_avg": 216,
+    "match": "score",
+    "rank_agrees": true,
+    "print_label": "나무 계시 팀",
+    "basis": "원장 rank = 인쇄 행",
+    "source_item": "R-B1-UNREAD"
+   }
   },
   {
    "sample_id": "SMP-0132",
@@ -10760,7 +11448,19 @@
    "rollup_excluded": false,
    "duplicate_of": null,
    "position_known": 4,
-   "euphoria_known": 4
+   "euphoria_known": 4,
+   "row_capture": {
+    "table": "p09.long",
+    "row": 8,
+    "file": "work/row_capture_audit_20261215/rows/table/p09_long_row08.webp",
+    "printed_total": 3774,
+    "printed_avg": 199,
+    "match": "score",
+    "rank_agrees": true,
+    "print_label": "별 계시 팀",
+    "basis": "원장 rank = 인쇄 행",
+    "source_item": "R-B1-UNREAD"
+   }
   },
   {
    "sample_id": "SMP-0136",
@@ -11073,7 +11773,19 @@
    "rollup_excluded": false,
    "duplicate_of": null,
    "position_known": 4,
-   "euphoria_known": 4
+   "euphoria_known": 4,
+   "row_capture": {
+    "table": "p09.long",
+    "row": 10,
+    "file": "work/row_capture_audit_20261215/rows/table/p09_long_row10.webp",
+    "printed_total": 3726,
+    "printed_avg": 186,
+    "match": "score",
+    "rank_agrees": true,
+    "print_label": "브룸 전력 팀",
+    "basis": "원장 rank = 인쇄 행",
+    "source_item": "R-B1-UNREAD"
+   }
   },
   {
    "sample_id": "SMP-0140",
@@ -11384,7 +12096,19 @@
    "rollup_excluded": false,
    "duplicate_of": null,
    "position_known": 4,
-   "euphoria_known": 4
+   "euphoria_known": 4,
+   "row_capture": {
+    "table": "p09.long",
+    "row": 4,
+    "file": "work/row_capture_audit_20261215/rows/table/p09_long_row04.webp",
+    "printed_total": 4740,
+    "printed_avg": 237,
+    "match": "score",
+    "rank_agrees": true,
+    "print_label": "노티카 신혈 팀",
+    "basis": "원장 rank = 인쇄 행",
+    "source_item": "R-B1-UNREAD"
+   }
   },
   {
    "sample_id": "SMP-0144",
@@ -11619,7 +12343,19 @@
    "rollup_excluded": false,
    "duplicate_of": null,
    "position_known": 4,
-   "euphoria_known": 4
+   "euphoria_known": 4,
+   "row_capture": {
+    "table": "p09.long",
+    "row": 14,
+    "file": "work/row_capture_audit_20261215/rows/table/p09_long_row14.webp",
+    "printed_total": 3076,
+    "printed_avg": 154,
+    "match": "score",
+    "rank_agrees": true,
+    "print_label": "레콜레타 전력 팀",
+    "basis": "원장 rank = 인쇄 행",
+    "source_item": "R-B1-UNREAD"
+   }
   },
   {
    "sample_id": "SMP-0147",
@@ -11929,7 +12665,19 @@
    "rollup_excluded": false,
    "duplicate_of": null,
    "position_known": 4,
-   "euphoria_known": 4
+   "euphoria_known": 4,
+   "row_capture": {
+    "table": "p09.long",
+    "row": 16,
+    "file": "work/row_capture_audit_20261215/rows/table/p09_long_row16.webp",
+    "printed_total": 3067,
+    "printed_avg": 153,
+    "match": "score",
+    "rank_agrees": true,
+    "print_label": "(원문 灰娜) 전력 팀",
+    "basis": "원장 rank = 인쇄 행",
+    "source_item": "R-B1-UNREAD"
+   }
   },
   {
    "sample_id": "SMP-0151",
@@ -12239,7 +12987,19 @@
    "rollup_excluded": false,
    "duplicate_of": null,
    "position_known": 4,
-   "euphoria_known": 4
+   "euphoria_known": 4,
+   "row_capture": {
+    "table": "p09.long",
+    "row": 5,
+    "file": "work/row_capture_audit_20261215/rows/table/p09_long_row05.webp",
+    "printed_total": 4619,
+    "printed_avg": 220,
+    "match": "score",
+    "rank_agrees": true,
+    "print_label": "양월 팀",
+    "basis": "원장 rank = 인쇄 행",
+    "source_item": "R-B1-UNREAD"
+   }
   },
   {
    "sample_id": "SMP-0155",
@@ -12474,7 +13234,19 @@
    "rollup_excluded": false,
    "duplicate_of": null,
    "position_known": 4,
-   "euphoria_known": 4
+   "euphoria_known": 4,
+   "row_capture": {
+    "table": "p09.long",
+    "row": 2,
+    "file": "work/row_capture_audit_20261215/rows/table/p09_long_row02.webp",
+    "printed_total": 5437,
+    "printed_avg": 259,
+    "match": "score",
+    "rank_agrees": true,
+    "print_label": "회조(灰鸟) 전력 팀",
+    "basis": "원장 rank = 인쇄 행",
+    "source_item": "R-B1-UNREAD"
+   }
   },
   {
    "sample_id": "SMP-0158",
@@ -12709,7 +13481,19 @@
    "rollup_excluded": false,
    "duplicate_of": null,
    "position_known": 4,
-   "euphoria_known": 4
+   "euphoria_known": 4,
+   "row_capture": {
+    "table": "p09.long",
+    "row": 1,
+    "file": "work/row_capture_audit_20261215/rows/table/p09_long_row01.webp",
+    "printed_total": 5582,
+    "printed_avg": 266,
+    "match": "score",
+    "rank_agrees": true,
+    "print_label": "중독 팀",
+    "basis": "원장 rank = 인쇄 행",
+    "source_item": "R-B1-UNREAD"
+   }
   },
   {
    "sample_id": "SMP-0161",
@@ -12944,7 +13728,19 @@
    "rollup_excluded": false,
    "duplicate_of": null,
    "position_known": 4,
-   "euphoria_known": 4
+   "euphoria_known": 4,
+   "row_capture": {
+    "table": "p09.long",
+    "row": 3,
+    "file": "work/row_capture_audit_20261215/rows/table/p09_long_row03.webp",
+    "printed_total": 5222,
+    "printed_avg": 249,
+    "match": "score",
+    "rank_agrees": true,
+    "print_label": "코르부스 전력 팀",
+    "basis": "원장 rank = 인쇄 행",
+    "source_item": "R-B1-UNREAD"
+   }
   },
   {
    "sample_id": "SMP-0164",
@@ -13020,7 +13816,19 @@
    "rollup_excluded": false,
    "duplicate_of": null,
    "position_known": 4,
-   "euphoria_known": 4
+   "euphoria_known": 4,
+   "row_capture": {
+    "table": "p09.long",
+    "row": 12,
+    "file": "work/row_capture_audit_20261215/rows/table/p09_long_row12.webp",
+    "printed_total": 3666,
+    "printed_avg": 172,
+    "match": "score",
+    "rank_agrees": true,
+    "print_label": "양월 팀",
+    "basis": "원장 rank = 인쇄 행",
+    "source_item": "R-B1-UNREAD"
+   }
   },
   {
    "sample_id": "SMP-0165",
@@ -13171,7 +13979,19 @@
    "rollup_excluded": false,
    "duplicate_of": null,
    "position_known": 4,
-   "euphoria_known": 4
+   "euphoria_known": 4,
+   "row_capture": {
+    "table": "p09.long",
+    "row": 11,
+    "file": "work/row_capture_audit_20261215/rows/table/p09_long_row11.webp",
+    "printed_total": 3505,
+    "printed_avg": 175,
+    "match": "score",
+    "rank_agrees": true,
+    "print_label": "브룸 전력 팀",
+    "basis": "원장 rank = 인쇄 행",
+    "source_item": "R-B1-UNREAD"
+   }
   },
   {
    "sample_id": "SMP-0167",
@@ -13481,7 +14301,19 @@
    "rollup_excluded": false,
    "duplicate_of": null,
    "position_known": 4,
-   "euphoria_known": 4
+   "euphoria_known": 4,
+   "row_capture": {
+    "table": "p09.long",
+    "row": 13,
+    "file": "work/row_capture_audit_20261215/rows/table/p09_long_row13.webp",
+    "printed_total": 3381,
+    "printed_avg": 161,
+    "match": "score",
+    "rank_agrees": true,
+    "print_label": "스파토데아 팀",
+    "basis": "원장 rank = 인쇄 행",
+    "source_item": "R-B1-UNREAD"
+   }
   },
   {
    "sample_id": "SMP-0171",
@@ -13809,7 +14641,19 @@
    "rollup_excluded": false,
    "duplicate_of": null,
    "position_known": 4,
-   "euphoria_known": 4
+   "euphoria_known": 4,
+   "row_capture": {
+    "table": "p09.long",
+    "row": 17,
+    "file": "work/row_capture_audit_20261215/rows/table/p09_long_row17.webp",
+    "printed_total": 2866,
+    "printed_avg": 137,
+    "match": "score",
+    "rank_agrees": true,
+    "print_label": "나무 계시 팀(구판)",
+    "basis": "원장 rank = 인쇄 행",
+    "source_item": "R-B1-UNREAD"
+   }
   },
   {
    "sample_id": "SMP-0175",
@@ -14131,7 +14975,19 @@
    "rollup_excluded": false,
    "duplicate_of": null,
    "position_known": 4,
-   "euphoria_known": 4
+   "euphoria_known": 4,
+   "row_capture": {
+    "table": "p09.long",
+    "row": 15,
+    "file": "work/row_capture_audit_20261215/rows/table/p09_long_row15.webp",
+    "printed_total": 3389,
+    "printed_avg": 154,
+    "match": "score",
+    "rank_agrees": true,
+    "print_label": "별 계시 팀(구판)",
+    "basis": "원장 rank = 인쇄 행",
+    "source_item": "R-B1-UNREAD"
+   }
   },
   {
    "sample_id": "SMP-0179",
@@ -90709,7 +91565,7 @@
    "raid_name": null,
    "boss_name": "신앙의 이동·Ⅱ형",
    "dealer_afflatus_hit": true,
-   "dealer_afflatus_status": "CONFLICT",
+   "dealer_afflatus_status": "VERIFIED",
    "mode": "수동",
    "rank": null,
    "score": 3274.4,
@@ -93953,7 +94809,7 @@
    "version": "4.0",
    "raid_name": null,
    "boss_name": "탄환의 겨울",
-   "dealer_afflatus_hit": true,
+   "dealer_afflatus_hit": false,
    "dealer_afflatus_status": "VERIFIED",
    "mode": "수동",
    "rank": null,
@@ -93963,7 +94819,7 @@
    "source_urls": [
     "https://arca.live/b/arcalivebreverse/184466738"
    ],
-   "note": "원본 status=신규, flags=없음, dup=0, src=R; 레이드명·순위·총피해는 원본 행에 없음; 딜러 마틸다(천체) vs 보스 약점 ['천체'] → 상성 O",
+   "note": "원본 status=신규, flags=없음, dup=0, src=R; 레이드명·순위·총피해는 원본 행에 없음; 딜러 몰디르(야수) vs 보스 약점 ['천체'] → 상성 X (R18 딜러 확정) | R18 K-248-DEALER: 딜러 몰디르 확정(사용자) — 상성 재계산 몰디르(야수) vs 탄환의 겨울 약점 [천체] → X. K-160 정본 슬롯 포지션 동기(몰디르 USER_CONFIRMED · 나머지 VERIFIED)",
    "source_record_id": "sampleData:C-234",
    "verification_status": "VERIFIED",
    "extra_scores": {},
@@ -93979,7 +94835,7 @@
      "character_name": "몰디르",
      "position": "딜러",
      "euphoria_state": "1광상",
-     "position_status": "UNVERIFIED",
+     "position_status": "USER_CONFIRMED",
      "euphoria_status": "VERIFIED",
      "euphoria_evidence": "대장 R-ARCA-MATILDA — 대장 R-ARCA-MATILDA 정정 승인 — 카드 队伍组成",
      "position_source": "party_slot_sync"
@@ -93989,17 +94845,17 @@
      "character_name": "6",
      "position": "서폿",
      "euphoria_state": "1광상",
-     "position_status": "UNVERIFIED",
+     "position_status": "VERIFIED",
      "euphoria_status": "VERIFIED",
      "euphoria_evidence": "대장 R-ARCA-MATILDA — 대장 R-ARCA-MATILDA 정정 승인 — 카드 队伍组成",
-     "position_source": "party_slot"
+     "position_source": "party_slot_sync"
     },
     {
      "character_name": "리아논",
      "slot_no": 3,
      "position": "서폿",
-     "position_status": "UNVERIFIED",
-     "position_source": "ledger_dominant_role",
+     "position_status": "VERIFIED",
+     "position_source": "party_slot_sync",
      "euphoria_state": "BASE",
      "euphoria_status": "VERIFIED",
      "euphoria_evidence": "대장 R-ARCA-MATILDA — 대장 R-ARCA-MATILDA 정정 승인 — 카드 队伍组成"
@@ -94009,10 +94865,10 @@
      "character_name": "나르키소스",
      "position": "탱커",
      "euphoria_state": "미광상",
-     "position_status": "UNVERIFIED",
+     "position_status": "VERIFIED",
      "euphoria_status": "VERIFIED",
      "euphoria_evidence": "대장 R-ARCA-MATILDA — 대장 R-ARCA-MATILDA 정정 승인 — 카드 队伍组成",
-     "position_source": "party_slot"
+     "position_source": "party_slot_sync"
     }
    ],
    "composition_basis": "direct",
@@ -94681,7 +95537,7 @@
    "source_urls": [
     "https://arca.live/b/arcalivebreverse/184466738"
    ],
-   "note": "원본 status=편입, flags=없음, dup=0, src=R; 레이드명·순위·총피해는 원본 행에 없음; 딜러 울리히(지능) vs 보스 약점 ['천체'] → 상성 X",
+   "note": "원본 status=편입, flags=없음, dup=0, src=R; 레이드명·순위·총피해는 원본 행에 없음; 딜러 이니그마(지능) vs 보스 약점 ['천체'] → 상성 X (R18) | R18 K-298-ARCH: 계열 전력 확정 · 딜러 이니그마 확정(사용자) — note의 «딜러 울리히»는 q004-base 시절 표기라 정정. 상성 이니그마(지능) vs 탄환의 겨울 [천체] → X 유지",
    "source_record_id": "sampleData:C-235",
    "verification_status": "VERIFIED",
    "extra_scores": {},
@@ -94696,7 +95552,7 @@
      "slot_no": 1,
      "character_name": "이니그마",
      "position": "딜러",
-     "position_status": "UNVERIFIED",
+     "position_status": "USER_CONFIRMED",
      "euphoria_state": "미광상",
      "euphoria_status": "VERIFIED",
      "position_source": "party_slot",
@@ -96142,7 +96998,7 @@
    "source_urls": [
     "https://www.bilibili.com/video/BV13SH56QE7B"
    ],
-   "note": "원본 status=편입, flags=rd, dup=0, src=R; 레이드명·순위·총피해는 원본 행에 없음; 딜러 노사전(나무) vs 보스 약점 ['천체'] → 상성 X",
+   "note": "원본 status=편입, flags=rd, dup=0, src=R; 레이드명·순위·총피해는 원본 행에 없음; 딜러 노사전(나무) vs 보스 약점 ['천체'] → 상성 X | R18 C-149894: 카페 149894 17위 8,007.7만 = 이 방 값들의 합(2,340.0+1,911.9+3,755.8) — 카드 3명(리아논·키페리나·투스 페어리) + 딜러 노사전 = q027 노사전 계시 파티로 4인 확정(대장 승인)",
    "source_record_id": "sampleData:C-567",
    "verification_status": "VERIFIED",
    "extra_scores": {},
@@ -96218,7 +97074,7 @@
    "source_urls": [
     "https://www.bilibili.com/video/BV13SH56QE7B"
    ],
-   "note": "원본 status=편입, flags=rd, dup=0, src=R; 레이드명·순위·총피해는 원본 행에 없음; 딜러 노사전(나무) vs 보스 약점 ['천체'] → 상성 X",
+   "note": "원본 status=편입, flags=rd, dup=0, src=R; 레이드명·순위·총피해는 원본 행에 없음; 딜러 노사전(나무) vs 보스 약점 ['천체'] → 상성 X | R18 C-149894: 카페 149894 17위 8,007.7만 = 이 방 값들의 합(2,340.0+1,911.9+3,755.8) — 카드 3명(리아논·키페리나·투스 페어리) + 딜러 노사전 = q027 노사전 계시 파티로 4인 확정(대장 승인)",
    "source_record_id": "sampleData:C-568",
    "verification_status": "VERIFIED",
    "extra_scores": {},
@@ -96294,7 +97150,7 @@
    "source_urls": [
     "https://www.bilibili.com/video/BV13SH56QE7B"
    ],
-   "note": "원본 status=편입, flags=rd, dup=0, src=R; 레이드명·순위·총피해는 원본 행에 없음; 딜러 노사전(나무) vs 보스 약점 ['야수', '지능'] → 상성 X",
+   "note": "원본 status=편입, flags=rd, dup=0, src=R; 레이드명·순위·총피해는 원본 행에 없음; 딜러 노사전(나무) vs 보스 약점 ['야수', '지능'] → 상성 X | R18 C-149894: 카페 149894 17위 8,007.7만 = 이 방 값들의 합(2,340.0+1,911.9+3,755.8) — 카드 3명(리아논·키페리나·투스 페어리) + 딜러 노사전 = q027 노사전 계시 파티로 4인 확정(대장 승인)",
    "source_record_id": "sampleData:C-569",
    "verification_status": "VERIFIED",
    "extra_scores": {},
@@ -110638,7 +111494,7 @@
    "total_damage": 2885.67,
    "dpr": null,
    "source_urls": [],
-   "note": "RAID_ONLY_SAMPLE 레이드 팀 단위 표본(원본 방 행 3개, 방 ['b1', 'b2', 'b3']). 보스명·서버·행 단위 출처 URL은 원본 raid 행에 없음. 방별 점수(원문 scores)는 extra_scores에 보존. sampleData와 겹치지 않는 팀만 표본으로 생성(총괄 2-3 확정). 딜러=",
+   "note": "RAID_ONLY_SAMPLE 레이드 팀 단위 표본(원본 방 행 3개, 방 ['b1', 'b2', 'b3']). 보스명·서버·행 단위 출처 URL은 원본 raid 행에 없음. 방별 점수(원문 scores)는 extra_scores에 보존. sampleData와 겹치지 않는 팀만 표본으로 생성(총괄 2-3 확정). 딜러= | R18 R-B2-9-RECHECK: 대장에 붙었던 «32위 카드»(TOP.32 · AVERAGE 1017.07W · 思想的表象)는 이 표본의 2번방 개별 카드다. 원문 BV16nk6zuEao 요약 카드(card_008, 总成绩 2,885.67W)와 개별 카드 3장(card_009~011)에서 4인 = 이니그마·카론·정화광·리아논, 방별 1043.03/1017.07/825.57 합 2,885.67W = 원장 총피해와 일치 → 원장 4인(q107) 정합, 정정 없음",
    "source_record_id": "raid:q107:4.1:auto:rank32",
    "verification_status": "VERIFIED",
    "extra_scores": {
@@ -110702,7 +111558,88 @@
    "rollup_excluded": false,
    "duplicate_of": null,
    "position_known": 4,
-   "euphoria_known": 4
+   "euphoria_known": 4,
+   "rank_card": {
+    "card_type": "auto_total",
+    "rank": 32,
+    "total": 2885.67,
+    "boss_scores": [
+     1043.03,
+     1017.07,
+     825.57
+    ],
+    "stat_exclude": false,
+    "ledger_rank": 32,
+    "rank_note": "원문 인쇄 순위 = 원장 rank",
+    "summary_card": "work/evidence_webp/bilibili/BV16nk6zuEao/card_008.webp",
+    "individual_cards": [
+     "work/evidence_webp/bilibili/BV16nk6zuEao/card_009.webp",
+     "work/evidence_webp/bilibili/BV16nk6zuEao/card_010.webp",
+     "work/evidence_webp/bilibili/BV16nk6zuEao/card_011.webp"
+    ],
+    "members_printed": [
+     "이니그마",
+     "카론",
+     "정화광",
+     "리아논"
+    ],
+    "verdict": "ledger_matches"
+   },
+   "captures": [
+    {
+     "kind": "card",
+     "priority": 3,
+     "path": "work/evidence_webp/bilibili/BV16nk6zuEao/card_008.webp",
+     "bytes": 144268,
+     "quality": null,
+     "shared_ref": false,
+     "card_type": "auto_total",
+     "role": "summary_card",
+     "desc": "TOP.32 程和戎(정화광 & 카론) · 总成绩 2,885.67W · 1043.03 / 1017.07 / 825.57"
+    },
+    {
+     "kind": "card",
+     "priority": 3,
+     "path": "work/evidence_webp/bilibili/BV16nk6zuEao/card_009.webp",
+     "bytes": 159506,
+     "width": 1280,
+     "height": 720,
+     "quality": 80,
+     "shared_ref": false,
+     "card_type": "auto_boss",
+     "role": "individual_card",
+     "boss": "신화의 유문(神话的遗闻)",
+     "printed_avg": 1043.03
+    },
+    {
+     "kind": "card",
+     "priority": 3,
+     "path": "work/evidence_webp/bilibili/BV16nk6zuEao/card_010.webp",
+     "bytes": 150684,
+     "width": 1280,
+     "height": 720,
+     "quality": 80,
+     "shared_ref": false,
+     "card_type": "auto_boss",
+     "role": "individual_card",
+     "boss": "사상의 표상(思想的表象)",
+     "printed_avg": 1017.07
+    },
+    {
+     "kind": "card",
+     "priority": 3,
+     "path": "work/evidence_webp/bilibili/BV16nk6zuEao/card_011.webp",
+     "bytes": 146372,
+     "width": 1280,
+     "height": 720,
+     "quality": 80,
+     "shared_ref": false,
+     "card_type": "auto_boss",
+     "role": "individual_card",
+     "boss": "생명의 기근(生命的饥馑)",
+     "printed_avg": 825.57
+    }
+   ]
   },
   {
    "sample_id": "SMP-1417",
@@ -110942,7 +111879,7 @@
    "total_damage": 2397.37,
    "dpr": null,
    "source_urls": [],
-   "note": "RAID_ONLY_SAMPLE 레이드 팀 단위 표본(원본 방 행 3개, 방 ['b1', 'b2', 'b3']). 보스명·서버·행 단위 출처 URL은 원본 raid 행에 없음. 방별 점수(원문 scores)는 extra_scores에 보존. sampleData와 겹치지 않는 팀만 표본으로 생성(총괄 2-3 확정). 딜러=",
+   "note": "RAID_ONLY_SAMPLE 레이드 팀 단위 표본(원본 방 행 3개, 방 ['b1', 'b2', 'b3']). 보스명·서버·행 단위 출처 URL은 원본 raid 행에 없음. 방별 점수(원문 scores)는 extra_scores에 보존. sampleData와 겹치지 않는 팀만 표본으로 생성(총괄 2-3 확정). 딜러= | R18 R-B2-9-RECHECK: 원문에서 이 표본의 카드 2장 세트를 직접 찾음 — 요약 카드 «TOP.34 战备玛丽安娜»(总成绩 2,397.37W · 663.76/990.66/742.95, 프레임 11초)와 개별 카드 3장(card_001~003, 보스별 4인 배치 = 나르키소스·리아논·몰디르·센티널). 두 세트 모두 원장 총피해·4인(q108)과 일치. 원문 인쇄 순위가 TOP.34인 것은 인쇄 순서 오류(2,364.04W가 TOP.33으로 먼저 인쇄)이며 원장은 총점 내림차순으로 rank 33이 맞다 → 4인 정정 없음",
    "source_record_id": "raid:q108:4.1:auto:rank33",
    "verification_status": "VERIFIED",
    "extra_scores": {
@@ -111006,7 +111943,88 @@
    "rollup_excluded": false,
    "duplicate_of": null,
    "position_known": 4,
-   "euphoria_known": 4
+   "euphoria_known": 4,
+   "rank_card": {
+    "card_type": "auto_total",
+    "rank": 34,
+    "total": 2397.37,
+    "boss_scores": [
+     663.76,
+     990.66,
+     742.95
+    ],
+    "stat_exclude": false,
+    "ledger_rank": 33,
+    "rank_note": "원문 인쇄 TOP.34 — 원장은 총점 내림차순 재정렬로 rank 33",
+    "summary_card": "work/ledger_apply_r18/evidence/BV16nk6zuEao_TOP34_total.webp",
+    "individual_cards": [
+     "work/evidence_webp/bilibili/BV16nk6zuEao/card_001.webp",
+     "work/evidence_webp/bilibili/BV16nk6zuEao/card_002.webp",
+     "work/evidence_webp/bilibili/BV16nk6zuEao/card_003.webp"
+    ],
+    "members_printed": [
+     "나르키소스",
+     "리아논",
+     "몰디르",
+     "센티널"
+    ],
+    "verdict": "ledger_matches"
+   },
+   "captures": [
+    {
+     "kind": "card",
+     "priority": 3,
+     "path": "work/ledger_apply_r18/evidence/BV16nk6zuEao_TOP34_total.webp",
+     "bytes": 99352,
+     "quality": null,
+     "shared_ref": false,
+     "card_type": "auto_total",
+     "role": "summary_card",
+     "desc": "TOP.34 战备玛丽安娜(센티널 & 몰디르) · 总成绩 2,397.37W · 663.76 / 990.66 / 742.95"
+    },
+    {
+     "kind": "card",
+     "priority": 3,
+     "path": "work/evidence_webp/bilibili/BV16nk6zuEao/card_001.webp",
+     "bytes": 159000,
+     "width": 1280,
+     "height": 720,
+     "quality": 80,
+     "shared_ref": false,
+     "card_type": "auto_boss",
+     "role": "individual_card",
+     "boss": "신화의 유문(神话的遗闻)",
+     "printed_avg": 663.76
+    },
+    {
+     "kind": "card",
+     "priority": 3,
+     "path": "work/evidence_webp/bilibili/BV16nk6zuEao/card_002.webp",
+     "bytes": 149684,
+     "width": 1280,
+     "height": 720,
+     "quality": 80,
+     "shared_ref": false,
+     "card_type": "auto_boss",
+     "role": "individual_card",
+     "boss": "사상의 표상(思想的表象)",
+     "printed_avg": 990.66
+    },
+    {
+     "kind": "card",
+     "priority": 3,
+     "path": "work/evidence_webp/bilibili/BV16nk6zuEao/card_003.webp",
+     "bytes": 143996,
+     "width": 1280,
+     "height": 720,
+     "quality": 80,
+     "shared_ref": false,
+     "card_type": "auto_boss",
+     "role": "individual_card",
+     "boss": "생명의 기근(生命的饥馑)",
+     "printed_avg": 742.95
+    }
+   ]
   },
   {
    "sample_id": "SMP-1421",
@@ -111246,7 +112264,7 @@
    "total_damage": 2364.04,
    "dpr": null,
    "source_urls": [],
-   "note": "RAID_ONLY_SAMPLE 레이드 팀 단위 표본(원본 방 행 3개, 방 ['b1', 'b2', 'b3']). 보스명·서버·행 단위 출처 URL은 원본 raid 행에 없음. 방별 점수(원문 scores)는 extra_scores에 보존. sampleData와 겹치지 않는 팀만 표본으로 생성(총괄 2-3 확정). 딜러=스파토데아",
+   "note": "RAID_ONLY_SAMPLE 레이드 팀 단위 표본(원본 방 행 3개, 방 ['b1', 'b2', 'b3']). 보스명·서버·행 단위 출처 URL은 원본 raid 행에 없음. 방별 점수(원문 scores)는 extra_scores에 보존. sampleData와 겹치지 않는 팀만 표본으로 생성(총괄 2-3 확정). 딜러=스파토데아 | R18 R-B2-9-RECHECK: 원문 «TOP.33» 카드 세트(요약 2,364.04W + 개별 606.11/1052.24/705.69)는 이 표본이다(4인 스파토데아·리아논·이졸데·나르키소스 = 원장 q109). 원장 rank 34는 총점 내림차순 재정렬값 — 인쇄 순위와 1차이를 note로 남긴다",
    "source_record_id": "raid:q109:4.1:auto:rank34",
    "verification_status": "VERIFIED",
    "extra_scores": {
@@ -111310,7 +112328,88 @@
    "rollup_excluded": false,
    "duplicate_of": null,
    "position_known": 4,
-   "euphoria_known": 4
+   "euphoria_known": 4,
+   "rank_card": {
+    "card_type": "auto_total",
+    "rank": 33,
+    "total": 2364.04,
+    "boss_scores": [
+     606.11,
+     1052.24,
+     705.69
+    ],
+    "stat_exclude": false,
+    "ledger_rank": 34,
+    "rank_note": "원문 인쇄 TOP.33 — 원장은 총점 내림차순 재정렬로 rank 34",
+    "summary_card": "work/ledger_apply_r18/evidence/BV16nk6zuEao_TOP33_total.webp",
+    "individual_cards": [
+     "work/evidence_webp/bilibili/BV16nk6zuEao/card_005.webp",
+     "work/evidence_webp/bilibili/BV16nk6zuEao/card_006.webp",
+     "work/evidence_webp/bilibili/BV16nk6zuEao/card_007.webp"
+    ],
+    "members_printed": [
+     "나르키소스",
+     "리아논",
+     "이졸데",
+     "스파토데아"
+    ],
+    "verdict": "ledger_matches"
+   },
+   "captures": [
+    {
+     "kind": "card",
+     "priority": 3,
+     "path": "work/ledger_apply_r18/evidence/BV16nk6zuEao_TOP33_total.webp",
+     "bytes": 103550,
+     "quality": null,
+     "shared_ref": false,
+     "card_type": "auto_total",
+     "role": "summary_card",
+     "desc": "TOP.33 可燃伊(스파토데아 & 이졸데) · 总成绩 2,364.04W · 606.11 / 1052.24 / 705.69"
+    },
+    {
+     "kind": "card",
+     "priority": 3,
+     "path": "work/evidence_webp/bilibili/BV16nk6zuEao/card_005.webp",
+     "bytes": 167378,
+     "width": 1280,
+     "height": 720,
+     "quality": 80,
+     "shared_ref": false,
+     "card_type": "auto_boss",
+     "role": "individual_card",
+     "boss": "신화의 유문(神话的遗闻)",
+     "printed_avg": 606.11
+    },
+    {
+     "kind": "card",
+     "priority": 3,
+     "path": "work/evidence_webp/bilibili/BV16nk6zuEao/card_006.webp",
+     "bytes": 164020,
+     "width": 1280,
+     "height": 720,
+     "quality": 80,
+     "shared_ref": false,
+     "card_type": "auto_boss",
+     "role": "individual_card",
+     "boss": "사상의 표상(思想的表象)",
+     "printed_avg": 1052.24
+    },
+    {
+     "kind": "card",
+     "priority": 3,
+     "path": "work/evidence_webp/bilibili/BV16nk6zuEao/card_007.webp",
+     "bytes": 153650,
+     "width": 1280,
+     "height": 720,
+     "quality": 80,
+     "shared_ref": false,
+     "card_type": "auto_boss",
+     "role": "individual_card",
+     "boss": "생명의 기근(生命的饥馑)",
+     "printed_avg": 705.69
+    }
+   ]
   },
   {
    "sample_id": "SMP-1425",
@@ -123485,7 +124584,7 @@
    "raid_name": null,
    "boss_name": "신앙의 이동·Ⅱ형",
    "dealer_afflatus_hit": true,
-   "dealer_afflatus_status": "CONFLICT",
+   "dealer_afflatus_status": "VERIFIED",
    "mode": "수동",
    "rank": null,
    "score": 1240.0,
@@ -123494,7 +124593,7 @@
    "source_urls": [
     "https://www.youtube.com/watch?v=0LfI6LW0iiQ"
    ],
-   "note": "원본 status=신규, flags=없음, dup=0, src=R; 레이드명·순위·총피해는 원본 행에 없음; 딜러 안조 날라(야수) vs 보스 약점 ['야수', '지능'] → 상성 O",
+   "note": "원본 status=신규, flags=없음, dup=0, src=R; 레이드명·순위·총피해는 원본 행에 없음; 딜러 브룸·안조 날라() vs 보스 약점 ['야수', '지능'] → 상성 O (R18) | R18 K-299-ARCH: 계열 전력 · 2딜러(브룸·안조 날라) 확정(사용자) — 양 딜러 모두 야수, 보스 신앙의 이동·Ⅱ형 약점 [야수·지능] → 상성 O 유지, CONFLICT 해소",
    "source_record_id": "sampleData:C-118",
    "verification_status": "UNVERIFIED",
    "extra_scores": {},
@@ -123529,7 +124628,7 @@
      "slot_no": 3,
      "character_name": "브룸",
      "position": "딜러",
-     "position_status": "VERIFIED",
+     "position_status": "USER_CONFIRMED",
      "euphoria_state": "미광상",
      "euphoria_status": "VERIFIED",
      "position_source": "user_item",
@@ -123539,7 +124638,7 @@
      "slot_no": 4,
      "character_name": "안조 날라",
      "position": "딜러",
-     "position_status": "VERIFIED",
+     "position_status": "USER_CONFIRMED",
      "euphoria_state": "미광상",
      "euphoria_status": "VERIFIED",
      "position_source": "user_item",

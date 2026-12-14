@@ -3,7 +3,7 @@
   "stage": "production",
   "generated_at": "2026-12-14",
   "party_count": 323,
-  "source": "v10.6-r16 + 2026-12-15 행별 단독 캡처 재조사 승인 4건(R17)",
+  "source": "v10.6-r17 + 2026-12-15 대장 사용자 승인 7건(R18)",
   "schema": "party-sample-schema-spec.md + party_sim 확정 스키마",
   "approvals": [
    "party_sim/gemini-sim4-review-response.md (시뮬레이션 승인)",
@@ -92,7 +92,7 @@
    "party_euphoria2/gemini-r1-response.md (Q1~Q8 승인 · 파티 정황 안 A · R10~R13)",
    "party_euphoria2/gemini-r4-response.md (Q4 R11 센츄리온 제외 · Q5 R12 값 유지·문구만 갱신)"
   ],
-  "revision": "r17-1",
+  "revision": "r18-1",
   "changes_v10_6_r2": [
    "센츄리온 1광상 계열 정정(변위→술식) 반영 — 7개 센츄리온 슬롯의 euphoria_archetype_note 문구만 갱신",
    "euphoria_state·euphoria_status·euphoria_archetype·euphoria_archetype_match·euphoria_candidate 값 불변(2광상=변위 유지 · q002·q077·q094·q113·q114·q118 MATCH / K-159 MISMATCH)",
@@ -132,6 +132,13 @@
    "R-S8-4 — SMP-1543·1545·1546·1548 4인 정정(파티 재정의 · K-124→v119 · K-127→v114 병합)",
    "R-42-BV1ZN — SMP-1632 수동 등록(q011 편입 · RP-0175)",
    "V-UNK — 판 후보 7건 버전 확정 · SMP-1583 서버 KR→CN · SMP-1582 모드 수동→자동"
+  ],
+  "changes_v10_6_r18": [
+   "K-248-DEALER — K-160 몰디르 딜러 확정(규칙 보류 해제) · SMP-1200 포지션 동기·상성 정정",
+   "K-298/299/300-ARCH — 계열 전력·전력·여광 확정 · 딜러 확정 · 임시 파티명 정리",
+   "R-B2-9-RECHECK — SMP-0020 4인 정정(마샤·카론·플러터 페이지·루시) · K-263 재정의(SMP-1420 보류)",
+   "C-149894 — q027 딜러 노사전 확정 기록(카페 17위 = SMP-1228·1229·1230, 신규 등록 없음)",
+   "R-B1-UNREAD — 표본 70건 행 단일 캡처(row_capture) 메타"
   ]
  },
  "parties": [
@@ -2675,7 +2682,7 @@
      "character_name": "노사전",
      "position": "딜러",
      "euphoria_state": "미광상",
-     "position_status": "VERIFIED",
+     "position_status": "USER_CONFIRMED",
      "euphoria_status": "VERIFIED"
     },
     {
@@ -2763,7 +2770,18 @@
    "fixed_dealer": "노사전",
    "fixed_dealer_source": "slot_dealer",
    "dealer_label": "노사전",
-   "dealer_label_source": "raw_dealer_characters_order"
+   "dealer_label_source": "raw_dealer_characters_order",
+   "dealer_assignment": {
+    "characters": [
+     "노사전"
+    ],
+    "tier": 4,
+    "source": "사용자 확정",
+    "evidence": "대장 C-149894 승인(2026-12-14 22:40 KST) — «딜러 지정», 메모 «노사전. 노사전 계시 파티.». 카페 149894 «4.0 레이드 수동전투 합산랭킹(명함) 1~17위» 17위 카드(8,007.7만 · 인쇄 리아논·키페리나·투스 페어리 + 딜러 닉네임)",
+    "status": "ASSIGNED",
+    "candidates": [],
+    "pending": []
+   }
   },
   {
    "party_id": "q028",
@@ -18155,9 +18173,8 @@
      "character_name": "몰디르",
      "position": "딜러",
      "euphoria_state": "1광상",
-     "position_status": "VERIFIED",
+     "position_status": "USER_CONFIRMED",
      "euphoria_status": "UNVERIFIED",
-     "position_rule_hold": "사용자 규칙(2026-12-14): 몰디르 고정 서폿 규칙 대상이지만 이 파티의 유일한 딜러라 보류",
      "euphoria_evidence": "표본 역동기화(추론) — 소속 표본 2건 전부 1광상"
     },
     {
@@ -18223,7 +18240,7 @@
     ],
     "tier": 4,
     "source": "사용자 확정",
-    "evidence": "사용자 확정 — 원문 dl 몰디르 지정",
+    "evidence": "대장 K-248-DEALER 승인(2026-12-14 22:36 KST) — «몰디르 딜러 확정». R16까지는 1번 슬롯 몰디르를 딜러로 두되 사용자 규칙(몰디르 고정 서폿) 대상이라 «보류» 표기였음",
     "status": "ASSIGNED",
     "candidates": [],
     "pending": []
@@ -18231,7 +18248,7 @@
    "position_assignment": {
     "rule": "v10.4 최종 (딜러>서폿>탱커 재배열 · 전역 포지션 규칙 · 고정 7명 딜러 · 근거 사슬: 전역 > 파티 원문 roles > 기존 확정 이력 > 전체 원문 roles > 미확정)",
     "role_evidence": {
-     "몰디르": "딜러 부여(사용자 확정)",
+     "몰디르": "딜러 부여(사용자 확정 — 대장 K-248-DEALER)",
      "6": "기존 확정 이력 다수결({'서폿': 5})",
      "리아논": "기존 확정 이력 다수결({'서폿': 63})",
      "나르키소스": "사용자 전역 포지션 규칙"
@@ -29859,37 +29876,33 @@
      "slot_no": 1,
      "character_name": "루시",
      "position": "딜러",
+     "position_status": "USER_CONFIRMED",
      "euphoria_state": "1광상",
-     "position_status": "VERIFIED",
-     "euphoria_status": "UNVERIFIED",
-     "euphoria_evidence": "표본 역동기화(추론) — 소속 표본 1건 전부 1광상"
+     "euphoria_status": "USER_CONFIRMED"
     },
     {
      "slot_no": 2,
-     "character_name": "코르부스",
-     "position": "딜러",
-     "euphoria_state": "미광상",
+     "character_name": "카론",
+     "position": "서폿",
      "position_status": "VERIFIED",
-     "euphoria_status": "VERIFIED",
-     "euphoria_evidence": "표본 역동기화 — 소속 표본 1건 판정값 단일"
+     "euphoria_state": "미광상",
+     "euphoria_status": "VERIFIED"
     },
     {
      "slot_no": 3,
-     "character_name": "브룸",
+     "character_name": "플러터 페이지",
      "position": "서폿",
-     "euphoria_state": "미광상",
      "position_status": "VERIFIED",
-     "euphoria_status": "VERIFIED",
-     "euphoria_evidence": "표본 역동기화 — 소속 표본 1건 판정값 단일"
+     "euphoria_state": "미광상",
+     "euphoria_status": "VERIFIED"
     },
     {
      "slot_no": 4,
-     "character_name": "이고르",
-     "position": "서폿",
-     "euphoria_state": "미광상",
+     "character_name": "마샤",
+     "position": "탱커",
      "position_status": "VERIFIED",
-     "euphoria_status": "VERIFIED",
-     "euphoria_evidence": "표본 역동기화 — 소속 표본 1건 판정값 단일"
+     "euphoria_state": "미광상",
+     "euphoria_status": "VERIFIED"
     }
    ],
    "base_character_cn": {
@@ -29923,31 +29936,26 @@
     "characters": [
      "루시"
     ],
-    "tier": 2,
-    "source": "party_name",
-    "evidence": "파티명 핵심 캐릭터 루시 · 딜러 이력 {'딜러': 3}",
+    "tier": 4,
+    "source": "사용자 확정",
+    "evidence": "대장 R-B2-9-RECHECK 승인 — 결과창 카드 4인에 루시(딜러) 확정",
     "status": "ASSIGNED",
     "candidates": [],
-    "pending": [],
-    "secondary_dealers": [
-     "코르부스"
-    ],
-    "secondary_note": "구성원 역할 이력 다수결·고정 규칙으로 딜러가 된 추가 딜러(파티명·dl 부여 아님)"
+    "pending": []
    },
    "position_assignment": {
     "rule": "v10.4 최종 (딜러>서폿>탱커 재배열 · 전역 포지션 규칙 · 고정 7명 딜러 · 근거 사슬: 전역 > 파티 원문 roles > 기존 확정 이력 > 전체 원문 roles > 미확정)",
     "role_evidence": {
-     "루시": "딜러 부여",
-     "브룸": "2딜러 상한 보정(이력 {'딜러': 10, '서폿': 1} → 서폿)",
-     "이고르": "2딜러 상한 보정(비딜러 역할 이력 없음 → 서폿)",
-     "코르부스": "사용자 고정 딜러 규칙(9명)"
+     "루시": "딜러 — R-B2-9-RECHECK 승인 정정",
+     "카론": "서폿 — R-B2-9-RECHECK 승인 정정",
+     "플러터 페이지": "서폿 — R-B2-9-RECHECK 승인 정정",
+     "마샤": "탱커 — R-B2-9-RECHECK 승인 정정"
     },
     "forced_dealers": [
-     "루시",
-     "코르부스"
+     "루시"
     ],
     "unresolved_roles": [],
-    "applied_at": "2026-12-12T23:45:00+09:00",
+    "applied_at": "2026-12-15T07:55:00+09:00",
     "approvals": [
      "gemini r2 판정",
      "gemini r3 쟁점 1~4 확정",
@@ -29969,18 +29977,19 @@
    "card_judged_by": "specimen_aggregate",
    "card_judged_at": "2026-12-12T23:45:00+09:00",
    "user_confirmation": {
-    "at": "2026-12-12T23:29:00+09:00",
-    "decision": "루시·코르부스 2딜러 고정, 브룸 서폿 (2딜러 상한 유지)",
-    "scope": "슬롯 포지션 확정만 — 슬롯 순서·구성 변경 없음",
-    "supersedes": "v10_4 user_review(코르부스-브룸·코르부스-루시 겹침 3딜러 우려)"
+    "at": "2026-12-14T22:39:08+09:00",
+    "decision": "결과창 카드 4인으로 정정(루시·카론·플러터 페이지·마샤), 루시 단일 딜러",
+    "scope": "파티 정의(4인·포지션·광상) 재정의 — 파티 ID 유지",
+    "supersedes": "2026-12-12 루시·코르부스 2딜러 고정(결과창과 불일치였음)"
    },
    "status": "active",
    "merged_into": null,
-   "party_signature": "루시:1광상|브룸:BASE|이고르:BASE|코르부스:BASE",
-   "fixed_dealer": null,
-   "fixed_dealer_source": "ambiguous_or_none",
-   "dealer_label": "루시·코르부스",
-   "dealer_label_source": "slot_dealer"
+   "party_signature": "루시:1광상|마샤:BASE|카론:BASE|플러터 페이지:BASE",
+   "fixed_dealer": "루시",
+   "fixed_dealer_source": "slot_dealer",
+   "dealer_label": "루시",
+   "dealer_label_source": "slot_dealer",
+   "redefined_by": "R-B2-9-RECHECK 승인 정정"
   },
   {
    "party_id": "K-264",
@@ -35337,14 +35346,14 @@
   },
   {
    "party_id": "K-298",
-   "party_name": "이니그마 정정 파티",
-   "party_archetype": null,
+   "party_name": "이니그마 전력 파티",
+   "party_archetype": "전력",
    "slots": [
     {
      "slot_no": 1,
      "character_name": "이니그마",
      "position": "딜러",
-     "position_status": "UNVERIFIED",
+     "position_status": "USER_CONFIRMED",
      "euphoria_state": "미광상",
      "euphoria_status": "VERIFIED"
     },
@@ -35383,12 +35392,23 @@
    "fixed_dealer": "이니그마",
    "fixed_dealer_source": "slot_dealer",
    "dealer_label": "이니그마",
-   "dealer_label_source": "slot_dealer"
+   "dealer_label_source": "slot_dealer",
+   "dealer_assignment": {
+    "characters": [
+     "이니그마"
+    ],
+    "tier": 4,
+    "source": "사용자 확정",
+    "evidence": "대장 K-298-ARCH 승인(2026-12-14 22:37 KST) — 계열 «전력» · «이니그마 딜러 확정». 근거: 결과창 «输出：哑谜»(이니그마) + R17 카드 4인 판독",
+    "status": "ASSIGNED",
+    "candidates": [],
+    "pending": []
+   }
   },
   {
    "party_id": "K-299",
-   "party_name": "브룸 정정 파티",
-   "party_archetype": null,
+   "party_name": "브룸-안조 날라 전력 파티",
+   "party_archetype": "전력",
    "slots": [
     {
      "slot_no": 1,
@@ -35410,7 +35430,7 @@
      "slot_no": 3,
      "character_name": "브룸",
      "position": "딜러",
-     "position_status": "VERIFIED",
+     "position_status": "USER_CONFIRMED",
      "euphoria_state": "미광상",
      "euphoria_status": "VERIFIED"
     },
@@ -35418,7 +35438,7 @@
      "slot_no": 4,
      "character_name": "안조 날라",
      "position": "딜러",
-     "position_status": "VERIFIED",
+     "position_status": "USER_CONFIRMED",
      "euphoria_state": "미광상",
      "euphoria_status": "VERIFIED"
     }
@@ -35433,12 +35453,24 @@
    "fixed_dealer": null,
    "fixed_dealer_source": "ambiguous_or_none",
    "dealer_label": "브룸·안조 날라",
-   "dealer_label_source": "slot_dealer"
+   "dealer_label_source": "slot_dealer",
+   "dealer_assignment": {
+    "characters": [
+     "브룸",
+     "안조 날라"
+    ],
+    "tier": 4,
+    "source": "사용자 확정",
+    "evidence": "대장 K-299-ARCH 승인(2026-12-14 22:37 KST) — 계열 «전력» · «2딜러»(브룸·안조 날라 확정). q033 «안조 날라-브룸 전력 파티» 표기를 준용해 파티명 정리",
+    "status": "ASSIGNED",
+    "candidates": [],
+    "pending": []
+   }
   },
   {
    "party_id": "K-300",
-   "party_name": "베릴 정정 파티",
-   "party_archetype": null,
+   "party_name": "베릴 여광 파티",
+   "party_archetype": "여광",
    "slots": [
     {
      "slot_no": 1,
@@ -35452,7 +35484,7 @@
      "slot_no": 2,
      "character_name": "베릴",
      "position": "딜러",
-     "position_status": "VERIFIED",
+     "position_status": "USER_CONFIRMED",
      "euphoria_state": "1광상",
      "euphoria_status": "VERIFIED"
     },
@@ -35483,7 +35515,18 @@
    "fixed_dealer": "베릴",
    "fixed_dealer_source": "slot_dealer",
    "dealer_label": "베릴",
-   "dealer_label_source": "slot_dealer"
+   "dealer_label_source": "slot_dealer",
+   "dealer_assignment": {
+    "characters": [
+     "베릴"
+    ],
+    "tier": 4,
+    "source": "사용자 확정",
+    "evidence": "대장 K-300-ARCH 승인(2026-12-14 22:37 KST) — 계열 «여광» · «베릴 딜러 유지». 슬롯 딜러 베릴(1광상) 그대로, 표본 SMP-1432 값 불변",
+    "status": "ASSIGNED",
+    "candidates": [],
+    "pending": []
+   }
   }
  ]
 }

@@ -1,10 +1,10 @@
 {
- "dataset_version": "v10.6-r17",
- "schema_version": "1.1.0",
+ "dataset_version": "v10.6-r18",
+ "schema_version": "1.2.1",
  "base_dataset_version": "v10.6",
- "base_revision": "v10.6-r16",
- "revision": "v10.6-r17",
- "created_at": "2026-12-15T08:05:00+09:00",
+ "base_revision": "v10.6-r17",
+ "revision": "v10.6-r18",
+ "created_at": "2026-12-15T08:25:00+09:00",
  "source_generated_at": "2026-12-15",
  "source_collection": "downloads/cherryburimi_specimens_v10_6.json (1,612행)",
  "user_confirmed_batch": {
@@ -99,31 +99,25 @@
  },
  "snapshot": {
   "immutable": true,
-  "snapshot_id": "3bb3389412d2fc571df9d1e3c18aa5de",
+  "snapshot_id": "7e491018c6d71bcf66802c85b5084921",
   "files": [
    {
     "path": "data/v10_6_r2/parties.json",
-    "bytes": 1106398,
-    "md5": "a950dae565e8ccb8324720aa847574ed",
-    "sha256": "d16e218d5207fc419367aa343554ad7606f432b5c1f1ff42483a346a8f84d504"
+    "bytes": 1108252,
+    "md5": "24779b50deedc528509b928d6780c9ef",
+    "sha256": "f752f10f1b56b6b3bdba2d4b40f18487825393415a231086a6f300f4a0eff048"
    },
    {
     "path": "data/v10_6_r2/specimens.json",
-    "bytes": 4630956,
-    "md5": "976ac3ef8f92a0913a223b328a537a1f",
-    "sha256": "3ce8241fc2a182e0af5a66d85d97ce97faa660953d0af1a25e69eb4f71a09184"
+    "bytes": 4667868,
+    "md5": "020c9fc2ac645e5208b4a61a267f9255",
+    "sha256": "73c4004c16a31ce3d425c76ba8392b4680c8f7e401dc3c33077ebe513b9debb7"
    },
    {
     "path": "data/v10_6_r2/tab08.json",
     "bytes": 388520,
     "md5": "ee0e396de17499c5ec5b019d0155b108",
     "sha256": "98b2af55ab2d0594043e3045d82941135d7405367b757a29d882f3b02d15cd9f"
-   },
-   {
-    "path": "data/v10_6_r2/raid_parties.json",
-    "bytes": 182954,
-    "md5": "78dd6e40587e7b4c472aa67d3d1cedfb",
-    "sha256": "c001d103135a60cb427887276c7a6092181de7e7238ce4c318504d0668448b71"
    }
   ]
  },
@@ -140,7 +134,8 @@
   "raid_parties": 175,
   "raid_ranking_specimens": 175,
   "rollup_excluded": 10,
-  "specimens_with_rooms": 21
+  "specimens_with_rooms": 21,
+  "specimens_with_row_capture": 70
  },
  "specimen_numbering": {
   "pattern": "SMP-####",
@@ -930,5 +925,52 @@
   ],
   "gemini": "R1 전건 승인 8/8(2026-12-15) · work/ledger_apply_r17/logs/r1_response.md",
   "backup": "data/v10_6_r2/backup/r17_pre/"
+ },
+ "r18_apply": {
+  "date": "2026-12-15",
+  "ledger_before": "v10.6-r17 (파티 323·활성 285·표본 1,632·RP 175)",
+  "ledger_after": "v10.6-r18 (파티 323·활성 285·표본 1632·RP 175)",
+  "source": "「표본 검증 대장」 사용자 승인 7건(2026-12-14 22:36~22:41 KST) + 사용자 후속 지시(32·33위 카드 각각 대조)",
+  "workspace": "work/ledger_apply_r18/out/ (patch_log.json · verify_results.json · CHANGES.md)",
+  "applied": [
+   "K-248-DEALER — K-160 몰디르 딜러 확정(규칙 보류 해제) · SMP-1200 포지션 동기·상성 True→False",
+   "K-298-ARCH — 계열 전력 · 이니그마 딜러 확정 · 파티명 «이니그마 전력 파티»",
+   "K-299-ARCH — 계열 전력 · 2딜러(브룸·안조 날라) · 파티명 «브룸-안조 날라 전력 파티»",
+   "K-300-ARCH — 계열 여광 · 베릴 딜러 유지 · 파티명 «베릴 여광 파티»",
+   "R-B2-9-RECHECK — SMP-0020 4인 정정(마샤·카론·플러터 페이지·루시) · K-263 재정의. SMP-1416(인쇄 32위)·SMP-1420(인쇄 34위=원장 33위)·SMP-1424(인쇄 33위=원장 34위)는 원문 카드 2종(요약+개별) 대조 결과 원장 4인과 일치 — 정정 없음, 근거 기록",
+   "C-149894 — q027 딜러 노사전 확정 기록(카페 17위 8,007.7만 = SMP-1228·1229·1230 합) · 신규 등록 없음",
+   "R-B1-UNREAD — 표본 70건 row_capture(행 단일 캡처) 메타 · 행 배정 오류 0"
+  ],
+  "counts": {
+   "fixes": 38,
+   "corrections": 2,
+   "party_redefinitions": 1,
+   "row_capture": 70,
+   "created_samples": [],
+   "created_raid": [],
+   "moves": [],
+   "merges": [],
+   "card_evidence": [
+    "SMP-1416",
+    "SMP-1420",
+    "SMP-1424"
+   ]
+  },
+  "not_applied": [
+   "SMP-1582 점수 불일치(원장 1282.4 vs 화면 1,004.8만) — R17 총괄 Q7 후속(값 정정 회차)",
+   "SMP-0325 boss_name 이형(태양의 충신→태양의 총신) — R17 총괄 Q8 후속(값 정정 회차)",
+   "SMP-1548 드루비스 광상 2광상 후보 — R17 총괄 Q6 후속(근거 보강 후 재판정)",
+   "SMP-1576·1581·1584·1585·1592·1593 판 확정 — 보류·기간표 밖 유지"
+  ],
+  "schema": {
+   "from": "1.2.0",
+   "to": "1.2.1",
+   "added": [
+    "specimens[].row_capture (R-B1-UNREAD 행 단일 캡처 메타)",
+    "specimens[].rank_card 확장 필드(summary_card·individual_cards·members_printed·ledger_rank·verdict)"
+   ]
+  },
+  "gemini": "R1 Q1~Q9 전건 승인(2026-12-15, gemini-3.5-flash-lite) · R2 [협업 종료 선언] · work/ledger_apply_r18/logs/",
+  "backup": "data/v10_6_r2/backup/r18_pre/"
  }
 }

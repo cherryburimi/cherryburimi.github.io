@@ -1,7 +1,8 @@
 # v10.6-r5 데이터셋 스키마 (schema 1.2.0)
 
 - **데이터셋 버전**: `v10.6-r5` — 원본 `meta.version` `v10.6` + `meta.revision` `v10.6-r5`. 폴더명은 화면·스크립트 참조 경로(`data/v10_6_r2/`)를 유지하려고 그대로 두었다(내용·버전은 `manifest.revision`).
-- **스키마 버전**: `1.2.0` — 이 문서의 필드·ID·번호 규칙. 필드 의미가 바뀌면 올린다.
+- **스키마 버전**: `1.2.1` — 이 문서의 필드·ID·번호 규칙. 필드 의미가 바뀌면 올린다.
+  - 1.2.1(2026-12-15): 표본 `row_capture`(표·행·행 단일 캡처 경로·인쇄 총피해/턴평균·match=basis) 추가 — R-B1-UNREAD(못 읽던 표 7개 75행) 행 배정 근거. 표본 `rank_card`에 `summary_card`·`individual_cards`·`members_printed`·`ledger_rank`·`verdict` 확장(레이드 카드 요약/개별 2종 대조).
   - 1.2.0(2026-12-14): 표본 `composition_basis`(direct/party_row/derived)·`composition_evidence`·`composition_direct`·`server_basis`·`member_correction`·`party_id_before_split`·`party_id_before_merge`, 파티 `composition_correction`·`euphoria_variant.differing_members`, tab08 `version_periods`·`server_legend`·`composition_legend` 추가.
   - 1.1.0(2026-12-14): 상태값 `USER_CONFIRMED` 추가(사용자 확인·사용자 기본값 규칙으로 확정된 값). 파티 `split_variant`/`split_reason`/`split_from`(구성 분리), `position_rule_hold`(규칙 적용 보류), 표본 `user_confirmed`/`user_confirmed_at`/`party_id_before_merge`, 파티 `deleted`+`merged_into`(논리 삭제·병합) 명문화.
 - **불변 스냅샷**: `manifest.json` 의 `snapshot.snapshot_id`(`1a5eb56ff6544bc0654ba055ba4b7a28`), 파일별 `md5`·`sha256`·`bytes`. 판본이 바뀌면 새 스냅샷을 기록한다(직전 `v10.6-r4` 스냅샷 `973aca5e…`·`v10.6-r3` `07aa8e99…` 는 CHANGELOG에 남는다).
