@@ -16,7 +16,7 @@
    "insight_missing": 14
   },
   "sources": [
-   "miniapps/reverse1999-dpr/data/v10_6_r2/tab08.json (캐릭터 142·보스 29)",
+   "miniapps/reverse1999-dpr/data/current/tab08.json (캐릭터 142·보스 29)",
    "miniapps/reverse1999-dpr/index.html #data/#noteData/#raidIndexData",
    "work/tools/character_portraits_huiji.json (초상화 272장)"
   ]
@@ -1706,7 +1706,7 @@
      ],
      "role_note": "계시 서포터(즉흥 주문)",
      "usage_note": "계시 파티 서폿 — 사이트 v118 '천체 계시 파티'(1광상), K-158(바르카롤라 계시) MISSING.",
-     "archetype_basis": "시뮬레이터 21: v2.8 · 계시 서포터 / 부민님 확정 태그 '레굴루스 1광상 계시'(2026-12-09)",
+     "archetype_basis": "시뮬레이터 21: v2.8 · 계시 서포터 / 체리부리미님 확정 태그 '레굴루스 1광상 계시'(2026-12-09)",
      "archetype_source": [
       "https://www.reverse1999-simulator.com/ko/euphoria_guide/21"
      ]
@@ -1734,7 +1734,7 @@
      ],
      "role_note": "마도구 딜러",
      "usage_note": "마도구 파티 딜러 — q020 '레굴루스 마도구 파티'(표본 24), K-187·K-202(원문 표기 없음/일부).",
-     "archetype_basis": "시뮬레이터 45: v3.7 · 마도구 딜러 / 부민님 확정 태그 '2광상 마도구'(2026-12-09) / K-187 원문 rooms_meta.dlk='레굴루스(2광상)'",
+     "archetype_basis": "시뮬레이터 45: v3.7 · 마도구 딜러 / 체리부리미님 확정 태그 '2광상 마도구'(2026-12-09) / K-187 원문 rooms_meta.dlk='레굴루스(2광상)'",
      "archetype_source": [
       "https://www.reverse1999-simulator.com/ko/euphoria_guide/45"
      ]
@@ -2380,14 +2380,14 @@
       "multiplier": null,
       "calc_formula": null
      },
-     "notes": "계열 정정(v10.6-r2) — 부민님 2026-12-12 23:52 \"센츄리온 1광상은 술식 계열\": 2026-12-09 확정값 변위를 술식으로 정정(2광상 변위 유지 · 총괄 r4 Q1). 근거: 시뮬레이터 26 효과 I이 [백전백승 장군]·[아웃도어 스타]를 \"100% 술식 위력의 영향\"으로 전환. 사이트 index.html 센츄리온 stage1 tags=[\"변위\"]는 종전 값 — 사이트 동결로 미수정(앱 반영 별도 결정)",
+     "notes": "계열 정정(v10.6-r2) — 체리부리미님 2026-12-12 23:52 \"센츄리온 1광상은 술식 계열\": 2026-12-09 확정값 변위를 술식으로 정정(2광상 변위 유지 · 총괄 r4 Q1). 근거: 시뮬레이터 26 효과 I이 [백전백승 장군]·[아웃도어 스타]를 \"100% 술식 위력의 영향\"으로 전환. 사이트 index.html 센츄리온 stage1 tags=[\"변위\"]는 종전 값 — 사이트 동결로 미수정(앱 반영 별도 결정)",
      "euphoria_name": "운명이 기우는 방향",
      "archetype_focus": [
       "술식"
      ],
      "role_note": "술식 계열 현실·마법 딜러",
-     "usage_note": "술식 계열 딜러 — 1광상 효과로 [백전백승 장군]·[아웃도어 스타] 피해가 100% 술식 위력의 영향을 받음(시뮬레이터 26) · 부민님 정정 2026-12-12(종전 2026-12-09 확정값 변위를 정정). 파티 채용은 6곳 모두 2광상(변위).",
-     "archetype_basis": "시뮬레이터 26: v3.0 · 현실 딜러/마법 딜러, 효과 I '[ 백전백승 장군 ] [ 아웃도어 스타 ] (은)는 100% 술식 위력의 영향을 받음' / 부민님 정정 2026-12-12 '1광상=술식'(2026-12-09 확정값 '변위'를 정정) / 사이트 index.html 센츄리온 stage1 tags=['변위']는 종전 값(동결·미수정)",
+     "usage_note": "술식 계열 딜러 — 1광상 효과로 [백전백승 장군]·[아웃도어 스타] 피해가 100% 술식 위력의 영향을 받음(시뮬레이터 26) · 체리부리미님 정정 2026-12-12(종전 2026-12-09 확정값 변위를 정정). 파티 채용은 6곳 모두 2광상(변위).",
+     "archetype_basis": "시뮬레이터 26: v3.0 · 현실 딜러/마법 딜러, 효과 I '[ 백전백승 장군 ] [ 아웃도어 스타 ] (은)는 100% 술식 위력의 영향을 받음' / 체리부리미님 정정 2026-12-12 '1광상=술식'(2026-12-09 확정값 '변위'를 정정) / 사이트 index.html 센츄리온 stage1 tags=['변위']는 종전 값(동결·미수정)",
      "archetype_source": [
       "https://www.reverse1999-simulator.com/ko/euphoria_guide/26"
      ]
@@ -2908,7 +2908,7 @@
      ],
      "role_note": "자해 서폿 / 자해 서브 딜러",
      "usage_note": "신혈(자해) 서폿·서브딜러 — 파티·표본 데이터 0건(사이트 자료 없음).",
-     "archetype_basis": "시뮬레이터 6: v2.3 · 자해 서폿/자해 서브 딜러 / 부민님 확정(2026-12-08) 1·2광상 모두 신혈",
+     "archetype_basis": "시뮬레이터 6: v2.3 · 자해 서폿/자해 서브 딜러 / 체리부리미님 확정(2026-12-08) 1·2광상 모두 신혈",
      "archetype_source": [
       "https://www.reverse1999-simulator.com/ko/euphoria_guide/6"
      ]
@@ -2936,7 +2936,7 @@
      ],
      "role_note": "현실·신혈·술식 딜러",
      "usage_note": "신혈 딜러 — 파티·표본 데이터 0건. tab08 버전 2.75(콜라보) vs 사이트 표기 3.05 불일치.",
-     "archetype_basis": "시뮬레이터 29: v콜라보(2.75) · 현실/신혈/술식 딜러 / 부민님 확정 1·2광상 모두 신혈",
+     "archetype_basis": "시뮬레이터 29: v콜라보(2.75) · 현실/신혈/술식 딜러 / 체리부리미님 확정 1·2광상 모두 신혈",
      "archetype_source": [
       "https://www.reverse1999-simulator.com/ko/euphoria_guide/29"
      ]
@@ -2986,7 +2986,7 @@
       "신혈"
      ],
      "title": "조석처럼 바뀌는 생명",
-     "basis": "부민님 확정(2026-12-08) — 1·2광상 모두 신혈"
+     "basis": "체리부리미님 확정(2026-12-08) — 1·2광상 모두 신혈"
     }
    ],
    "rel": {
@@ -4582,7 +4582,7 @@
      ],
      "role_note": "자해 힐 서폿(신혈 힐)",
      "usage_note": "신혈 파티 힐·서폿 — 1계부터 [신혈] 누적, [정신 격려]를 치료로 전환.",
-     "archetype_basis": "시뮬레이터 19: v2.7 · 자해 서폿, 효과에 [신혈] / 나무위키 에즈라 4.6.1 '꺼지지 않는 씨앗'(신혈) / 부민님 확정 '1광상=신혈 전용'",
+     "archetype_basis": "시뮬레이터 19: v2.7 · 자해 서폿, 효과에 [신혈] / 나무위키 에즈라 4.6.1 '꺼지지 않는 씨앗'(신혈) / 체리부리미님 확정 '1광상=신혈 전용'",
      "archetype_source": [
       "https://www.reverse1999-simulator.com/ko/euphoria_guide/19",
       "https://namu.wiki/w/%EC%97%90%EC%A6%88%EB%9D%BC(%EB%A6%AC%EB%B2%84%EC%8A%A4%3A%201999)"
@@ -4611,7 +4611,7 @@
      ],
      "role_note": "전력 보호막 서폿",
      "usage_note": "전력 파티 보호막 서폿 — 사이트 K-128 '루시 전력 파티'(사용자 확정 2광상).",
-     "archetype_basis": "시뮬레이터 18: v2.7 · 전력덱 서폿/보호막 서폿, 효과에 [전력]·[전기장 폭주] / 나무위키 에즈라 4.6.2 / 부민님 확정 '2광상=전력 전용'",
+     "archetype_basis": "시뮬레이터 18: v2.7 · 전력덱 서폿/보호막 서폿, 효과에 [전력]·[전기장 폭주] / 나무위키 에즈라 4.6.2 / 체리부리미님 확정 '2광상=전력 전용'",
      "archetype_source": [
       "https://www.reverse1999-simulator.com/ko/euphoria_guide/18",
       "https://namu.wiki/w/%EC%97%90%EC%A6%88%EB%9D%BC(%EB%A6%AC%EB%B2%84%EC%8A%A4%3A%201999)"

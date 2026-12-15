@@ -93,7 +93,7 @@
    "party_euphoria2/gemini-r4-response.md (Q4 R11 센츄리온 제외 · Q5 R12 값 유지·문구만 갱신)"
   ],
   "revision": "r19-1",
-  "changes_v10_6_r2": [
+  "changes_current": [
    "센츄리온 1광상 계열 정정(변위→술식) 반영 — 7개 센츄리온 슬롯의 euphoria_archetype_note 문구만 갱신",
    "euphoria_state·euphoria_status·euphoria_archetype·euphoria_archetype_match·euphoria_candidate 값 불변(2광상=변위 유지 · q002·q077·q094·q113·q114·q118 MATCH / K-159 MISMATCH)",
    "R11 겹침 목록에서 센츄리온 제외(이터니티·릴리아 2명) — 센츄리온 null 슬롯 0이라 후보 10슬롯 유지(총괄 r4 Q4·Q5)"

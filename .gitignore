@@ -1,0 +1,11 @@
+# 로컬 전용·생성물 — 저장소에 넣지 않는다
+backup/
+data/*/backup/
+data/*/backup/**/
+*.bundle
+.DS_Store
+
+# 2026-12-16 3단계 검증 산출물(작업 폴더 전용)
+tools_stage3/
+logs_stage3/
+shots_stage3/

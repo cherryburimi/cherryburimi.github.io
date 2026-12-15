@@ -143,7 +143,7 @@
    "party_euphoria2/gemini-r4-response.md (Q7 표본 무변경 · 109항 체계 유지)"
   ],
   "revision": "r19-1",
-  "changes_v10_6_r2": [
+  "changes_current": [
    "센츄리온 1광상 계열 정정(변위→술식) — 표본 센츄리온 구성원 22명 전부 2광상(변위)이라 euphoria_archetype·match 값 변화 0",
    "다른 표본 필드 무변경(재계산 결과 동일)"
   ],
@@ -2174,14 +2174,14 @@
     "decided_by": "r24 ① 재판독 + 제미나이 R1 Q3 승인"
    }
   },
-  "changes_v10_6_r23_p1": [
+  "changes_current3_p1": [
    "R24-P1-VIDEO: 빌리빌리 result_screen_unconfirmed 13편 중 12편 해제(결과창 점수 전건 일치) · BV1PkBrBJEc3 유지",
    "R24-P1-TOP7: BV1x1Gx6DEic TOP.7 3번째 멤버 상충 = 방별 팀 차이로 해소 → 상충 기록 폐기(원장 값 무변경)",
    "R24-P1-TYPO: 유튜브 오타 ID youtube:s9wp8wK5EnC(s9wp8K5EnC4 중복·404) 제거",
    "R24-P1-TOP23: BV1EaTy6yEx3 TOP.23 단일 카드 값(2489.2/4046.3/1440.0) 정본 유지 + video_self_inconsistent 태그 격리(총점 카드 값 표본 0건)",
    "R24-P1-NEW4: frame_missing 4방 신설 — 1401.0·1332.7·2558.9·1444.0 (4인·RP 연결)"
   ],
-  "changes_v10_6_r23_p3": [
+  "changes_current3_p3": [
    "R24-P3-VIDEO: 유튜브 23편 브라우저 캡처(26장)로 결과 화면 확인 — video_labels confidence medium → high, frames_not_captured 플래그 23건 해제 · result_screen{t,score_printed,verdict} + captures 경로 기록",
    "R24-P3-HOLD: 화면 점수 ≠ 원장 4건(SMP-1575·1587·1597·1590)은 원장 score 무변경 + 보류 플래그 (score_pending_run_identification). SMP-1581 은 R23 보완 ② 정정값 1123.6 이 화면값과 일치(확인)",
    "R24-P3-UNVERIFIED: SMP-1580·1582 는 결과창 점수 미노출 → 원장 유지 + score_unverified_screen 플래그",
@@ -2189,7 +2189,7 @@
    "R24-P3-MEMBERS4: SMP-1582·1583·1584 4인 텍스트 확정 근거(전투 데이터 화면·설명란) note 보강",
    "R24-P3-COUNT0: 표본 수·4인·파티·RP 전건 무변경. 값 변경은 SMP-1596 score·total_damage 뿐(사용자 확정 A안)"
   ],
-  "changes_v10_6_r23_p2": [
+  "changes_current3_p2": [
    "R24-C/D-ROOMS: raid_parties.rooms boss_name 37칸 정정(3.8 표기차 33 + 3.7/4.0 보스 오기 4방) — 표본 값이 정본",
    "R24-N-DUP5: 숨은 중복 5건(SMP-1651~1655) 격리 — duplicate_of + rollup_excluded, SMP-1652~1655 보스명 «급성 선홍증·Ⅱ형» → «급성 선홍증»(카드 인쇄 急性猩红症)",
    "R24-B-1631: SMP-1631 damage_share(피해 합 기준 64.01/29.31/6.14/0.53) + 표 피해 합↔결과창 점수 차 note"
@@ -2206,14 +2206,14 @@
    "remaining_bypass_pairs": 0,
    "validator": "work/tools/validate_new_sample.py v1.7 — C7_DUP_BYPASS(WARN)"
   },
-  "changes_v10_6_r23_cleanup": [
+  "changes_current3_cleanup": [
    "R23-CLEANUP-LD01: 논리 삭제·병합 파티를 가리키던 표본 48건 중 미격리 35건 + SMP-1451 = 36건 party_id 이관(값 무변경)",
    "R23-CLEANUP-A34: 카드 전용 A 미반영 34방 → (카드, 팀) RP 21건 신설 + 단일 방 RP 2건 (신규 표본 0건)",
    "R23-CLEANUP-STATUS: RP status null 33건 정비(duplicate 8 · active 25) · 파티 CONFLICT 12 → VERIFIED · 삭제 파티 MERGED 36",
    "R23-CLEANUP-CARRY: SMP-1130·1210 RANK_CARD 승격 · SMP-1243 FLAG_SCORE_DISCREPANCY 해제(원장값 유지) · SMP-1020·1125 URL 현행 유지",
    "R23-CLEANUP-SCHEMA: RP 단위 (카드, 팀) 재정의 · shared_clear 우선 규칙 — 스키마 1.2.5 → 1.2.6"
   ],
-  "changes_v10_6_r23_total_damage": [
+  "changes_current3_total_damage": [
    "R-TD-01: 표본 `score`(만 단위 표시값) 제거 · `total_damage`를 1단위 정수로 일원화(score_precision 병기)",
    "R-TD-02: `total_damage`가 만 단위로 저장돼 있던 572건(ice_long·ice_mid·raid)을 ×10000 환산",
    "R-TD-03: `score`만 있던 969건을 int(round(score×10000))로 환산",
@@ -2279,7 +2279,7 @@
     "video_labels.videos[].result_screen.score_printed"
    ]
   },
-  "changes_v10_6_r23_yt6": [
+  "changes_current3_yt6": [
    "R23-YT6-01: SMP-1575·1587·1590·1597·1582·1580 total_damage 를 결과창 최종 기록으로 확정(정정 5 · 유지 1) — score_precision raw_integer",
    "R23-YT6-02: FLAG_SCORE_PENDING_RUN_IDENTIFICATION 4건(1575·1587·1590·1597) · FLAG_SCORE_UNVERIFIED_SCREEN 2건(1582·1580) 해제 — 결과창 캡처 연결",
    "R23-YT6-03: SMP-1582 R19 정정(1282.4 → 1004.8)이 역방향 오류였음을 감사 로그로 병기(→ 1282.4)",
@@ -2355,7 +2355,7 @@
     }
    ]
   },
-  "changes_v10_6_r23_bili89": [
+  "changes_current3_bili89": [
    "R24-P0-BILI89: 빌리빌리 89건 명함(P0) 단서 판정 반영 — CONFIRMED_P0 83 · NON_P0_FOUND 1 · NO_EVIDENCE 5",
    "R24-P0-ABBREV: `塑` 생략 약칭 `全0`/`全零` 17건(샤드1 11·샤드2 6)을 사용자 확정으로 CONFIRMED_P0 승격",
    "R24-P0-0088: SMP-0088(q034) 고정댓글 `塑造一纸其余零` = 플러터 페이지 1형상 → NON_P0_FOUND · rollup_excluded=true(명함 기준 집계 제외) · 표본 자체는 유효",

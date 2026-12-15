@@ -112,26 +112,26 @@
   "snapshot_id": "47b4f09adbab1101a75a28a3b509ce8d",
   "files": [
    {
-    "path": "data/v10_6_r2/parties.json",
+    "path": "data/current/parties.json",
     "bytes": 1146047,
     "md5": "b2135ee230bc7a93689f07462c8778e3",
     "sha256": "8b6f1f258f52de34232cf929bb6602f26b4a7784cf8a316c35ebf192cbca03a7"
    },
    {
-    "path": "data/v10_6_r2/specimens.json",
+    "path": "data/current/specimens.json",
     "bytes": 5846407,
     "md5": "43eda0cb0299b24831ed6f9974f305dc",
     "sha256": "719973552f7a388198d89e82b41925a18eaed6824b13b4a5d2dcd086df758cec"
    },
    {
-    "path": "data/v10_6_r2/tab08.json",
+    "path": "data/current/tab08.json",
     "bytes": 398505,
     "md5": "1f31c3f1e475ffeac260a30627ae3092",
     "sha256": "40741f365cb3521c46c8672d16d8a85e445ae607f0159b766b5f5f482df7d3f6"
    }
   ]
  },
- "loader": "data/v10_6_r2/dataset.js",
+ "loader": "data/current/dataset.js",
  "counts": {
   "parties": 326,
   "parties_in_file": 326,
@@ -288,19 +288,19 @@
  },
  "files": [
   {
-   "path": "data/v10_6_r2/parties.json",
+   "path": "data/current/parties.json",
    "bytes": 1061900,
    "md5": "bc15eae866ee3e9d844435ce91a2106f",
    "sha256": "3291ed88130e35071b5d4b5c9e56fa1977c96676972ea461c03473d199ac2e90"
   },
   {
-   "path": "data/v10_6_r2/specimens.json",
+   "path": "data/current/specimens.json",
    "bytes": 4089642,
    "md5": "2269e82c3ee1a677bcab577a1a9c196e",
    "sha256": "e3e97e4c652f59d7143a28bde839fcac9d6e82143b9dc0a943db494b81d9ec38"
   },
   {
-   "path": "data/v10_6_r2/tab08.json",
+   "path": "data/current/tab08.json",
    "bytes": 375451,
    "md5": "db967cc3effe1ad236ebf251b7a4f6a4",
    "sha256": "8650ce7fd645ff805e44930a9d86196f17ae16a353af91406c11658f16f435f7"
@@ -384,17 +384,17 @@
  "snapshot_r9": {
   "files": [
    {
-    "path": "data/v10_6_r2/specimens.json",
+    "path": "data/current/specimens.json",
     "bytes": 4155884,
     "md5": "6d57c006594f2b408be5c32a72eb5f5d"
    },
    {
-    "path": "data/v10_6_r2/parties.json",
+    "path": "data/current/parties.json",
     "bytes": 1075432,
     "md5": "8c3b931985aeaf3ab00b5c0101538b73"
    },
    {
-    "path": "data/v10_6_r2/tab08.json",
+    "path": "data/current/tab08.json",
     "bytes": 375451,
     "md5": "db967cc3effe1ad236ebf251b7a4f6a4"
    }
@@ -520,17 +520,17 @@
  "snapshot_r10": {
   "files": [
    {
-    "path": "data/v10_6_r2/specimens.json",
+    "path": "data/current/specimens.json",
     "bytes": 4157426,
     "md5": "4eae29066a59b4f74976a00b49fc8ffb"
    },
    {
-    "path": "data/v10_6_r2/parties.json",
+    "path": "data/current/parties.json",
     "bytes": 1075432,
     "md5": "8c3b931985aeaf3ab00b5c0101538b73"
    },
    {
-    "path": "data/v10_6_r2/tab08.json",
+    "path": "data/current/tab08.json",
     "bytes": 388520,
     "md5": "ee0e396de17499c5ec5b019d0155b108"
    }
@@ -737,7 +737,7 @@
    "ssot.js",
    "work/_reverse1999-raid-data/raid_data.json"
   ],
-  "backup": "data/v10_6_r2/backup/r12_pre/ (specimens·parties·manifest·CHANGELOG + md5_pre_r12.json)"
+  "backup": "data/current/backup/r12_pre/ (specimens·parties·manifest·CHANGELOG + md5_pre_r12.json)"
  },
  "snapshot_r12": {
   "files": [
@@ -816,7 +816,7 @@
    "work/_reverse1999-raid-data/raid_data.json",
    "work/new_samples_20261214_batch2/(원본·증거 캡처)"
   ],
-  "backup": "data/v10_6_r2/backup/r13_pre/ (specimens·parties·manifest·CHANGELOG + md5_pre_r13.json)"
+  "backup": "data/current/backup/r13_pre/ (specimens·parties·manifest·CHANGELOG + md5_pre_r13.json)"
  },
  "snapshot_r13": {
   "files": [
@@ -831,7 +831,7 @@
   }
  },
  "raid_parties": {
-  "path": "data/v10_6_r2/raid_parties.json",
+  "path": "data/current/raid_parties.json",
   "schema": "raid-subparty v1",
   "count": 328,
   "next_id": "RP-0329",
@@ -917,7 +917,7 @@
    "D-PARTYNAME 이름 55·계열 51·보스명 170 (레이드 파티 데이터는 다른 기준 — 일괄 치환 미적용)"
   ],
   "gemini": "R1 전건 승인(2026-12-15) · work/ledger_apply_r16/logs/r1_response.md",
-  "backup": "data/v10_6_r2/backup/r16_pre/"
+  "backup": "data/current/backup/r16_pre/"
  },
  "r17_apply": {
   "date": "2026-12-15",
@@ -992,7 +992,7 @@
    "SMP-1548 드루비스 광상 2광상 후보 — 제미나이 Q6: 근거 보강 후 재판정"
   ],
   "gemini": "R1 전건 승인 8/8(2026-12-15) · work/ledger_apply_r17/logs/r1_response.md",
-  "backup": "data/v10_6_r2/backup/r17_pre/"
+  "backup": "data/current/backup/r17_pre/"
  },
  "r18_apply": {
   "date": "2026-12-15",
@@ -1039,7 +1039,7 @@
    ]
   },
   "gemini": "R1 Q1~Q9 전건 승인(2026-12-15, gemini-3.5-flash-lite) · R2 [협업 종료 선언] · work/ledger_apply_r18/logs/",
-  "backup": "data/v10_6_r2/backup/r18_pre/"
+  "backup": "data/current/backup/r18_pre/"
  },
  "r19_apply": {
   "date": "2026-12-15",
@@ -1133,7 +1133,7 @@
    ]
   },
   "gemini": "R1 전면 승인(2026-12-15, gemini-3.5-flash-lite — 4대 쟁점 수용) · work/ledger_apply_r19/logs/r1_response.md",
-  "backup": "data/v10_6_r2/backup/r19_pre/"
+  "backup": "data/current/backup/r19_pre/"
  },
  "r20_apply": {
   "date": "2026-12-15",
@@ -1371,7 +1371,7 @@
   },
   "verification": "verify_r20.py 82항목 82 PASS / 0 FAIL (--post-apply 포함)",
   "gemini": "R1 전면 승인(2026-12-15, gemini-3.5-flash-lite — 판단 갈림점 3건 수용) · work/ledger_apply_r20/logs/r1_response.md",
-  "backup": "data/v10_6_r2/backup/r20_pre/",
+  "backup": "data/current/backup/r20_pre/",
   "deploy": "NOT_DEPLOYED — 사용자 지시(배포 금지). 로컬 정본만 v10.6-r20"
  },
  "r21_apply": {
@@ -1591,25 +1591,25 @@
   "rollup_excluded_before": 18,
   "verification": "verify_r21.py 84항목 0 FAIL (--post-apply 포함)",
   "gemini": "R1 승인 · R2 [협업 종료 선언] — work/ledger_apply_r21/logs/",
-  "backup": "data/v10_6_r2/backup/r21_pre/",
+  "backup": "data/current/backup/r21_pre/",
   "deploy": "NOT_DEPLOYED — 사용자 지시(배포 금지). 로컬 정본만 v10.6-r21"
  },
  "snapshot_r21": {
   "files": [
    {
-    "path": "data/v10_6_r2/parties.json",
+    "path": "data/current/parties.json",
     "bytes": 1125879,
     "md5": "fa000de2aba0c3e12fdda9e9f4972801",
     "sha256": "b7af8cf466df20bef52da3f3e2990584e5a5da8a2c5795b1334890253182626d"
    },
    {
-    "path": "data/v10_6_r2/specimens.json",
+    "path": "data/current/specimens.json",
     "bytes": 4880506,
     "md5": "44fb6ab3fc405625350c24ece7967aa2",
     "sha256": "582790d0e0c1b4ce58a49736300d29ba722e73ece1cebc23ca48c6361398f956"
    },
    {
-    "path": "data/v10_6_r2/tab08.json",
+    "path": "data/current/tab08.json",
     "bytes": 389315,
     "md5": "fb94f7f43a601145b2ee7daf7e6e7de9",
     "sha256": "82fbc841e2fccb5f7d6cc3ef7df45413c91c9377663eb469baff3f219170923b"
@@ -1650,25 +1650,25 @@
   "counts_changed": false,
   "verification": "verify_r22.py 88항목 0 FAIL (--post-apply 포함)",
   "gemini": "R1 승인 · R2 [협업 종료 선언] — work/ledger_apply_r22/logs/",
-  "backup": "data/v10_6_r2/backup/r22_pre/ (= work/ledger_apply_r22/backup/)",
+  "backup": "data/current/backup/r22_pre/ (= work/ledger_apply_r22/backup/)",
   "deploy": "NOT_DEPLOYED — 사용자 지시(배포 금지). 로컬 정본만 v10.6-r22"
  },
  "snapshot_r22": {
   "files": [
    {
-    "path": "data/v10_6_r2/parties.json",
+    "path": "data/current/parties.json",
     "bytes": 1125866,
     "md5": "7b41e2e19c5c51eee7827f82e2183f8a",
     "sha256": "ff7cf4cd12355f13f45d5e0e3a866357bc716bf633eb3aa5c99b74205ed0402b"
    },
    {
-    "path": "data/v10_6_r2/specimens.json",
+    "path": "data/current/specimens.json",
     "bytes": 4880506,
     "md5": "44fb6ab3fc405625350c24ece7967aa2",
     "sha256": "582790d0e0c1b4ce58a49736300d29ba722e73ece1cebc23ca48c6361398f956"
    },
    {
-    "path": "data/v10_6_r2/tab08.json",
+    "path": "data/current/tab08.json",
     "bytes": 389315,
     "md5": "fb94f7f43a601145b2ee7daf7e6e7de9",
     "sha256": "82fbc841e2fccb5f7d6cc3ef7df45413c91c9377663eb469baff3f219170923b"
@@ -1764,7 +1764,7 @@
   "counts_changed": true,
   "verification": "verify_r23.py 80항목 0 FAIL (--post-apply 포함)",
   "gemini": "R1 승인 · R2 [협업 종료 선언] — work/ledger_apply_r23/logs/",
-  "backup": "data/v10_6_r2/backup/r23_pre/",
+  "backup": "data/current/backup/r23_pre/",
   "deploy": "NOT_DEPLOYED — 배포는 별도 승인. 로컬 정본만 v10.6-r23",
   "schema_changes": [
    "RP room_samples·rooms·room_rows·duplicate_of_rp·status=duplicate",
@@ -1820,19 +1820,19 @@
  "snapshot_r23": {
   "files": [
    {
-    "path": "data/v10_6_r2/parties.json",
+    "path": "data/current/parties.json",
     "bytes": 1133291,
     "md5": "26cb8b2a7f2525608239615e1580b4de",
     "sha256": "30d2139c60c5358fa6f102e43cc0a663c35772e1000a003081c011ac224d07c1"
    },
    {
-    "path": "data/v10_6_r2/specimens.json",
+    "path": "data/current/specimens.json",
     "bytes": 5595222,
     "md5": "cadbebd0285a0a871526cd7e2877faec",
     "sha256": "de952f534aeff8fc021cab487a64c1f2a69ac9b68d4d79da14d9818442e168d6"
    },
    {
-    "path": "data/v10_6_r2/tab08.json",
+    "path": "data/current/tab08.json",
     "bytes": 389315,
     "md5": "fb94f7f43a601145b2ee7daf7e6e7de9",
     "sha256": "82fbc841e2fccb5f7d6cc3ef7df45413c91c9377663eb469baff3f219170923b"
@@ -1883,7 +1883,7 @@
   "counts_changed": false,
   "verification": "work/ledger_apply_r23_patch/verify_patch.py (제미나이 R1 승인 후 반영)",
   "gemini": "R1 승인 · R2 [협업 종료 선언] — work/ledger_apply_r23_patch/logs/",
-  "backup": "data/v10_6_r2/backup/r23_part2_pre/",
+  "backup": "data/current/backup/r23_part2_pre/",
   "deploy": "NOT_DEPLOYED — 본 미니앱·GitHub Pages·index.html 무수정(브리프 제약)",
   "schema_changes": [
    "표본 source_url_scope (room_aggregate / table_post / table_post_unreadable)",
@@ -1893,19 +1893,19 @@
  "snapshot_r23_patch1": {
   "files": [
    {
-    "path": "data/v10_6_r2/parties.json",
+    "path": "data/current/parties.json",
     "bytes": 1133291,
     "md5": "26cb8b2a7f2525608239615e1580b4de",
     "sha256": "30d2139c60c5358fa6f102e43cc0a663c35772e1000a003081c011ac224d07c1"
    },
    {
-    "path": "data/v10_6_r2/specimens.json",
+    "path": "data/current/specimens.json",
     "bytes": 5660939,
     "md5": "e2cd7db221fc115855689882184ce401",
     "sha256": "be23ec792bede34c7c11204bda912461c8b24f97e6083c67c7e8ae5b7e232c80"
    },
    {
-    "path": "data/v10_6_r2/tab08.json",
+    "path": "data/current/tab08.json",
     "bytes": 398505,
     "md5": "1f31c3f1e475ffeac260a30627ae3092",
     "sha256": "40741f365cb3521c46c8672d16d8a85e445ae607f0159b766b5f5f482df7d3f6"
@@ -1986,7 +1986,7 @@
   "counts_changed": true,
   "verification": "work/r23_patch_part1/verify_part1.py --post-apply (전수 PASS)",
   "gemini": "R1 승인 — work/r23_patch_part1/logs/",
-  "backup": "data/v10_6_r2/backup/r23_part1_pre/",
+  "backup": "data/current/backup/r23_part1_pre/",
   "deploy": "NOT_DEPLOYED — 본 미니앱·GitHub Pages·index.html 무수정",
   "schema_changes": [
    "영상 라벨 result_screen{status,t,score_printed} · score_conflict{adopted,single_card,total_card} (선택 필드)",
@@ -2036,7 +2036,7 @@
     "approved_by": "사용자 확정 2026-12-15(A안) + 제미나이 총괄 검수"
    }
   },
-  "backup": "data/v10_6_r2/backup/r23_part3_pre/",
+  "backup": "data/current/backup/r23_part3_pre/",
   "deploy": "NOT_DEPLOYED — 본 미니앱·GitHub Pages·index.html 무수정(브리프 제약)",
   "schema_changes": [
    "video_labels.videos[].result_screen · captures · frames_captured · clear_count · single_battle",
@@ -2046,19 +2046,19 @@
  "snapshot_r23_dups37": {
   "files": [
    {
-    "path": "data/v10_6_r2/parties.json",
+    "path": "data/current/parties.json",
     "bytes": 1133291,
     "md5": "26cb8b2a7f2525608239615e1580b4de",
     "sha256": "30d2139c60c5358fa6f102e43cc0a663c35772e1000a003081c011ac224d07c1"
    },
    {
-    "path": "data/v10_6_r2/specimens.json",
+    "path": "data/current/specimens.json",
     "bytes": 5710867,
     "md5": "182c28f8a588217f90303d7704dc3220",
     "sha256": "9bf149ba52d8aced9dbeb5cb9c3b54502fcd967a994b169bbd69fc393c3768e0"
    },
    {
-    "path": "data/v10_6_r2/tab08.json",
+    "path": "data/current/tab08.json",
     "bytes": 398505,
     "md5": "1f31c3f1e475ffeac260a30627ae3092",
     "sha256": "40741f365cb3521c46c8672d16d8a85e445ae607f0159b766b5f5f482df7d3f6"
@@ -2113,30 +2113,30 @@
   "counts_changed": true,
   "verification": "work/r23_patch_dups37/verify_dups37.py --post-apply (전수 PASS)",
   "gemini": "R1 설계 승인 · R2 [협업 종료 선언] — work/r23_patch_dups37/logs/",
-  "backup": "data/v10_6_r2/backup/r23_dups37_pre/",
+  "backup": "data/current/backup/r23_dups37_pre/",
   "deploy": "NOT_DEPLOYED — 본 미니앱·GitHub Pages·index.html 무수정",
   "schema_changes": [
    "표본 name_correction · mode_mismatch_detected · mode_conflict · damage_share_note (선택 필드)",
    "RP rooms[b].boss_name_before · boss_name_basis · boss_name_fixed_at (선택 필드)",
-   "표본 meta.changes_v10_6_r23_p2 · meta.duplicate_audit_r23_p2 · RP meta.r23_p2"
+   "표본 meta.changes_current3_p2 · meta.duplicate_audit_r23_p2 · RP meta.r23_p2"
   ]
  },
  "snapshot_r23_cleanup_pre": {
   "files": [
    {
-    "path": "data/v10_6_r2/parties.json",
+    "path": "data/current/parties.json",
     "bytes": 1133291,
     "md5": "26cb8b2a7f2525608239615e1580b4de",
     "sha256": "30d2139c60c5358fa6f102e43cc0a663c35772e1000a003081c011ac224d07c1"
    },
    {
-    "path": "data/v10_6_r2/specimens.json",
+    "path": "data/current/specimens.json",
     "bytes": 5719989,
     "md5": "1ef346eccd03d00ee7f2a1edfe1b688f",
     "sha256": "2c85bc694b750f1904f46f8981f87dc8197aee7feb4a39b549be8b15e37fffa7"
    },
    {
-    "path": "data/v10_6_r2/tab08.json",
+    "path": "data/current/tab08.json",
     "bytes": 398505,
     "md5": "1f31c3f1e475ffeac260a30627ae3092",
     "sha256": "40741f365cb3521c46c8672d16d8a85e445ae607f0159b766b5f5f482df7d3f6"
@@ -2147,7 +2147,7 @@
  },
  "r23_cleanup_apply": {
   "date": "2026-12-15",
-  "label": "R23 마감 정비(v10_6_r23_cleanup_patch) — 48건 참조 이관 · (카드, 팀) RP 개편 · 상태 3묶음",
+  "label": "R23 마감 정비(current3_cleanup_patch) — 48건 참조 이관 · (카드, 팀) RP 개편 · 상태 3묶음",
   "ledger_after": "v10.6-r23 유지 (파티 326·표본 1676·RP 328[활성 293·중복 35]·스키마 1.2.6) — 버전 번호를 올리지 않은 정비 패치",
   "source": "work/remaining_unconfirmed_audit/{report.md §7 · items.json} (제미나이 R1 Q1~Q7 → R2 전건 승인 · [협업 종료 선언])",
   "workspace": "work/r23_patch_cleanup/ (out/patch_log_cleanup.json · out/verify_results.json · logs/)",
@@ -2174,7 +2174,7 @@
   },
   "counts_changed": true,
   "scores_changed": 0,
-  "backup": "data/v10_6_r2/backup/r23_cleanup_pre/",
+  "backup": "data/current/backup/r23_cleanup_pre/",
   "deploy": "NOT_DEPLOYED — 본 미니앱·GitHub Pages·index.html 무수정",
   "schema_changes": [
    "RP 단위 «(카드, 팀) = RP 1건» 재정의(카드 1장 안에서 방마다 팀이 갈리는 카드 6장)",
@@ -2186,19 +2186,19 @@
   "snapshot_id": "bbcc17045e2a08a6ebe4d485030aa216",
   "files": [
    {
-    "path": "data/v10_6_r2/parties.json",
+    "path": "data/current/parties.json",
     "bytes": 1146047,
     "md5": "b2135ee230bc7a93689f07462c8778e3",
     "sha256": "8b6f1f258f52de34232cf929bb6602f26b4a7784cf8a316c35ebf192cbca03a7"
    },
    {
-    "path": "data/v10_6_r2/specimens.json",
+    "path": "data/current/specimens.json",
     "bytes": 5731648,
     "md5": "e96e764c0bd133d78bc1100dc6d0bf1e",
     "sha256": "f789dfe7c5bc655ee192fb5237e7e1e6f137bf6c2f42b6c8a30c413f00423f4a"
    },
    {
-    "path": "data/v10_6_r2/tab08.json",
+    "path": "data/current/tab08.json",
     "bytes": 398505,
     "md5": "1f31c3f1e475ffeac260a30627ae3092",
     "sha256": "40741f365cb3521c46c8672d16d8a85e445ae607f0159b766b5f5f482df7d3f6"
@@ -2208,8 +2208,8 @@
  },
  "r23_total_damage_unify_apply": {
   "date": "2026-12-15",
-  "label": "score(만)/total_damage(1단위) 이중 저장 → total_damage 정수 일원화 (v10_6_r23_total_damage_unify_patch)",
-  "source": "부민님 지시 handoff(🛠️-레이드-점수-총-피해량-통합) + 제미나이 총괄 R1 Q1~Q8 전면 승인",
+  "label": "score(만)/total_damage(1단위) 이중 저장 → total_damage 정수 일원화 (current3_total_damage_unify_patch)",
+  "source": "체리부리미님 지시 handoff(🛠️-레이드-점수-총-피해량-통합) + 제미나이 총괄 R1 Q1~Q8 전면 승인",
   "workspace": "work/total_damage_unify/ (apply_unify.py · verify_unify.py · logs/)",
   "ledger_after": "v10.6-r23 유지(표본 1676 · RP 328 · 스키마 1.2.7) — 버전 번호를 올리지 않은 정비 패치",
   "items": {
@@ -2273,7 +2273,7 @@
    }
   },
   "preserved": "표본 번호·파티/RP 번호·보스·4인·광상·출처 URL·딜 비중·격리 플래그 무변경 · extra_scores·rank_card·video_labels 원문 보존",
-  "backup": "data/v10_6_r2/backup/r23_total_damage_unify_pre/",
+  "backup": "data/current/backup/r23_total_damage_unify_pre/",
   "deploy": "NOT_DEPLOYED — 본 미니앱·GitHub Pages·index.html 무수정",
   "schema_changes": [
    "표본 `score` 폐지 · `total_damage` 1단위 정수 · `score_precision` 신설",
@@ -2284,19 +2284,19 @@
  "snapshot_r23_yt6": {
   "files": [
    {
-    "path": "data/v10_6_r2/parties.json",
+    "path": "data/current/parties.json",
     "bytes": 1146047,
     "md5": "b2135ee230bc7a93689f07462c8778e3",
     "sha256": "8b6f1f258f52de34232cf929bb6602f26b4a7784cf8a316c35ebf192cbca03a7"
    },
    {
-    "path": "data/v10_6_r2/specimens.json",
+    "path": "data/current/specimens.json",
     "bytes": 5763499,
     "md5": "310100d80e83463c5c71984e0cbee117",
     "sha256": "f9f974bbf5c74e7e2120b12b6a49decd9cd5392c641dca2a44319d6b29bd105e"
    },
    {
-    "path": "data/v10_6_r2/tab08.json",
+    "path": "data/current/tab08.json",
     "bytes": 398505,
     "md5": "1f31c3f1e475ffeac260a30627ae3092",
     "sha256": "40741f365cb3521c46c8672d16d8a85e445ae607f0159b766b5f5f482df7d3f6"
@@ -2369,7 +2369,7 @@
   },
   "counts_changed": true,
   "scores_changed": 5,
-  "backup": "data/v10_6_r2/backup/r23_yt6_pre/",
+  "backup": "data/current/backup/r23_yt6_pre/",
   "deploy": "NOT_DEPLOYED — 본 미니앱·GitHub Pages·index.html 무수정",
   "schema_changes": [
    "표본 score_correction · score_discrepancy_flag_released(확장) · score_evidence(확장) · score_precision_before_r23_yt6 · video_scan.score_screen_final (선택 필드, 스키마 버전 불변)"
@@ -2429,7 +2429,7 @@
   "counts_note": "표본 수 1676 그대로 · rollup_excluded 198 → 199(SMP-0088) · specimens_effective 1478 → 1477",
   "scores_changed": false,
   "values_changed": false,
-  "backup": "data/v10_6_r2/backup/r23_bili89_pre/",
+  "backup": "data/current/backup/r23_bili89_pre/",
   "deploy": "NOT_DEPLOYED — 본 미니앱·GitHub Pages·index.html 무수정(브리프 제약)",
   "schema_changes": [
    "표본 `card_p0_status`·`card_p0_basis`·`card_evidence[]`·`card_p0_abbrev`(P0 판정 축, §5-8)",
@@ -2442,19 +2442,19 @@
   "snapshot_id": "d3b044a0dbc3e7daabfeb3a183183b26",
   "files": [
    {
-    "path": "data/v10_6_r2/parties.json",
+    "path": "data/current/parties.json",
     "bytes": 1146047,
     "md5": "b2135ee230bc7a93689f07462c8778e3",
     "sha256": "8b6f1f258f52de34232cf929bb6602f26b4a7784cf8a316c35ebf192cbca03a7"
    },
    {
-    "path": "data/v10_6_r2/specimens.json",
+    "path": "data/current/specimens.json",
     "bytes": 5782389,
     "md5": "61345a5b5490eb39f0876486f1c42dbb",
     "sha256": "5778b080cc2fd5d0ae63a96adcb1cc51e846ee4d3faf5fa6eecf6ee943f8f9d4"
    },
    {
-    "path": "data/v10_6_r2/tab08.json",
+    "path": "data/current/tab08.json",
     "bytes": 398505,
     "md5": "1f31c3f1e475ffeac260a30627ae3092",
     "sha256": "40741f365cb3521c46c8672d16d8a85e445ae607f0159b766b5f5f482df7d3f6"

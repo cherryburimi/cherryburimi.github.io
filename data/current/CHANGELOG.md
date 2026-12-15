@@ -27,7 +27,7 @@
 ## v10.6-r23 보완 — 유튜브 보류 6건 결과창 재판독 (2026-12-15) — R24 6건 정정·플래그 해제
 
 - 근거: `work/r24_youtube_review6/{findings6.json · report.md}` — 제미나이 총괄 **R1 승인 · R2 `[협업 종료 선언]`**. **버전은 `v10.6-r23` 유지**(R24 승격 아님) · **스키마 1.2.7 유지** · **배포하지 않았다**(본 미니앱·GitHub Pages·`index.html` 무변경).
-- 백업: `data/v10_6_r2/backup/r23_yt6_pre/` · 도구: `work/r23_patch_yt6/{apply_yt6.py, verify_yt6.py}`
+- 백업: `data/current/backup/r23_yt6_pre/` · 도구: `work/r23_patch_yt6/{apply_yt6.py, verify_yt6.py}`
 - 방법: YouTube 전 구간 스토리보드(5~10초 간격)·설명란·고정댓글·결과창 캡처 + maxres 썸네일 대조 → **6편 모두 영상 1편 = 클리어 1회**(BATTLE 1/1) 확인.
 
 | 표본 | 반영 전 total_damage | 반영 후 | 차이 | 해제 플래그 | 결과창 |
@@ -57,13 +57,13 @@
 ### 4. 규모·검증
 - 표본 1,676(무변경) · total_damage 1단위 정수 10 → **15** 건 · 10k_1dp 1474 → **1469** 건
 - `dataset.js`·`dataset_p1/p2.js`·`manifest.json`·`resolution_v11.json` 재생성 · 직전 스냅샷은 `manifest.snapshot_r23_yt6` 로 보존
-- `work/tools/validate_new_sample.py --ledger-check --ref-dir work/gh-pages-reverse1999-dpr/data/v10_6_r2` PASS · `work/r23_patch_yt6/verify_yt6.py` 전수 PASS
+- `work/tools/validate_new_sample.py --ledger-check --ref-dir work/gh-pages-reverse1999-dpr/data/current` PASS · `work/r23_patch_yt6/verify_yt6.py` 전수 PASS
 
 
-## v10.6-r23 점수·총 피해량 1단위 일원화 — `v10_6_r23_total_damage_unify_patch` (2026-12-15)
+## v10.6-r23 점수·총 피해량 1단위 일원화 — `current3_total_damage_unify_patch` (2026-12-15)
 
-- 근거: 부민님 지시(handoff `🛠️-레이드-점수-총-피해량-통합-total_damage-일원화`) · 제미나이 총괄 **R1 Q1~Q8 전면 승인**. **버전 `v10.6-r23` 유지** · **스키마 1.2.6 → 1.2.7** · **배포하지 않았다**(본 미니앱·GitHub Pages·`index.html` 무변경).
-- 백업: `data/v10_6_r2/backup/r23_total_damage_unify_pre/` · 도구: `work/total_damage_unify/{apply_unify.py, verify_unify.py}`
+- 근거: 체리부리미님 지시(handoff `🛠️-레이드-점수-총-피해량-통합-total_damage-일원화`) · 제미나이 총괄 **R1 Q1~Q8 전면 승인**. **버전 `v10.6-r23` 유지** · **스키마 1.2.6 → 1.2.7** · **배포하지 않았다**(본 미니앱·GitHub Pages·`index.html` 무변경).
+- 백업: `data/current/backup/r23_total_damage_unify_pre/` · 도구: `work/total_damage_unify/{apply_unify.py, verify_unify.py}`
 
 ### 1. 표본 `score` 폐지 · `total_damage` 1단위 정수 일원화
 - `score`(만 단위 표시값)를 표본에서 제거하고 `total_damage` 하나로 모았다. 만 단위 표시는 화면에서만 `(total_damage/10000)` 반올림.
@@ -94,10 +94,10 @@
 - 검증기 `work/tools/validate_new_sample.py` v1.8 → **v1.9**: C1 템플릿 `total_damage`+`score_precision`, C7 중복 허용 오차를 피해 단위로 환산, **C18_TOTAL_DAMAGE 신설**(정수·precision enum·격자 일치·`score` 잔류·방↔표본 일치). `--ledger-check` FAIL 0 유지.
 
 
-## v10.6-r23 마감 정비 — `v10_6_r23_cleanup_patch` (2026-12-15)
+## v10.6-r23 마감 정비 — `current3_cleanup_patch` (2026-12-15)
 
 - 근거: `work/remaining_unconfirmed_audit/{report.md §7 · items.json}` — 제미나이 총괄 **R1 Q1~Q7 → R2 전건 승인 · `[협업 종료 선언]`**. **버전은 `v10.6-r23` 유지**(R24 승격 아님) · **스키마 1.2.5 → 1.2.6** · **배포하지 않았다**(본 미니앱·GitHub Pages·`index.html` 무변경).
-- 백업: `data/v10_6_r2/backup/r23_cleanup_pre/` · 도구: `work/r23_patch_cleanup/{apply_cleanup.py, verify_cleanup.py}`
+- 백업: `data/current/backup/r23_cleanup_pre/` · 도구: `work/r23_patch_cleanup/{apply_cleanup.py, verify_cleanup.py}`
 
 ### 1. 논리 삭제·병합 파티 참조 이관 (LD-01)
 - 미격리 **35건** + `SMP-1451` = **36건** `party_id` → `merged_into` 목적 파티. **점수·보스·4인·광상 값 무변경**.
@@ -128,7 +128,7 @@
 ## v10.6-r23 보완 패치 — 중복 5건·RP 37방 (2026-12-15) — R24 준비 C·D·M·N(+B)
 
 - 근거: `work/r24_unconfirmed_judgment/report.md` §4(신규 발견) — 제미나이 총괄 R1·R2 `[협업 종료 선언]`, Q-N1(a)·Q-N2(a)·Q-N3·Q-C(a)·Q-D(조건부 a)·Q-M(a)·Q-B(a). **버전은 `v10.6-r23` 유지**(R24 승격 아님). **배포하지 않았다**(본 미니앱·GitHub Pages·`index.html` 무변경).
-- 백업: `data/v10_6_r2/backup/r23_dups37_pre/` · 도구: `work/r23_patch_dups37/apply_dups37.py`·`verify_dups37.py`
+- 백업: `data/current/backup/r23_dups37_pre/` · 도구: `work/r23_patch_dups37/apply_dups37.py`·`verify_dups37.py`
 
 ### 1. 숨은 중복 5건 격리 (R24-N, SMP-1651~1655)
 - `SMP-1652~1655` 의 보스명이 «급성 선홍증·Ⅱ형»(BOSS-25, 3.9 출시)인데, 카드 4장은 전부 «急性猩红症»(Ⅱ型 없음, BOSS-17)를 인쇄한다(`work/evidence_webp/bilibili/BV1EaTy6yEx3/card_16·12·08·04.webp`). 그 1글자 오기가 **같은 클리어의 이중 등재 5건**을 중복 검출 그물에서 빼돌렸다.
@@ -187,7 +187,7 @@
 ## v10.6-r23 보완 패치 — ①번 (2026-12-15) — frame_missing 4방 신설 · 빌리빌리 12편 플래그 해제 · TOP.23 태그 · TOP.7 상충 폐기
 
 - 근거: `work/r24_audit_part1_video/`(report.md·r24_candidates.json) — 제미나이 총괄 R1 승인(Q1~Q6) → 실행. **버전은 `v10.6-r23` 유지**(R24 승격 아님). **배포하지 않았다**(본 미니앱·GitHub Pages·`index.html` 무변경).
-- 백업: `data/v10_6_r2/backup/r23_part1_pre/` · 도구: `work/r23_patch_part1/apply_part1.py`·`verify_part1.py`
+- 백업: `data/current/backup/r23_part1_pre/` · 도구: `work/r23_patch_part1/apply_part1.py`·`verify_part1.py`
 
 ### 1. `frame_missing` 7방 → 미등록 4방 신설 (R24-P1-NEW4)
 - 720p 전 구간 1fps 재캡처로 7방 전건 `队伍组成` 확보. 그중 원장 대응 행 0건(±0.06)인 4방을 신규 표본으로 등록.
@@ -446,7 +446,7 @@
 ## 검증·예외
 - `work/tools/validate_new_sample.py` 사전 검증: FAIL 14(전부 `C6_ROTATION`) / WARN 70.
 - **C6 예외 승인**: 4.1 상시 전환 보스를 4.0·3.8·3.7 판에 쓰는 조합은 기존 원장에도 452건 존재(4.0 신앙의 이동·Ⅱ형 75 · 3.9 급성 선홍증·Ⅱ형 56 등) → 도구 규칙 정비 전까지 신규 14건에 한해 예외(제미나이 R2 승인).
-- 백업: `data/v10_6_r2/backup/r9_pre/` (specimens·parties·manifest·CHANGELOG 원본 + md5).
+- 백업: `data/current/backup/r9_pre/` (specimens·parties·manifest·CHANGELOG 원본 + md5).
 
 ## 미수정
 - `dataset.js`·미니앱 배포·GitHub — 반영은 사용자 승인 후 별도 단계(SOP ⑥).
@@ -507,7 +507,7 @@
 
 # 데이터셋 변경 요약 — v10.6-r4 → v10.6-r5
 
-- 데이터셋 버전: **`v10.6-r5`**(`meta.revision`). 폴더명 `data/v10_6_r2/` 유지(내용·버전은 manifest `revision`).
+- 데이터셋 버전: **`v10.6-r5`**(`meta.revision`). 폴더명 `data/current/` 유지(내용·버전은 manifest `revision`).
 - 생성: 2026-12-14T12:40:00+09:00 · 제미나이 총괄 **R1 Q1~Q13 전면 승인**(`work/v10_6_r5/logs/r1_response.md`)
 - 입력: 「표본 검증 대장」(`a57f99ee-930d-47ea-a14d-32d7504fc771`)의 `v14_manual_*` **33키** + 사용자 지시 4건(날짜 2차검증·서버 기입·광상 차이 파티 분리·추론 표본 분리)
 - 실행: `work/v10_6_r5/apply_r5.py`(규칙 `work/v10_6_r5/rules5.py`) · 백업 `work/v10_6_r5/backup/`
@@ -561,7 +561,7 @@
 
 # 데이터셋 변경 요약 — v10.6-r3 → v10.6-r4
 
-- 데이터셋 버전: **`v10.6-r4`**(`meta.revision`). 폴더명 `data/v10_6_r2/` 유지(내용·버전은 manifest `revision`).
+- 데이터셋 버전: **`v10.6-r4`**(`meta.revision`). 폴더명 `data/current/` 유지(내용·버전은 manifest `revision`).
 - 생성: 2026-12-14T11:00:00+09:00 · 제미나이 총괄 **R1 전면 승인**(`work/v10_6_r4/logs/r1_response.md`)
 - 입력: 「표본 검증 대장 · 리버스 1999」(`a57f99ee-930d-47ea-a14d-32d7504fc771`)의 `v14_manual_*` 30키 중 **29건** 반영(SMP-1603은 값 1개만 보존돼 미확정 유지)
 - 실행: `work/v10_6_r4/apply_r4.py`(규칙 `work/v10_6_r4/rules.py`) · 백업 `work/v10_6_r4/backup/`
@@ -603,7 +603,7 @@
 
 # 데이터셋 변경 요약 — v10.6-r2 → v10.6-r3
 
-- 데이터셋 버전: **`v10.6-r3`**(`meta.revision`). 폴더명 `data/v10_6_r2/`는 화면·스크립트 참조 경로를 유지하려고 그대로 두었고, 내용·버전은 manifest `revision`으로 추적한다.
+- 데이터셋 버전: **`v10.6-r3`**(`meta.revision`). 폴더명 `data/current/`는 화면·스크립트 참조 경로를 유지하려고 그대로 두었고, 내용·버전은 manifest `revision`으로 추적한다.
 - 생성: 2026-12-14T09:00:00+09:00 · 제미나이 총괄 **`[등록 R1 승인]`**(mode null 유지·06 통계 제외·q000-base 분리·신규 파티 3건·07 MMR 불변)
 - 등록: **`SMP-1599~1612` 14건**(추가 수집 없음 — 원장 `downloads/cherryburimi_specimens_v10_6.json` 1,612행 그대로)
 
@@ -634,7 +634,7 @@
 - 생성: 2026-12-14T00:40:00+09:00
 - 원본: `downloads/cherryburimi_{parties,specimens,tab08}_v10_6.json` (바이트 동일 복사)
 
-## v10.6-r2 변경(원본 meta.changes_v10_6_r2)
+## v10.6-r2 변경(원본 meta.changes_current)
 
 - 센츄리온 1광상 계열 정정(변위→술식) 반영 — 7개 센츄리온 슬롯의 euphoria_archetype_note 문구만 갱신
 - euphoria_state·euphoria_status·euphoria_archetype·euphoria_archetype_match·euphoria_candidate 값 불변(2광상=변위 유지 · q002·q077·q094·q113·q114·q118 MATCH / K-159 MISMATCH)

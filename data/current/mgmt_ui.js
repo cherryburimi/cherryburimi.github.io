@@ -1,7 +1,7 @@
 /* ============================================================================
  * mgmt_ui.js — v11 2·3·4단계 표본 관리 화면 (08 비고 안 #mgmt)
- * 데이터 읽기: data/v10_6_r2/dataset.js (window.PICKLE_DATASET_REGISTRY)
- * 규칙·채번·검증·리포트: data/v10_6_r2/specimen_engine.js (window.SpecimenEngine)
+ * 데이터 읽기: data/current/dataset.js (window.PICKLE_DATASET_REGISTRY)
+ * 규칙·채번·검증·리포트: data/current/specimen_engine.js (window.SpecimenEngine)
  * 수정은 localStorage(pickle.v11.mgmt.v1)에만 기록. 원본 JSON 무수정.
  * ========================================================================== */
 (function () {
@@ -31,7 +31,7 @@
   function boot() {
     var reg = window.PICKLE_DATASET_REGISTRY || {};
     var d = reg['v10.6-r3'] || reg['v10.6-r2'];
-    if (!d) { $('mgmt-badge').textContent = '데이터 로드 실패'; $('m-list').innerHTML = '<p class="mempty">data/v10_6_r2/dataset.js 를 읽지 못했습니다.</p>'; return; }
+    if (!d) { $('mgmt-badge').textContent = '데이터 로드 실패'; $('m-list').innerHTML = '<p class="mempty">data/current/dataset.js 를 읽지 못했습니다.</p>'; return; }
     DATASET = {
       parties: d.parties || [], specimens: d.specimens || [],
       characters: d.characters || [], bosses: d.bosses || [],
@@ -280,7 +280,7 @@
       var same = fs.specimen_slots && fs.specimen_slots.unknown === live.sp.unknown && fs.specimen_slots.candidate === live.sp.candidate
         && fs.party_slots && fs.party_slots.unknown === live.pa.unknown && fs.party_slots.candidate === live.pa.candidate
         && (fc.parties || {}).conflict === (live.cp.conflict || 0) && (fc.specimens || {}).unknown === (live.cs.unknown || 0);
-      h += '<div class="mdsec">데이터 파일 요약 대조 <i>data/v10_6_r2/resolution_v11.json</i></div>'
+      h += '<div class="mdsec">데이터 파일 요약 대조 <i>data/current/resolution_v11.json</i></div>'
         + '<p class="mmemo"><b class="' + (same ? 'mok' : 'mfail') + '" style="color:' + (same ? '#7fe3da' : '#f4553c') + '">' + (same ? '일치 PASS' : '불일치 FAIL') + '</b> — 파일 생성 ' + esc(String(sum.generated_at || '').replace('T', ' ').slice(0, 19))
         + ' · 파일 기준 표본 광상 미확인 ' + num(((fs.specimen_slots || {}).unknown)) + ' / 후보 ' + num(((fs.specimen_slots || {}).candidate))
         + ' · 화면 계산 미확인 ' + num(live.sp.unknown) + ' / 후보 ' + num(live.sp.candidate)
