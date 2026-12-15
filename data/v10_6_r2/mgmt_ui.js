@@ -88,7 +88,7 @@
     out.sort(function (a, b) {
       if (k === 'no') return E.numOf(a.sample_id) - E.numOf(b.sample_id);
       if (k === 'no-desc') return E.numOf(b.sample_id) - E.numOf(a.sample_id);
-      if (k === 'score') return (b.score || -1) - (a.score || -1);
+      if (k === 'score') return (Number(b.total_damage) || -1) - (Number(a.total_damage) || -1);
       if (k === 'party') return String(a.party_id).localeCompare(String(b.party_id)) || (E.numOf(a.sample_id) - E.numOf(b.sample_id));
       return 0;
     });
@@ -146,7 +146,7 @@
       + '<div><b>보스 / 버전</b><span>' + esc(s.boss_name || s.raid_name || '—') + ' · ' + esc(s.version || '미상') + '</span></div>'
       + '<div><b>서버 / 모드</b><span>' + esc(s.server || '—') + ' · ' + esc(s.mode || '—') + (s.rank ? ' · ' + esc(s.rank) : '') + '</span></div>'
       + '<div><b>상성</b><span>' + (s.dealer_afflatus_hit === true ? '딜러 상성 적중' : s.dealer_afflatus_hit === false ? '상성 아님' : '미상') + ' · ' + esc(s.dealer_afflatus_status || '—') + '</span></div>'
-      + '<div><b>수치</b><span>점수 ' + num(s.score) + ' · DPR ' + num(s.dpr) + ' · 총피해 ' + num(s.total_damage) + '</span></div>'
+      + '<div><b>수치</b><span>총피해 ' + num(s.total_damage) + (s.total_damage == null ? '' : ' (만 ' + (s.total_damage / 10000).toFixed(1) + ')')  + ' · 정밀도 ' + esc(s.score_precision || '—') + ' · DPR ' + num(s.dpr) + '</span></div>'
       + '<div><b>명함 근거</b><span>' + esc(c.basis) + '</span></div>'
       + '<div><b>광상 3단계</b><span>확정 ' + eu.confirmed + ' · 후보 ' + eu.candidate + ' · 미확인 ' + eu.unknown + '</span></div>'
       + '</div>';
@@ -540,6 +540,8 @@
       var members = (p.slots || []).map(function (sl) {
         return { slot_no: sl.slot_no, character_name: sl.character_name, position: sl.position, euphoria_state: sl.euphoria_state, euphoria_status: sl.euphoria_status, euphoria_evidence: '파티 원장 기준' };
       });
+      var _scr = $('m-add-score') && $('m-add-score').value ? String($('m-add-score').value).trim() : '';
+      var _scd = _scr && _scr.indexOf('.') >= 0 ? _scr.split('.')[1].length : 0;
       var rec = null;
       var okAdd = guarded(function () {
         rec = ST.addSpecimen({
@@ -547,7 +549,8 @@
           sample_type: 'manual_entry',
           boss_name: $('m-add-boss').value || null,
           version: $('m-add-ver').value || null,
-          score: $('m-add-score').value ? Number($('m-add-score').value) : null,
+          total_damage: _scr ? Math.round(Number(_scr) * 10000) : null,
+          score_precision: _scr ? ['10k_unit', '10k_1dp', '10k_2dp', '10k_3dp', '10k_4dp'][Math.min(_scd, 4)] : null,
           source_urls: $('m-add-url').value ? [$('m-add-url').value] : [],
           note: $('m-add-note').value || '사이트 관리 UI 수동 추가',
           members: members,

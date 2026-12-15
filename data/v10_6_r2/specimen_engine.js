@@ -294,8 +294,10 @@
       dealer_afflatus_status: fields.dealer_afflatus_status || 'MISSING',
       mode: fields.mode || null,
       rank: fields.rank == null ? null : fields.rank,
-      score: fields.score == null ? null : fields.score,
-      total_damage: fields.total_damage == null ? null : fields.total_damage,
+      score_precision: fields.score_precision || (fields.score != null ? '10k_1dp' : null),
+      total_damage: fields.total_damage == null
+        ? (fields.score == null ? null : Math.round(Number(fields.score) * 10000))
+        : fields.total_damage,
       dpr: fields.dpr == null ? null : fields.dpr,
       source_urls: fields.source_urls || [],
       note: fields.note || '사이트 관리 UI 수동 추가',

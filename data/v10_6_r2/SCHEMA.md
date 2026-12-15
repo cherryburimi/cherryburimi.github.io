@@ -1,11 +1,21 @@
-# v10.6-r5 데이터셋 스키마 (schema 1.2.0)
+# v10.6-r23 데이터셋 스키마 (schema 1.2.8)
 
-- **데이터셋 버전**: `v10.6-r5` — 원본 `meta.version` `v10.6` + `meta.revision` `v10.6-r5`. 폴더명은 화면·스크립트 참조 경로(`data/v10_6_r2/`)를 유지하려고 그대로 두었다(내용·버전은 `manifest.revision`).
-- **스키마 버전**: `1.2.1` — 이 문서의 필드·ID·번호 규칙. 필드 의미가 바뀌면 올린다.
+- **데이터셋 버전**: `v10.6-r23` — 원본 `meta.version` `v10.6` + `manifest.revision` `v10.6-r23`. 폴더명은 화면·스크립트 참조 경로(`data/v10_6_r2/`)를 유지하려고 그대로 두었다(내용·버전은 `manifest.revision`).
+- **스키마 버전**: `1.2.8` — 이 문서의 필드·ID·번호 규칙. 필드 의미가 바뀌면 올린다.
+  - 1.2.8(2026-12-15): **R23 보완 패치(④번)** — 명함(P0) 판정 축 `card_p0_status`(`CONFIRMED_P0`/`NON_P0_FOUND`/`NO_EVIDENCE`)·`card_p0_basis`(근거 필드 목록)·`card_evidence[]`(`{field,quote,url}` 원문 발췌)·`card_p0_abbrev`(약칭 인정 17건) 문서화. 기존 `card_status`(카드 판정 신뢰도)와 **다른 축**이며 덮어쓰지 않는다(SOP v1.8 §5-8-4). `card_judged_by` 어휘에 `bilibili_text_scan`(제목·설명·태그·고정댓글 판독) 추가. 데이터셋 버전은 `v10.6-r23` 그대로(보완 패치).
+  - 1.2.5(2026-12-15): **R23 보완 패치(③번)** — `specimens.meta.video_labels.videos[]` 에 `result_screen`(status·t·score_printed·verdict)·`captures`·`frames_captured` 추가(영상 라벨 신뢰도 근거). 표본 `note` 플래그 태그 어휘: `[SCREEN_SCORE_CONFIRMED]`·`[SCREEN_SCORE_NEAR]`·`[FLAG_SCORE_PENDING_RUN_IDENTIFICATION]`·`[FLAG_SCORE_UNVERIFIED_SCREEN]`. `clear_count`·`single_battle`(영상 내 전투 1회·타임라인)도 함께 기록. 데이터셋 버전은 `v10.6-r23` 그대로(보완 패치 — 번호를 올리지 않는다).
+  - 1.2.5 추가(p2 보완, 2026-12-15): 표본 `name_correction`·`mode_mismatch_detected`·`mode_conflict`·`damage_share_note`, RP `rooms[b].boss_name_before`·`boss_name_basis`·`boss_name_fixed_at`, 표본 `meta.changes_v10_6_r23_p2`·`meta.duplicate_audit_r23_p2` — 모두 선택 필드(기존 판독 규칙 불변). 검증기 v1.7 은 `C6_ROOMS`(rooms↔표본 보스명) · `C7_DUP_BYPASS`(우회 중복)를 추가로 본다.
+  - 1.2.6(2026-12-15): **RP 단위 재정의 — «카드 1장(팀 1건) = RP 1건» → «(카드, 팀) = RP 1건»**. 카드 한 장 안에서 방마다 팀이 갈리는 카드가 6장 이상 확인됨(`BV1xa1jzsEx2` TOP.1 의 q006·q039·q110 등). **shared_clear 우선 규칙**: 방 점수(`rooms[b].score`·`boss_name`)는 카드 인쇄값을 그대로 두고, 표본 소유(`rooms[b].sample_id`·표본 `raid_party_id`)는 한 팀(RP)만 가진다. 다른 팀 RP 의 같은 방은 `sample_id=null` + `basis=shared_clear:<표본>` 으로 점수만 공유한다. RP `status` 는 `active`/`duplicate` 두 값만 허용하고 중복은 `duplicate_of_rp` 로 정본을 가리킨다. 표본이 논리 삭제·병합 파티(`status=deleted`·`merged_into≠null`)를 가리키면 안 된다(검증기 C14·C15·C16·C17). 선택 필드: 표본 `party_id_before_r23_cleanup`·`party_id_move_basis`·`party_id_move_note`·`raid_room_note`·`version_verification_before`·`score_discrepancy_flag_released`, RP `status_basis`·`duplicate_of_rp`·`split_from`·`room_note`, 파티 `verification_status_before_r23_cleanup`·`verification_note`·`verification_updated_at`. 방 `basis` 어휘 추가: `card_read`(카드 인쇄값만 있고 원장 대응 행이 없음 — 값 무변경)·`single_room`(카드 한 장 안에서 방마다 팀이 갈려 분리한 단일 방 RP)·`merged_from:<RP>`(레거시 단일 방 RP 병합).
+  - 1.2.7(2026-12-15): **점수·총 피해량 1단위 일원화 — 표본 `score`(만 단위 표시값) 폐지 · `total_damage`(1단위 정수) 단일 필드**. 만 단위 표시는 화면에서만 `(total_damage/10000)` 반올림으로 만든다. 출처 정밀도는 `score_precision` 으로 남긴다 — `raw_integer`(결과창·전투표 실측 정수, 격자 1) · `10k_4dp`·`10k_2dp`·`10k_1dp`(만 단위 인쇄 소수 자릿수, 격자 1·100·1,000) · `10k_unit`(만 단위 정수만, 격자 10,000). `total_damage`가 만 단위로 저장돼 있던 표본(ice_long·ice_mid·raid)은 ×10000 환산했고, `score`의 1/10 로 저장된 4건(`SMP-1673`~`1676`)은 `total_damage_before`·`total_damage_fix_basis` 로 이력을 남겨 정정했다. RP `rooms[b]` 도 `score` → `total_damage`+`score_precision` 으로 같게 맞췄다. **원문 인쇄값 보존 필드**(`extra_scores`의 방 점수·`rank_card.total`/`boss_scores`·`video_labels.videos[].result_screen.score_printed`)는 스크린샷 대조용이라 만 단위 그대로 둔다(값 무변경).
+  - 1.2.7(2026-12-15) 선택 필드 추가(유튜브 6건 보완, 스키마 버전 불변): 표본 `score_correction`{before_total_damage·after_total_damage·delta·before_score_man·after_score_man·cause·audit·decided_at·decided_by·evidence} — 결과창 재판독으로 값을 바꾼 표본의 감사 로그, `score_discrepancy_flag_released`{flag_before·screen_final·screen_final_man·screen_at·capture·video·reason·basis} — 점수 플래그 해제 근거, `score_evidence` 확장(screen_value·screen_text·capture·video·resolution), `score_precision_before_r23_yt6`, `video_scan.score_screen_final`·`score_screen_final_note`. `total_damage` 는 결과창 실측 정수 + `score_precision=raw_integer` 가 정본이고, 만 단위 표시(`total_damage/10000` 반올림)는 화면에서만 한다.
+  - 1.2.4(2026-12-15): **R23 보완 패치(②번)** — 표본 `source_url_scope`(`room_aggregate`·`table_post`·`table_post_unreadable`) 신설: 원문 URL 을 «행(row) 단위»로만 부여하고 근거 강도를 함께 남긴다(같은 파티 상속 금지 — `manifest.policies.source_url`). tab08 `version_periods.periods[]` 1.4~3.1 구간을 굵은 1줄 → **판별 18줄**(3.1·S01·3.0~1.4, `jp` 필드 병기)로 확장하고 `coarse_retired` 를 기록. 데이터셋 버전은 `v10.6-r23` 그대로(보완 패치 — 번호를 올리지 않는다).
+  - 1.2.4 추가(①번 보완, 2026-12-15): 표본 `meta.resolved_conflicts`(해소된 상충 기록), 영상 라벨 `result_screen{status,t,score_printed}`·`score_conflict{adopted,single_card,total_card}`, RP `video_self_inconsistent`·`card_score_adopted`·`same_card_rp` — 모두 선택 필드(기존 판독 규칙 불변). 영상 127 → 126편(오타 ID 제거).
+  - 1.2.3(2026-12-15): R23 — RP(레이드 파티) 단위를 «표본 1건»에서 **«카드 1장 = 팀 1건»** 으로 재정의. RP `room_samples{b1,b2,b3}`·`rooms`·`room_rows`·`status=duplicate`·`duplicate_of_rp`·`card`, 표본 `raid_room`·`raid_room_role`·`raid_rollup`, 표본 `damage_share`·`damage_share_note`, 표본 `video_label`·`video_labels`·`video_label_confidence` + `specimens.meta.video_labels` 카탈로그, `version_verification` 허용값 **`SOURCE_TABLE`·`RANK_CARD`** 추가.
+  - 1.2.2(2026-12-15): R19 — 파티 슬롯 `position_dual`(딜러·탱커 이중), 표본 `score_tie`·`composition_promoted_from`·`composition_image_group`·`composition_verified_at`·`composition_evidence_level`·`version_alias_before`·`version_note`, tab08 `version_periods.periods[].coarse`(레이드 초기 1.4~3.1 굵은 블록) 추가.
   - 1.2.1(2026-12-15): 표본 `row_capture`(표·행·행 단일 캡처 경로·인쇄 총피해/턴평균·match=basis) 추가 — R-B1-UNREAD(못 읽던 표 7개 75행) 행 배정 근거. 표본 `rank_card`에 `summary_card`·`individual_cards`·`members_printed`·`ledger_rank`·`verdict` 확장(레이드 카드 요약/개별 2종 대조).
   - 1.2.0(2026-12-14): 표본 `composition_basis`(direct/party_row/derived)·`composition_evidence`·`composition_direct`·`server_basis`·`member_correction`·`party_id_before_split`·`party_id_before_merge`, 파티 `composition_correction`·`euphoria_variant.differing_members`, tab08 `version_periods`·`server_legend`·`composition_legend` 추가.
   - 1.1.0(2026-12-14): 상태값 `USER_CONFIRMED` 추가(사용자 확인·사용자 기본값 규칙으로 확정된 값). 파티 `split_variant`/`split_reason`/`split_from`(구성 분리), `position_rule_hold`(규칙 적용 보류), 표본 `user_confirmed`/`user_confirmed_at`/`party_id_before_merge`, 파티 `deleted`+`merged_into`(논리 삭제·병합) 명문화.
-- **불변 스냅샷**: `manifest.json` 의 `snapshot.snapshot_id`(`1a5eb56ff6544bc0654ba055ba4b7a28`), 파일별 `md5`·`sha256`·`bytes`. 판본이 바뀌면 새 스냅샷을 기록한다(직전 `v10.6-r4` 스냅샷 `973aca5e…`·`v10.6-r3` `07aa8e99…` 는 CHANGELOG에 남는다).
+- **불변 스냅샷**: `manifest.json` 의 `snapshot.snapshot_id`(`47b4f09adbab1101a75a28a3b509ce8d`, v10.6-r23 1단위 일원화 · 직전 bbcc1704…), 파일별 `md5`·`sha256`·`bytes`. 판본이 바뀌면 새 스냅샷을 기록한다(직전 `v10.6-r23` R23 본반영 `918934e1…` 는 `snapshot_r23`, 그 전 `v10.6-r4` `973aca5e…`·`v10.6-r3` `07aa8e99…` 는 CHANGELOG에 남는다).
 - 원본 JSON 3종은 `downloads/` 의 원본을 기준으로 하되, `v10.6-r3` 는 신규 표본 등록분(`SMP-1599~1612`)과 파티 4건이, `v10.6-r5` 는 사용자 확정 33건 + 서버·기간 정리(이름·판·캐릭터 기본값·새 표본 4)이 반영된 등록본이다. 표본 번호는 불변이다.
 
 ## 파일
@@ -13,22 +23,24 @@
 | 파일 | 내용 |
 |---|---|
 | `manifest.json` | 버전 2종, 건수, 스냅샷 파일 md5, 표본 번호 규칙, 삭제·병합 정책, `verification_summary` |
-| `parties.json` | `meta` + `parties[303]` (활성 302 · 논리 삭제 1 = K-216) |
-| `specimens.json` | `meta` + `specimens[1612]` (`SMP-0001~1612`) |
+| `parties.json` | `meta` + `parties[326]` (활성 282 · 논리 삭제 44) |
+| `specimens.json` | `meta` + `specimens[1676]` (`SMP-0001~1676`, 집계 제외 198 · 유효 1,478) |
+| `raid_parties.json` | `meta` + `raid_parties[328]` (활성 293 · 중복 35, `RP-0001~0328`) |
 | `tab08.json` | `characters[142]` · `bosses[29]` · `unregistered_characters[4]` · `status_legend` · `extension_slots` |
 | `dataset.js` | 위 3종을 그대로 담은 로더. `window.PICKLE_DATASET_REGISTRY['v10.6-r5']` 등록(자동 생성, 직접 수정 금지) |
-| `CHANGELOG.md` | v10.6 → v10.6-r4 변경 요약 |
+| `CHANGELOG.md` | v10.6 → v10.6-r23 변경 요약 |
 
 ## 로더 계약 (`dataset.js`)
 
 ```js
-window.PICKLE_DATASET_REGISTRY['v10.6-r5'] = {
-  dataset_version: 'v10.6-r5',
-  schema_version: '1.0.0',
+window.PICKLE_DATASET_REGISTRY['v10.6-r23'] = {
+  dataset_version: 'v10.6-r23',
+  schema_version: '1.2.8',
   counts: { parties, specimens, characters, bosses, unregistered_characters },
-  expected: { parties: 310, specimens: 1612, characters: 142, bosses: 29 },
+  expected: { parties: 282, specimens: 1676, characters: 142, bosses: 29 },
   snapshot: { created_at, snapshot_id, files: [{path, bytes, md5, sha256}] },
-  meta: { party, specimen, tab08 },
+  meta: { party, specimen, tab08, raid },
+  video_labels: specimens.meta.video_labels,
   parties, specimens, characters, bosses, unregistered_characters,
   status_legend, extension_slots
 }
@@ -58,11 +70,19 @@ window.PICKLE_DATASET_REGISTRY['v10.6-r5'] = {
 | `sample_type` | `v85_rows`(12)·`ice_mid`(233)·`sampleData`(973)·`ice_long`(222)·`raid`(141)·`v85_auto37`(17) |
 | `server`·`version`·`raid_name`·`boss_name` | 출처 환경 |
 | `dealer_afflatus_hit`·`_status` | 딜러 상성 여부 |
-| `mode`·`rank`·`score`·`total_damage`·`dpr` | 실측값(없으면 null, 0 대체 금지) |
+| `mode`·`rank`·`total_damage`·`dpr` | 실측값(없으면 null, 0 대체 금지). **`total_damage` 는 1단위 정수**(누적 피해) — 만 단위 표시값 `score` 는 1.2.7 에서 폐지(화면에서 `total_damage/10000` 반올림) |
+| `score_precision` | `total_damage` 의 출처 정밀도 — `raw_integer`(실측 정수, 격자 1) · `10k_4dp`·`10k_2dp`·`10k_1dp`(만 단위 인쇄 소수 자릿수, 격자 1·100·1,000) · `10k_unit`(만 단위 정수, 격자 10,000). 없으면 null |
+| `total_damage_before`·`total_damage_fix_basis` | ×1000 오기로 정정된 4건(`SMP-1673`~`1676`) 한정 이력(선택 필드) |
 | `source_urls`·`note`·`source_record_id` | 출처·비고 |
+| `source_url_scope` | 원문 URL 근거 강도 — `room_aggregate`(카페 3.9 자동 랭킹: 방 점수로 순위·방까지 특정, 90) · `table_post`(표·카드 게시물까지, 462) · `table_post_unreadable`(표 게시물까지이나 원문 열람 불가 302, 12). **파티 단위 상속 금지**(R23 보완 신설) |
 | `verification_status` | 값 검증 상태 |
+| `version_verification` | 판 판정 근거 — `CLEAR_TIME`·`POST_DATE`·`USER_CONFIRMED`·`UNREADABLE`·`OUT_OF_PERIOD_TABLE`·`UNVERIFIED`·`SOURCE_TABLE`(분석가 표 라벨)·`RANK_CARD`(랭킹 카드 인쇄, R23 신설) |
 | `extra_scores` | 원문에만 있는 지표 보존 |
 | `has_card_party`·`card_*` | 명함 판정 |
+| `card_p0_status` | 명함(P0) 판정 축 3값 — `CONFIRMED_P0`/`NON_P0_FOUND`/`NO_EVIDENCE`. 직접 0형상 표기 없으면 `NO_EVIDENCE`(추론 금지) · `NON_P0_FOUND` 는 명함 비교에서 제외(표본 자체는 유효) |
+| `card_p0_basis` | 판정 근거 필드 목록(`title`·`desc`·`tag`·`pin`·`comment`·`card`) |
+| `card_evidence[]` | `{field,quote,url}` — 원문 그대로(번역 금지). 0형상 단서 발췌 |
+| `card_p0_abbrev` | `true` = `塑` 생략 약칭 `全0`/`全零` 으로 인정한 표본(사용자 확정 2026-12-15) |
 | `members[4]` | `slot_no`·`character_name`·`position`·`euphoria_state`·`euphoria_status`·`euphoria_evidence`·계열 후보 |
 
 ## 탭08 (`tab08.json`)
@@ -70,11 +90,40 @@ window.PICKLE_DATASET_REGISTRY['v10.6-r5'] = {
 - `characters[142]`: `character_id`·`name_ko/en/cn`·`roster_status`(예: `BASELINE_139`, `VER_4_2_INCLUDED`, `VER_3_9_INCLUDED`)·`afflatus`·`versions`·`notes`
 - `bosses[29]`: `boss_id`·`name_ko/cn/en`·`boss_afflatus`·`counter_afflatus(_1/_2)`·`stat_bonus_afflatus(_1/_2)`·`verification_status`·`source_urls` 등
 - `unregistered_characters[4]`, `status_legend`(8), `extension_slots`(캐릭터·보스 확장 자리)
+- `version_periods.periods[]`: 판 기간 30줄(최신순 4.2~3.2 + 3.1·S01·3.0~1.4 판별 18줄). 1.4~3.1 줄은 `cn`·`kr`·`jp` 동일 일정(`kr_gl_jp_same`). R19 의 굵은 블록 1.4~3.1 은 `version_periods.coarse_retired` 에 이력으로 남는다.
+
+## 레이드 파티 (`raid_parties.json`, R23 재정의)
+
+| 필드 | 설명 |
+|---|---|
+| `raid_party_id` | `RP-0001`~ 순번. **카드 1장(팀 1건) = RP 1건** |
+| `sample_id` | 대표 방 행(= 보통 b1). 방 행이 모두 미확정이면 종전 집계 레코드 |
+| `room_samples` | `{b1, b2, b3}` — 방별 정본 표본 id(없으면 `null`) |
+| `rooms` | 방별 `{sample_id, boss_name, total_damage, score_precision, basis}` — 카드 인쇄값(만)을 ×10000 한 1단위 정수와 배정 근거(`score_boss`·`existing_row`·`shared_clear:<id>`·`party_dealer_match`·`new_specimen` 등) |
+| `room_rows` | 배정된 방 행 수(0~3) |
+| `status` | `active` / `duplicate`(같은 팀 중복 등재 — `duplicate_of_rp` 로 정본을 가리킨다) |
+| `card` | `{bvid, rank, total, team_label}` — 근거 랭킹 카드 |
+| `version`·`mode`·`rank`·`members`·`party_signature`·`fixed_dealer`·`parent_party_id` | 종전과 동일(팀 속성) |
+
+- **원칙**: 한 표본(방 행)은 **한 RP의 한 방**에만 배정한다. 같은 방 값이 두 카드에 인쇄된 경우(이중 인쇄)는 **«클리어 1건 = 표본 1건»** 규칙으로 한쪽만 배정하고 다른 쪽은 `rooms.<방>.sample_id=null` + `basis='shared_clear:<정본 표본>'` 로 둔다.
+- **집계 레코드**: 예전 `raid` 집계 표본(방 3값을 `extra_scores`에 가진 행)은 `rollup_excluded=true` + `duplicate_of=<b1 방 행>` + `raid_rollup=true` 로 논리 격리한다(06 통계에서 빠지고 07 MMR 셀은 종전대로 이 레코드가 공급).
+- 방 행 표본은 `raid_party_id`·`raid_room`·`raid_room_role='room'` 으로 RP를 참조한다. **`is_raid_ranking` 은 켜지 않는다** — 카드의 방 열 순서(b1·b2·b3)가 판별 보스 로테이션과 달라 `extra_scores` 로 셀을 만들면 07 MMR에서 보스가 뒤바뀐다.
+
+## 표본 추가 필드 (R23)
+
+| 필드 | 설명 |
+|---|---|
+| `raid_room`·`raid_room_role` | RP 방 참조(`b1/b2/b3`, `room`) |
+| `raid_rollup` | 레이드 집계 레코드 표시(true면 06 집계 제외) |
+| `damage_share` | 전투 통계 «데이터 전체 보기(딜 비중)» 판독값 — `{tab:'total', capture_path, members[{slot_no, screen_row, character_name, share_pct, damage}], sum_pct}`. 4인 합 100±0.05, `slot_no`는 표본 슬롯·`screen_row`는 화면 행 |
+| `damage_share_note` | 딜 비중을 기록하지 못한 사유(4행 미완결 등) |
+| `video_label`·`video_labels`·`video_label_confidence` | 출처 영상의 4종 라벨(`raid_ranking`·`single_party_single_clear`·`single_party_multi_clear`·`multi_party_multi_clear`·`unverified`)과 신뢰도. 카탈로그는 `specimens.meta.video_labels`(영상 127편) |
+| `video_labels.videos[].result_screen`·`captures`·`frames_captured` | 영상 라벨 신뢰도 근거 — 결과 화면 캡처 시각(`t`)·화면 인쇄 점수(`score_printed`)·판정(`verdict`), 캡처 파일 경로 목록 |
 
 ## ID·번호 규칙
 
 1. **표본 번호 불변**: `SMP-0001`부터 순차. 기존 번호는 변경·재사용 금지.
-2. **신규 번호**: 현재 마지막 `SMP-1612` → 다음은 **`SMP-1613`**(`manifest.specimen_numbering.next`). 번호는 4자리 이상 zero-pad.
+2. **신규 번호**: 현재 마지막 `SMP-1676` → 다음은 **`SMP-1677`**(`manifest.specimen_numbering.next`). 번호는 4자리 이상 zero-pad.
 3. **삭제는 논리 삭제**: 레코드에 `deleted: true` 를 남기고 목록에서 제외한다. 물리 삭제·번호 재배열 금지.
 4. **병합**: 흡수된 레코드에 `merged_into`(대상 `party_id` 또는 `sample_id`)를 적고, `merged_into` 대상은 반드시 존재해야 한다.
 5. `party_id` 는 중복 금지. 광상 상태가 다른 조합은 별도 `party_id`(`-base`/`-eN`)로 분리한다.
@@ -89,8 +138,8 @@ window.PICKLE_DATASET_REGISTRY['v10.6-r5'] = {
 
 `verify_dataset.py` 가 아래를 확인하고 `manifest.verification_summary` 에 기록한다. 하나라도 실패하면 반영을 중단한다.
 
-- 건수: 파티 310 · 표본 1,612 · 캐릭터 142 · 보스 29
-- 표본 번호 중복 0 · 결번 0 · `SMP-0001~1612` 연속
+- 건수: 파티 326(활성 282) · 표본 1,676 · 캐릭터 142 · 보스 29 · RP 305(활성 278)
+- 표본 번호 중복 0 · 결번 0 · `SMP-0001~1676` 연속
 - 파티↔표본 양방향 연결 불일치 0 (`sample_ids` ↔ `specimens.party_id`)
 - 딜러 없는 파티 0 · 4슬롯 아닌 파티 0 · `party_id` 중복 0
 - 스냅샷 파일 md5 일치 · `merged_into` 대상 유효

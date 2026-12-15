@@ -3,7 +3,7 @@
   "stage": "production",
   "generated_at": "2026-12-14",
   "party_count": 323,
-  "source": "v10.6-r17 + 2026-12-15 대장 사용자 승인 7건(R18)",
+  "source": "v10.6-r18 + 2026-12-15 대장 사용자 확정 24건(R19)",
   "schema": "party-sample-schema-spec.md + party_sim 확정 스키마",
   "approvals": [
    "party_sim/gemini-sim4-review-response.md (시뮬레이션 승인)",
@@ -92,7 +92,7 @@
    "party_euphoria2/gemini-r1-response.md (Q1~Q8 승인 · 파티 정황 안 A · R10~R13)",
    "party_euphoria2/gemini-r4-response.md (Q4 R11 센츄리온 제외 · Q5 R12 값 유지·문구만 갱신)"
   ],
-  "revision": "r18-1",
+  "revision": "r19-1",
   "changes_v10_6_r2": [
    "센츄리온 1광상 계열 정정(변위→술식) 반영 — 7개 센츄리온 슬롯의 euphoria_archetype_note 문구만 갱신",
    "euphoria_state·euphoria_status·euphoria_archetype·euphoria_archetype_match·euphoria_candidate 값 불변(2광상=변위 유지 · q002·q077·q094·q113·q114·q118 MATCH / K-159 MISMATCH)",
@@ -139,6 +139,15 @@
    "R-B2-9-RECHECK — SMP-0020 4인 정정(마샤·카론·플러터 페이지·루시) · K-263 재정의(SMP-1420 보류)",
    "C-149894 — q027 딜러 노사전 확정 기록(카페 17위 = SMP-1228·1229·1230, 신규 등록 없음)",
    "R-B1-UNREAD — 표본 70건 행 단일 캡처(row_capture) 메타"
+  ],
+  "changes_v10_6_r19": [
+   "F-RULE-RESIDUE — 캐릭터 규칙 20종을 원장 빈자리 48곳에 적용(광상 43 · 포지션 5)",
+   "K-206-COMP — K-206 4인 순서·광상·포지션을 사용자 답대로, 계열 «신혈»",
+   "K-283-DEALER — J 단독 딜러 · 계열 «추가 행동» · 이름 «J 추가 행동 파티»",
+   "K-298·299·300-SLOTS — 딜러 아닌 슬롯 7자리 포지션 확정(이니그마 딜러·탱커 이중)",
+   "SMP-1548-EUPH — 드루비스 2광상(«재와 불의 새싹», 3.0)",
+   "C-149893 — 카페 37위 3방(q106·K-173·K-174) 딜러 A 나이트 · K-174 브룸 서폿",
+   "D-PARTYNAME — 표준 밖 계열 5파티 정규화(파티명 불변)"
   ]
  },
  "parties": [
@@ -542,7 +551,7 @@
    },
    "euphoria_mixed": false,
    "has_card_party": "yes",
-   "card_evidence_source": "소속 표본 집계(16건: yes 16)",
+   "card_evidence_source": "소속 표본 집계(11건: yes 11)",
    "card_judged_by": "specimen_aggregate",
    "card_judged_at": "2026-12-12T23:59:00+09:00",
    "split_from": "q004",
@@ -1150,7 +1159,7 @@
    },
    "contractor": null,
    "contractor_status": "NOT_APPLICABLE",
-   "verification_status": "CONFLICT",
+   "verification_status": "VERIFIED",
    "raw_party_name": "베릴 여광 파티",
    "raw_archetype": "여광",
    "raw_version": "4.0",
@@ -1213,7 +1222,10 @@
    "fixed_dealer": "베릴",
    "fixed_dealer_source": "slot_dealer",
    "dealer_label": "베릴",
-   "dealer_label_source": "raw_dealer_characters_order"
+   "dealer_label_source": "raw_dealer_characters_order",
+   "verification_status_before_r23_cleanup": "CONFLICT",
+   "verification_note": "CONFLICT 해소(2026-12-15) — q013/q013-base 는 광상 단계만 다른 별도 파티(사용자 확정 2026-12-12). CONFLICT 로 남길 근거가 없다(제미나이 R1 Q5 ⑴ · R2 승인).",
+   "verification_updated_at": "2026-12-15T14:27:17+09:00"
   },
   {
    "party_id": "q013-base",
@@ -1274,7 +1286,7 @@
    },
    "contractor": null,
    "contractor_status": "NOT_APPLICABLE",
-   "verification_status": "CONFLICT",
+   "verification_status": "VERIFIED",
    "raw_party_name": "베릴 여광 파티",
    "raw_archetype": "여광",
    "raw_version": "4.0",
@@ -1336,7 +1348,10 @@
    "fixed_dealer": "베릴",
    "fixed_dealer_source": "slot_dealer",
    "dealer_label": "베릴",
-   "dealer_label_source": "raw_dealer_characters_order"
+   "dealer_label_source": "raw_dealer_characters_order",
+   "verification_status_before_r23_cleanup": "CONFLICT",
+   "verification_note": "CONFLICT 해소(2026-12-15) — q013/q013-base 는 광상 단계만 다른 별도 파티(사용자 확정 2026-12-12). CONFLICT 로 남길 근거가 없다(제미나이 R1 Q5 ⑴ · R2 승인).",
+   "verification_updated_at": "2026-12-15T14:27:17+09:00"
   },
   {
    "party_id": "q014",
@@ -2675,7 +2690,7 @@
   {
    "party_id": "q027",
    "party_name": "노사전 계시 파티",
-   "party_archetype": "나무계시",
+   "party_archetype": "계시",
    "slots": [
     {
      "slot_no": 1,
@@ -2786,7 +2801,7 @@
   {
    "party_id": "q028",
    "party_name": "바르카롤라 계시 파티",
-   "party_archetype": "나무계시",
+   "party_archetype": "계시",
    "slots": [
     {
      "slot_no": 1,
@@ -2938,7 +2953,7 @@
    },
    "contractor": null,
    "contractor_status": "NOT_APPLICABLE",
-   "verification_status": "CONFLICT",
+   "verification_status": "VERIFIED",
    "raw_party_name": "루시 전력 파티",
    "raw_archetype": "전력",
    "raw_version": "3.7",
@@ -3023,7 +3038,10 @@
    "fixed_dealer": "루시",
    "fixed_dealer_source": "slot_dealer",
    "dealer_label": "루시",
-   "dealer_label_source": "raw_dealer_characters_order"
+   "dealer_label_source": "raw_dealer_characters_order",
+   "verification_status_before_r23_cleanup": "CONFLICT",
+   "verification_note": "CONFLICT 해소(2026-12-15) — q029/q029-base 는 광상 단계만 다른 별도 파티(사용자 확정 2026-12-12). CONFLICT 로 남길 근거가 없다(제미나이 R1 Q5 ⑴ · R2 승인).",
+   "verification_updated_at": "2026-12-15T14:27:17+09:00"
   },
   {
    "party_id": "q029-base",
@@ -3084,7 +3102,7 @@
    },
    "contractor": null,
    "contractor_status": "NOT_APPLICABLE",
-   "verification_status": "CONFLICT",
+   "verification_status": "VERIFIED",
    "raw_party_name": "루시 전력 파티",
    "raw_archetype": "전력",
    "raw_version": "3.7",
@@ -3145,7 +3163,10 @@
    "fixed_dealer": "루시",
    "fixed_dealer_source": "slot_dealer",
    "dealer_label": "루시",
-   "dealer_label_source": "raw_dealer_characters_order"
+   "dealer_label_source": "raw_dealer_characters_order",
+   "verification_status_before_r23_cleanup": "CONFLICT",
+   "verification_note": "CONFLICT 해소(2026-12-15) — q029/q029-base 는 광상 단계만 다른 별도 파티(사용자 확정 2026-12-12). CONFLICT 로 남길 근거가 없다(제미나이 R1 Q5 ⑴ · R2 승인).",
+   "verification_updated_at": "2026-12-15T14:27:17+09:00"
   },
   {
    "party_id": "q030",
@@ -3206,7 +3227,7 @@
    },
    "contractor": null,
    "contractor_status": "NOT_APPLICABLE",
-   "verification_status": "CONFLICT",
+   "verification_status": "VERIFIED",
    "raw_party_name": "브룸 전력 파티",
    "raw_archetype": "전력",
    "raw_version": "4.1",
@@ -3265,7 +3286,10 @@
    "fixed_dealer": "울리히",
    "fixed_dealer_source": "slot_dealer",
    "dealer_label": "브룸",
-   "dealer_label_source": "raw_dealer_characters_order"
+   "dealer_label_source": "raw_dealer_characters_order",
+   "verification_status_before_r23_cleanup": "CONFLICT",
+   "verification_note": "CONFLICT 해소(2026-12-15) — q030/q030-base 는 광상 단계만 다른 별도 파티(사용자 확정 2026-12-12). CONFLICT 로 남길 근거가 없다(제미나이 R1 Q5 ⑴ · R2 승인).",
+   "verification_updated_at": "2026-12-15T14:27:17+09:00"
   },
   {
    "party_id": "q030-base",
@@ -3326,7 +3350,7 @@
    },
    "contractor": null,
    "contractor_status": "NOT_APPLICABLE",
-   "verification_status": "CONFLICT",
+   "verification_status": "VERIFIED",
    "raw_party_name": "브룸 전력 파티",
    "raw_archetype": "전력",
    "raw_version": "4.1",
@@ -3387,7 +3411,10 @@
    "fixed_dealer": "브룸",
    "fixed_dealer_source": "slot_dealer",
    "dealer_label": "브룸",
-   "dealer_label_source": "raw_dealer_characters_order"
+   "dealer_label_source": "raw_dealer_characters_order",
+   "verification_status_before_r23_cleanup": "CONFLICT",
+   "verification_note": "CONFLICT 해소(2026-12-15) — q030/q030-base 는 광상 단계만 다른 별도 파티(사용자 확정 2026-12-12). CONFLICT 로 남길 근거가 없다(제미나이 R1 Q5 ⑴ · R2 승인).",
+   "verification_updated_at": "2026-12-15T14:27:17+09:00"
   },
   {
    "party_id": "q031",
@@ -3890,7 +3917,7 @@
   {
    "party_id": "q036",
    "party_name": "코너스톤 술식 파티",
-   "party_archetype": "반격",
+   "party_archetype": "술식",
    "slots": [
     {
      "slot_no": 1,
@@ -4805,7 +4832,7 @@
   {
    "party_id": "q045",
    "party_name": "스파토데아 여광 파티",
-   "party_archetype": "연소",
+   "party_archetype": "여광",
    "slots": [
     {
      "slot_no": 1,
@@ -5281,7 +5308,7 @@
    },
    "euphoria_mixed": false,
    "has_card_party": "yes",
-   "card_evidence_source": "소속 표본 집계(4건: yes 4)",
+   "card_evidence_source": "소속 표본 집계(5건: yes 5)",
    "card_judged_by": "specimen_aggregate",
    "card_judged_at": "2026-12-12T23:45:00+09:00",
    "status": "active",
@@ -5290,7 +5317,8 @@
    "fixed_dealer": null,
    "fixed_dealer_source": "ambiguous_or_none",
    "dealer_label": "브룸·코르부스",
-   "dealer_label_source": "raw_dealer_characters_order"
+   "dealer_label_source": "raw_dealer_characters_order",
+   "verification_note": "R21 쌍6 병합 — 상위 일반 파티만 q049로 병합. **레이드 전용 파티 데이터(raid_parties.json RP-*)는 분리 유지**: q049 가족 표본(q049 4건 + 이관 SMP-0829) 중 레이드 랭킹 표본은 0건이라 이 표본들에는 RP가 없고, 이번 병합으로 raid_parties.json 변경 0건(175건 그대로). 레이드 표본의 방별 구분(room·party_signature·fixed_dealer)은 RP 레코드 단위로 계속 1:1 유지된다."
   },
   {
    "party_id": "q051",
@@ -5447,7 +5475,7 @@
    },
    "contractor": "브룸",
    "contractor_status": "RECORDED",
-   "verification_status": "VERIFIED",
+   "verification_status": "MERGED",
    "raw_party_name": "안조 날라-브룸 전력 파티",
    "raw_archetype": "전력",
    "raw_version": "3.7",
@@ -5491,7 +5519,10 @@
    "fixed_dealer": null,
    "fixed_dealer_source": "ambiguous_or_none",
    "dealer_label": "브룸·안조 날라",
-   "dealer_label_source": "raw_dealer_characters_order"
+   "dealer_label_source": "raw_dealer_characters_order",
+   "verification_status_before_r23_cleanup": "VERIFIED",
+   "verification_note": "논리 삭제·병합 파티 — verification_status 를 MERGED 로 통일(2026-12-15 정비, §6-4)",
+   "verification_updated_at": "2026-12-15T14:27:17+09:00"
   },
   {
    "party_id": "q053",
@@ -5552,7 +5583,7 @@
    },
    "contractor": null,
    "contractor_status": "NOT_APPLICABLE",
-   "verification_status": "CONFLICT",
+   "verification_status": "VERIFIED",
    "raw_party_name": "전력 파티",
    "raw_archetype": "마도구",
    "raw_version": "4.1",
@@ -5608,7 +5639,10 @@
    "fixed_dealer": "울리히",
    "fixed_dealer_source": "slot_dealer",
    "dealer_label": "울리히",
-   "dealer_label_source": "raw_dealer_characters_order"
+   "dealer_label_source": "raw_dealer_characters_order",
+   "verification_status_before_r23_cleanup": "CONFLICT",
+   "verification_note": "CONFLICT 해소(2026-12-15) — q053/q053-base 는 광상 단계만 다른 별도 파티(사용자 확정 2026-12-12). CONFLICT 로 남길 근거가 없다(제미나이 R1 Q5 ⑴ · R2 승인).",
+   "verification_updated_at": "2026-12-15T14:27:17+09:00"
   },
   {
    "party_id": "q053-base",
@@ -5669,7 +5703,7 @@
    },
    "contractor": null,
    "contractor_status": "NOT_APPLICABLE",
-   "verification_status": "CONFLICT",
+   "verification_status": "VERIFIED",
    "raw_party_name": "전력 파티",
    "raw_archetype": "마도구",
    "raw_version": "4.1",
@@ -5730,7 +5764,10 @@
    "fixed_dealer": "울리히",
    "fixed_dealer_source": "slot_dealer",
    "dealer_label": "울리히",
-   "dealer_label_source": "raw_dealer_characters_order"
+   "dealer_label_source": "raw_dealer_characters_order",
+   "verification_status_before_r23_cleanup": "CONFLICT",
+   "verification_note": "CONFLICT 해소(2026-12-15) — q053/q053-base 는 광상 단계만 다른 별도 파티(사용자 확정 2026-12-12). CONFLICT 로 남길 근거가 없다(제미나이 R1 Q5 ⑴ · R2 승인).",
+   "verification_updated_at": "2026-12-15T14:27:17+09:00"
   },
   {
    "party_id": "q054",
@@ -5887,7 +5924,7 @@
    },
    "contractor": null,
    "contractor_status": "NOT_APPLICABLE",
-   "verification_status": "CONFLICT",
+   "verification_status": "VERIFIED",
    "raw_party_name": "전력 파티",
    "raw_archetype": "마도구",
    "raw_version": "4.1",
@@ -5943,7 +5980,10 @@
    "fixed_dealer": "울리히",
    "fixed_dealer_source": "slot_dealer",
    "dealer_label": "울리히",
-   "dealer_label_source": "raw_dealer_characters_order"
+   "dealer_label_source": "raw_dealer_characters_order",
+   "verification_status_before_r23_cleanup": "CONFLICT",
+   "verification_note": "CONFLICT 해소(2026-12-15) — q055/q055-base 는 광상 단계만 다른 별도 파티(사용자 확정 2026-12-12). CONFLICT 로 남길 근거가 없다(제미나이 R1 Q5 ⑴ · R2 승인).",
+   "verification_updated_at": "2026-12-15T14:27:17+09:00"
   },
   {
    "party_id": "q055-base",
@@ -6004,7 +6044,7 @@
    },
    "contractor": null,
    "contractor_status": "NOT_APPLICABLE",
-   "verification_status": "CONFLICT",
+   "verification_status": "VERIFIED",
    "raw_party_name": "전력 파티",
    "raw_archetype": "마도구",
    "raw_version": "4.1",
@@ -6065,7 +6105,10 @@
    "fixed_dealer": "울리히",
    "fixed_dealer_source": "slot_dealer",
    "dealer_label": "울리히",
-   "dealer_label_source": "raw_dealer_characters_order"
+   "dealer_label_source": "raw_dealer_characters_order",
+   "verification_status_before_r23_cleanup": "CONFLICT",
+   "verification_note": "CONFLICT 해소(2026-12-15) — q055/q055-base 는 광상 단계만 다른 별도 파티(사용자 확정 2026-12-12). CONFLICT 로 남길 근거가 없다(제미나이 R1 Q5 ⑴ · R2 승인).",
+   "verification_updated_at": "2026-12-15T14:27:17+09:00"
   },
   {
    "party_id": "q056",
@@ -6126,7 +6169,7 @@
    },
    "contractor": null,
    "contractor_status": "NOT_APPLICABLE",
-   "verification_status": "CONFLICT",
+   "verification_status": "VERIFIED",
    "raw_party_name": "양월 추가 행동 파티",
    "raw_archetype": "추공",
    "raw_version": "3.85",
@@ -6183,7 +6226,10 @@
    "fixed_dealer": "양월",
    "fixed_dealer_source": "slot_dealer",
    "dealer_label": "양월",
-   "dealer_label_source": "raw_dealer_characters_order"
+   "dealer_label_source": "raw_dealer_characters_order",
+   "verification_status_before_r23_cleanup": "CONFLICT",
+   "verification_note": "CONFLICT 해소(2026-12-15) — q056/q056-base 는 광상 단계만 다른 별도 파티(사용자 확정 2026-12-12). CONFLICT 로 남길 근거가 없다(제미나이 R1 Q5 ⑴ · R2 승인).",
+   "verification_updated_at": "2026-12-15T14:27:17+09:00"
   },
   {
    "party_id": "q056-base",
@@ -6244,7 +6290,7 @@
    },
    "contractor": null,
    "contractor_status": "NOT_APPLICABLE",
-   "verification_status": "CONFLICT",
+   "verification_status": "VERIFIED",
    "raw_party_name": "양월 추가 행동 파티",
    "raw_archetype": "추공",
    "raw_version": "3.85",
@@ -6306,7 +6352,10 @@
    "fixed_dealer": "양월",
    "fixed_dealer_source": "slot_dealer",
    "dealer_label": "양월",
-   "dealer_label_source": "raw_dealer_characters_order"
+   "dealer_label_source": "raw_dealer_characters_order",
+   "verification_status_before_r23_cleanup": "CONFLICT",
+   "verification_note": "CONFLICT 해소(2026-12-15) — q056/q056-base 는 광상 단계만 다른 별도 파티(사용자 확정 2026-12-12). CONFLICT 로 남길 근거가 없다(제미나이 R1 Q5 ⑴ · R2 승인).",
+   "verification_updated_at": "2026-12-15T14:27:17+09:00"
   },
   {
    "party_id": "q057",
@@ -6505,7 +6554,7 @@
   {
    "party_id": "q059",
    "party_name": "스파토데아 여광 파티",
-   "party_archetype": "연소",
+   "party_archetype": "여광",
    "slots": [
     {
      "slot_no": 1,
@@ -7462,7 +7511,7 @@
    },
    "contractor": null,
    "contractor_status": "NOT_APPLICABLE",
-   "verification_status": "VERIFIED",
+   "verification_status": "MERGED",
    "raw_party_name": "양월 추가 행동 파티",
    "raw_archetype": "추공",
    "raw_version": "3.85",
@@ -7540,7 +7589,10 @@
    "fixed_dealer": "양월",
    "fixed_dealer_source": "slot_dealer",
    "dealer_label": "양월",
-   "dealer_label_source": "raw_dealer_characters_order"
+   "dealer_label_source": "raw_dealer_characters_order",
+   "verification_status_before_r23_cleanup": "VERIFIED",
+   "verification_note": "논리 삭제·병합 파티 — verification_status 를 MERGED 로 통일(2026-12-15 정비, §6-4)",
+   "verification_updated_at": "2026-12-15T14:27:17+09:00"
   },
   {
    "party_id": "q068",
@@ -10891,7 +10943,19 @@
    "fixed_dealer": "A 나이트",
    "fixed_dealer_source": "slot_dealer",
    "dealer_label": "A 나이트",
-   "dealer_label_source": "raw_dealer_characters_order"
+   "dealer_label_source": "raw_dealer_characters_order",
+   "dealer_assignment": {
+    "characters": [
+     "A 나이트"
+    ],
+    "tier": 4,
+    "source": "사용자 확정",
+    "evidence": "카페 149893(37위) 승인(2026-12-14 23:48 KST) — 방별 카드 3장이 각각 3명만 인쇄(딜러 자리 닉네임) · 1번방 리아논·몰디르·나르키소스=q106 / 2번방 리아논·이니그마·카론=K-173 / 3번방 브룸·이니그마·카론=K-174 → 딜러는 세 방 모두 A 나이트",
+    "status": "ASSIGNED",
+    "candidates": [],
+    "pending": []
+   },
+   "raw_cafe_row": "cafe.naver.com/reverse1999/149893 (37위)"
   },
   {
    "party_id": "q107",
@@ -11461,7 +11525,7 @@
    },
    "contractor": null,
    "contractor_status": "NOT_APPLICABLE",
-   "verification_status": "VERIFIED",
+   "verification_status": "MERGED",
    "raw_party_name": "베릴 여광 파티",
    "raw_archetype": "여광",
    "raw_version": "4.0",
@@ -11539,7 +11603,10 @@
    "fixed_dealer": "베릴",
    "fixed_dealer_source": "slot_dealer",
    "dealer_label": "베릴",
-   "dealer_label_source": "raw_dealer_characters_order"
+   "dealer_label_source": "raw_dealer_characters_order",
+   "verification_status_before_r23_cleanup": "VERIFIED",
+   "verification_note": "논리 삭제·병합 파티 — verification_status 를 MERGED 로 통일(2026-12-15 정비, §6-4)",
+   "verification_updated_at": "2026-12-15T14:27:17+09:00"
   },
   {
    "party_id": "q112",
@@ -12121,7 +12188,7 @@
    },
    "contractor": null,
    "contractor_status": "NOT_APPLICABLE",
-   "verification_status": "UNVERIFIED",
+   "verification_status": "MERGED",
    "raw_party_name": "라모나 중독 파티",
    "raw_archetype": "중독",
    "raw_version": "3.5",
@@ -12164,7 +12231,10 @@
    "fixed_dealer": "라모나",
    "fixed_dealer_source": "slot_dealer",
    "dealer_label": "라모나",
-   "dealer_label_source": "raw_dealer_characters_order"
+   "dealer_label_source": "raw_dealer_characters_order",
+   "verification_status_before_r23_cleanup": "UNVERIFIED",
+   "verification_note": "논리 삭제·병합 파티 — verification_status 를 MERGED 로 통일(2026-12-15 정비, §6-4)",
+   "verification_updated_at": "2026-12-15T14:27:17+09:00"
   },
   {
    "party_id": "q118",
@@ -12671,7 +12741,7 @@
    },
    "euphoria_mixed": false,
    "has_card_party": "yes",
-   "card_evidence_source": "소속 표본 집계(5건: yes 5)",
+   "card_evidence_source": "소속 표본 집계(6건: yes 6)",
    "card_judged_by": "specimen_aggregate",
    "card_judged_at": "2026-12-12T23:45:00+09:00",
    "status": "active",
@@ -12679,8 +12749,8 @@
    "party_signature": "나르키소스:BASE|누아르:1광상|몰디르:1광상|은빛 이글:BASE",
    "fixed_dealer": null,
    "fixed_dealer_source": "ambiguous_or_none",
-   "dealer_label": "누아르",
-   "dealer_label_source": "raw_dealer_characters_order"
+   "dealer_label": "누아르·은빛 이글",
+   "dealer_label_source": "slot_dealer"
   },
   {
    "party_id": "q123",
@@ -14150,7 +14220,7 @@
    },
    "contractor": null,
    "contractor_status": "NOT_APPLICABLE",
-   "verification_status": "VERIFIED",
+   "verification_status": "MERGED",
    "raw_party_name": "에블린 계시 파티",
    "raw_archetype": "계시",
    "raw_version": "3.3+3.2",
@@ -14199,7 +14269,10 @@
    "dealer_label_source": "slot_dealer",
    "redefined_by": "R-S8-4a 승인 정정",
    "deleted": true,
-   "merge_reason": "정정 후 v119(머큐리아:BASE|바르카롤라:BASE|알레프:BASE|키페리나:BASE)와 시그니처 동일 — 가족 1:1 동수라 정의가 이미 원문과 일치하는 v119(전 슬롯 VERIFIED)를 정본으로 두고 오기 상태였던 K-124를 흡수"
+   "merge_reason": "정정 후 v119(머큐리아:BASE|바르카롤라:BASE|알레프:BASE|키페리나:BASE)와 시그니처 동일 — 가족 1:1 동수라 정의가 이미 원문과 일치하는 v119(전 슬롯 VERIFIED)를 정본으로 두고 오기 상태였던 K-124를 흡수",
+   "verification_status_before_r23_cleanup": "VERIFIED",
+   "verification_note": "논리 삭제·병합 파티 — verification_status 를 MERGED 로 통일(2026-12-15 정비, §6-4)",
+   "verification_updated_at": "2026-12-15T14:27:17+09:00"
   },
   {
    "party_id": "K-125",
@@ -14481,7 +14554,7 @@
    },
    "contractor": null,
    "contractor_status": "NOT_APPLICABLE",
-   "verification_status": "VERIFIED",
+   "verification_status": "MERGED",
    "raw_party_name": "에지오 아디토레 전력 파티",
    "raw_archetype": "전력",
    "raw_version": "3.3+3.2",
@@ -14530,7 +14603,10 @@
    "dealer_label_source": "slot_dealer",
    "redefined_by": "R-S8-4c 승인 정정",
    "deleted": true,
-   "merge_reason": "정정 후 v114(에지오 아디토레:BASE|카산드라:BASE|파투투:BASE|플러터 페이지:BASE)와 시그니처 동일 — 가족 1:1 동수라 정의가 이미 원문과 일치하는 v114를 정본으로 두고 오기 상태였던 K-127을 흡수"
+   "merge_reason": "정정 후 v114(에지오 아디토레:BASE|카산드라:BASE|파투투:BASE|플러터 페이지:BASE)와 시그니처 동일 — 가족 1:1 동수라 정의가 이미 원문과 일치하는 v114를 정본으로 두고 오기 상태였던 K-127을 흡수",
+   "verification_status_before_r23_cleanup": "VERIFIED",
+   "verification_note": "논리 삭제·병합 파티 — verification_status 를 MERGED 로 통일(2026-12-15 정비, §6-4)",
+   "verification_updated_at": "2026-12-15T14:27:17+09:00"
   },
   {
    "party_id": "K-128",
@@ -14669,8 +14745,14 @@
      "character_name": "드루비스",
      "position": "서폿",
      "position_status": "VERIFIED",
-     "euphoria_state": null,
-     "euphoria_status": "UNVERIFIED"
+     "euphoria_state": "2광상",
+     "euphoria_status": "USER_CONFIRMED",
+     "euphoria_evidence": "대장 SMP-1548-EUPH 승인(2026-12-14 23:59 KST) — 드루비스 2광상(«재와 불의 새싹», 3.0) · tab08 2광상 판 3.0",
+     "euphoria_archetype": [
+      "승급"
+     ],
+     "euphoria_archetype_match": true,
+     "euphoria_archetype_note": "tab08 2광상 archetype_focus [승급] · 파티 계열 승급 — 일치"
     },
     {
      "slot_no": 3,
@@ -14776,9 +14858,10 @@
      "slot_no": 2,
      "character_name": "멜라니아",
      "position": "서폿",
-     "euphoria_state": null,
+     "euphoria_state": "1광상",
      "position_status": "VERIFIED",
-     "euphoria_status": "MISSING"
+     "euphoria_status": "USER_CONFIRMED",
+     "euphoria_evidence": "사용자 규칙(1광상) — 판 3.3+3.2 ≥ 멜라니아 1광상 출시 2.6"
     },
     {
      "slot_no": 3,
@@ -15574,9 +15657,10 @@
      "slot_no": 2,
      "character_name": "튜즈데이",
      "position": "서폿",
-     "euphoria_state": null,
+     "euphoria_state": "미광상",
      "position_status": "VERIFIED",
-     "euphoria_status": "MISSING"
+     "euphoria_status": "USER_CONFIRMED",
+     "euphoria_evidence": "사용자 규칙(출시 전 판 미광상) — 판 3.3+3.2 < 튜즈데이 1광상 출시 3.5"
     },
     {
      "slot_no": 3,
@@ -15703,9 +15787,10 @@
      "slot_no": 4,
      "character_name": "빌라",
      "position": "탱커",
-     "euphoria_state": null,
+     "euphoria_state": "1광상",
      "position_status": "VERIFIED",
-     "euphoria_status": "MISSING"
+     "euphoria_status": "USER_CONFIRMED",
+     "euphoria_evidence": "사용자 규칙(1광상) — 판 3.8/3.9/4.0 ≥ 빌라 1광상 출시 2.75"
     }
    ],
    "base_character_cn": {
@@ -16129,9 +16214,10 @@
      "slot_no": 1,
      "character_name": "윈드송",
      "position": "딜러",
-     "euphoria_state": null,
+     "euphoria_state": "1광상",
      "position_status": "VERIFIED",
-     "euphoria_status": "MISSING"
+     "euphoria_status": "USER_CONFIRMED",
+     "euphoria_evidence": "사용자 규칙(1광상) — 판 3.9/4.0/4.1 ≥ 윈드송 1광상 출시 3.85"
     },
     {
      "slot_no": 2,
@@ -16155,9 +16241,10 @@
      "slot_no": 4,
      "character_name": "빌라",
      "position": "탱커",
-     "euphoria_state": null,
+     "euphoria_state": "1광상",
      "position_status": "VERIFIED",
-     "euphoria_status": "MISSING"
+     "euphoria_status": "USER_CONFIRMED",
+     "euphoria_evidence": "사용자 규칙(1광상) — 판 3.9/4.0/4.1 ≥ 빌라 1광상 출시 2.75"
     }
    ],
    "base_character_cn": {
@@ -16723,9 +16810,10 @@
      "slot_no": 4,
      "character_name": "멜라니아",
      "position": "서폿",
-     "euphoria_state": null,
+     "euphoria_state": "1광상",
      "position_status": "VERIFIED",
-     "euphoria_status": "MISSING"
+     "euphoria_status": "USER_CONFIRMED",
+     "euphoria_evidence": "사용자 규칙(1광상) — 판 3.9/4.0 ≥ 멜라니아 1광상 출시 2.6"
     }
    ],
    "base_character_cn": {
@@ -17255,9 +17343,10 @@
      "slot_no": 1,
      "character_name": "누아르",
      "position": "딜러",
-     "euphoria_state": null,
+     "euphoria_state": "1광상",
      "position_status": "VERIFIED",
-     "euphoria_status": "MISSING"
+     "euphoria_status": "USER_CONFIRMED",
+     "euphoria_evidence": "사용자 규칙(1광상) — 판 3.9/4.0 ≥ 누아르 1광상 출시 3.9"
     },
     {
      "slot_no": 2,
@@ -17524,7 +17613,7 @@
    },
    "contractor": null,
    "contractor_status": "NOT_RECORDED",
-   "verification_status": "VERIFIED",
+   "verification_status": "MERGED",
    "raw_party_name": "안조 날라 전력 파티",
    "raw_archetype": "술식",
    "raw_version": "MISSING",
@@ -17581,16 +17670,19 @@
    "fixed_dealer": "J",
    "fixed_dealer_source": "slot_dealer",
    "dealer_label": "브룸",
-   "dealer_label_source": "raw_dealer_characters_order"
+   "dealer_label_source": "raw_dealer_characters_order",
+   "verification_status_before_r23_cleanup": "VERIFIED",
+   "verification_note": "논리 삭제·병합 파티 — verification_status 를 MERGED 로 통일(2026-12-15 정비, §6-4)",
+   "verification_updated_at": "2026-12-15T14:27:17+09:00"
   },
   {
    "party_id": "K-155",
-   "party_name": "37 간파 파티",
+   "party_name": "윌로우 중독 파티",
    "party_archetype": "중독",
    "slots": [
     {
      "slot_no": 1,
-     "character_name": "37",
+     "character_name": "윌로우",
      "position": "딜러",
      "euphoria_state": "1광상",
      "position_status": "VERIFIED",
@@ -17599,7 +17691,7 @@
     },
     {
      "slot_no": 2,
-     "character_name": "윌로우",
+     "character_name": "37",
      "position": "서폿",
      "euphoria_state": "1광상",
      "position_status": "VERIFIED",
@@ -17656,11 +17748,11 @@
    "raw_euphoria_note": "광상 상태 원문 없음",
    "dealer_assignment": {
     "characters": [
-     "37"
+     "윌로우"
     ],
     "tier": 1,
-    "source": "raw_dealer(dl)",
-    "evidence": "원문 dl 관측 일치: 37 · 딜러 이력/원문 roles 확인",
+    "source": "user_confirmed",
+    "evidence": "사용자 확정 2026-12-15 «윌로우가 딜러잖아 화면에도 나오는데» — 증거 카드 BV13SH56QE7B card_76.webp 머리글 笃笃骨(윌로우)·PLANT · 구성 蓝手帕(튜즈데이)·回声谣(에버에코)·37",
     "status": "ASSIGNED",
     "candidates": [],
     "pending": []
@@ -17668,19 +17760,20 @@
    "position_assignment": {
     "rule": "v10.4 최종 (딜러>서폿>탱커 재배열 · 전역 포지션 규칙 · 고정 7명 딜러 · 근거 사슬: 전역 > 파티 원문 roles > 기존 확정 이력 > 전체 원문 roles > 미확정)",
     "role_evidence": {
-     "윌로우": "기존 확정 이력 다수결({'서폿': 2})",
+     "윌로우": "사용자 확정(딜러) — 기존 확정 이력 다수결(서폿 2)을 사용자 확정이 뒤집음",
+     "37": "서폿 — 딜러 자리에서 이동(기존 확정 이력 다수결 서폿 10)",
      "튜즈데이": "기존 확정 이력 다수결({'서폿': 4})",
-     "에버에코": "기존 확정 이력 다수결({'탱커': 9})",
-     "37": "딜러 부여"
+     "에버에코": "기존 확정 이력 다수결({'탱커': 9})"
     },
     "forced_dealers": [],
     "unresolved_roles": [],
-    "applied_at": "2026-12-12T23:45:00+09:00",
+    "applied_at": "2026-12-15T11:30:00+09:00",
     "approvals": [
      "gemini r2 판정",
      "gemini r3 쟁점 1~4 확정",
      "gemini r4 Q1~Q3·5절 승인",
-     "사용자 확정 2026-12-12 22:54~23:09"
+     "사용자 확정 2026-12-12 22:54~23:09",
+     "사용자 확정 2026-12-15 (딜러 윌로우)"
     ]
    },
    "has_card_party": "yes",
@@ -17690,10 +17783,10 @@
    "status": "active",
    "merged_into": null,
    "party_signature": "37:1광상|에버에코:BASE|윌로우:1광상|튜즈데이:1광상",
-   "fixed_dealer": "37",
+   "fixed_dealer": "윌로우",
    "fixed_dealer_source": "slot_dealer",
-   "dealer_label": "37",
-   "dealer_label_source": "raw_dealer_characters_order"
+   "dealer_label": "윌로우",
+   "dealer_label_source": "user_confirmed_dealer"
   },
   {
    "party_id": "K-156",
@@ -17706,8 +17799,8 @@
      "position": "딜러",
      "euphoria_state": "1광상",
      "position_status": "VERIFIED",
-     "euphoria_status": "UNVERIFIED",
-     "euphoria_evidence": "표본 역동기화(추론) — 소속 표본 8건 전부 1광상"
+     "euphoria_status": "VERIFIED",
+     "euphoria_evidence": "K-256 슬롯 검증 상태 승격(파티 병합 R21 쌍3) — 값 동일(1광상), 상태 UNVERIFIED → VERIFIED. 원근거: K-256 슬롯 기록"
     },
     {
      "slot_no": 2,
@@ -17715,8 +17808,8 @@
      "position": "서폿",
      "euphoria_state": "1광상",
      "position_status": "VERIFIED",
-     "euphoria_status": "UNVERIFIED",
-     "euphoria_evidence": "표본 역동기화(추론) — 소속 표본 8건 전부 1광상"
+     "euphoria_status": "USER_CONFIRMED",
+     "euphoria_evidence": "K-256 슬롯 검증 상태 승격(파티 병합 R21 쌍3) — 값 동일(1광상), 상태 UNVERIFIED → USER_CONFIRMED. 원근거: 사용자 규칙(1광상) — 판 4.1 ≥ 제멜바이스 1광상 출시 2.8"
     },
     {
      "slot_no": 3,
@@ -17724,8 +17817,8 @@
      "position": "서폿",
      "euphoria_state": "1광상",
      "position_status": "VERIFIED",
-     "euphoria_status": "UNVERIFIED",
-     "euphoria_evidence": "표본 역동기화(추론) — 소속 표본 8건 전부 1광상"
+     "euphoria_status": "VERIFIED",
+     "euphoria_evidence": "K-256 슬롯 검증 상태 승격(파티 병합 R21 쌍3) — 값 동일(1광상), 상태 UNVERIFIED → VERIFIED. 원근거: K-256 슬롯 기록"
     },
     {
      "slot_no": 4,
@@ -17754,7 +17847,7 @@
    },
    "contractor": null,
    "contractor_status": "NOT_APPLICABLE",
-   "verification_status": "UNVERIFIED",
+   "verification_status": "VERIFIED",
    "raw_party_name": "노티카 신혈 파티",
    "raw_archetype": "신혈",
    "raw_version": "MISSING",
@@ -17798,7 +17891,7 @@
     ]
    },
    "has_card_party": "yes",
-   "card_evidence_source": "소속 표본 집계(8건: yes 8)",
+   "card_evidence_source": "소속 표본 집계(9건: yes 9)",
    "card_judged_by": "specimen_aggregate",
    "card_judged_at": "2026-12-12T23:45:00+09:00",
    "status": "active",
@@ -17807,7 +17900,8 @@
    "fixed_dealer": "노티카",
    "fixed_dealer_source": "slot_dealer",
    "dealer_label": "노티카",
-   "dealer_label_source": "raw_dealer_characters_order"
+   "dealer_label_source": "raw_dealer_characters_order",
+   "verification_note": "R21 쌍3 병합 — K-256 슬롯의 광상 검증 상태 승격(값 동일·상태만 올림) 뒤 전 슬롯 position·euphoria 상태가 VERIFIED/USER_CONFIRMED → 파티 상태 VERIFIED 재판정"
   },
   {
    "party_id": "K-157",
@@ -17949,14 +18043,15 @@
      "slot_no": 3,
      "character_name": "레굴루스",
      "position": "서폿",
-     "euphoria_state": null,
+     "euphoria_state": "1광상",
      "position_status": "VERIFIED",
-     "euphoria_status": "MISSING",
+     "euphoria_status": "USER_CONFIRMED",
      "euphoria_archetype": null,
      "euphoria_archetype_match": null,
      "euphoria_archetype_note": "1광상 계열 계시 · 2광상 계열 마도구 — 파티 계열 '계시' = 1광상 계열 전용(서로소)",
      "euphoria_candidate": "1광상",
-     "euphoria_candidate_evidence": "계열 정황(R10) — 파티 계열 '계시' = 1광상 계열 전용(1광상 계시 · 2광상 마도구) · 원문·표본 표기 없음 → 상태 미확정"
+     "euphoria_candidate_evidence": "계열 정황(R10) — 파티 계열 '계시' = 1광상 계열 전용(1광상 계시 · 2광상 마도구) · 원문·표본 표기 없음 → 상태 미확정",
+     "euphoria_evidence": "사용자 규칙(1광상) — 판 4.0 ≥ 레굴루스 1광상 출시 2.8"
     },
     {
      "slot_no": 4,
@@ -18396,9 +18491,10 @@
      "slot_no": 1,
      "character_name": "스파토데아",
      "position": "딜러",
-     "euphoria_state": null,
+     "euphoria_state": "1광상",
      "position_status": "VERIFIED",
-     "euphoria_status": "MISSING"
+     "euphoria_status": "USER_CONFIRMED",
+     "euphoria_evidence": "사용자 규칙(1광상) — 판 4.0 ≥ 스파토데아 1광상 출시 3.5"
     },
     {
      "slot_no": 2,
@@ -18669,7 +18765,7 @@
    },
    "contractor": null,
    "contractor_status": "NOT_APPLICABLE",
-   "verification_status": "UNVERIFIED",
+   "verification_status": "MERGED",
    "raw_party_name": "에지오 아디토레 전력 파티",
    "raw_archetype": "술식",
    "raw_version": "MISSING",
@@ -18714,13 +18810,16 @@
    "card_evidence_source": "소속 표본 집계(2건: yes 2)",
    "card_judged_by": "specimen_aggregate",
    "card_judged_at": "2026-12-12T23:45:00+09:00",
-   "status": "active",
-   "merged_into": null,
+   "status": "deleted",
+   "merged_into": "K-249",
    "party_signature": "J:1광상|리아논:BASE|에지오 아디토레:BASE|플러터 페이지:BASE",
    "fixed_dealer": "에지오 아디토레",
    "fixed_dealer_source": "slot_dealer",
    "dealer_label": "에지오 아디토레",
-   "dealer_label_source": "raw_dealer_characters_order"
+   "dealer_label_source": "raw_dealer_characters_order",
+   "deleted": true,
+   "merge_reason": "R21 쌍4 — R-S2-CORR 정정(«히사베스·노티카·정화광 → 에지오 아디토레·플러터 페이지·J») 뒤 K-164와 4인·광상 시그니처 동일. K-249는 슬롯 전건 검증·SMP-1454 보유 → K-249 정본. 사용자 지시(2026-12-15 «4번항목만 에지오 추가 행동 파티로 수정»)로 파티명·계열을 «추가 행동»으로 정정한다.",
+   "verification_note": "R21 쌍4 병합 — 병합 전 verification_status=UNVERIFIED. 슬롯·시그니처는 기록으로 보존(정본은 K-249). 정정 전 stale 필드 5종은 이 레코드와 함께 정본 계산에서 빠진다: dealer_assignment = 히사베스(secondary 노티카) · position_assignment.role_evidence = 노티카/정화광/히사베스 · position_assignment.forced_dealers = [노티카] (슬롯에 없는 캐릭터) · raw_party_name = 히사베스 술식 파티 · party_signature J:UNK (J 1광상 확정 전 값)"
   },
   {
    "party_id": "K-165",
@@ -19085,9 +19184,10 @@
      "slot_no": 3,
      "character_name": "멜라니아",
      "position": "서폿",
-     "euphoria_state": null,
+     "euphoria_state": "1광상",
      "position_status": "VERIFIED",
-     "euphoria_status": "MISSING"
+     "euphoria_status": "USER_CONFIRMED",
+     "euphoria_evidence": "사용자 규칙(1광상) — 판 4.0 ≥ 멜라니아 1광상 출시 2.6"
     },
     {
      "slot_no": 4,
@@ -19630,7 +19730,7 @@
   },
   {
    "party_id": "K-173",
-   "party_name": "A 나이트 술식 파티",
+   "party_name": "A 나이트 전력 파티",
    "party_archetype": "전력",
    "slots": [
     {
@@ -19703,9 +19803,9 @@
     "characters": [
      "A 나이트"
     ],
-    "tier": 1,
-    "source": "raw_dealer(dl)",
-    "evidence": "원문 dl 관측 일치: A 나이트 · 딜러 이력/원문 roles 확인",
+    "tier": 4,
+    "source": "사용자 확정",
+    "evidence": "카페 149893(37위) 승인(2026-12-14 23:48 KST) — 방별 카드 3장이 각각 3명만 인쇄(딜러 자리 닉네임) · 1번방 리아논·몰디르·나르키소스=q106 / 2번방 리아논·이니그마·카론=K-173 / 3번방 브룸·이니그마·카론=K-174 → 딜러는 세 방 모두 A 나이트",
     "status": "ASSIGNED",
     "candidates": [],
     "pending": []
@@ -19740,11 +19840,12 @@
    "fixed_dealer": "A 나이트",
    "fixed_dealer_source": "slot_dealer",
    "dealer_label": "A 나이트",
-   "dealer_label_source": "raw_dealer_characters_order"
+   "dealer_label_source": "raw_dealer_characters_order",
+   "raw_cafe_row": "cafe.naver.com/reverse1999/149893 (37위)"
   },
   {
    "party_id": "K-174",
-   "party_name": "A 나이트 술식 파티",
+   "party_name": "A 나이트 전력 파티",
    "party_archetype": "전력",
    "slots": [
     {
@@ -19759,11 +19860,12 @@
     {
      "slot_no": 2,
      "character_name": "브룸",
-     "position": "딜러",
+     "position": "서폿",
      "euphoria_state": "미광상",
-     "position_status": "VERIFIED",
+     "position_status": "USER_CONFIRMED",
      "euphoria_status": "VERIFIED",
-     "euphoria_evidence": "표본 역동기화 — 소속 표본 1건 판정값 단일"
+     "euphoria_evidence": "표본 역동기화 — 소속 표본 1건 판정값 단일",
+     "position_evidence": "카페 149893(37위) 승인(2026-12-14 23:48 KST) — 방별 카드 3장이 각각 3명만 인쇄(딜러 자리 닉네임) · 1번방 리아논·몰디르·나르키소스=q106 / 2번방 리아논·이니그마·카론=K-173 / 3번방 브룸·이니그마·카론=K-174 → 딜러는 세 방 모두 A 나이트 — A 나이트 단독 딜러 확정 → 브룸 서폿"
     },
     {
      "slot_no": 3,
@@ -19817,9 +19919,9 @@
     "characters": [
      "A 나이트"
     ],
-    "tier": 1,
-    "source": "raw_dealer(dl)",
-    "evidence": "원문 dl 관측 일치: A 나이트 · 딜러 이력/원문 roles 확인",
+    "tier": 4,
+    "source": "사용자 확정",
+    "evidence": "카페 149893(37위) 승인(2026-12-14 23:48 KST) — 방별 카드 3장이 각각 3명만 인쇄(딜러 자리 닉네임) · 1번방 리아논·몰디르·나르키소스=q106 / 2번방 리아논·이니그마·카론=K-173 / 3번방 브룸·이니그마·카론=K-174 → 딜러는 세 방 모두 A 나이트",
     "status": "ASSIGNED",
     "candidates": [],
     "pending": [],
@@ -19858,7 +19960,8 @@
    "fixed_dealer": null,
    "fixed_dealer_source": "ambiguous_or_none",
    "dealer_label": "A 나이트",
-   "dealer_label_source": "raw_dealer_characters_order"
+   "dealer_label_source": "raw_dealer_characters_order",
+   "raw_cafe_row": "cafe.naver.com/reverse1999/149893 (37위)"
   },
   {
    "party_id": "K-175",
@@ -20444,9 +20547,10 @@
      "slot_no": 1,
      "character_name": "스파토데아",
      "position": "딜러",
-     "euphoria_state": null,
+     "euphoria_state": "1광상",
      "position_status": "VERIFIED",
-     "euphoria_status": "MISSING"
+     "euphoria_status": "USER_CONFIRMED",
+     "euphoria_evidence": "사용자 규칙(1광상) — 판 4.0 ≥ 스파토데아 1광상 출시 3.5"
     },
     {
      "slot_no": 2,
@@ -21286,7 +21390,7 @@
    },
    "contractor": null,
    "contractor_status": "NOT_APPLICABLE",
-   "verification_status": "VERIFIED",
+   "verification_status": "MERGED",
    "raw_party_name": "MISSING",
    "raw_archetype": "전력",
    "raw_version": "MISSING",
@@ -21355,7 +21459,10 @@
    "fixed_dealer": "레굴루스",
    "fixed_dealer_source": "slot_dealer",
    "dealer_label": "레굴루스",
-   "dealer_label_source": "raw_dealer_characters_order"
+   "dealer_label_source": "raw_dealer_characters_order",
+   "verification_status_before_r23_cleanup": "VERIFIED",
+   "verification_note": "논리 삭제·병합 파티 — verification_status 를 MERGED 로 통일(2026-12-15 정비, §6-4)",
+   "verification_updated_at": "2026-12-15T14:27:17+09:00"
   },
   {
    "party_id": "K-188",
@@ -21706,9 +21813,10 @@
      "slot_no": 1,
      "character_name": "누아르",
      "position": "딜러",
-     "euphoria_state": null,
+     "euphoria_state": "1광상",
      "position_status": "VERIFIED",
-     "euphoria_status": "MISSING"
+     "euphoria_status": "USER_CONFIRMED",
+     "euphoria_evidence": "사용자 규칙(1광상) — 판 3.9 ≥ 누아르 1광상 출시 3.9"
     },
     {
      "slot_no": 2,
@@ -22271,9 +22379,10 @@
      "slot_no": 1,
      "character_name": "스파토데아",
      "position": "딜러",
-     "euphoria_state": null,
+     "euphoria_state": "1광상",
      "position_status": "VERIFIED",
-     "euphoria_status": "MISSING"
+     "euphoria_status": "USER_CONFIRMED",
+     "euphoria_evidence": "사용자 규칙(1광상) — 판 3.9 ≥ 스파토데아 1광상 출시 3.5"
     },
     {
      "slot_no": 2,
@@ -22998,7 +23107,7 @@
    },
    "contractor": null,
    "contractor_status": "NOT_APPLICABLE",
-   "verification_status": "VERIFIED",
+   "verification_status": "MERGED",
    "raw_party_name": "레굴루스 마도구 파티",
    "raw_archetype": "마도구",
    "raw_version": "MISSING",
@@ -23051,7 +23160,10 @@
    "dealer_label_source": "raw_dealer_characters_order",
    "redefined_by": "N-EUPH-K202 승인 정정",
    "deleted": true,
-   "merge_reason": "정정 후 q020(레굴루스:2광상|리아논:BASE|에버에코:BASE|코펠리아:BASE)과 시그니처 동일 — 정본은 가족 24건(q020)"
+   "merge_reason": "정정 후 q020(레굴루스:2광상|리아논:BASE|에버에코:BASE|코펠리아:BASE)과 시그니처 동일 — 정본은 가족 24건(q020)",
+   "verification_status_before_r23_cleanup": "VERIFIED",
+   "verification_note": "논리 삭제·병합 파티 — verification_status 를 MERGED 로 통일(2026-12-15 정비, §6-4)",
+   "verification_updated_at": "2026-12-15T14:27:17+09:00"
   },
   {
    "party_id": "K-203",
@@ -23394,39 +23506,47 @@
   {
    "party_id": "K-206",
    "party_name": "노티카 파티",
-   "party_archetype": null,
+   "party_archetype": "신혈",
    "slots": [
     {
      "slot_no": 1,
      "character_name": "노티카",
      "position": "딜러",
-     "position_status": "UNVERIFIED",
+     "position_status": "USER_CONFIRMED",
      "euphoria_state": "1광상",
-     "euphoria_status": "VERIFIED"
+     "euphoria_status": "USER_CONFIRMED",
+     "euphoria_evidence": "대장 K-206-COMP 승인(2026-12-14 23:50 KST) — 사용자 답 «1 노티카1광상 딜러 · 2 제멜바이스1광상 서폿 · 3 애슐링 서폿 · 4 루부스카1광상 탱커»",
+     "position_evidence": "대장 K-206-COMP 승인(2026-12-14 23:50 KST) — 사용자 답 «1 노티카1광상 딜러 · 2 제멜바이스1광상 서폿 · 3 애슐링 서폿 · 4 루부스카1광상 탱커»"
     },
     {
      "slot_no": 2,
-     "character_name": "애슐링",
+     "character_name": "제멜바이스",
      "position": "서폿",
-     "position_status": "UNVERIFIED",
-     "euphoria_state": "미광상",
-     "euphoria_status": "VERIFIED"
+     "position_status": "USER_CONFIRMED",
+     "euphoria_state": "1광상",
+     "euphoria_status": "USER_CONFIRMED",
+     "euphoria_evidence": "대장 K-206-COMP 승인(2026-12-14 23:50 KST) — 사용자 답 «1 노티카1광상 딜러 · 2 제멜바이스1광상 서폿 · 3 애슐링 서폿 · 4 루부스카1광상 탱커»",
+     "position_evidence": "대장 K-206-COMP 승인(2026-12-14 23:50 KST) — 사용자 답 «1 노티카1광상 딜러 · 2 제멜바이스1광상 서폿 · 3 애슐링 서폿 · 4 루부스카1광상 탱커»"
     },
     {
      "slot_no": 3,
-     "character_name": "루부스카",
-     "position": "탱커",
-     "position_status": "UNVERIFIED",
-     "euphoria_state": null,
-     "euphoria_status": "UNVERIFIED"
+     "character_name": "애슐링",
+     "position": "서폿",
+     "position_status": "USER_CONFIRMED",
+     "euphoria_state": "미광상",
+     "euphoria_status": "USER_CONFIRMED",
+     "euphoria_evidence": "대장 K-206-COMP 승인(2026-12-14 23:50 KST) — 사용자 답 «1 노티카1광상 딜러 · 2 제멜바이스1광상 서폿 · 3 애슐링 서폿 · 4 루부스카1광상 탱커»",
+     "position_evidence": "대장 K-206-COMP 승인(2026-12-14 23:50 KST) — 사용자 답 «1 노티카1광상 딜러 · 2 제멜바이스1광상 서폿 · 3 애슐링 서폿 · 4 루부스카1광상 탱커»"
     },
     {
      "slot_no": 4,
-     "character_name": "제멜바이스",
-     "position": "서폿",
-     "position_status": "UNVERIFIED",
-     "euphoria_state": null,
-     "euphoria_status": "UNVERIFIED"
+     "character_name": "루부스카",
+     "position": "탱커",
+     "position_status": "USER_CONFIRMED",
+     "euphoria_state": "1광상",
+     "euphoria_status": "USER_CONFIRMED",
+     "euphoria_evidence": "대장 K-206-COMP 승인(2026-12-14 23:50 KST) — 사용자 답 «1 노티카1광상 딜러 · 2 제멜바이스1광상 서폿 · 3 애슐링 서폿 · 4 루부스카1광상 탱커»",
+     "position_evidence": "대장 K-206-COMP 승인(2026-12-14 23:50 KST) — 사용자 답 «1 노티카1광상 딜러 · 2 제멜바이스1광상 서폿 · 3 애슐링 서폿 · 4 루부스카1광상 탱커»"
     }
    ],
    "base_character_cn": {
@@ -23446,7 +23566,7 @@
    },
    "contractor": null,
    "contractor_status": "NOT_APPLICABLE",
-   "verification_status": "VERIFIED",
+   "verification_status": "MERGED",
    "raw_party_name": "MISSING",
    "raw_archetype": "MISSING",
    "raw_version": "4.2",
@@ -23462,17 +23582,10 @@
     ],
     "tier": 4,
     "source": "사용자 확정",
-    "evidence": "사용자 확정 — 노티카(고정 7명 딜러 규칙과 일치)",
+    "evidence": "대장 K-206-COMP 승인(2026-12-14 23:50 KST) — 사용자 답 «1 노티카1광상 딜러 · 2 제멜바이스1광상 서폿 · 3 애슐링 서폿 · 4 루부스카1광상 탱커»",
     "status": "ASSIGNED",
     "candidates": [],
-    "pending": [
-     {
-      "what": "role",
-      "character": "한메이",
-      "candidates": null,
-      "reason": "역할 이력·원문 표기 없음"
-     }
-    ]
+    "pending": []
    },
    "position_assignment": {
     "rule": "v10.4 최종 (딜러>서폿>탱커 재배열 · 전역 포지션 규칙 · 고정 7명 딜러 · 근거 사슬: 전역 > 파티 원문 roles > 기존 확정 이력 > 전체 원문 roles > 미확정)",
@@ -23502,13 +23615,16 @@
    "raw_version_note": "단일 표본 SMP-1539 판(4.2)으로 확정",
    "split_variant": "K-206-b",
    "redefined_by": "대장 R-S2-CORR 승인 정정",
-   "status": "active",
-   "merged_into": null,
-   "party_signature": "노티카:1광상|루부스카:UNK|애슐링:BASE|제멜바이스:UNK",
+   "status": "deleted",
+   "merged_into": "q000",
+   "party_signature": "노티카:1광상|제멜바이스:1광상|애슐링:미광상|루부스카:1광상",
    "fixed_dealer": "노티카",
    "fixed_dealer_source": "slot_dealer",
    "dealer_label": "노티카",
-   "dealer_label_source": "slot_dealer"
+   "dealer_label_source": "slot_dealer",
+   "deleted": true,
+   "merge_reason": "R21 쌍1 — R18~R19 정정(K-206 원문 «한메이» → 제멜바이스 · 대장 K-206-COMP 사용자 답 2026-12-14 23:50) 뒤 q000과 4인·광상 시그니처 동일. q000은 파티표 원천(4.2)이고 SMP-1600(4,351.0)을 보유한 주력 → q000 정본.",
+   "verification_note": "R21 쌍1 병합 — 병합 전 verification_status=VERIFIED. 슬롯·시그니처는 기록으로 보존(정본은 q000). 정정 전 stale 필드 2종은 이 레코드와 함께 정본 계산에서 빠진다: base_character_cn = null · base_character_kr = null («구성원 미확정(COMPOSITION_UNRESOLVED)» note)"
   },
   {
    "party_id": "K-207",
@@ -23744,9 +23860,10 @@
      "slot_no": 1,
      "character_name": "울리히",
      "position": "딜러",
-     "euphoria_state": null,
+     "euphoria_state": "1광상",
      "position_status": "VERIFIED",
-     "euphoria_status": "MISSING"
+     "euphoria_status": "USER_CONFIRMED",
+     "euphoria_evidence": "사용자 규칙(1광상) — 판 4.1 ≥ 울리히 1광상 출시 4.1"
     },
     {
      "slot_no": 2,
@@ -23906,7 +24023,7 @@
    },
    "contractor": null,
    "contractor_status": "NOT_APPLICABLE",
-   "verification_status": "COMPOSITION_UNRESOLVED",
+   "verification_status": "MERGED",
    "raw_party_name": "MISSING",
    "raw_archetype": "MISSING",
    "raw_version": "MISSING",
@@ -23965,7 +24082,10 @@
    "fixed_dealer": "윈드송",
    "fixed_dealer_source": "slot_dealer",
    "dealer_label": "윈드송",
-   "dealer_label_source": "slot_dealer"
+   "dealer_label_source": "slot_dealer",
+   "verification_status_before_r23_cleanup": "COMPOSITION_UNRESOLVED",
+   "verification_note": "논리 삭제·병합 파티 — verification_status 를 MERGED 로 통일(2026-12-15 정비, §6-4)",
+   "verification_updated_at": "2026-12-15T14:27:17+09:00"
   },
   {
    "party_id": "K-211",
@@ -23976,9 +24096,10 @@
      "slot_no": 1,
      "character_name": "윈드송",
      "position": "딜러",
-     "euphoria_state": null,
+     "euphoria_state": "1광상",
      "position_status": "VERIFIED",
-     "euphoria_status": "MISSING"
+     "euphoria_status": "USER_CONFIRMED",
+     "euphoria_evidence": "사용자 규칙(1광상) — 판 4.0 ≥ 윈드송 1광상 출시 3.85"
     },
     {
      "slot_no": 2,
@@ -24360,7 +24481,7 @@
    },
    "contractor": null,
    "contractor_status": "NOT_APPLICABLE",
-   "verification_status": "UNVERIFIED",
+   "verification_status": "MERGED",
    "raw_party_name": "37-릴리아 간파 파티",
    "raw_archetype": "간파",
    "raw_version": "MISSING",
@@ -24416,7 +24537,10 @@
    "fixed_dealer": null,
    "fixed_dealer_source": "ambiguous_or_none",
    "dealer_label": "37·사냥 훈장의 마녀 릴리아",
-   "dealer_label_source": "slot_dealer"
+   "dealer_label_source": "slot_dealer",
+   "verification_status_before_r23_cleanup": "UNVERIFIED",
+   "verification_note": "논리 삭제·병합 파티 — verification_status 를 MERGED 로 통일(2026-12-15 정비, §6-4)",
+   "verification_updated_at": "2026-12-15T14:27:17+09:00"
   },
   {
    "party_id": "K-215",
@@ -24473,7 +24597,7 @@
    },
    "contractor": null,
    "contractor_status": "NOT_APPLICABLE",
-   "verification_status": "VERIFIED",
+   "verification_status": "MERGED",
    "raw_party_name": "루시 전력 파티",
    "raw_archetype": "전력",
    "raw_version": "MISSING",
@@ -24525,14 +24649,17 @@
    "card_judged_at": "2026-12-12T23:45:00+09:00",
    "redefined_by": "대장 R-S2-CORR 승인 정정",
    "deleted": true,
-   "merged_into": "K-262",
-   "merge_reason": "정정 후 다른 활성 파티와 4인·광상 시그니처 동일 — 정본은 가족 합계 큰 쪽",
+   "merged_into": "q004",
+   "merge_reason": "정정 후 다른 활성 파티와 4인·광상 시그니처 동일 — 정본은 가족 합계 큰 쪽 · R21 쌍2: K-262가 q004로 병합되어 merged_into를 최종 정본으로 연쇄 정정",
    "status": "deleted",
    "party_signature": "리아논:BASE|울리히:UNK|이니그마:BASE|카론:BASE",
    "fixed_dealer": "울리히",
    "fixed_dealer_source": "slot_dealer",
    "dealer_label": "울리히",
-   "dealer_label_source": "slot_dealer"
+   "dealer_label_source": "slot_dealer",
+   "verification_status_before_r23_cleanup": "VERIFIED",
+   "verification_note": "논리 삭제·병합 파티 — verification_status 를 MERGED 로 통일(2026-12-15 정비, §6-4)",
+   "verification_updated_at": "2026-12-15T14:27:17+09:00"
   },
   {
    "party_id": "K-216",
@@ -24984,9 +25111,10 @@
      "slot_no": 1,
      "character_name": "안조 날라",
      "position": "딜러",
-     "euphoria_state": null,
+     "euphoria_state": "1광상",
      "position_status": "VERIFIED",
-     "euphoria_status": "MISSING"
+     "euphoria_status": "USER_CONFIRMED",
+     "euphoria_evidence": "사용자 규칙(1광상) — 판 3.6/3.5 ≥ 안조 날라 1광상 출시 3.2"
     },
     {
      "slot_no": 2,
@@ -25097,25 +25225,28 @@
      "slot_no": 1,
      "character_name": "레콜레타",
      "position": "딜러",
-     "euphoria_state": null,
+     "euphoria_state": "미광상",
      "position_status": "VERIFIED",
-     "euphoria_status": "MISSING"
+     "euphoria_status": "USER_CONFIRMED",
+     "euphoria_evidence": "사용자 규칙(출시 전 판 미광상) — SMP-1581 게시 2025-06-05(한섭) 2025-06-05 < 레콜레타 1광상 출시 2026-07-02"
     },
     {
      "slot_no": 2,
      "character_name": "로페라",
      "position": "서폿",
-     "euphoria_state": null,
+     "euphoria_state": "미광상",
      "position_status": "VERIFIED",
-     "euphoria_status": "MISSING"
+     "euphoria_status": "USER_CONFIRMED",
+     "euphoria_evidence": "사용자 규칙(출시 전 판 미광상) — SMP-1581 게시 2025-06-05(한섭) 2025-06-05 < 로페라 1광상 출시 2026-07-23"
     },
     {
      "slot_no": 3,
      "character_name": "멜라니아",
      "position": "서폿",
-     "euphoria_state": null,
+     "euphoria_state": "1광상",
      "position_status": "VERIFIED",
-     "euphoria_status": "MISSING"
+     "euphoria_status": "USER_CONFIRMED",
+     "euphoria_evidence": "사용자 규칙(1광상) — SMP-1581 게시 2025-06-05(한섭) 2025-06-05 ≥ 멜라니아 1광상 출시 2025-05-29"
     },
     {
      "slot_no": 4,
@@ -25370,7 +25501,7 @@
    },
    "contractor": null,
    "contractor_status": "NOT_APPLICABLE",
-   "verification_status": "UNVERIFIED",
+   "verification_status": "MERGED",
    "raw_party_name": "J-릴리아 술식 파티",
    "raw_archetype": "술식",
    "raw_version": "MISSING",
@@ -25426,7 +25557,10 @@
    "fixed_dealer": null,
    "fixed_dealer_source": "ambiguous_or_none",
    "dealer_label": "J·사냥 훈장의 마녀 릴리아",
-   "dealer_label_source": "slot_dealer"
+   "dealer_label_source": "slot_dealer",
+   "verification_status_before_r23_cleanup": "UNVERIFIED",
+   "verification_note": "논리 삭제·병합 파티 — verification_status 를 MERGED 로 통일(2026-12-15 정비, §6-4)",
+   "verification_updated_at": "2026-12-15T14:27:17+09:00"
   },
   {
    "party_id": "K-224",
@@ -25488,7 +25622,7 @@
    },
    "contractor": null,
    "contractor_status": "NOT_APPLICABLE",
-   "verification_status": "UNVERIFIED",
+   "verification_status": "MERGED",
    "raw_party_name": "양월 간파 파티",
    "raw_archetype": "간파",
    "raw_version": "MISSING",
@@ -25539,7 +25673,10 @@
    "fixed_dealer": "양월",
    "fixed_dealer_source": "slot_dealer",
    "dealer_label": "양월",
-   "dealer_label_source": "slot_dealer"
+   "dealer_label_source": "slot_dealer",
+   "verification_status_before_r23_cleanup": "UNVERIFIED",
+   "verification_note": "논리 삭제·병합 파티 — verification_status 를 MERGED 로 통일(2026-12-15 정비, §6-4)",
+   "verification_updated_at": "2026-12-15T14:27:17+09:00"
   },
   {
    "party_id": "K-226",
@@ -25816,7 +25953,7 @@
    },
    "contractor": null,
    "contractor_status": "NOT_APPLICABLE",
-   "verification_status": "VERIFIED",
+   "verification_status": "MERGED",
    "raw_party_name": "J 술식 파티",
    "raw_archetype": "술식",
    "raw_version": "MISSING",
@@ -25874,7 +26011,10 @@
    "fixed_dealer": null,
    "fixed_dealer_source": "ambiguous_or_none",
    "dealer_label": "사냥 훈장의 마녀 릴리아·J",
-   "dealer_label_source": "slot_dealer"
+   "dealer_label_source": "slot_dealer",
+   "verification_status_before_r23_cleanup": "VERIFIED",
+   "verification_note": "논리 삭제·병합 파티 — verification_status 를 MERGED 로 통일(2026-12-15 정비, §6-4)",
+   "verification_updated_at": "2026-12-15T14:27:17+09:00"
   },
   {
    "party_id": "K-229",
@@ -26038,7 +26178,7 @@
    },
    "contractor": null,
    "contractor_status": "NOT_APPLICABLE",
-   "verification_status": "VERIFIED",
+   "verification_status": "MERGED",
    "raw_party_name": "바르카롤라 계시 파티",
    "raw_archetype": "계시",
    "raw_version": "MISSING",
@@ -26090,7 +26230,10 @@
    "fixed_dealer": "바르카롤라",
    "fixed_dealer_source": "slot_dealer",
    "dealer_label": "바르카롤라",
-   "dealer_label_source": "slot_dealer"
+   "dealer_label_source": "slot_dealer",
+   "verification_status_before_r23_cleanup": "VERIFIED",
+   "verification_note": "논리 삭제·병합 파티 — verification_status 를 MERGED 로 통일(2026-12-15 정비, §6-4)",
+   "verification_updated_at": "2026-12-15T14:27:17+09:00"
   },
   {
    "party_id": "K-231",
@@ -26147,7 +26290,7 @@
    },
    "contractor": null,
    "contractor_status": "NOT_APPLICABLE",
-   "verification_status": "VERIFIED",
+   "verification_status": "MERGED",
    "raw_party_name": "노사전 계시 파티",
    "raw_archetype": "계시",
    "raw_version": "MISSING",
@@ -26199,7 +26342,10 @@
    "fixed_dealer": "노사전",
    "fixed_dealer_source": "slot_dealer",
    "dealer_label": "노사전",
-   "dealer_label_source": "slot_dealer"
+   "dealer_label_source": "slot_dealer",
+   "verification_status_before_r23_cleanup": "VERIFIED",
+   "verification_note": "논리 삭제·병합 파티 — verification_status 를 MERGED 로 통일(2026-12-15 정비, §6-4)",
+   "verification_updated_at": "2026-12-15T14:27:17+09:00"
   },
   {
    "party_id": "K-232",
@@ -26256,7 +26402,7 @@
    },
    "contractor": null,
    "contractor_status": "NOT_APPLICABLE",
-   "verification_status": "VERIFIED",
+   "verification_status": "MERGED",
    "raw_party_name": "레콜레타 술식 파티",
    "raw_archetype": "술식",
    "raw_version": "MISSING",
@@ -26308,7 +26454,10 @@
    "fixed_dealer": "레콜레타",
    "fixed_dealer_source": "slot_dealer",
    "dealer_label": "레콜레타",
-   "dealer_label_source": "slot_dealer"
+   "dealer_label_source": "slot_dealer",
+   "verification_status_before_r23_cleanup": "VERIFIED",
+   "verification_note": "논리 삭제·병합 파티 — verification_status 를 MERGED 로 통일(2026-12-15 정비, §6-4)",
+   "verification_updated_at": "2026-12-15T14:27:17+09:00"
   },
   {
    "party_id": "K-233",
@@ -26374,7 +26523,7 @@
    },
    "contractor": null,
    "contractor_status": "NOT_APPLICABLE",
-   "verification_status": "UNVERIFIED",
+   "verification_status": "MERGED",
    "raw_party_name": "이고르 술식 파티",
    "raw_archetype": "술식",
    "raw_version": "MISSING",
@@ -26462,7 +26611,10 @@
    "fixed_dealer": "이고르",
    "fixed_dealer_source": "slot_dealer",
    "dealer_label": "이고르",
-   "dealer_label_source": "raw_dealer_characters_order"
+   "dealer_label_source": "raw_dealer_characters_order",
+   "verification_status_before_r23_cleanup": "UNVERIFIED",
+   "verification_note": "논리 삭제·병합 파티 — verification_status 를 MERGED 로 통일(2026-12-15 정비, §6-4)",
+   "verification_updated_at": "2026-12-15T14:27:17+09:00"
   },
   {
    "party_id": "K-234",
@@ -26524,7 +26676,7 @@
    },
    "contractor": null,
    "contractor_status": "NOT_APPLICABLE",
-   "verification_status": "UNVERIFIED",
+   "verification_status": "MERGED",
    "raw_party_name": "베릴 여광 파티",
    "raw_archetype": "여광",
    "raw_version": "MISSING",
@@ -26577,7 +26729,10 @@
    "fixed_dealer": "베릴",
    "fixed_dealer_source": "slot_dealer",
    "dealer_label": "베릴",
-   "dealer_label_source": "slot_dealer"
+   "dealer_label_source": "slot_dealer",
+   "verification_status_before_r23_cleanup": "UNVERIFIED",
+   "verification_note": "논리 삭제·병합 파티 — verification_status 를 MERGED 로 통일(2026-12-15 정비, §6-4)",
+   "verification_updated_at": "2026-12-15T14:27:17+09:00"
   },
   {
    "party_id": "K-235",
@@ -26643,7 +26798,7 @@
    },
    "contractor": null,
    "contractor_status": "NOT_APPLICABLE",
-   "verification_status": "UNVERIFIED",
+   "verification_status": "MERGED",
    "raw_party_name": "이고르 술식 파티",
    "raw_archetype": "술식",
    "raw_version": "MISSING",
@@ -26731,7 +26886,10 @@
    "fixed_dealer": "이고르",
    "fixed_dealer_source": "slot_dealer",
    "dealer_label": "이고르",
-   "dealer_label_source": "raw_dealer_characters_order"
+   "dealer_label_source": "raw_dealer_characters_order",
+   "verification_status_before_r23_cleanup": "UNVERIFIED",
+   "verification_note": "논리 삭제·병합 파티 — verification_status 를 MERGED 로 통일(2026-12-15 정비, §6-4)",
+   "verification_updated_at": "2026-12-15T14:27:17+09:00"
   },
   {
    "party_id": "K-236",
@@ -26793,7 +26951,7 @@
    },
    "contractor": null,
    "contractor_status": "NOT_APPLICABLE",
-   "verification_status": "UNVERIFIED",
+   "verification_status": "MERGED",
    "raw_party_name": "베릴 여광 파티",
    "raw_archetype": "여광",
    "raw_version": "MISSING",
@@ -26846,7 +27004,10 @@
    "fixed_dealer": "베릴",
    "fixed_dealer_source": "slot_dealer",
    "dealer_label": "베릴",
-   "dealer_label_source": "slot_dealer"
+   "dealer_label_source": "slot_dealer",
+   "verification_status_before_r23_cleanup": "UNVERIFIED",
+   "verification_note": "논리 삭제·병합 파티 — verification_status 를 MERGED 로 통일(2026-12-15 정비, §6-4)",
+   "verification_updated_at": "2026-12-15T14:27:17+09:00"
   },
   {
    "party_id": "K-237",
@@ -26907,7 +27068,7 @@
    },
    "contractor": null,
    "contractor_status": "NOT_APPLICABLE",
-   "verification_status": "UNVERIFIED",
+   "verification_status": "MERGED",
    "raw_party_name": "코르부스 전력 파티",
    "raw_archetype": "전력",
    "raw_version": "MISSING",
@@ -26965,7 +27126,10 @@
    "fixed_dealer": null,
    "fixed_dealer_source": "ambiguous_or_none",
    "dealer_label": "코르부스·루시",
-   "dealer_label_source": "slot_dealer"
+   "dealer_label_source": "slot_dealer",
+   "verification_status_before_r23_cleanup": "UNVERIFIED",
+   "verification_note": "논리 삭제·병합 파티 — verification_status 를 MERGED 로 통일(2026-12-15 정비, §6-4)",
+   "verification_updated_at": "2026-12-15T14:27:17+09:00"
   },
   {
    "party_id": "K-238",
@@ -27032,7 +27196,7 @@
    },
    "contractor": null,
    "contractor_status": "NOT_APPLICABLE",
-   "verification_status": "UNVERIFIED",
+   "verification_status": "MERGED",
    "raw_party_name": "릴리아 간파 파티",
    "raw_archetype": "간파",
    "raw_version": "MISSING",
@@ -27085,7 +27249,10 @@
    "fixed_dealer": "사냥 훈장의 마녀 릴리아",
    "fixed_dealer_source": "slot_dealer",
    "dealer_label": "사냥 훈장의 마녀 릴리아",
-   "dealer_label_source": "slot_dealer"
+   "dealer_label_source": "slot_dealer",
+   "verification_status_before_r23_cleanup": "UNVERIFIED",
+   "verification_note": "논리 삭제·병합 파티 — verification_status 를 MERGED 로 통일(2026-12-15 정비, §6-4)",
+   "verification_updated_at": "2026-12-15T14:27:17+09:00"
   },
   {
    "party_id": "K-239",
@@ -27146,7 +27313,7 @@
    },
    "contractor": null,
    "contractor_status": "NOT_APPLICABLE",
-   "verification_status": "UNVERIFIED",
+   "verification_status": "MERGED",
    "raw_party_name": "코르부스 전력 파티",
    "raw_archetype": "전력",
    "raw_version": "MISSING",
@@ -27194,12 +27361,13 @@
    "deleted": true,
    "status": "deleted",
    "merged_into": "q115",
-   "merge_reason": "카드 4인 오독으로 생긴 행 — 표본이 정본 파티로 이동해 0건",
+   "merge_reason": "R23 — 카드 근거 0건(딜러 코르부스 슬롯은 어느 카드에도 인쇄 근거 없음) · 표본 4인 = q115 슬롯 완전 일치",
    "party_signature": "나르키소스:BASE|레콜레타:1광상|몰디르:1광상|코르부스:BASE",
    "fixed_dealer": "코르부스",
    "fixed_dealer_source": "slot_dealer",
    "dealer_label": "코르부스",
-   "dealer_label_source": "slot_dealer"
+   "dealer_label_source": "slot_dealer",
+   "verification_note": "R23 K-239「코르부스 전력 파티」 폐기 → q115 병합. 표본 SMP-1452·1453의 4인(울리히·레콜레타·몰디르·나르키소스)이 q115 슬롯과 일치(BV1xa1jzsEx2 TOP.6 队伍组成). 슬롯·시그니처는 기록 보존."
   },
   {
    "party_id": "K-240",
@@ -27256,7 +27424,7 @@
    },
    "contractor": null,
    "contractor_status": "NOT_APPLICABLE",
-   "verification_status": "VERIFIED",
+   "verification_status": "MERGED",
    "raw_party_name": "쌍둥이 마도구 파티",
    "raw_archetype": "마도구",
    "raw_version": "MISSING",
@@ -27310,7 +27478,10 @@
    "fixed_dealer": "쌍둥이",
    "fixed_dealer_source": "slot_dealer",
    "dealer_label": "쌍둥이",
-   "dealer_label_source": "slot_dealer"
+   "dealer_label_source": "slot_dealer",
+   "verification_status_before_r23_cleanup": "VERIFIED",
+   "verification_note": "논리 삭제·병합 파티 — verification_status 를 MERGED 로 통일(2026-12-15 정비, §6-4)",
+   "verification_updated_at": "2026-12-15T14:27:17+09:00"
   },
   {
    "party_id": "K-241",
@@ -27367,7 +27538,7 @@
    },
    "contractor": null,
    "contractor_status": "NOT_APPLICABLE",
-   "verification_status": "VERIFIED",
+   "verification_status": "MERGED",
    "raw_party_name": "코펠리아 마도구 파티",
    "raw_archetype": "마도구",
    "raw_version": "MISSING",
@@ -27421,7 +27592,10 @@
    "fixed_dealer": "쌍둥이",
    "fixed_dealer_source": "slot_dealer",
    "dealer_label": "쌍둥이",
-   "dealer_label_source": "slot_dealer"
+   "dealer_label_source": "slot_dealer",
+   "verification_status_before_r23_cleanup": "VERIFIED",
+   "verification_note": "논리 삭제·병합 파티 — verification_status 를 MERGED 로 통일(2026-12-15 정비, §6-4)",
+   "verification_updated_at": "2026-12-15T14:27:17+09:00"
   },
   {
    "party_id": "K-242",
@@ -27478,7 +27652,7 @@
    },
    "contractor": null,
    "contractor_status": "NOT_APPLICABLE",
-   "verification_status": "VERIFIED",
+   "verification_status": "MERGED",
    "raw_party_name": "37 술식 파티",
    "raw_archetype": "술식",
    "raw_version": "MISSING",
@@ -27530,7 +27704,10 @@
    "fixed_dealer": "37",
    "fixed_dealer_source": "slot_dealer",
    "dealer_label": "37",
-   "dealer_label_source": "slot_dealer"
+   "dealer_label_source": "slot_dealer",
+   "verification_status_before_r23_cleanup": "VERIFIED",
+   "verification_note": "논리 삭제·병합 파티 — verification_status 를 MERGED 로 통일(2026-12-15 정비, §6-4)",
+   "verification_updated_at": "2026-12-15T14:27:17+09:00"
   },
   {
    "party_id": "K-243",
@@ -27587,7 +27764,7 @@
    },
    "contractor": null,
    "contractor_status": "NOT_APPLICABLE",
-   "verification_status": "VERIFIED",
+   "verification_status": "MERGED",
    "raw_party_name": "코펠리아 마도구 파티",
    "raw_archetype": "마도구",
    "raw_version": "MISSING",
@@ -27639,7 +27816,10 @@
    "fixed_dealer": "코펠리아",
    "fixed_dealer_source": "slot_dealer",
    "dealer_label": "코펠리아",
-   "dealer_label_source": "slot_dealer"
+   "dealer_label_source": "slot_dealer",
+   "verification_status_before_r23_cleanup": "VERIFIED",
+   "verification_note": "논리 삭제·병합 파티 — verification_status 를 MERGED 로 통일(2026-12-15 정비, §6-4)",
+   "verification_updated_at": "2026-12-15T14:27:17+09:00"
   },
   {
    "party_id": "K-244",
@@ -27667,8 +27847,9 @@
      "character_name": "J",
      "position": "탱커",
      "position_status": "UNVERIFIED",
-     "euphoria_state": null,
-     "euphoria_status": "UNVERIFIED"
+     "euphoria_state": "1광상",
+     "euphoria_status": "USER_CONFIRMED",
+     "euphoria_evidence": "사용자 규칙(1광상) — 판 4.0 ≥ J 1광상 출시 3.8"
     },
     {
      "slot_no": 4,
@@ -27910,7 +28091,7 @@
    },
    "contractor": null,
    "contractor_status": "NOT_APPLICABLE",
-   "verification_status": "VERIFIED",
+   "verification_status": "MERGED",
    "raw_party_name": "정화광 전력 파티",
    "raw_archetype": "전력",
    "raw_version": "MISSING",
@@ -27962,7 +28143,10 @@
    "fixed_dealer": "정화광",
    "fixed_dealer_source": "slot_dealer",
    "dealer_label": "정화광",
-   "dealer_label_source": "slot_dealer"
+   "dealer_label_source": "slot_dealer",
+   "verification_status_before_r23_cleanup": "VERIFIED",
+   "verification_note": "논리 삭제·병합 파티 — verification_status 를 MERGED 로 통일(2026-12-15 정비, §6-4)",
+   "verification_updated_at": "2026-12-15T14:27:17+09:00"
   },
   {
    "party_id": "K-247",
@@ -27974,8 +28158,9 @@
      "character_name": "스파토데아",
      "position": "딜러",
      "position_status": "UNVERIFIED",
-     "euphoria_state": null,
-     "euphoria_status": "UNVERIFIED"
+     "euphoria_state": "1광상",
+     "euphoria_status": "USER_CONFIRMED",
+     "euphoria_evidence": "사용자 규칙(1광상) — 판 4.0 ≥ 스파토데아 1광상 출시 3.5"
     },
     {
      "slot_no": 2,
@@ -27998,8 +28183,9 @@
      "character_name": "J",
      "position": "탱커",
      "position_status": "UNVERIFIED",
-     "euphoria_state": null,
-     "euphoria_status": "UNVERIFIED"
+     "euphoria_state": "1광상",
+     "euphoria_status": "USER_CONFIRMED",
+     "euphoria_evidence": "사용자 규칙(1광상) — 판 4.0 ≥ J 1광상 출시 3.8"
     }
    ],
    "base_character_cn": {
@@ -28126,7 +28312,7 @@
    },
    "contractor": null,
    "contractor_status": "NOT_APPLICABLE",
-   "verification_status": "VERIFIED",
+   "verification_status": "MERGED",
    "raw_party_name": "나르키소스-마틸다 술식 파티",
    "raw_archetype": "술식",
    "raw_version": "MISSING",
@@ -28178,12 +28364,15 @@
    "fixed_dealer": "몰디르",
    "fixed_dealer_source": "slot_dealer",
    "dealer_label": "몰디르",
-   "dealer_label_source": "slot_dealer"
+   "dealer_label_source": "slot_dealer",
+   "verification_status_before_r23_cleanup": "VERIFIED",
+   "verification_note": "논리 삭제·병합 파티 — verification_status 를 MERGED 로 통일(2026-12-15 정비, §6-4)",
+   "verification_updated_at": "2026-12-15T14:27:17+09:00"
   },
   {
    "party_id": "K-249",
-   "party_name": "에지오 아디토레 술식 파티",
-   "party_archetype": "술식",
+   "party_name": "에지오 추가 행동 파티",
+   "party_archetype": "추가 행동",
    "slots": [
     {
      "slot_no": 1,
@@ -28206,8 +28395,9 @@
      "character_name": "J",
      "position": "탱커",
      "position_status": "VERIFIED",
-     "euphoria_state": null,
-     "euphoria_status": "UNVERIFIED"
+     "euphoria_state": "1광상",
+     "euphoria_status": "USER_CONFIRMED",
+     "euphoria_evidence": "사용자 규칙(1광상) — 판 4.1 ≥ J 1광상 출시 3.8"
     },
     {
      "slot_no": 4,
@@ -28247,51 +28437,48 @@
    "raw_euphoria_note": "광상 상태 원문 없음",
    "dealer_assignment": {
     "characters": [
-     "히사베스"
+     "에지오 아디토레"
     ],
-    "tier": 2,
-    "source": "party_name",
-    "evidence": "파티명 핵심 캐릭터 히사베스 · 딜러 이력 {'서폿': 1, '딜러': 1}",
+    "tier": 1,
+    "source": "slot_dealer + K-164 raw_dealer(dl)",
+    "evidence": "정정 전 값(딜러 히사베스·secondary 노티카)은 R-S2-CORR 정정 대상이었고 R21 쌍4 병합으로 청산. K-164 원문 dl = 에지오 아디토레 · K-249 슬롯1 딜러 = 에지오 아디토레",
     "status": "ASSIGNED",
     "candidates": [],
     "pending": [],
-    "secondary_dealers": [
-     "노티카"
-    ],
-    "secondary_note": "구성원 역할 이력 다수결·고정 규칙으로 딜러가 된 추가 딜러(파티명·dl 부여 아님)"
+    "secondary_dealers": []
    },
    "position_assignment": {
     "rule": "v10.4 최종 (딜러>서폿>탱커 재배열 · 전역 포지션 규칙 · 고정 7명 딜러 · 근거 사슬: 전역 > 파티 원문 roles > 기존 확정 이력 > 전체 원문 roles > 미확정)",
     "role_evidence": {
-     "노티카": "사용자 고정 딜러 규칙(9명)",
-     "리아논": "기존 확정 이력 다수결({'서폿': 63})",
-     "정화광": "기존 확정 이력 다수결({'서폿': 2, '딜러': 1})",
-     "히사베스": "딜러 부여"
+     "에지오 아디토레": "딜러(슬롯1 · K-164 원문 dl)",
+     "플러터 페이지": "기존 확정 이력 다수결({'서폿': 21})",
+     "J": "기존 확정 이력 다수결({'탱커': 12, '딜러': 3})",
+     "리아논": "기존 확정 이력 다수결({'서폿': 63})"
     },
-    "forced_dealers": [
-     "노티카"
-    ],
+    "forced_dealers": [],
     "unresolved_roles": [],
-    "applied_at": "2026-12-12T23:45:00+09:00",
+    "applied_at": "2026-12-15T12:10:00+09:00",
     "approvals": [
      "gemini r2 판정",
      "gemini r3 쟁점 1~4 확정",
      "gemini r4 Q1~Q3·5절 승인",
-     "사용자 확정 2026-12-12 22:54~23:09"
+     "사용자 확정 2026-12-12 22:54~23:09",
+     "사용자 지시 2026-12-15(파티명·계열 추가 행동) · R21 쌍4 병합"
     ]
    },
    "has_card_party": "yes",
-   "card_evidence_source": "소속 표본 집계(1건: yes 1)",
+   "card_evidence_source": "소속 표본 집계(3건: yes 3)",
    "card_judged_by": "specimen_aggregate",
    "card_judged_at": "2026-12-12T23:45:00+09:00",
-   "redefined_by": "대장 R-S2-CORR 승인 정정",
+   "redefined_by": "대장 R-S2-CORR 승인 정정 · 사용자 지시(2026-12-15): 파티명 «에지오 추가 행동 파티»·계열 «추가 행동» 수정 + K-164 병합(R21)",
    "status": "active",
    "merged_into": null,
-   "party_signature": "J:UNK|리아논:BASE|에지오 아디토레:BASE|플러터 페이지:BASE",
+   "party_signature": "J:1광상|리아논:BASE|에지오 아디토레:BASE|플러터 페이지:BASE",
    "fixed_dealer": "에지오 아디토레",
    "fixed_dealer_source": "slot_dealer",
    "dealer_label": "에지오 아디토레",
-   "dealer_label_source": "slot_dealer"
+   "dealer_label_source": "slot_dealer",
+   "verification_note": "R21 쌍4 병합 — 정정 전 stale 필드(딜러 히사베스·노티카, role_evidence 정화광, forced_dealers 노티카) 청산. 원문 파티명 «히사베스 술식 파티»는 raw_party_name에 기록 보존"
   },
   {
    "party_id": "K-250",
@@ -28658,9 +28845,10 @@
      "slot_no": 3,
      "character_name": "울리히",
      "position": "서폿",
-     "euphoria_state": null,
+     "euphoria_state": "1광상",
      "position_status": "VERIFIED",
-     "euphoria_status": "MISSING"
+     "euphoria_status": "USER_CONFIRMED",
+     "euphoria_evidence": "사용자 규칙(1광상) — 판 4.1 ≥ 울리히 1광상 출시 4.1"
     },
     {
      "slot_no": 4,
@@ -28807,7 +28995,7 @@
    },
    "contractor": null,
    "contractor_status": "NOT_APPLICABLE",
-   "verification_status": "UNVERIFIED",
+   "verification_status": "MERGED",
    "raw_party_name": "코르부스 전력 파티",
    "raw_archetype": "전력",
    "raw_version": "MISSING",
@@ -28892,13 +29080,16 @@
     ]
    },
    "euphoria_mixed": false,
-   "status": "active",
-   "merged_into": null,
+   "status": "deleted",
+   "merged_into": "q049",
    "party_signature": "리아논:BASE|브룸:BASE|이니그마:BASE|코르부스:BASE",
    "fixed_dealer": null,
    "fixed_dealer_source": "ambiguous_or_none",
    "dealer_label": "코르부스·브룸",
-   "dealer_label_source": "raw_dealer_characters_order"
+   "dealer_label_source": "raw_dealer_characters_order",
+   "deleted": true,
+   "merge_reason": "R21 쌍6 — 사용자 확인(2026-12-14 «드레이크 → 이니그마», 대장 H-0829) 정정 뒤 q049와 4인·광상 시그니처 동일. 사용자 지시(2026-12-15 «6쌍 전부 병합» + «6의 설명은 레이드 파티 데이터를 분리하고»)에 따라 상위 일반 파티만 q049로 병합하고, 레이드 전용 파티 데이터(raid_parties.json RP-*)는 표본 1:1 단위로 분리 유지한다(이번 병합으로 raid_parties.json 변경 0건).",
+   "verification_note": "R21 쌍6 병합 — 병합 전 verification_status=UNVERIFIED. 슬롯·시그니처는 기록으로 보존(정본은 q049). 정정 전 stale 필드 3종은 이 레코드와 함께 정본 계산에서 빠진다: base_character_cn = 드레이크 · 딜러 2자리 position_status = PENDING · 파티명에 2번째 딜러(브룸) 누락"
   },
   {
    "party_id": "K-255",
@@ -29054,8 +29245,9 @@
      "character_name": "제멜바이스",
      "position": "서폿",
      "position_status": "UNVERIFIED",
-     "euphoria_state": null,
-     "euphoria_status": "UNVERIFIED"
+     "euphoria_state": "1광상",
+     "euphoria_status": "USER_CONFIRMED",
+     "euphoria_evidence": "사용자 규칙(1광상) — 판 4.1 ≥ 제멜바이스 1광상 출시 2.8"
     }
    ],
    "base_character_cn": {
@@ -29076,7 +29268,7 @@
    },
    "contractor": null,
    "contractor_status": "NOT_APPLICABLE",
-   "verification_status": "VERIFIED",
+   "verification_status": "MERGED",
    "raw_party_name": "노티카 신혈 파티",
    "raw_archetype": "신혈",
    "raw_version": "MISSING",
@@ -29122,13 +29314,16 @@
    "card_judged_by": "specimen_aggregate",
    "card_judged_at": "2026-12-12T23:45:00+09:00",
    "redefined_by": "대장 R-S2-CORR 승인 정정",
-   "status": "active",
-   "merged_into": null,
+   "status": "deleted",
+   "merged_into": "K-156",
    "party_signature": "나르키소스:BASE|노티카:1광상|몰디르:1광상|제멜바이스:UNK",
    "fixed_dealer": "노티카",
    "fixed_dealer_source": "slot_dealer",
    "dealer_label": "노티카",
-   "dealer_label_source": "slot_dealer"
+   "dealer_label_source": "slot_dealer",
+   "deleted": true,
+   "merge_reason": "R21 쌍3 — R-S2-CORR 정정(원문 «페르히타» → 제멜바이스) 뒤 K-156과 4인·광상 시그니처 동일. K-156은 표본 8건·이력이 많은 주력 → K-156 정본. K-256의 광상 검증 상태(VERIFIED/USER_CONFIRMED)를 값 변경 없이 K-156 슬롯에 승격한 뒤 표본을 이관한다(총괄 R1 지시).",
+   "verification_note": "R21 쌍3 병합 — 병합 전 verification_status=VERIFIED. 슬롯·시그니처는 기록으로 보존(정본은 K-156). 정정 전 stale 필드 1종은 이 레코드와 함께 정본 계산에서 빠진다: base_character_cn = 페르히타"
   },
   {
    "party_id": "K-257",
@@ -29140,8 +29335,9 @@
      "character_name": "누아르",
      "position": "딜러",
      "position_status": "UNVERIFIED",
-     "euphoria_state": null,
-     "euphoria_status": "UNVERIFIED"
+     "euphoria_state": "1광상",
+     "euphoria_status": "USER_CONFIRMED",
+     "euphoria_evidence": "사용자 규칙(1광상) — 판 4.1 ≥ 누아르 1광상 출시 3.9"
     },
     {
      "slot_no": 2,
@@ -29185,7 +29381,7 @@
    },
    "contractor": null,
    "contractor_status": "NOT_APPLICABLE",
-   "verification_status": "VERIFIED",
+   "verification_status": "MERGED",
    "raw_party_name": "실버윙 이글 술식 파티",
    "raw_archetype": "술식",
    "raw_version": "MISSING",
@@ -29236,13 +29432,16 @@
    "card_judged_by": "specimen_aggregate",
    "card_judged_at": "2026-12-12T23:45:00+09:00",
    "redefined_by": "대장 R-B2-9 승인 정정",
-   "status": "active",
-   "merged_into": null,
+   "status": "deleted",
+   "merged_into": "q122",
    "party_signature": "나르키소스:BASE|누아르:UNK|몰디르:1광상|은빛 이글:BASE",
    "fixed_dealer": null,
    "fixed_dealer_source": "ambiguous_or_none",
    "dealer_label": "누아르·은빛 이글",
-   "dealer_label_source": "slot_dealer"
+   "dealer_label_source": "slot_dealer",
+   "deleted": true,
+   "merge_reason": "R21 쌍5 — R-B2-9 정정(결과창 누아르·은빛 이글·나르키소스·몰디르) 뒤 q122와 4인·광상 시그니처 동일. q122는 표본 5건 정본 → q122 정본. 병합 뒤 파티 내부에 같은 클리어·같은 점수(1,896.0) 표본 2건이 남아 빌리빌리 결과창을 직접 판독한 SMP-1459를 유지하고 SMP-1535를 논리 제외한다(총괄 R1 권고).",
+   "verification_note": "R21 쌍5 병합 — 병합 전 verification_status=VERIFIED. 슬롯·시그니처는 기록으로 보존(정본은 q122). 정정 전 stale 필드 3종은 이 레코드와 함께 정본 계산에서 빠진다: dealer_assignment = 은빛 이글(secondary 베릴 — 슬롯에 없는 캐릭터) · position_assignment.role_evidence = 베릴 · raw_party_name = 실버윙 이글 술식 파티"
   },
   {
    "party_id": "K-258",
@@ -29413,7 +29612,7 @@
    },
    "contractor": null,
    "contractor_status": "NOT_APPLICABLE",
-   "verification_status": "VERIFIED",
+   "verification_status": "MERGED",
    "raw_party_name": "코르부스 전력 파티",
    "raw_archetype": "전력",
    "raw_version": "MISSING",
@@ -29472,7 +29671,10 @@
    "fixed_dealer": "코르부스",
    "fixed_dealer_source": "slot_dealer",
    "dealer_label": "코르부스",
-   "dealer_label_source": "slot_dealer"
+   "dealer_label_source": "slot_dealer",
+   "verification_status_before_r23_cleanup": "VERIFIED",
+   "verification_note": "논리 삭제·병합 파티 — verification_status 를 MERGED 로 통일(2026-12-15 정비, §6-4)",
+   "verification_updated_at": "2026-12-15T14:27:17+09:00"
   },
   {
    "party_id": "K-260",
@@ -29637,9 +29839,10 @@
      "slot_no": 1,
      "character_name": "윈드송",
      "position": "딜러",
-     "euphoria_state": null,
+     "euphoria_state": "1광상",
      "position_status": "VERIFIED",
-     "euphoria_status": "MISSING"
+     "euphoria_status": "USER_CONFIRMED",
+     "euphoria_evidence": "사용자 규칙(1광상) — 판 4.1 ≥ 윈드송 1광상 출시 3.85"
     },
     {
      "slot_no": 2,
@@ -29748,8 +29951,9 @@
      "character_name": "울리히",
      "position": "딜러",
      "position_status": "VERIFIED",
-     "euphoria_state": null,
-     "euphoria_status": "UNVERIFIED"
+     "euphoria_state": "1광상",
+     "euphoria_status": "USER_CONFIRMED",
+     "euphoria_evidence": "사용자 규칙(1광상) — 판 4.1 ≥ 울리히 1광상 출시 4.1"
     },
     {
      "slot_no": 2,
@@ -29793,7 +29997,7 @@
    },
    "contractor": null,
    "contractor_status": "NOT_APPLICABLE",
-   "verification_status": "VERIFIED",
+   "verification_status": "MERGED",
    "raw_party_name": "루시 전력 파티",
    "raw_archetype": "전력",
    "raw_version": "MISSING",
@@ -29859,13 +30063,16 @@
     "supersedes": "v10_4 user_review(코르부스-브룸·코르부스-루시 겹침 3딜러 우려)"
    },
    "redefined_by": "대장 R-S2-CORR 승인 정정",
-   "status": "active",
-   "merged_into": null,
+   "status": "deleted",
+   "merged_into": "q004",
    "party_signature": "리아논:BASE|울리히:UNK|이니그마:BASE|카론:BASE",
    "fixed_dealer": "울리히",
    "fixed_dealer_source": "slot_dealer",
    "dealer_label": "울리히",
-   "dealer_label_source": "slot_dealer"
+   "dealer_label_source": "slot_dealer",
+   "deleted": true,
+   "merge_reason": "R21 쌍2 — R-S2-CORR 정정(«루시·코르부스·브룸 → 이니그마·카론·리아논, 딜러 루시 → 울리히») 뒤 q004와 4인·광상 시그니처 동일. q004는 표본 10건·4.1 분리 변이(main) 정본 → q004 정본.",
+   "verification_note": "R21 쌍2 병합 — 병합 전 verification_status=VERIFIED. 슬롯·시그니처는 기록으로 보존(정본은 q004). 정정 전 stale 필드 4종은 이 레코드와 함께 정본 계산에서 빠진다: base_character_cn/kr = 브룸 · dealer_assignment = 루시(secondary 코르부스) · position_assignment.role_evidence = 루시/브룸 · 파티명 원문 «루시 전력 파티»"
   },
   {
    "party_id": "K-263",
@@ -30000,9 +30207,10 @@
      "slot_no": 1,
      "character_name": "윌로우",
      "position": "딜러",
-     "euphoria_state": null,
+     "euphoria_state": "미광상",
      "position_status": "VERIFIED",
-     "euphoria_status": "MISSING"
+     "euphoria_status": "USER_CONFIRMED",
+     "euphoria_evidence": "사용자 규칙(출시 전 판 미광상) — 판 2.3 < 윌로우 1광상 출시 3.4"
     },
     {
      "slot_no": 2,
@@ -30017,9 +30225,10 @@
      "slot_no": 3,
      "character_name": "튜즈데이",
      "position": "서폿",
-     "euphoria_state": null,
+     "euphoria_state": "미광상",
      "position_status": "VERIFIED",
-     "euphoria_status": "MISSING"
+     "euphoria_status": "USER_CONFIRMED",
+     "euphoria_evidence": "사용자 규칙(출시 전 판 미광상) — 판 2.3 < 튜즈데이 1광상 출시 3.5"
     },
     {
      "slot_no": 4,
@@ -30115,26 +30324,29 @@
      "slot_no": 2,
      "character_name": "37",
      "position": "서폿",
-     "euphoria_state": null,
+     "euphoria_state": "미광상",
      "position_status": "VERIFIED",
-     "euphoria_status": "MISSING"
+     "euphoria_status": "USER_CONFIRMED",
+     "euphoria_evidence": "사용자 규칙(출시 전 판 미광상) — 판 1.7 < 37 1광상 출시 4.0"
     },
     {
      "slot_no": 3,
      "character_name": "6",
      "position": "서폿",
-     "euphoria_state": null,
+     "euphoria_state": "미광상",
      "position_status": "VERIFIED",
-     "euphoria_status": "MISSING"
+     "euphoria_status": "USER_CONFIRMED",
+     "euphoria_evidence": "사용자 규칙(출시 전 판 미광상) — 판 1.7 < 6 1광상 출시 3.4"
     },
     {
      "slot_no": 4,
      "character_name": "투스 페어리",
      "position": "서폿",
-     "euphoria_state": null,
+     "euphoria_state": "미광상",
      "position_status": "USER_CONFIRMED",
-     "euphoria_status": "MISSING",
-     "position_evidence": "사용자 규칙(2026-12-14): 투스 페어리 고정 서폿(1광상) — 원문 포지션 근거 없음"
+     "euphoria_status": "USER_CONFIRMED",
+     "position_evidence": "사용자 규칙(2026-12-14): 투스 페어리 고정 서폿(1광상) — 원문 포지션 근거 없음",
+     "euphoria_evidence": "사용자 규칙(출시 전 판 미광상) — 판 1.7 < 투스 페어리 1광상 출시 3.4"
     }
    ],
    "base_character_cn": {
@@ -31500,7 +31712,7 @@
    },
    "contractor": null,
    "contractor_status": "NOT_APPLICABLE",
-   "verification_status": "UNVERIFIED",
+   "verification_status": "MERGED",
    "raw_party_name": "코르부스 전력 파티",
    "raw_archetype": "전력",
    "raw_version": "MISSING",
@@ -31558,7 +31770,10 @@
    "fixed_dealer": null,
    "fixed_dealer_source": "ambiguous_or_none",
    "dealer_label": "코르부스·베릴",
-   "dealer_label_source": "slot_dealer"
+   "dealer_label_source": "slot_dealer",
+   "verification_status_before_r23_cleanup": "UNVERIFIED",
+   "verification_note": "논리 삭제·병합 파티 — verification_status 를 MERGED 로 통일(2026-12-15 정비, §6-4)",
+   "verification_updated_at": "2026-12-15T14:27:17+09:00"
   },
   {
    "party_id": "K-278",
@@ -31788,9 +32003,10 @@
      "slot_no": 1,
      "character_name": "윈드송",
      "position": "딜러",
-     "euphoria_state": null,
+     "euphoria_state": "1광상",
      "position_status": "VERIFIED",
-     "euphoria_status": "MISSING"
+     "euphoria_status": "USER_CONFIRMED",
+     "euphoria_evidence": "사용자 규칙(1광상) — 판 3.85 ≥ 윈드송 1광상 출시 3.85"
     },
     {
      "slot_no": 2,
@@ -32121,8 +32337,8 @@
   },
   {
    "party_id": "K-283",
-   "party_name": "J 전력 파티",
-   "party_archetype": "전력",
+   "party_name": "J 추가 행동 파티",
+   "party_archetype": "추가 행동",
    "slots": [
     {
      "slot_no": 1,
@@ -32143,10 +32359,11 @@
     {
      "slot_no": 3,
      "character_name": "브룸",
-     "position": "딜러",
-     "position_status": "VERIFIED",
+     "position": "서폿",
+     "position_status": "USER_CONFIRMED",
      "euphoria_state": "미광상",
-     "euphoria_status": "VERIFIED"
+     "euphoria_status": "VERIFIED",
+     "position_evidence": "대장 K-283-DEALER 승인(2026-12-14 23:51 KST) — «J 단독 딜러» · 계열 «추가 행동» — 브룸은 2딜러 표기였으나 J 단독 딜러 확정으로 서폿"
     },
     {
      "slot_no": 4,
@@ -32190,9 +32407,9 @@
     "characters": [
      "J"
     ],
-    "tier": 2,
-    "source": "party_name",
-    "evidence": "파티명 핵심 캐릭터 안조 날라 · 딜러 이력 {'딜러': 3, '서폿': 1}",
+    "tier": 4,
+    "source": "사용자 확정",
+    "evidence": "대장 K-283-DEALER 승인(2026-12-14 23:51 KST) — «J 단독 딜러» · 계열 «추가 행동»",
     "status": "ASSIGNED",
     "candidates": [],
     "pending": []
@@ -32224,7 +32441,7 @@
    "redefined_by": "대장 R-B2-9 승인 정정",
    "status": "active",
    "merged_into": null,
-   "party_signature": "J:1광상|리아논:BASE|브룸:BASE|안조 날라:1광상",
+   "party_signature": "J:1광상|안조 날라:1광상|브룸:미광상|리아논:미광상",
    "fixed_dealer": null,
    "fixed_dealer_source": "ambiguous_or_none",
    "dealer_label": "J",
@@ -32349,17 +32566,19 @@
      "slot_no": 1,
      "character_name": "노티카",
      "position": "딜러",
-     "euphoria_state": null,
+     "euphoria_state": "미광상",
      "position_status": "VERIFIED",
-     "euphoria_status": "MISSING"
+     "euphoria_status": "USER_CONFIRMED",
+     "euphoria_evidence": "사용자 규칙(출시 전 판 미광상) — 판 3.2 < 노티카 1광상 출시 3.7"
     },
     {
      "slot_no": 2,
      "character_name": "제멜바이스",
      "position": "서폿",
-     "euphoria_state": null,
+     "euphoria_state": "1광상",
      "position_status": "VERIFIED",
-     "euphoria_status": "MISSING"
+     "euphoria_status": "USER_CONFIRMED",
+     "euphoria_evidence": "사용자 규칙(1광상) — 판 3.2 ≥ 제멜바이스 1광상 출시 2.8"
     },
     {
      "slot_no": 3,
@@ -32459,17 +32678,19 @@
      "slot_no": 1,
      "character_name": "루시",
      "position": "딜러",
-     "euphoria_state": null,
+     "euphoria_state": "1광상",
      "position_status": "VERIFIED",
-     "euphoria_status": "MISSING"
+     "euphoria_status": "USER_CONFIRMED",
+     "euphoria_evidence": "사용자 규칙(1광상) — 판 3.2 ≥ 루시 1광상 출시 2.8"
     },
     {
      "slot_no": 2,
      "character_name": "울리히",
      "position": "서폿",
-     "euphoria_state": null,
+     "euphoria_state": "미광상",
      "position_status": "VERIFIED",
-     "euphoria_status": "MISSING"
+     "euphoria_status": "USER_CONFIRMED",
+     "euphoria_evidence": "사용자 규칙(출시 전 판 미광상) — 판 3.2 < 울리히 1광상 출시 4.1"
     },
     {
      "slot_no": 3,
@@ -32582,9 +32803,10 @@
      "slot_no": 2,
      "character_name": "6",
      "position": "서폿",
-     "euphoria_state": null,
+     "euphoria_state": "미광상",
      "position_status": "VERIFIED",
-     "euphoria_status": "MISSING"
+     "euphoria_status": "USER_CONFIRMED",
+     "euphoria_evidence": "사용자 규칙(출시 전 판 미광상) — SMP-1585 클리어 2024-04-15 17:36(일섭) 2024-04-15 < 6 1광상 출시 2026-04-16"
     },
     {
      "slot_no": 3,
@@ -32599,10 +32821,11 @@
      "slot_no": 4,
      "character_name": "투스 페어리",
      "position": "서폿",
-     "euphoria_state": null,
+     "euphoria_state": "미광상",
      "position_status": "USER_CONFIRMED",
-     "euphoria_status": "MISSING",
-     "position_evidence": "사용자 규칙(2026-12-14): 투스 페어리 고정 서폿(1광상) — 원문 포지션 근거 없음"
+     "euphoria_status": "USER_CONFIRMED",
+     "position_evidence": "사용자 규칙(2026-12-14): 투스 페어리 고정 서폿(1광상) — 원문 포지션 근거 없음",
+     "euphoria_evidence": "사용자 규칙(출시 전 판 미광상) — SMP-1585 클리어 2024-04-15 17:36(일섭) 2024-04-15 < 투스 페어리 1광상 출시 2026-04-16"
     }
    ],
    "base_character_cn": {
@@ -32842,7 +33065,7 @@
    },
    "contractor": null,
    "contractor_status": "NOT_APPLICABLE",
-   "verification_status": "UNVERIFIED",
+   "verification_status": "MERGED",
    "raw_party_name": "베릴 여광 파티",
    "raw_archetype": "여광",
    "raw_version": "MISSING",
@@ -32895,7 +33118,10 @@
    "fixed_dealer": "베릴",
    "fixed_dealer_source": "slot_dealer",
    "dealer_label": "베릴",
-   "dealer_label_source": "slot_dealer"
+   "dealer_label_source": "slot_dealer",
+   "verification_status_before_r23_cleanup": "UNVERIFIED",
+   "verification_note": "논리 삭제·병합 파티 — verification_status 를 MERGED 로 통일(2026-12-15 정비, §6-4)",
+   "verification_updated_at": "2026-12-15T14:27:17+09:00"
   },
   {
    "party_id": "q000-base",
@@ -32961,7 +33187,7 @@
    },
    "contractor": null,
    "contractor_status": "NOT_APPLICABLE",
-   "verification_status": "UNVERIFIED",
+   "verification_status": "MERGED",
    "raw_party_name": "노티카 신혈 파티",
    "raw_archetype": "신혈",
    "raw_version": "4.2",
@@ -33000,7 +33226,10 @@
    "fixed_dealer": "노티카",
    "fixed_dealer_source": "slot_dealer",
    "dealer_label": "노티카",
-   "dealer_label_source": "raw_dealer_characters_order"
+   "dealer_label_source": "raw_dealer_characters_order",
+   "verification_status_before_r23_cleanup": "UNVERIFIED",
+   "verification_note": "논리 삭제·병합 파티 — verification_status 를 MERGED 로 통일(2026-12-15 정비, §6-4)",
+   "verification_updated_at": "2026-12-15T14:27:17+09:00"
   },
   {
    "party_id": "N-001",
@@ -33204,10 +33433,10 @@
      "slot_no": 1,
      "character_name": "누아르",
      "position": "딜러",
-     "euphoria_state": null,
+     "euphoria_state": "1광상",
      "position_status": "PENDING",
-     "euphoria_status": "MISSING",
-     "euphoria_evidence": "원문·tab08 어디에도 근거 없음",
+     "euphoria_status": "USER_CONFIRMED",
+     "euphoria_evidence": "사용자 규칙(1광상) — 판 4.0 ≥ 누아르 1광상 출시 3.9",
      "position_evidence": "원문 표가 딜러별 파워랭킹 — 딜러 표기 근거"
     },
     {
@@ -33294,9 +33523,10 @@
      "slot_no": 1,
      "character_name": "노티카",
      "position": "딜러",
-     "euphoria_state": null,
+     "euphoria_state": "1광상",
      "position_status": "VERIFIED",
-     "euphoria_status": "MISSING"
+     "euphoria_status": "USER_CONFIRMED",
+     "euphoria_evidence": "사용자 규칙(1광상) — 판 4.2 ≥ 노티카 1광상 출시 3.7"
     },
     {
      "slot_no": 2,
@@ -33317,11 +33547,13 @@
     },
     {
      "slot_no": 4,
-     "character_name": "한메이",
-     "position": null,
+     "character_name": "리아논",
+     "position": "서폿",
      "euphoria_state": null,
-     "position_status": "PENDING",
-     "euphoria_status": "MISSING"
+     "position_status": "SHA_READ",
+     "euphoria_status": "MISSING",
+     "position_evidence": "썸네일 4인 카드 판독",
+     "euphoria_evidence": "광상 판독 불가(썸네일)"
     }
    ],
    "base_character_cn": {
@@ -33341,7 +33573,7 @@
    },
    "contractor": null,
    "contractor_status": "NOT_APPLICABLE",
-   "verification_status": "COMPOSITION_UNRESOLVED",
+   "verification_status": "VERIFIED",
    "raw_party_name": "MISSING",
    "raw_archetype": "MISSING",
    "raw_version": "MISSING",
@@ -33363,7 +33595,7 @@
     "pending": [
      {
       "what": "role",
-      "character": "한메이",
+      "character": "리아논",
       "candidates": null,
       "reason": "역할 이력·원문 표기 없음"
      }
@@ -33380,7 +33612,7 @@
      "노티카"
     ],
     "unresolved_roles": [
-     "한메이"
+     "리아논"
     ],
     "applied_at": "2026-12-12T23:45:00+09:00",
     "approvals": [
@@ -33398,11 +33630,12 @@
    "split_reason": "사용자 확인(2026-12-14): 표본 2건의 파티원 자체가 다름 → 분리. 원장에 남은 두 표본의 구성 이름이 같아 어느 자리가 다른지는 미확인.",
    "status": "active",
    "merged_into": null,
-   "party_signature": "노티카:UNK|루부스카:UNK|애슐링:BASE|한메이:UNK",
+   "party_signature": "노티카:1광상|루부스카:BASE|리아논:BASE|애슐링:BASE",
    "fixed_dealer": "노티카",
    "fixed_dealer_source": "slot_dealer",
    "dealer_label": "노티카",
-   "dealer_label_source": "slot_dealer"
+   "dealer_label_source": "slot_dealer",
+   "verification_note": "R23 — 슬롯4 «한메이» → 리아논 확정. 근거: R-005(BV1wyCLz6E3v) 업로더 썸네일 4인 카드(영감 배지 야수·리아논 초상) + R-002(SMP-1539) 전투 데이터 이름 인쇄. 한계: 인게임 결과창 프레임 미확보(썸네일 판독)."
   },
   {
    "party_id": "K-217-b",
@@ -33617,7 +33850,7 @@
    },
    "contractor": null,
    "contractor_status": "NOT_APPLICABLE",
-   "verification_status": "VERIFIED",
+   "verification_status": "MERGED",
    "raw_party_name": "양월 간파 파티",
    "raw_archetype": "간파",
    "raw_version": "MISSING",
@@ -33705,7 +33938,10 @@
    "fixed_dealer": "양월",
    "fixed_dealer_source": "slot_dealer",
    "dealer_label": "양월",
-   "dealer_label_source": "raw_dealer_characters_order"
+   "dealer_label_source": "raw_dealer_characters_order",
+   "verification_status_before_r23_cleanup": "VERIFIED",
+   "verification_note": "논리 삭제·병합 파티 — verification_status 를 MERGED 로 통일(2026-12-15 정비, §6-4)",
+   "verification_updated_at": "2026-12-15T14:27:17+09:00"
   },
   {
    "party_id": "q104-b",
@@ -34461,9 +34697,9 @@
     {
      "slot_no": 2,
      "character_name": "J",
-     "position": null,
-     "position_status": "UNVERIFIED",
-     "position_evidence": "포지션 미확인 — 카드에 포지션 인쇄 없음",
+     "position": "탱커",
+     "position_status": "USER_CONFIRMED",
+     "position_evidence": "사용자 규칙 — 딜러(베릴)가 있으므로 기본값 탱커",
      "euphoria_state": "미광상",
      "euphoria_status": "UNVERIFIED",
      "euphoria_evidence": "영상 제목·도입 카드 0塑(전원 0형상) — 화면 판독 아님"
@@ -34689,9 +34925,9 @@
     {
      "slot_no": 4,
      "character_name": "투스 페어리",
-     "position": null,
-     "position_status": "UNVERIFIED",
-     "position_evidence": "포지션 미확인 — 카드에 포지션 인쇄 없음",
+     "position": "서폿",
+     "position_status": "USER_CONFIRMED",
+     "position_evidence": "사용자 규칙(서폿) — 사용자 확인",
      "euphoria_state": "미광상",
      "euphoria_status": "UNVERIFIED",
      "euphoria_evidence": "영상 제목·도입 카드 0塑(전원 0형상) — 화면 판독 아님"
@@ -34918,7 +35154,7 @@
    },
    "contractor": null,
    "contractor_status": "NOT_APPLICABLE",
-   "verification_status": "VERIFIED",
+   "verification_status": "MERGED",
    "raw_party_name": "루시 전력 파티",
    "raw_archetype": "전력",
    "raw_version": "3.9",
@@ -34981,7 +35217,10 @@
    "fixed_dealer": "루시",
    "fixed_dealer_source": "slot_dealer",
    "dealer_label": "루시",
-   "dealer_label_source": "raw_dealer_characters_order"
+   "dealer_label_source": "raw_dealer_characters_order",
+   "verification_status_before_r23_cleanup": "VERIFIED",
+   "verification_note": "논리 삭제·병합 파티 — verification_status 를 MERGED 로 통일(2026-12-15 정비, §6-4)",
+   "verification_updated_at": "2026-12-15T14:27:17+09:00"
   },
   {
    "party_id": "B2-001",
@@ -35003,21 +35242,21 @@
     {
      "slot_no": 2,
      "character_name": "튜즈데이",
-     "position": null,
+     "position": "서폿",
      "euphoria_state": "미광상",
-     "position_status": "UNVERIFIED",
+     "position_status": "USER_CONFIRMED",
      "euphoria_status": "UNVERIFIED",
-     "position_evidence": "카드에 포지션 표기 없음 — 슬롯 순서·포지션 미확정",
+     "position_evidence": "사용자 규칙(서폿) — 사용자 확인",
      "euphoria_evidence": "영상 도입 규칙 카드 6星 0塑造(전원 0형상) — 화면 개별 표기 아님"
     },
     {
      "slot_no": 3,
      "character_name": "윌로우",
-     "position": null,
+     "position": "서폿",
      "euphoria_state": "미광상",
-     "position_status": "UNVERIFIED",
+     "position_status": "USER_CONFIRMED",
      "euphoria_status": "UNVERIFIED",
-     "position_evidence": "카드에 포지션 표기 없음 — 슬롯 순서·포지션 미확정",
+     "position_evidence": "사용자 규칙 — 라모나가 있으므로 기본값 서폿",
      "euphoria_evidence": "영상 도입 규칙 카드 6星 0塑造(전원 0형상) — 화면 개별 표기 아님"
     },
     {
@@ -35203,11 +35442,11 @@
     {
      "slot_no": 4,
      "character_name": "히사베스",
-     "position": null,
+     "position": "서폿",
      "euphoria_state": "미광상",
-     "position_status": "UNVERIFIED",
+     "position_status": "USER_CONFIRMED",
      "euphoria_status": "UNVERIFIED",
-     "position_evidence": "카드에 포지션 표기 없음 — 슬롯 순서·포지션 미확정",
+     "position_evidence": "사용자 규칙 — 딜러(누아르)가 있으므로 기본값 서폿",
      "euphoria_evidence": "영상 도입 규칙 카드 6星 0塑造(전원 0형상) — 화면 개별 표기 아님"
     }
    ],
@@ -35355,31 +35594,39 @@
      "position": "딜러",
      "position_status": "USER_CONFIRMED",
      "euphoria_state": "미광상",
-     "euphoria_status": "VERIFIED"
+     "euphoria_status": "VERIFIED",
+     "position_dual": [
+      "딜러",
+      "탱커"
+     ],
+     "position_evidence": "대장 K-298-300-SLOTS 승인(2026-12-14 23:55 KST) — «이니그마 딜러 탱커»(이중 포지션)"
     },
     {
      "slot_no": 2,
      "character_name": "카론",
      "position": "서폿",
-     "position_status": "UNVERIFIED",
+     "position_status": "USER_CONFIRMED",
      "euphoria_state": "미광상",
-     "euphoria_status": "VERIFIED"
+     "euphoria_status": "VERIFIED",
+     "position_evidence": "대장 K-298-300-SLOTS 승인(2026-12-14 23:55 KST)"
     },
     {
      "slot_no": 3,
      "character_name": "플러터 페이지",
      "position": "서폿",
-     "position_status": "UNVERIFIED",
+     "position_status": "USER_CONFIRMED",
      "euphoria_state": "미광상",
-     "euphoria_status": "VERIFIED"
+     "euphoria_status": "VERIFIED",
+     "position_evidence": "대장 K-298-300-SLOTS 승인(2026-12-14 23:55 KST)"
     },
     {
      "slot_no": 4,
      "character_name": "리아논",
      "position": "서폿",
-     "position_status": "UNVERIFIED",
+     "position_status": "USER_CONFIRMED",
      "euphoria_state": "미광상",
-     "euphoria_status": "VERIFIED"
+     "euphoria_status": "VERIFIED",
+     "position_evidence": "대장 K-298-300-SLOTS 승인(2026-12-14 23:55 KST)"
     }
    ],
    "verification_status": "VERIFIED",
@@ -35414,17 +35661,19 @@
      "slot_no": 1,
      "character_name": "이니그마",
      "position": "탱커",
-     "position_status": "UNVERIFIED",
+     "position_status": "USER_CONFIRMED",
      "euphoria_state": "미광상",
-     "euphoria_status": "VERIFIED"
+     "euphoria_status": "VERIFIED",
+     "position_evidence": "대장 K-298-300-SLOTS 승인(2026-12-14 23:55 KST)"
     },
     {
      "slot_no": 2,
      "character_name": "카론",
      "position": "서폿",
-     "position_status": "UNVERIFIED",
+     "position_status": "USER_CONFIRMED",
      "euphoria_state": "미광상",
-     "euphoria_status": "VERIFIED"
+     "euphoria_status": "VERIFIED",
+     "position_evidence": "대장 K-298-300-SLOTS 승인(2026-12-14 23:55 KST)"
     },
     {
      "slot_no": 3,
@@ -35476,9 +35725,10 @@
      "slot_no": 1,
      "character_name": "드레이크",
      "position": "서폿",
-     "position_status": "UNVERIFIED",
+     "position_status": "USER_CONFIRMED",
      "euphoria_state": "미광상",
-     "euphoria_status": "VERIFIED"
+     "euphoria_status": "VERIFIED",
+     "position_evidence": "대장 K-298-300-SLOTS 승인(2026-12-14 23:55 KST)"
     },
     {
      "slot_no": 2,
@@ -35492,9 +35742,10 @@
      "slot_no": 3,
      "character_name": "로렌츠 버터플라이",
      "position": "서폿",
-     "position_status": "UNVERIFIED",
+     "position_status": "USER_CONFIRMED",
      "euphoria_state": "미광상",
-     "euphoria_status": "VERIFIED"
+     "euphoria_status": "VERIFIED",
+     "position_evidence": "대장 K-298-300-SLOTS 승인(2026-12-14 23:55 KST)"
     },
     {
      "slot_no": 4,
@@ -35527,6 +35778,174 @@
     "candidates": [],
     "pending": []
    }
+  },
+  {
+   "party_id": "K-301",
+   "party_name": "미스 스트레인저 술식 파티",
+   "party_archetype": "술식",
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "미스 스트레인저",
+     "position": "딜러",
+     "euphoria_state": "미광상",
+     "position_status": "INFERRED_R23",
+     "position_evidence": "R23 — 같은 캐릭터 원장 다수결 포지션(카드에 포지션 인쇄 없음)",
+     "euphoria_status": "UNVERIFIED",
+     "euphoria_evidence": "카드 0塑 표기(전원 0형상) — 광상 화면 판독 아님"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "레콜레타",
+     "position": "서폿",
+     "euphoria_state": "미광상",
+     "position_status": "INFERRED_R23",
+     "position_evidence": "R23 — 같은 캐릭터 원장 다수결 포지션(카드에 포지션 인쇄 없음)",
+     "euphoria_status": "UNVERIFIED",
+     "euphoria_evidence": "카드 0塑 표기(전원 0형상) — 광상 화면 판독 아님"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": "미광상",
+     "position_status": "INFERRED_R23",
+     "position_evidence": "R23 — 같은 캐릭터 원장 다수결 포지션(카드에 포지션 인쇄 없음)",
+     "euphoria_status": "UNVERIFIED",
+     "euphoria_evidence": "카드 0塑 표기(전원 0형상) — 광상 화면 판독 아님"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "J",
+     "position": "탱커",
+     "euphoria_state": "미광상",
+     "position_status": "INFERRED_R23",
+     "position_evidence": "R23 — 같은 캐릭터 원장 다수결 포지션(카드에 포지션 인쇄 없음)",
+     "euphoria_status": "UNVERIFIED",
+     "euphoria_evidence": "카드 0塑 표기(전원 0형상) — 광상 화면 판독 아님"
+    }
+   ],
+   "base_character_cn": null,
+   "base_character_kr": "미스 스트레인저",
+   "contractor": null,
+   "contractor_status": null,
+   "verification_status": "UNVERIFIED",
+   "verification_note": "R23 신설 — SMP-1656(3.85 수동 자기연민자 2,174.9) 카드 4인(队伍组成) 판독으로 신설. 포지션은 원장 다수결 추정(INFERRED_R23), 광상 미검증.",
+   "status": "active",
+   "created_by": "R23-135",
+   "party_signature": "J:BASE|레콜레타:BASE|리아논:BASE|미스 스트레인저:BASE"
+  },
+  {
+   "party_id": "K-302",
+   "party_name": "레콜레타 전력 파티",
+   "party_archetype": "전력",
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "레콜레타",
+     "position": "딜러",
+     "euphoria_state": "미광상",
+     "position_status": "INFERRED_R23",
+     "position_evidence": "R23 — 같은 캐릭터 원장 다수결 포지션(카드에 포지션 인쇄 없음)",
+     "euphoria_status": "UNVERIFIED",
+     "euphoria_evidence": "카드 0塑 표기(전원 0형상) — 광상 화면 판독 아님"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "몰디르",
+     "position": "서폿",
+     "euphoria_state": "미광상",
+     "position_status": "INFERRED_R23",
+     "position_evidence": "R23 — 같은 캐릭터 원장 다수결 포지션(카드에 포지션 인쇄 없음)",
+     "euphoria_status": "UNVERIFIED",
+     "euphoria_evidence": "카드 0塑 표기(전원 0형상) — 광상 화면 판독 아님"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "히사베스",
+     "position": "서폿",
+     "euphoria_state": "미광상",
+     "position_status": "INFERRED_R23",
+     "position_evidence": "R23 — 같은 캐릭터 원장 다수결 포지션(카드에 포지션 인쇄 없음)",
+     "euphoria_status": "UNVERIFIED",
+     "euphoria_evidence": "카드 0塑 표기(전원 0형상) — 광상 화면 판독 아님"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "키페리나",
+     "position": "탱커",
+     "euphoria_state": "미광상",
+     "position_status": "INFERRED_R23",
+     "position_evidence": "R23 — 같은 캐릭터 원장 다수결 포지션(카드에 포지션 인쇄 없음)",
+     "euphoria_status": "UNVERIFIED",
+     "euphoria_evidence": "카드 0塑 표기(전원 0형상) — 광상 화면 판독 아님"
+    }
+   ],
+   "base_character_cn": null,
+   "base_character_kr": "레콜레타",
+   "contractor": null,
+   "contractor_status": null,
+   "verification_status": "UNVERIFIED",
+   "verification_note": "R23 신설 — SMP-1664(3.85 수동 괴멸의 궤도 1,380.2) 카드 4인(队伍组成) 판독으로 신설. 포지션은 원장 다수결 추정(INFERRED_R23), 광상 미검증.",
+   "status": "active",
+   "created_by": "R23-135",
+   "party_signature": "레콜레타:BASE|몰디르:BASE|키페리나:BASE|히사베스:BASE"
+  },
+  {
+   "party_id": "K-303",
+   "party_name": "에지오 아디토레 추가 행동 파티",
+   "party_archetype": "추가 행동",
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "에지오 아디토레",
+     "position": "딜러",
+     "euphoria_state": "미광상",
+     "position_status": "INFERRED_R23",
+     "position_evidence": "R23 — 같은 캐릭터 원장 다수결 포지션(카드에 포지션 인쇄 없음)",
+     "euphoria_status": "UNVERIFIED",
+     "euphoria_evidence": "카드 0塑 표기(전원 0형상) — 광상 화면 판독 아님"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "카산드라",
+     "position": "서폿",
+     "euphoria_state": "미광상",
+     "position_status": "INFERRED_R23",
+     "position_evidence": "R23 — 같은 캐릭터 원장 다수결 포지션(카드에 포지션 인쇄 없음)",
+     "euphoria_status": "UNVERIFIED",
+     "euphoria_evidence": "카드 0塑 표기(전원 0형상) — 광상 화면 판독 아님"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "플러터 페이지",
+     "position": "서폿",
+     "euphoria_state": "미광상",
+     "position_status": "INFERRED_R23",
+     "position_evidence": "R23 — 같은 캐릭터 원장 다수결 포지션(카드에 포지션 인쇄 없음)",
+     "euphoria_status": "UNVERIFIED",
+     "euphoria_evidence": "카드 0塑 표기(전원 0형상) — 광상 화면 판독 아님"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "J",
+     "position": "탱커",
+     "euphoria_state": "미광상",
+     "position_status": "INFERRED_R23",
+     "position_evidence": "R23 — 같은 캐릭터 원장 다수결 포지션(카드에 포지션 인쇄 없음)",
+     "euphoria_status": "UNVERIFIED",
+     "euphoria_evidence": "카드 0塑 표기(전원 0형상) — 광상 화면 판독 아님"
+    }
+   ],
+   "base_character_cn": null,
+   "base_character_kr": "에지오 아디토레",
+   "contractor": null,
+   "contractor_status": null,
+   "verification_status": "UNVERIFIED",
+   "verification_note": "R23 신설 — SMP-1667(3.85 수동 괴멸의 궤도 1,102.6) 카드 4인(队伍组成) 판독으로 신설. 포지션은 원장 다수결 추정(INFERRED_R23), 광상 미검증.",
+   "status": "active",
+   "created_by": "R23-135",
+   "party_signature": "J:BASE|에지오 아디토레:BASE|카산드라:BASE|플러터 페이지:BASE"
   }
  ]
 }
