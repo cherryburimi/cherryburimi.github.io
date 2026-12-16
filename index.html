@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#0b0e14" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#efe5d2" media="(prefers-color-scheme: light)">
 <meta name="application-name" content="리버스1999 DPR">
-<meta name="dataset-version" content="v10.6-r23">
+<meta name="dataset-version" content="v10.6-r24">
 <meta name="dataset-schema-version" content="1.0.0">
 <meta name="apple-mobile-web-app-title" content="리버스1999 DPR">
 <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
@@ -1625,7 +1625,8 @@ body[data-view="graph"] #graph-view{display:block}
 .gnote{margin:4px 0 0;font-size:9.5px;line-height:1.55;color:var(--tx-faint);word-break:keep-all}
 .glegend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px;vertical-align:-1px}
 
-.gmain{display:grid;grid-template-columns:101px 46px 1fr;column-gap:5px;align-items:start}
+/* 2026-12-16 (샤드2 A3) — 순위 라벨("31위 · 일반")이 잘리지 않도록 점수 열을 내용 폭까지 늘린다(최소 46px, 넘치면 그만큼만 커지고 막대가 줄어든다) */
+.gmain{display:grid;grid-template-columns:101px minmax(46px,max-content) 1fr;column-gap:5px;align-items:start}
 .glabels{min-width:0}
 .growlab{display:flex;align-items:center;gap:1px;height:42px;min-width:0}
 
@@ -1660,7 +1661,7 @@ body[data-view="graph"] #graph-view{display:block}
 .gwrap.g01 .gtot b[data-kind="virt"]{font-size:calc(10.5px * var(--nw-k,1))}
 .gwrap.compact.g01 .gtot b[data-kind="virt"]{font-size:calc(9.5px * var(--nw-k,1))}
 
-.gwrap.compact .gmain{grid-template-columns:87px 42px 1fr}
+.gwrap.compact .gmain{grid-template-columns:87px minmax(42px,max-content) 1fr}
 .gwrap.compact .gaxis{grid-template-columns:134px 1fr}
 .gwrap.compact .growlab,.gwrap.compact .growb,.gwrap.compact .gtot{height:32px}
 .gwrap.compact .gface{width:20px;height:20px;--fs:20px}
@@ -2141,8 +2142,8 @@ footer.pfoot .sig{margin:0}
       "description": "보유 캐릭터만으로 최강 파티를 자동완성하는 리버스 1999 파티 편성기. 레이드 보스별 추천 파티, 보유 캐릭터 인식, 파티별 DPR·딜량 순위를 한 번에 비교합니다.",
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
       "isAccessibleForFree": true,
-      "softwareVersion": "v10.6-r23",
-      "dateModified": "2026-12-15",
+      "softwareVersion": "v10.6-r24",
+      "dateModified": "2026-12-16",
       "image": "https://cherryburimi.github.io/images/og-cover-r18.png",
       "screenshot": "https://cherryburimi.github.io/images/party-crop-power-insight.webp",
       "author": { "@type": "Person", "name": "cherryburimi" }
@@ -2191,6 +2192,7 @@ footer.pfoot .sig{margin:0}
 .sidx>summary{font-size:11.5px;color:var(--tx-dim);cursor:pointer;padding:6px 0;min-height:40px;display:flex;align-items:center}
 .sidx .sidnote{font-size:10.5px;line-height:1.55;color:var(--tx-faint);margin:2px 0 8px;padding:7px 9px;border:1px solid var(--line-soft);border-radius:8px;background:var(--panel2)}
 .sidx table{width:100%;border-collapse:collapse;font-size:10.5px}
+.sidx .sidwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;min-width:0}
 .sidx th,.sidx td{border-bottom:1px solid var(--line-soft);padding:4px 5px;text-align:left;vertical-align:top}
 .sidx th:first-child,.sidx td:first-child{width:52px;white-space:nowrap}
 .sidx th{color:var(--tx-faint);font-weight:500}
@@ -2903,7 +2905,8 @@ body[data-view="graphinline"] #v85-list,body[data-view="graphinline"] .v85auto,b
 <section class="panel" id="panel-a" role="tabpanel" aria-labelledby="tab-a" data-active="0">
   <!-- 2026-12-09 체리부리미님 지시 — 4.1~ 신환경을 앞에 둔다(기본 선택 = 일반 4.1~).
        10턴 수동은 03 명함 DPR 로 옮겼으므로 이 탭에는 아이스후드 자료만 남는다. -->
-  <p class="apmeta">자료 기준 — v4.1 · 2026-12-08</p>
+  <p class="apmeta" id="apmeta-a">자료 기준 — v4.1 · 2026-12-08 · 신환경(4.1~)</p>
+  <p class="apsub" id="apsub-a"></p>
   <div class="subtabs" id="subtabs-a" role="tablist" aria-label="명함 수동 하위 자료">
     <button class="subtab" role="tab" data-sub="a4" aria-pressed="true"><b class="t-normal">일반 4.1~</b><small>(아이스후드 · 신환경)</small></button>
     <button class="subtab" role="tab" data-sub="a5" aria-pressed="false"><b class="t-raid">레이드 4.1~</b><small>(아이스후드 · 신환경)</small></button>
@@ -3052,8 +3055,8 @@ body[data-view="graphinline"] #v85-list,body[data-view="graphinline"] .v85auto,b
   <p class="phead"><span class="tag gold">실측 표본</span>리버스: 1999 레이드 원장 v10.6-r23 유효 표본 983건<span class="tag normal">자동·수동 분리</span></p>
   <h2 class="sec"><span>06</span>실측 표본 <em class="apnum">983행 · v10.6-r23</em></h2>
   <p class="apmeta">자료 기준 — 최신 4.2 · 2026-12-14</p>
-  <p class="sechint">레이드 점수 원천 기록을 그대로 보여 줍니다. <b>편입</b> = 02탭 보스 칸에서 온 기록, <b>신규</b> = 02탭에 없던 실측, <b>후보</b> = 검증 대기, <b>해외</b> = JP·GL 서버. 점수는 총 피해량을 <b>1만 단위</b>로 나눠 0.1만 자리에서 반올림해 보여 줍니다. 카드는 <b>표본 N·중앙값·IQR·최고점</b>이고, 전투방식은 한 번에 하나만 봅니다. 자동과 수동은 절대 합산하지 마세요.</p>
-  <p class="cbasis" id="cbasis"><b>구성 근거</b> — 표본 원장 <b>1,676</b>건 = 원문 직접 <b>597</b> · 파티 행 상속 <b>810</b> · 추론·해석 <b>269</b> (v10.6-r23 · 3.8·3.85 포함 · 597+810+269=1,676) / 화면 <b>983</b>행 = <b>06 유효 필터</b>(집계·중복 제외 · 전투방식·보스·버전이 있는 표본)로, 총 피해 1단위 정수를 그대로 싣고 표시할 때만 만 단위로 반올림합니다. 두 수는 같은 표가 아닙니다.</p>
+  <p class="sechint">레이드 점수 원천 기록을 그대로 보여 줍니다. <b>편입</b> = 02탭 보스 칸에서 온 기록, <b>신규</b> = 02탭에 없던 실측, <b>후보</b> = 검증 대기, <b>해외</b> = JP·GL 서버. 점수는 총 피해량을 <b>1만 단위</b>로 나눠 0.1만 자리에서 반올림해 보여 줍니다. 카드는 <b>표본 N·중앙값·IQR·최고점</b>이고, 전투방식은 한 번에 하나만 봅니다. 자동과 수동은 절대 합산하지 마세요. <b>중복 검토</b> 배지 = 원장을 만들 때 같은 구성·같은 방을 다시 본 기록일 수 있어 표시해 둔 표본으로, 위 [중복] 선택의 <b>중복 제외</b>(같은 기록이 두 번 등재된 행만 제거 · 현재 0건)와는 별개입니다.</p>
+  <p class="cbasis" id="cbasis"><b>구성 근거</b> — 표본 원장 <b>2,099</b>건 (<b>v10.6-r24</b>) · 화면 인라인 스냅샷 <b>1,676</b>건 = 원문 직접 <b>597</b> · 파티 행 상속 <b>810</b> · 추론·해석 <b>269</b> (v10.6-r23 · 3.8·3.85 포함 · 597+810+269=1,676) / 화면 <b>983</b>행 = <b>06 유효 필터</b>(집계·중복 제외 · 전투방식·보스·버전이 있는 표본)로, 총 피해 1단위 정수를 그대로 싣고 표시할 때만 만 단위로 반올림합니다. 두 수는 같은 표가 아닙니다.</p>
   <div class="dmode-slot" data-slot="n"></div>
   <div class="sflt" id="sflt"></div>
   <details class="sidx" id="sidx">
@@ -3076,7 +3079,7 @@ body[data-view="graphinline"] #v85-list,body[data-view="graphinline"] .v85auto,b
   <div id="slist"></div>
   <button type="button" class="smore" id="smore" hidden>더 보기</button>
   <details class="sg snew" id="snew">
-    <summary>신규 등록 2026-12-15 · 모드 미상 10건 <i style="font-style:normal;color:var(--tx-faint)">(SMP-1599~1632 · 통계 제외)</i></summary>
+    <summary>신규 등록 · 모드 미상 10건 <i style="font-style:normal;color:var(--tx-faint)">(통계 제외)</i></summary>
     <div id="snew-body"><p class="snote">적재 데이터셋을 읽는 중입니다…</p></div>
   </details>
   <details class="sg" id="sgroup"><summary>버전 · 보스 · 전투방식별 대표값 <i style="font-style:normal;color:var(--tx-faint)">(69그룹 · v10.6-r23)</i></summary><div class="sgtwrap" id="sgtbody"></div></details>
@@ -3150,6 +3153,7 @@ body[data-view="graphinline"] #v85-list,body[data-view="graphinline"] .v85auto,b
 
     <p class="sechint">실제 레이드 수동·자동 기록과 이론 DPR 5종을 <b>4루프로 복원</b>해, 버전마다 세 보스를 1:1:1로 합친 상대 위치(Z-score)로 점수를 매깁니다. 오른쪽 위가 합산 MMR·등급, 아래가 자동·수동 MMR입니다.</p>
     <p class="sechint apcap"><b>자동 MMR · 수동 MMR</b> 괄호 = 유추값 ｜ <b>합산 MMR</b> = 1,000 + r수동(수동−1,000) + r자동(자동−1,000)</p>
+    <p class="sechint apcap" id="ap-incl"><b>표시·포함 기준</b> — 정식 98팀과 <b>검토불가</b>·<b>4.2 참고</b>(예: 갈라보나 2광상) 행을 함께 보여 주지만, 순위·등급 컷은 정식 98팀으로만 매깁니다. 자동 MMR이 0건인 행은 합산 대신 <b>수동만</b>, 수동이 0건이면 <b>자동만</b>으로 적습니다.</p>
     <p class="sechint apcap"><b>전면 유추(이 축 실측 0건)</b> = 07의 버전×보스 칸에 실측 기록이 없다는 뜻입니다. 바로 옆 <b>06 구성 N건</b>은 같은 4인 구성의 레이드 실측 표본으로, 07의 칸 기준과 달라 서로 다른 지표입니다.</p>
     <p class="tnote" id="ap-def">※ <b>칸</b> = 버전×보스 셀 수(최대 15칸) · <b>건(표본)</b> = 그 축의 실측 기록 건수입니다. 칸이 같아도 건수가 다를 수 있습니다(한 칸에 여러 건).</p>
     <div id="apw-host"><div class="apw" id="ap-weights"></div></div>
@@ -3225,7 +3229,7 @@ body[data-view="graphinline"] #v85-list,body[data-view="graphinline"] .v85auto,b
 </details>
   <div class="dmode-slot" data-slot="m"></div>
   <p class="sechint">이름을 대조하는 표입니다. 캐릭터는 <b>한국어·중국어·영어·일본어</b>와 표시번호, 레이드는 <b>버전·방 번호</b>와 한·중·영 명칭을 모았습니다. 일본 서버에 아직 나오지 않은 캐릭터는 일본어 칸에 <b>일본 미출시</b>로 적었습니다.</p>
-<details class="vper" id="vper"><summary><b>버전별 기간 — 중섭 / 한섭</b> <span>2026-12-14 기준 · 레이드 판별 시작~다음 판 전날 · 한섭 4.0은 12-17 예정</span></summary><div class="vperbody"><table><thead><tr><th>버전</th><th>중섭</th><th>한섭(글섭)</th><th>근거 캐릭터(출시일)</th></tr></thead><tbody><tr><td><b>4.2</b></td><td>2026-12-10~ (진행 중)</td><td>미출시</td><td>애슐링(중섭 12-10) · 갈라보나 2광상</td></tr><tr><td><b>4.1</b></td><td>2026-11-05~2026-12-09</td><td>미출시</td><td>에블린·페르히타(중섭 11-05) · 울리히 1광상</td></tr><tr><td><b>4.0</b></td><td>2026-09-24~2026-11-04</td><td>2026-12-17~ (예정)</td><td>마녀 릴리아·드레이크(중섭 09-24 / 한섭 12-17 예정)</td></tr><tr><td><b>3.9</b></td><td>2026-08-13~2026-09-23</td><td>2026-11-05~2026-12-16</td><td>나르키소스·헤도네(중섭 08-13 / 한섭 11-05)</td></tr><tr class="vpc"><td><b>3.85</b> <i>콜라보</i></td><td>2026-07-23~ (종료 미확인 · 양 서버 동시)</td><td>2026-07-23~ (종료 미확인 · 양 서버 동시)</td><td>쌍둥이·노라·로페라·윈드송 1광상 — 중섭·글섭 동시 07-23</td></tr><tr><td><b>3.8</b></td><td>2026-06-11~2026-08-12</td><td>2026-09-24~2026-11-04</td><td>에버에코(중섭 06-11) / 코너스톤(글섭 09-24)</td></tr><tr><td><b>3.7</b></td><td>2026-04-30~2026-06-10</td><td>2026-08-13~2026-09-23</td><td>리아논(중섭 04-30)</td></tr><tr><td><b>3.6</b></td><td>2026-04-09~2026-04-29</td><td>2026-07-02~2026-08-12</td><td>이니그마</td></tr><tr><td><b>3.5</b></td><td>2026-03-05~2026-04-08</td><td>2026-05-28~2026-07-01</td><td>라모나·로렌츠 버플</td></tr><tr><td><b>3.4</b></td><td>2026-01-20~2026-03-04</td><td>2026-04-16~2026-05-27</td><td>노사전·정화광·노초결</td></tr><tr><td><b>3.3</b></td><td>2025-12-11~2026-01-19</td><td>2026-03-05~2026-04-15</td><td>마샤·이고르</td></tr><tr><td><b>3.2</b></td><td>2025-10-30~2025-12-10</td><td>2026-01-20~2026-03-04</td><td>베릴·브룸</td></tr></tbody></table><p class="vpernote"><b>서버 기준</b> 중섭(CN)과 한섭(글섭, KR·GL 동일 일정)은 판 진행이 다릅니다. <b>한섭 4.0은 2026-12-17 시작 예정</b>(현재 한섭 3.9 · 2026-11-05~2026-12-16, 4.1 이후는 미출시)이고, <b>3.85는 정규 트랙 밖 콜라보 한정 판</b>으로 중섭·글섭에 2026-07-23 동시 배포됐습니다(종료일 근거 없음). 로페라·윈드송 1광상도 같은 2026-07-23 콜라보 판(<b>3.85 정본</b>, 3.65 표기는 폐기)입니다. 기간 종료일은 다음 정규 판 시작 전날로 계산했고, 근거가 없는 칸은 <b>(미확인)</b>으로 두었습니다.</p><p class="vpernote">출처 — 08 캐릭터 표의 중섭·글섭 출시일(외부 출시일 표, 2026-11-23 검증 표기) + 도감(tab08) 1:1 대조. S01(에지오·카산드라)·S02(노라)는 정규 트랙 밖 콜라보라 표에서 제외했습니다.</p></div></details>
+<details class="vper" id="vper"><summary><b>버전별 기간 — 중섭 / 한섭</b> <span>2026-12-16 기준 · 레이드 판별 시작~다음 판 전날 · 한섭 4.0은 12-17 예정</span></summary><div class="vperbody"><table><thead><tr><th>버전</th><th>중섭</th><th>한섭(글섭)</th><th>근거 캐릭터(출시일)</th></tr></thead><tbody><tr><td><b>4.2</b></td><td>2026-12-10~ (진행 중)</td><td>미출시</td><td>애슐링(중섭 12-10) · 갈라보나 2광상</td></tr><tr><td><b>4.1</b></td><td>2026-11-05~2026-12-09</td><td>미출시</td><td>에블린·페르히타(중섭 11-05) · 울리히 1광상</td></tr><tr><td><b>4.0</b></td><td>2026-09-24~2026-11-04</td><td>2026-12-17~ (예정)</td><td>마녀 릴리아·드레이크(중섭 09-24 / 한섭 4.0 12-17 예정)</td></tr><tr><td><b>3.9</b></td><td>2026-08-13~2026-09-23</td><td>2026-11-05~2026-12-16</td><td>나르키소스·헤도네(중섭 08-13 / 한섭 11-05)</td></tr><tr class="vpc"><td><b>3.85</b> <i>콜라보</i></td><td>2026-07-23~ (종료 미확인 · 양 서버 동시)</td><td>2026-07-23~ (종료 미확인 · 양 서버 동시)</td><td>쌍둥이·노라·로페라·윈드송 1광상 — 중섭·글섭 동시 07-23</td></tr><tr><td><b>3.8</b></td><td>2026-06-11~2026-08-12</td><td>2026-09-24~2026-11-04</td><td>에버에코(중섭 06-11) / 코너스톤(글섭 09-24)</td></tr><tr><td><b>3.7</b></td><td>2026-04-30~2026-06-10</td><td>2026-08-13~2026-09-23</td><td>리아논(중섭 04-30)</td></tr><tr><td><b>3.6</b></td><td>2026-04-09~2026-04-29</td><td>2026-07-02~2026-08-12</td><td>이니그마</td></tr><tr><td><b>3.5</b></td><td>2026-03-05~2026-04-08</td><td>2026-05-28~2026-07-01</td><td>라모나·로렌츠 버플</td></tr><tr><td><b>3.4</b></td><td>2026-01-20~2026-03-04</td><td>2026-04-16~2026-05-27</td><td>노사전·정화광·노초결</td></tr><tr><td><b>3.3</b></td><td>2025-12-11~2026-01-19</td><td>2026-03-05~2026-04-15</td><td>마샤·이고르</td></tr><tr><td><b>3.2</b></td><td>2025-10-30~2025-12-10</td><td>2026-01-20~2026-03-04</td><td>베릴·브룸</td></tr></tbody></table><p class="vpernote"><b>서버 기준</b> 중섭(CN)과 한섭(글섭, KR·GL 동일 일정)은 판 진행이 다릅니다. <b>한섭 4.0은 2026-12-17 시작 예정</b>(현재 한섭 3.9 · 2026-11-05~2026-12-16, 4.1 이후는 미출시)이고, <b>3.85는 정규 트랙 밖 콜라보 한정 판</b>으로 중섭·글섭에 2026-07-23 동시 배포됐습니다(종료일 근거 없음). 로페라·윈드송 1광상도 같은 2026-07-23 콜라보 판(<b>3.85 정본</b>, 3.65 표기는 폐기)입니다. 기간 종료일은 다음 정규 판 시작 전날로 계산했고, 근거가 없는 칸은 <b>(미확인)</b>으로 두었습니다.</p><p class="vpernote">출처 — 08 캐릭터 표의 중섭·글섭 출시일(외부 출시일 표, 2026-11-23 검증 표기) + 도감(tab08) 1:1 대조. S01(에지오·카산드라)·S02(노라)는 정규 트랙 밖 콜라보라 표에서 제외했습니다.</p></div></details>
 <details class="vper rot41" id="rot41" open><summary><b>4.1 상시 전환 레이드 — 10종</b> <span>4.1 시작일 (중섭 2026-11-05~ · 한섭 미출시)</span></summary><div class="vperbody"><p class="vpernote"><b>로테이션(상시 전환)은 4.1부터 생긴 기능</b>입니다. 4.0 이하 판에는 상시 개념이 없어 그 판에 열린 보스 3종만 있었고, 4.1부터는 아래 10종이 <b>판과 상관없이 항상</b> 열립니다.</p><p class="vpernote"><b>공동보도(联合报道)</b>는 상시와 다른 개념입니다 — <b>3.9에만</b> 열린 8인 모드이고 창은 2026-09-03 05:00~2026-09-24 04:59, 조사 대상은 급성 선홍증·Ⅱ형 · 신앙의 이동·Ⅱ형 · 한계 초월의 죄수·Ⅱ형 3종입니다. 이 3종은 4.1 상시 10종에도 들어 있지만(3.5·3.6·4.0 통상 이력이 이어짐) <b>공동보도 이력과 상시 개방은 따로 적습니다</b>.</p><div class="rotlist"><div class="rotrow"><div class="rothead"><b>신앙의 이동</b><i>信仰的移位</i><em>Distortion of Faith</em></div><div class="rotper">4.1 시작일 (중섭 2026-11-05~ · 한섭 미출시)</div><div class="rotseason">열렸던 판 3.2 · 3.3 · 3.4</div></div><div class="rotrow"><div class="rothead"><b>신앙의 이동·Ⅱ형</b><i>信仰的移位·Ⅱ型</i><em>Distortion of Faith Type II</em></div><div class="rotper">4.1 시작일 (중섭 2026-11-05~ · 한섭 미출시)</div><div class="rotseason">열렸던 판 3.5 · 3.6 · 3.85 · 4.0 <b style="color:var(--gold,#8a6508)">+ 공동보도 3.9 (2026-09-03 05:00~2026-09-24 04:59)</b></div></div><div class="rotrow"><div class="rothead"><b>탈피의 잔향</b><i>蜕化的残响</i><em>The Cocooned Lament</em></div><div class="rotper">4.1 시작일 (중섭 2026-11-05~ · 한섭 미출시)</div><div class="rotseason">열렸던 판 3.2 · 3.5 · 3.7</div></div><div class="rotrow"><div class="rothead"><b>한계 초월의 죄수</b><i>超限的囚徒</i><em>Captive of Transcendentality</em></div><div class="rotper">4.1 시작일 (중섭 2026-11-05~ · 한섭 미출시)</div><div class="rotseason">열렸던 판 3.2 · 3.3</div></div><div class="rotrow"><div class="rothead"><b>한계 초월의 죄수·Ⅱ형</b><i>超限的囚徒·Ⅱ型</i><em>Captive of Transcendentality Type II</em></div><div class="rotper">4.1 시작일 (중섭 2026-11-05~ · 한섭 미출시)</div><div class="rotseason">열렸던 판 3.6 · 3.7 <b style="color:var(--gold,#8a6508)">+ 공동보도 3.9 (2026-09-03 05:00~2026-09-24 04:59)</b></div></div><div class="rotrow"><div class="rothead"><b>급성 선홍증</b><i>急性猩红症</i><em>Insatiable Bloodsucker</em></div><div class="rotper">4.1 시작일 (중섭 2026-11-05~ · 한섭 미출시)</div><div class="rotseason">열렸던 판 3.3 · 3.4 · 3.5 · 3.8</div></div><div class="rotrow"><div class="rothead"><b>급성 선홍증·Ⅱ형</b><i>急性猩红症·Ⅱ型</i><em>Insatiable Bloodsucker Type II</em></div><div class="rotper">4.1 시작일 (중섭 2026-11-05~ · 한섭 미출시)</div><div class="rotseason">열렸던 판 3.9 <b style="color:var(--gold,#8a6508)">+ 공동보도 3.9 (2026-09-03 05:00~2026-09-24 04:59)</b></div></div><div class="rotrow"><div class="rothead"><b>괴멸의 궤도</b><i>毁灭的履带</i><em>Caterpillar of Destruction</em></div><div class="rotper">4.1 시작일 (중섭 2026-11-05~ · 한섭 미출시)</div><div class="rotseason">열렸던 판 3.4 · 3.6 · 3.85</div></div><div class="rotrow"><div class="rothead"><b>지난날의 영광</b><i>旧日的荣耀</i><em>Glory Days Manifest</em></div><div class="rotper">4.1 시작일 (중섭 2026-11-05~ · 한섭 미출시)</div><div class="rotseason">열렸던 판 3.7 · 3.8 · 3.9</div></div><div class="rotrow"><div class="rothead"><b>태양의 총신</b><i>太阳的宠臣</i><em>The Sun's Thrall</em></div><div class="rotper">4.1 시작일 (중섭 2026-11-05~ · 한섭 미출시)</div><div class="rotseason">열렸던 판 3.8 · 3.9 · 4.0</div></div></div><p class="vpernote">한섭은 4.1 미출시(한섭 최신 3.9 · 4.0은 2026-12-17 예정)라 상시 전환도 아직 없습니다. 표기 정리 — <b>태양의 총신</b>(太阳的宠臣)은 종전 표기 <b>태양의 충신</b>과 같은 보스입니다.</p></div></details>
   <div class="nsub" id="nsub" role="tablist" aria-label="비고 하위 보기">
     <button type="button" role="tab" data-nm="chars" aria-pressed="true">캐릭터</button>
@@ -3239,7 +3243,7 @@ body[data-view="graphinline"] #v85-list,body[data-view="graphinline"] .v85auto,b
   <p class="ncount" id="ncount"></p>
   <div id="nlist"></div>
   <button type="button" class="smore" id="nmore" hidden>더 보기</button>
-  <p class="snote ndsrc">※ 출시일 출처 — 중섭·글섭(한섭) 출시일은 외부 출시일 표(yuanaruru.com/reverse1999-wiki, 2026-11-23 검증 표기)를 2026-12-12 기준으로 대조한 값입니다. '미출시' = 2026-12-14 기준 글섭 미출시, 날짜에 마우스를 올리면 예정·충돌 메모가 보입니다.</p>
+  <p class="snote ndsrc">※ 출시일 출처 — 중섭·글섭(한섭) 출시일은 외부 출시일 표(yuanaruru.com/reverse1999-wiki, 2026-11-23 검증 표기)를 2026-12-12 기준으로 대조한 값입니다. '미출시' = 2026-12-16 기준 글섭 미출시, 날짜에 마우스를 올리면 예정·충돌 메모가 보입니다.</p>
   <p class="snote">※ 캐릭터 명칭 출처 — 중국어·영어: 캐릭터 대조표, 일본어·속성: 번역 사전. 4.0 이후 캐릭터의 일본어는 일본 서버 미출시라 비어 있습니다. 레이드 명칭 출처 — 버전별 보스 목록(boss_list) + 02탭 상세(3.8~4.1). 버전 기간 출처 — 캐릭터 출시일 표(중섭·글섭) + 도감 1:1 대조, 콜라보 판은 양 서버 동시. 표시번호는 성급 → 출시 버전 → 이름 순으로 매긴 이 사이트의 색인입니다.</p>
 
   <details id="euph-galabona2" style="margin:18px 0 10px">
@@ -3596,7 +3600,7 @@ body[data-view="graphinline"] #v85-list,body[data-view="graphinline"] .v85auto,b
 
 <footer class="pfoot">
   <p class="sig">Reverse : 1999 · DPR Archive</p>
-  <p class="sigmeta" id="deploy-meta">데이터 v10.6-r23 · 배포 d6e18e7 · 화면 갱신 2026-12-16</p>
+  <p class="sigmeta" id="deploy-meta">데이터 v10.6-r24 · 배포 d6e18e7 · 화면 갱신 2026-12-16</p>
 </footer>
 
 </div>
@@ -4612,7 +4616,14 @@ function gChartHTML(spec){
     _tseen[sg.lab]=1; _titems.push(sg);
   }); });
   if(_titems.length){
-    _titems.sort(function(a,b){ return GTURN.indexOf(a.c) - GTURN.indexOf(b.c); });
+    /* 2026-12-16 (샤드2 A4) — 범례 순서를 막대 순서와 맞춘다. GTURN에 없는 색(예: 후반 11~15턴 #c96a2a)은 맨 뒤로 보낸다. */
+    _titems.sort(function(a,b){
+      var ia=GTURN.indexOf(a.c), ib=GTURN.indexOf(b.c);
+      if(ia<0 && ib<0) return 0;
+      if(ia<0) return 1;
+      if(ib<0) return -1;
+      return ia-ib;
+    });
     h+='<div class="gturnleg"><span class="gtl-lab">막대 색 = 턴</span>'
       +_titems.map(function(sg){ return '<i><s style="background:'+sg.c+'"></s>'+esc(sg.lab)+'</i>'; }).join('')
       +'<em>밝을수록 초반 턴입니다. 막대 안의 칸 하나가 그 턴 구간의 누적 피해입니다(칸에 마우스를 올리면 값 표시).</em></div>';
@@ -4621,10 +4632,11 @@ function gChartHTML(spec){
     var _leg=[['단선',MINT()],['중선',MINTM()],['장선',MINTD()]];
     h+='<div class="glegend">'+_leg.map(function(x){ return '<i><s style="background:'+x[1]+'"></s>'+x[0]+'</i>'; }).join('')
       +'<i><s style="border:1px dashed rgba(206,176,118,.45);background:transparent"></s>결손 — 원문 빈칸(0 아님)</i></div>'
-      +'<p class="gnote">결손 보정 — 원문에 없는 구간이 있으면 마지막으로 확인된 구간값을 반복해 15턴 합산을 냅니다(단선만 → 단선×3, 단선·중선 → 단선 + 중선×2). 막대는 실제로 확인된 구간만 그려서 결손 행은 순번보다 짧을 수 있습니다.</p>';
+      +'<p class="gnote">결손 보정 — 원문에 없는 구간이 있으면 마지막으로 확인된 구간값을 반복해 15턴 합산을 냅니다(단선만 → 단선×3, 단선·중선 → 단선 + 중선×2). 막대는 실제로 확인된 구간만 그려서 결손 행은 순번보다 짧을 수 있습니다. <b>표시 숫자도 확인된 구간만 더한 합</b>입니다 — 결손 행은 15턴 환산값이 아니므로 아래 순위의 다른 행보다 작을 수 있습니다(괄호 = 더한 구간).</p>';
   }
   h+='<p class="gnote">축 단위 = 만(10,000) · 위·아래 같은 눈금 · 막대 칸에 마우스를 올리면 그 구간 피해(만)와 파티 총합 대비 비중(%)이 함께 보입니다(막대 안에는 숫자를 그리지 않습니다)'
-    +(spec.maxAll? ' · 눈금은 검색·필터와 무관한 전체 최댓값 기준(공통 스케일)' : '')+'</p>';
+    +(spec.maxAll? ' · 눈금은 검색·필터와 무관한 전체 최댓값 기준(공통 스케일)' : '')
+    +(spec.axisNote? ' · '+esc(spec.axisNote) : '')+'</p>';
   return h+'</div>';
 }
 function gMaxOfL(rows){
@@ -5054,6 +5066,7 @@ function graphSpecRaw(){
     sub:'대표값 ±1σ (만 점) · 100점 = 1,500만 점', rows:grngRows()};
   if(CURTAB==='d') return {title:'05 풀형상 DPR · 4.0', sub:p5MetricLabel()+' 피해 · 자리별 누적',
     kind:'데미지 비율 그래프 (자리별 딜 비중)', legend:slotLeg,
+    axisNote:'정렬(상성/비상성)을 바꾸면 눈금도 그 지표의 전체 최댓값 기준으로 다시 잡힙니다(상성 6,880만 · 비상성 3,861만처럼 값이 다릅니다)',
     note:(PM.metric==='nocrit'? '비상성 피해 총합을 상성 기준 자리 비율(share)로 나눈 막대입니다.' : '상성 피해를 자리 비율로 나눈 막대입니다.')+' 계시 파티는 5번(즉흥주문) 포함.', rows:gRowsP5()};
   if(CURTAB==='r'){
     if(RV.view==='boss'){
@@ -6507,18 +6520,23 @@ function applyIceFilter(env){
   var total=(cache.table && cache.table.rows)? cache.table.rows.length : cache.teams.length;
   var cardTotal=cache.teams.length;   /* P0-5 — 카드 수와 표 행 수를 나눠 적는다 */
   
-  var vadd=0;
+  var vadd=0, vskip=0;
   if(VT_ON){
     var _tab=iceTabIdOf(env), _have={};
     ((cache.table&&cache.table.rows)||[]).forEach(function(r){ if(r.pid) _have[r.pid]=1; });
-    virtRowsOf(_tab).forEach(function(vr){ if(vr && vr.val!=null && !(vr.pid && _have[vr.pid])) vadd++; });
+    /* 2026-12-16 (샤드2 A2) — 표에 이미 있는 같은 조합은 더하지 않고 "제외"로 센다(버튼·툴팁과 같은 기준) */
+    virtRowsOf(_tab).forEach(function(vr){
+      if(!vr || vr.val==null) return;
+      if(vr.pid && _have[vr.pid]){ vskip++; return; }
+      vadd++;
+    });
     total+=vadd; cardTotal+=vadd;
   }
   function iceCntText(n){
     var _d=total-cardTotal;
     return n+' / '+cardTotal+'파티 · 표 '+total+'행'
       +(_d>0? ' (수치 없음 '+_d+'행은 카드·그래프 제외)':'')
-      +(VT_ON? ' (가상값 포함)':'')+(oOn(env)?' · 보유 기준':'');
+      +(VT_ON? ' (가상값 '+vadd+'건 포함'+(vskip? ' · 같은 조합 '+vskip+'건 제외':'')+')':'')+(oOn(env)?' · 보유 기준':'');
   }
   var cards=$$('.card',host);
   if(!cards.length){
@@ -6870,17 +6888,17 @@ function iceTableHTML(env,t,mode){
   var simple=(mode==='simple');
   var kind=t.kind;
   
-  var vtab=iceTabIdOf(env), vcnt=0;
+  var vtab=iceTabIdOf(env), vcnt=0, vskip=0;
   if(VT_ON){
     var _have={};
     (t.rows||[]).forEach(function(r){ if(r.pid) _have[r.pid]=1; });
-    virtRowsOf(vtab).forEach(function(vr){ if(vr && vr.val!=null && !(vr.pid && _have[vr.pid])) vcnt++; });
+    virtRowsOf(vtab).forEach(function(vr){ if(!vr || vr.val==null) return; if(vr.pid && _have[vr.pid]){ vskip++; return; } vcnt++; });
   }
   
   var h='<div class="icehead">';
   h+='<div class="ih1"><span class="ver">'+esc(verLab(t.p===IV_ALL? '합본 '+iceVerShort(t) : iceVerShort(t)))+'</span>'+esc(t.date)+' · '+esc(iceLabel(t))
     +'<span class="arch">'+(VT_ON? ('실측 '+t.rows.length+' + 가상 '+vcnt) : (t.rows.length+'파티'))+'</span></div>'
-    +'<span class="vcap">'+(VT_ON? '가상값은 MMR에 반영되지 않습니다 · 회색 + 괄호 = 가상':'')+'</span>';
+    +'<span class="vcap">'+(VT_ON? ('가상값은 MMR에 반영되지 않습니다 · 회색 + 괄호 = 가상'+(vskip? (' · 가상값 중 같은 조합 '+vskip+'건은 제외'):'')):'')+'</span>';
   if(t.tzh) h+='<p class="ih2">원문 제목 : <b>'+esc(t.tzh)+'</b></p>';
   if(t.basis && t.basis.length) h+='<p class="ih2">'+t.basis.map(esc).join(' · ')+'</p>';
   h+='</div>';
@@ -11797,7 +11815,9 @@ function syncFBars(){
       } else if(f==='vt'){
         
         var _vtb=virtTabOfBtn(id);
-        var _vtn=_vtb? v7VirtCounts(_vtb).conv : 0;
+        var _vta=_vtb? v7VirtAdd(_vtb) : null;
+        /* 2026-12-16 (샤드2 A2) — 04는 실제로 더해지는 수(같은 조합 제외)를 적는다(syncVirtBtns와 같은 기준) */
+        var _vtn=_vta? ((_vta.scoped)? _vta.added : _vta.conv) : 0;
         b.setAttribute('aria-pressed', VT_ON?'true':'false');
         b.innerHTML=(VT_ON?'☑':'☐')+' 가상값 포함'+(_vtn? ' ('+_vtn+')' : '');
       }
@@ -12125,10 +12145,13 @@ function apRowHTML(r,i){
     
     var _stip=(r.m==null)? '수동 MMR이 없어 자동 MMR만으로 합산했습니다 — 50:50 혼합이 아닙니다'
       : ((r.a==null)? '자동 MMR이 없어 수동 MMR만으로 합산했습니다 — 50:50 혼합이 아닙니다' : '');
+    /* 2026-12-16 (샤드2 A6) — 자동 0건인 행은 "수동만", 수동 0건인 행은 "자동만"으로 눈에 보이게 적는다(점수·순위 불변) */
+    var _emTxt=(r.m==null)? '자동만' : ((r.a==null)? '수동만' : '합산');
+    var _emTip=_stip || '합산 = 1,000 + r수동×(수동 MMR−1,000) + r자동×(자동 MMR−1,000) — 위에서 고른 비율 기준';
     var _bTxt=apReviewBadge(p);
     h+='<span class="apltop'+(_bTxt? ' hasbadge':'')+'"'+( _rev? ' title="'+esc(_rev)+'"' : '')+'>'
       +'<i class="apws rv'+( _bTxt? ' on':'')+'"'+( _bTxt? ' title="'+esc(_rev||'검토 지표')+'"':'')+'>'+esc(_bTxt)+'</i>'
-      +'<b>'+apFmt(r.val)+'</b><em'+(_stip? ' title="'+esc(_stip)+'"':'')+'>합산</em>'
+      +'<b>'+apFmt(r.val)+'</b><em title="'+esc(_emTip)+'">'+esc(_emTxt)+'</em>'
       +'<i class="pg" data-g="'+esc(r.grade)+'">'+esc(r.grade)+'</i></span>';
     h+='<span class="aplsub"><i>자동</i><b>'+apMark(r.a, r.infA)+'</b><u>·</u><i>수동</i><b>'+apMark(r.m, r.infM)+'</b></span>';
   }
@@ -12452,16 +12475,39 @@ function v7VirtCounts(tb){
   all.forEach(function(r){ if(r.val==null) noVal++; });   
   return {total:all.length, conv:all.length-noVal, noVal:noVal};
 }
+/* 2026-12-16 (샤드2 A2) — 버튼·툴팁·표·카드가 같은 기준을 쓰도록,
+   "지금 목록에 실제로 더해지는 가상값 행 수"를 표·카드와 같은 규칙(같은 조합은 건너뛰기)으로 센다.
+   값·점수·순위는 건드리지 않고 개수 표기만 맞춘다. */
+function v7VirtAdd(tb){
+  var cc=v7VirtCounts(tb);
+  var env=(tb==='03_40'||tb==='03_41')? 'mn' : ((tb==='raid_40'||tb==='raid_41')? 'rd' : '');
+  if(!env) return {total:cc.total, conv:cc.conv, noVal:cc.noVal, added:cc.conv, skipped:0, scoped:false};
+  var have={};
+  try{
+    var t=iceTableOf(env, IV[env]) || iceCombined(env);
+    ((t&&t.rows)||[]).forEach(function(r){ if(r.pid) have[r.pid]=1; });
+  }catch(e){}
+  var added=0, skipped=0;
+  (v7Virt(tb).rows||[]).forEach(function(r){
+    if(!r || !r.sourceType || r.sourceType==='OBS' || r.val==null) return;
+    if(r.pid && have[r.pid]) { skipped++; return; }
+    added++;
+  });
+  return {total:cc.total, conv:cc.conv, noVal:cc.noVal, added:added, skipped:skipped, scoped:true};
+}
 function syncVirtBtns(){
   ['bm','br','mn','rd'].forEach(function(id){
     var b=document.getElementById('vtog-'+id); if(!b) return;
     var tb=virtTabOfBtn(id), cc=tb? v7VirtCounts(tb) : {total:0,conv:0,noVal:0};
-    var n=cc.conv;                     
+    var add=tb? v7VirtAdd(tb) : null;
+    /* 2026-12-16 (샤드2 A2) — 04는 표·카드에 실제로 더해지는 수(같은 조합 제외)를 적는다 */
+    var n=(add && add.scoped)? add.added : cc.conv;
     b.setAttribute('aria-pressed', VT_ON?'true':'false');
     b.innerHTML=(VT_ON?'☑':'☐')+' 가상값 포함'+(n? ' ('+n+')' : '');
     if(tb){
       
       b.title='실측 '+v7RealCount(tb)+'건 + 가상 '+cc.total+'건'
+        +((add && add.scoped && add.skipped)? ' (같은 조합 '+add.skipped+'건은 표에 이미 있어 제외 → 표시 '+add.added+'건)' : '')
         +(cc.noVal? ' (순위 환산 '+cc.conv+'건 + 자료 없음 '+cc.noVal+'건)' : '')
         +' — 켜면 같은 목록에서 순위를 다시 매깁니다';
     }
@@ -12779,6 +12825,21 @@ function renderV85(){
 }
 
 var SUB={a:sget('sub_a','a4'), b:sget('sub_b','bm')};
+/* 2026-12-16 (샤드2 A3) — 04 상단 기준 표기를 지금 하위 탭의 환경으로 바꾸고,
+   접힘(판본 자료) 안에만 있던 "단일·2체 제외" 기준을 화면에 한 줄로 드러낸다. 값·점수는 건드리지 않는다. */
+function renderABasis(){
+  var pm=document.getElementById('apmeta-a'); if(!pm) return;
+  var old=(SUB.a==='a2'||SUB.a==='a3');
+  pm.textContent='자료 기준 — '+(old? '4.0 · 2026-10-16 · 구환경(~4.0)' : 'v4.1 · 2026-12-08 · 신환경(4.1~)');
+  var sb=document.getElementById('apsub-a'); if(!sb) return;
+  var env=(SUB.a==='a3'||SUB.a==='a5')? 'rd':'mn';
+  var c=null; try{ c=iceCombined(env); }catch(e){}
+  if(!c){ sb.textContent=''; return; }
+  var kept=Number(c.np)||0, tot=Number(c.nall)||0, drop=Math.max(0, tot-kept);
+  sb.textContent='판본 제외 기준 — 합본 판본 '+kept+'개'
+    +(drop? '(전체 '+tot+'개 중 단일·2체 형식 '+drop+'개 제외)':'')
+    +'. 단일·2체는 재는 기준이 달라 합본에서 뺐고, [판본] 선택에서 그 판본만 따로 볼 수 있습니다.';
+}
 function setSub(top,sub,quiet){
   if(top==='a' && ['a2','a3','a4','a5'].indexOf(sub)<0) sub='a4';
   if(top==='b' && ['bm','br','b1','b2'].indexOf(sub)<0) sub='bm';
@@ -12800,6 +12861,7 @@ function setSub(top,sub,quiet){
   
   var showId = (top==='a' && (sub==='a4'||sub==='a5')) ? ('sub-'+(sub==='a4'? 'a2':'a3')) : ('sub-'+sub);
   $$('#panel-'+top+' .subpanel').forEach(function(p){ p.dataset.active = (p.id===showId)?'1':'0'; });
+  if(top==='a'){ try{ renderABasis(); }catch(e){} }
   var map={a2:'mn', a3:'rd', a4:'mn', a5:'rd', bm:'bm', br:'br', b1:'b', b2:'v85'}, key=map[sub];
   
   if(key==='v85'){ try{ renderV85(); }catch(e){} placeDmode(); applyDetail(); syncPhoto(); return; }
@@ -12852,13 +12914,13 @@ function hashQueryOf(id){
     if(id==='d'){ try{ if(typeof PM!=='undefined' && PM.metric) add('pm', PM.metric); }catch(e){} }
     if(id==='n'){ try{ var _S=window.__SEL06; if(_S){
       add('sv',_S.ver); add('sb',_S.boss); add('sm',_S.mode); add('ss',_S.status);
-      add('sd',_S.dedup); add('so',_S.sort); add('si',_S.dir); if(_S.hideout) add('sx','1');
+      add('sd',_S.dedup); add('so',_S.sort); if(_S.sort==='score') add('si',_S.dir); if(_S.hideout) add('sx','1');
     } }catch(e){} }
     if(id==='x'){ try{
       if(typeof AP_GROUP!=='undefined' && AP_GROUP) add('apg', AP_GROUP);
       if(typeof AP_LOVONLY!=='undefined' && AP_LOVONLY) add('apl','1');
     }catch(e){} }
-    add('dm', dmEff());
+    if(modeTabs(id)) add('dm', dmEff());
     if(VT_ON) add('vt','1');
     if(rvVirtual()) add('rv','1');
   }catch(e){}
@@ -12912,7 +12974,7 @@ function applyHashParams(p, id){
       if(p.apg!=null && typeof apGroupSet==='function'){ var _g=(p.apg==='dl'||p.apg==='sr')? p.apg : ''; if(_g!==AP_GROUP){ apGroupSet(_g); did=true; } }
       if(p.apl!=null){ var _l=(p.apl==='1'); if(_l!==AP_LOVONLY){ AP_LOVONLY=_l; apAfterChange(); did=true; } }
     }catch(e){} }
-    if(p.dm){ var _dm=hashPick(p.dm, ['simple','detail','graph'], dmEff()); if(_dm!==dmEff()){ setDetail(_dm); did=true; } }
+    if(p.dm && modeTabs(id)){ var _dm=hashPick(p.dm, ['simple','detail','graph'], dmEff()); if(_dm!==dmEff()){ setDetail(_dm); did=true; } }
     if(p.vt==='1' && !VT_ON){ VT_ON=true; renderVirt(); did=true; }
     if(p.rv==='1' && !rvVirtual()){ try{ REC.rv=1; recSave(); }catch(e){} reapplyAll(); did=true; }
   }catch(e){}
@@ -14446,7 +14508,17 @@ function notePhotoCanvas(page) {
     };
   }catch(e){}
   var TITLE = { '편입': '편입', '신규': '신규', '후보': '후보군', '해외': '해외' };
-  var FLAG = { r: '반올림', d: '중복 가능', s: 'SSS', z: '전원0 공란', e: '버전 추정', u: '파티 미확인' };
+  var FLAG = { r: '반올림', d: '중복 검토', s: 'SSS', z: '전원0 공란', e: '버전 추정', u: '파티 미확인' };
+  /* 2026-12-16 (샤드2 A5) — 배지마다 title·aria-label 설명을 달고,
+     'd'는 위 [중복] 선택의 「중복 제외」(확인된 중복 행 제거)와 헷갈리지 않게 '중복 검토'로 구분한다. */
+  var FLAGTIP = {
+    r: '반올림 — 원문 점수를 만 단위 0.1 자리에서 반올림해 표시했습니다',
+    d: '중복 검토 — 원장을 만들 때 같은 4인 구성·같은 방을 다시 본 기록일 수 있어 표시해 둔 표본입니다. 위 [중복] 선택의 「중복 제외」는 같은 기록이 두 번 등록된 행만 빼는 것(현재 0건)이고, 이 배지와는 별개입니다',
+    s: 'SSS — 상한(SSS)에 닿은 표본입니다',
+    z: '전원0 공란 — 원문에서 네 명 모두 피해가 0으로 적힌 칸입니다',
+    e: '버전 추정 — 판본(버전)을 원문이 아니라 정황으로 추정했습니다',
+    u: '파티 미확인 — 4인 구성을 확정하지 못한 표본입니다'
+  };
 
   function fmt1(v) { return (v == null || isNaN(Number(v))) ? '—' : Number(v).toFixed(1); }
   /* v14 — 정본은 total_damage(1단위 정수). 화면에서만 만 단위 0.1만 격자로 반올림한다. */
@@ -14602,7 +14674,10 @@ function notePhotoCanvas(page) {
     return '<span class="sfaces">' + h + '</span>';
   }
   function rowHTML(r) {
-    var fl = (r[9] || '').split('').map(function (c) { return FLAG[c] ? '<i class="sflag">' + FLAG[c] + '</i>' : ''; }).join('');
+    var fl = (r[9] || '').split('').map(function (c) {
+      if (!FLAG[c]) return '';
+      return '<i class="sflag" title="' + esc(FLAGTIP[c] || FLAG[c]) + '" aria-label="' + esc(FLAGTIP[c] || FLAG[c]) + '">' + FLAG[c] + '</i>';
+    }).join('');
     var st = '<i class="sflag p">' + (TITLE[r[7]] || r[7]) + '</i>';
     var src = r[10] ? ' · <a href="' + esc(r[10]) + '" target="_blank" rel="noopener">출처</a>' : '';
     var mm = String(r[8] || '').split('|').filter(Boolean);
@@ -14741,7 +14816,8 @@ function notePhotoCanvas(page) {
   function renderIndex() {
     var host = document.getElementById('sidx-body'); if (!host) return;
     var d = idxData(); if (!d || !d.bundles) return;
-    var h = '<table><thead><tr><th>묶음</th><th>보스 · 상태</th></tr></thead><tbody>';
+    /* 2026-12-16 (샤드2 B2) — 표를 가로 스크롤 감싸개로 넣어 390·320px 문서 넘침을 없앤다 */
+    var h = '<div class="sidwrap"><table><thead><tr><th>묶음</th><th>보스 · 상태</th></tr></thead><tbody>';
     var _vper = window.VPER || {};
     if (d.perma && d.perma.bosses && d.perma.bosses.length) {
       h += '<tr><td><b>' + esc(d.perma.from) + '~</b></td><td>'
@@ -14759,7 +14835,17 @@ function notePhotoCanvas(page) {
       });
       h += '</td></tr>';
     });
-    host.innerHTML = h + '</tbody></table>';
+    host.innerHTML = h + '</tbody></table></div>';
+    /* 2026-12-16 (샤드2 B2) — 상단 "29묶음"과 표 행 수의 기준을 맞춘다(상시 1행 + 묶음 29행 = 표 30행) */
+    try {
+      var sum = document.querySelector('#sidx > summary');
+      if (sum) {
+        var nb = (d.bundles || []).length;
+        var perm = (d.perma && d.perma.bosses && d.perma.bosses.length) ? 1 : 0;
+        sum.textContent = '레이드 인덱스 · 4.1부터 상시 10종(확정) · 3.9 공동보도 분리 · 묶음 ' + nb
+          + (perm ? ' + 상시 ' + perm + '행' : '') + ' = 표 ' + (nb + perm) + '행';
+      }
+    } catch (e) {}
   }
 
   function label() {
@@ -14998,11 +15084,19 @@ function notePhotoCanvas(page) {
     var m = String(v || '').match(/^(\d+)\.(\d+)/);
     return m ? Number(m[1]) + Number(m[2]) / Math.pow(10, m[2].length) : null;
   }
+  /* A1 — 4.2는 방별 개시일이 다르다(후지위키 鬃毛邮报4.2 표: 시대의 유물 12/10 · 신화의 유문 12/17 · 생명의 기근 12/24).
+     VPER[4.2]는 판 시작일(12/10)만 담으므로 4.2 레이드 행은 방별 개시일로 기간 줄을 나눈다(2026-12-16 기준). */
+  var RAID_ROOM_PERIOD = { '4.2': { '시대의 유물': '2026-12-10~ (진행 중)', '신화의 유문': '2026-12-17~ (예정)', '생명의 기근': '2026-12-24~ (예정)' } };
   function perLine(v, boss, joint) {
     var k = String(v || '').replace('3.8.5', '3.85');
     var p = VPER[k];
+    var cn = p ? p[0] : null;
+    if (RAID_ROOM_PERIOD[k] && boss) {
+      var rp = RAID_ROOM_PERIOD[k][String(boss).replace(/\*$/, '').trim()];
+      if (rp) cn = rp;
+    }
     var base = !p ? '<div class="nper">중섭 (기간 미확인) · 한섭 (기간 미확인)</div>'
-      : '<div class="nper"><b>중섭</b> ' + esc(p[0]) + ' · <b>한섭</b> ' + esc(p[1]) + '</div>';
+      : '<div class="nper"><b>중섭</b> ' + esc(cn) + ' · <b>한섭</b> ' + esc(p[1]) + '</div>';
     if (joint) {
       base += '<div class="nper joint"><b>공동보도</b> ' + esc(ROT41.joint_window)
         + ' — 3.9 한정 8인 · 상시(4.1~)와 별개</div>';
@@ -15591,7 +15685,7 @@ mfilters select,.mfilters input{}
   function init() {
     var host = document.getElementById('snew-body'); if (!host) return;
     var reg = window.PICKLE_DATASET_REGISTRY || {};
-    var d = reg['v10.6-r23'] || reg['v10.6-r18'] || reg['v10.6-r17'] || reg['v10.6-r13'] || reg['v10.6-r8'] || reg['v10.6-r2'];
+    var d = reg['v10.6-r24'] || reg['v10.6-r23'] || reg['v10.6-r18'] || reg['v10.6-r17'] || reg['v10.6-r13'] || reg['v10.6-r8'] || reg['v10.6-r2'];
     if (!d) { host.innerHTML = '<p class="snote">적재 데이터셋을 읽지 못했습니다.</p>'; return; }
     var rows = (d.specimens || []).filter(function (s) { return TYPES[s.sample_type]; });
     rows.sort(function (a, b) { return a.sample_id < b.sample_id ? -1 : (a.sample_id > b.sample_id ? 1 : 0); });
@@ -15671,6 +15765,7 @@ mfilters select,.mfilters input{}
 .raid-ctrl .ctrl-row .fbar{margin:0}
 .pcheck-desc{flex:none;align-self:center;font-family:var(--f-mono);letter-spacing:.01em;
   color:var(--tx-faint);line-height:1.3;white-space:nowrap}
+@media (max-width:420px){.pcheck-desc{white-space:normal;flex:1 1 100%;min-width:0}}
 
 /* ⑤ 01 검색 0건 안내 */
 .own-empty-msg{grid-column:1/-1;margin:10px 0;padding:26px 14px;text-align:center;
@@ -15746,6 +15841,10 @@ button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible,
    B-4 탭별 자료 기준 배지  /  B-5 푸터 데이터·배포 줄  /  C-4 06 표본 행 4인 초상화(20px) */
 .apmeta{margin:2px 0 9px;font-family:var(--f-mono);font-size:9px;line-height:1.6;
   letter-spacing:.05em;color:var(--tx-faint);word-break:keep-all}
+/* 2026-12-16 (샤드2 A3) — 04 탭 판본 제외 기준을 접힘 밖 화면에 한 줄로 드러낸다 */
+.apsub{margin:-4px 0 9px;font-family:var(--f-body);font-size:9.5px;line-height:1.55;
+  color:var(--tx-faint);word-break:keep-all}
+.apsub:empty{display:none}
 #ap-hist .nw{white-space:nowrap}
 @media (max-width:430px){
   .g1kax span:nth-child(even){display:none!important}

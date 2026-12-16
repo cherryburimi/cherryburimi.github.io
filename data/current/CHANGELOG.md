@@ -1,5 +1,21 @@
 # v10.6-r10 (2026-12-14) — 4회차: 사용자 승인 11건 정정 (제미나이 R1 승인)
 
+## v10.6-r24 (2026-12-16) — 배치1+2 보완본 + r24 수용 423행 원장 병합 (샤드 1)
+
+- 근거: 사용자 지시 2026-12-16 «4개 샤드» 중 **샤드 1** · 제미나이 총괄 **R1 승인(Q1~Q12) → R2 `[협업 종료 선언]`** (`work/r24_merged_stage/logs/`). **배포하지 않았다**(실배포는 샤드 4).
+- 규모: **표본 1,676 → 2,099**(`SMP-1677`~`SMP-2100`, `SMP-2095` skipped) · **파티 326 → 510**(신규 184 · 활성 466 · 논리 삭제 44) · RP 328 그대로 · 스키마 **1.2.9**.
+- **값 무변경**: 정본 1,676행의 `total_damage`·`version`·`mode`·`boss_name`·`raid_name`·`server`·`party_id`·`rank`·`sample_type`·`is_raid_ranking`·`rollup_excluded`·`duplicate_of`·`verification_status`·`score_precision`·`dpr`·`dealer_afflatus_hit`·`assigned_party_id`·`parent_party_id`·`raid_room`·`raid_room_role`·`members` **차이 0건**.
+- 입력 1(배치1+2 보완본)은 증거를 더한다 — `damage_share` +1,094 · `damage_share_status` +1,104 · `version_evidence` +727 · `source_author` +752 · `card_p0_*` +644 · `score_evidence` +439 · `captures` 신규 11행 · 로컬 캡처 93장.
+- **증거 복원**: 입력 1이 `captures`를 비운 7행의 정본 카드 캡처 8장 복원 · 정본 `note` 353행 보존 병합 · 아카 7행의 단일 `02.webp`는 3장 세트(result/battle_stat/detail)로 대체(중복 증거 방지).
+- **`C33_SOURCE_IMAGE` 33건 해소**: 15표본의 `source_images[]` 문자열 → 객체(`url`·`role`·`platform:"arca"`·`original:true`·해상도·`capture_path`).
+- **`SMP-1581`·`SMP-1584` `battle_stat_01.webp` 부재 2건 해소**: 원본 영상(2WCVZI3DrzA 1,891.0s · MCLbk28T_Q8 1,215.6s)에서 `전투 데이터/데이터 전체 보기` 패널을 재캡처(1280×720 q92, 37,358B / 46,950B). 화면 판독값이 기록된 `damage_share`와 일치 — **값 변경 없음**.
+- **아카 14건 `Σ damage_share ≠ total_damage`**: 값 변경 없이 `damage_share_note`에 배율·성격만 기록(같은 성격이 r24 185행 중 122행 — 결과창 점수와 전투 데이터 누적 피해는 다른 축, 규칙 확정은 후속).
+- **`SMP-1914` 정정 반영**: `K-352` 4번 슬롯 `에즈라·탱커·2광상 → 플러터 페이지·서폿·미광상`, 파티명 갱신(`sample_ids` `SMP-1914` 유지).
+- **번호**: 수용 423건은 부여 번호 고정. `HOLD-001~117`의 `legacy_sample_id` 97건과 겹치므로 HOLD 승격 시 `SMP-2101`부터 새 번호(재번호 금지 원칙).
+- **불변**: 07 MMR `data/inline/v14_mmr.js` 동결 · `/dpr/`·`/raid/`·`/mmr/` 무수정 · 06 화면 원천 `#sampleData` 인라인(983행) 재생성 안 함 → 07 점수·순위·정적 3페이지 상위5 불변.
+- **샤드 4 인계 필수 1줄**: `index.html:15594` 의 `reg['v10.6-r23']` 폴백 목록에 `'v10.6-r24'` 추가(06 하단 «신규 등록» 블록이 registry를 읽는다).
+- 검증: `verify_r24.py` + `validate_new_sample.py --ledger-check`(FAIL 0) · `--strict-files --allow-existing`(정본 대비 증가 0) — `out/verify_results.json`.
+
 ## v10.6-r23 보완 패치 (2026-12-15) — ④번: 빌리빌리 89건 명함(P0) 단서 판정
 
 - 근거: `work/r24_card_check_112/out/shard1_results.json`(45건) + `shard2_results.json`(44건) → `work/r23_patch_bili89/in/bili89_combined.json`. 제미나이 총괄 **R1 승인 → R2 `[협업 종료 선언]`**. **버전 `v10.6-r23` 유지**(보완 패치) · **배포 없음**(본 미니앱·GitHub Pages·`index.html` md5 불변).

@@ -1,11 +1,11 @@
 {
- "dataset_version": "v10.6-r23",
- "schema_version": "1.2.8",
+ "dataset_version": "v10.6-r24",
+ "schema_version": "1.2.9",
  "base_dataset_version": "v10.6",
- "base_revision": "v10.6-r22",
- "revision": "v10.6-r23",
- "created_at": "2026-12-15T15:18:39+09:00",
- "source_generated_at": "2026-12-15",
+ "base_revision": "v10.6-r23",
+ "revision": "v10.6-r24",
+ "created_at": "2026-12-16T15:10:00+09:00",
+ "source_generated_at": "2026-12-16",
  "source_collection": "downloads/cherryburimi_specimens_v10_6.json (1,612행)",
  "user_confirmed_batch": {
   "date": "2026-12-14",
@@ -109,59 +109,59 @@
  },
  "snapshot": {
   "immutable": true,
-  "snapshot_id": "47b4f09adbab1101a75a28a3b509ce8d",
+  "snapshot_id": "61d55d1f7875a94e9d587944fa5ab81f",
   "files": [
    {
     "path": "data/current/parties.json",
-    "bytes": 1146047,
-    "md5": "b2135ee230bc7a93689f07462c8778e3",
-    "sha256": "8b6f1f258f52de34232cf929bb6602f26b4a7784cf8a316c35ebf192cbca03a7"
+    "bytes": 1346435,
+    "md5": "36c28c8b28b767bf5edada2e6ae4a8cc",
+    "sha256": "0a77328742f1d7dab2bdaa32b08ac1daa53356acd90814444e8c4efe78c3ed1f"
    },
    {
     "path": "data/current/specimens.json",
-    "bytes": 5846407,
-    "md5": "43eda0cb0299b24831ed6f9974f305dc",
-    "sha256": "719973552f7a388198d89e82b41925a18eaed6824b13b4a5d2dcd086df758cec"
+    "bytes": 8409822,
+    "md5": "ec6e4ec80acc50705cf7842574a245a8",
+    "sha256": "7b8f3bd9e972674ed3a4fce6586617d88c57776fe50a290ce9fd7eac4a8f00f5"
    },
    {
     "path": "data/current/tab08.json",
-    "bytes": 398505,
-    "md5": "1f31c3f1e475ffeac260a30627ae3092",
-    "sha256": "40741f365cb3521c46c8672d16d8a85e445ae607f0159b766b5f5f482df7d3f6"
+    "bytes": 398665,
+    "md5": "a11b504863589ebee735a23f269e9791",
+    "sha256": "58ade5fc1cb35c45952e3bf0ee10428aff2c5e6dc96d39920c71aea7f92257d8"
    }
   ]
  },
  "loader": "data/current/dataset.js",
  "counts": {
-  "parties": 326,
-  "parties_in_file": 326,
-  "specimens": 1676,
+  "parties": 510,
+  "parties_in_file": 510,
+  "specimens": 2099,
   "characters": 142,
   "bosses": 29,
   "unregistered_characters": 4,
-  "parties_active": 282,
+  "parties_active": 466,
   "parties_deleted": 44,
   "raid_parties": 328,
   "raid_ranking_specimens": 175,
   "rollup_excluded": 199,
   "specimens_with_rooms": 21,
   "specimens_with_row_capture": 70,
-  "composition_direct": 593,
+  "composition_direct": 1020,
   "composition_party_row": 810,
   "composition_derived": 269,
-  "specimens_effective": 1477,
-  "specimens_with_card_capture": 123,
-  "server_cn": 1638,
+  "specimens_effective": 1900,
+  "specimens_with_card_capture": 582,
+  "server_cn": 1727,
   "server_unknown": 0,
   "raid_parties_active": 293,
   "raid_parties_duplicate": 35,
   "raid_room_rows": 731,
   "raid_rollup_records": 141,
-  "specimens_with_damage_share": 52,
-  "specimens_with_video_label": 826,
+  "specimens_with_damage_share": 302,
+  "specimens_with_video_label": 1167,
   "version_verification_source_table": 287,
-  "version_verification_rank_card": 5,
-  "specimens_with_source_urls": 1533,
+  "version_verification_rank_card": 311,
+  "specimens_with_source_urls": 1960,
   "specimens_with_source_url_scope": 564,
   "source_url_scope_table_post": 462,
   "source_url_scope_room_aggregate": 90,
@@ -194,11 +194,12 @@
  "specimen_numbering": {
   "pattern": "SMP-####",
   "first": "SMP-0001",
-  "last": "SMP-1676",
-  "next": "SMP-1677",
+  "last": "SMP-2100",
+  "next": "SMP-2101",
   "reuse_forbidden": true,
   "renumber_forbidden": true,
-  "removal_policy": "logical_exclude (rollup_excluded + duplicate_of)"
+  "removal_policy": "logical_exclude (rollup_excluded + duplicate_of)",
+  "hold_note": "HOLD-001~117 legacy_sample_id 중 97건이 SMP-1677~2100 과 겹친다 — 수용 번호를 고정하고 HOLD 승격 시 SMP-2101 부터 새 번호를 준다"
  },
  "policies": {
   "delete": {
@@ -289,21 +290,21 @@
  "files": [
   {
    "path": "data/current/parties.json",
-   "bytes": 1061900,
-   "md5": "bc15eae866ee3e9d844435ce91a2106f",
-   "sha256": "3291ed88130e35071b5d4b5c9e56fa1977c96676972ea461c03473d199ac2e90"
+   "bytes": 1346435,
+   "md5": "36c28c8b28b767bf5edada2e6ae4a8cc",
+   "sha256": "0a77328742f1d7dab2bdaa32b08ac1daa53356acd90814444e8c4efe78c3ed1f"
   },
   {
    "path": "data/current/specimens.json",
-   "bytes": 4089642,
-   "md5": "2269e82c3ee1a677bcab577a1a9c196e",
-   "sha256": "e3e97e4c652f59d7143a28bde839fcac9d6e82143b9dc0a943db494b81d9ec38"
+   "bytes": 8409822,
+   "md5": "ec6e4ec80acc50705cf7842574a245a8",
+   "sha256": "7b8f3bd9e972674ed3a4fce6586617d88c57776fe50a290ce9fd7eac4a8f00f5"
   },
   {
    "path": "data/current/tab08.json",
-   "bytes": 375451,
-   "md5": "db967cc3effe1ad236ebf251b7a4f6a4",
-   "sha256": "8650ce7fd645ff805e44930a9d86196f17ae16a353af91406c11658f16f435f7"
+   "bytes": 398665,
+   "md5": "a11b504863589ebee735a23f269e9791",
+   "sha256": "58ade5fc1cb35c45952e3bf0ee10428aff2c5e6dc96d39920c71aea7f92257d8"
   }
  ],
  "dealer_conflicts_r7": {
@@ -2459,6 +2460,52 @@
     "md5": "1f31c3f1e475ffeac260a30627ae3092",
     "sha256": "40741f365cb3521c46c8672d16d8a85e445ae607f0159b766b5f5f482df7d3f6"
    }
+  ]
+ },
+ "snapshot_r23_final": {
+  "immutable": true,
+  "snapshot_id": "47b4f09adbab1101a75a28a3b509ce8d",
+  "files": [
+   {
+    "path": "data/current/parties.json",
+    "bytes": 1146047,
+    "md5": "b2135ee230bc7a93689f07462c8778e3",
+    "sha256": "8b6f1f258f52de34232cf929bb6602f26b4a7784cf8a316c35ebf192cbca03a7"
+   },
+   {
+    "path": "data/current/specimens.json",
+    "bytes": 5846407,
+    "md5": "43eda0cb0299b24831ed6f9974f305dc",
+    "sha256": "719973552f7a388198d89e82b41925a18eaed6824b13b4a5d2dcd086df758cec"
+   },
+   {
+    "path": "data/current/tab08.json",
+    "bytes": 398505,
+    "md5": "1f31c3f1e475ffeac260a30627ae3092",
+    "sha256": "40741f365cb3521c46c8672d16d8a85e445ae607f0159b766b5f5f482df7d3f6"
+   }
+  ]
+ },
+ "r24_apply": {
+  "date": "2026-12-16",
+  "ledger_before": "v10.6-r23 (표본 1,676 · 파티 326 · RP 328)",
+  "ledger_after": "v10.6-r24 (표본 2099 · 파티 510[활성 466] · RP 328)",
+  "source": "배치1+2 보완본 + r24 수용 423행 (사용자 지시 2026-12-16 «4개 샤드» 중 샤드 1)",
+  "workspace": "work/r24_merged_stage/",
+  "gemini": "R1 승인(Q1~Q12)·R2 [협업 종료 선언] — logs/",
+  "snapshot_note": "snapshot.files 는 이번 회차에서 실제 파일 바이트로 재계산했다(직전 r23 snapshot 은 재직렬화 값과 어긋나 있었다).",
+  "schema_changes": [
+   "schema 1.2.9 — source_images[] 객체 규격(SOP v1.11 §4-2)·crawl·excluded_images 문서화, meta.batch1_batch2_backfill·meta.r24_apply 추가"
+  ],
+  "verification": "verify_r24.py + validate_new_sample.py(--ledger-check / --strict-files --allow-existing) — logs/r2_prompt.md",
+  "deploy": "NOT_DEPLOYED — 실배포는 샤드 4",
+  "staging": "/workspace/work/r24_merged_stage",
+  "known_issues": [
+   "C3_EUPH_CONFLICT +122(61쌍×2) — 59쌍은 기존 행 광상 null/UNVERIFIED ↔ r24 행 VERIFIED(파티 정의와 일치), 2쌍(SMP-1930 ↔ SMP-1437·SMP-1438)은 로페라 광상 상이(1광상 vs BASE). 값·파티 무변경, 파티 분리·정정은 후속 회차.",
+   "damage_share Σ피해 ≠ 결과창 total_damage — r24 185행 중 122행(배율 0.49~4.07). 아카 14건만 damage_share_note 기록. 구조 차이로 보이며 규칙 확정은 후속.",
+   "HOLD-001~117 legacy_sample_id 97건이 SMP-1677~2100 과 중복 — 수용 번호 고정, 승격 시 SMP-2101 부터.",
+   "r24 캡처 경로 734건을 work/r24_intake_424/ 접두로 정규화(파일 이동 없음).",
+   "C1_CAPTURES WARN 33건 — .png 경로·priority 기준값 차이(FAIL 아님, 미수정)."
   ]
  }
 }
