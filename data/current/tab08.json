@@ -10788,7 +10788,7 @@
   },
   {
    "boss_id": "BOSS-02",
-   "name_ko": null,
+   "name_ko": "늪의 괴물",
    "name_cn": "沼泽的怪象",
    "name_en": null,
    "boss_afflatus": "야수",
@@ -10817,7 +10817,7 @@
    "source_urls": [
     "https://res1999.huijiwiki.com/wiki/%E9%AC%83%E6%AF%9B%E9%82%AE%E6%8A%A5"
    ],
-   "notes": "한국어명 미확인"
+   "notes": ""
   },
   {
    "boss_id": "BOSS-03",
@@ -10851,7 +10851,7 @@
   },
   {
    "boss_id": "BOSS-04",
-   "name_ko": null,
+   "name_ko": "전시회의 허상",
    "name_cn": "展览的假想",
    "name_en": "Hypothesis of Exhibition",
    "boss_afflatus": "나무",
@@ -10888,7 +10888,8 @@
    "source_urls": [
     "https://res1999.huijiwiki.com/wiki/%E9%AC%83%E6%AF%9B%E9%82%AE%E6%8A%A5"
    ],
-   "notes": "한국어명 미확인. 단, 후지위키 2.2 페이지 환경 조건에 천체·암석 표기도 있어 버전별 차이 가능 — 충돌 주의"
+   "notes": "후지위키 2.2 페이지 환경 조건에 천체·암석 표기도 있어 버전별 차이 가능 — 충돌 주의",
+   "alias_notes": "비공식 번역 변형: 전람의 가상"
   },
   {
    "boss_id": "BOSS-05",
@@ -10922,7 +10923,7 @@
   },
   {
    "boss_id": "BOSS-06",
-   "name_ko": null,
+   "name_ko": "선도의 절경",
    "name_cn": "仙岛的奇观",
    "name_en": null,
    "boss_afflatus": "천체",
@@ -10953,11 +10954,12 @@
    "source_urls": [
     "https://res1999.huijiwiki.com/wiki/%E9%AC%83%E6%AF%9B%E9%82%AE%E6%8A%A5"
    ],
-   "notes": "한국어명 미확인"
+   "notes": "",
+   "alias_notes": "비공식 번역 변형: 선도의 기이한 풍경"
   },
   {
    "boss_id": "BOSS-07",
-   "name_ko": null,
+   "name_ko": "강당의 메아리",
    "name_cn": "厅堂的回响",
    "name_en": null,
    "boss_afflatus": "영혼",
@@ -10990,11 +10992,12 @@
    "source_urls": [
     "https://res1999.huijiwiki.com/wiki/%E9%AC%83%E6%AF%9B%E9%82%AE%E6%8A%A5"
    ],
-   "notes": "한국어명 미확인. 환경 조건이 영감명을 지정하지 않음(TapTap 공략 교차 확인)"
+   "notes": "환경 조건이 영감명을 지정하지 않음(TapTap 공략 교차 확인)",
+   "alias_notes": "비공식 번역 변형: 전당의 메아리"
   },
   {
    "boss_id": "BOSS-08",
-   "name_ko": null,
+   "name_ko": "시대의 분노",
    "name_cn": "亘古的怒号",
    "name_en": null,
    "boss_afflatus": "지능",
@@ -11020,11 +11023,12 @@
    "source_urls": [
     "https://res1999.huijiwiki.com/wiki/%E9%AC%83%E6%AF%9B%E9%82%AE%E6%8A%A5"
    ],
-   "notes": "한국어명 미확인. '없음' 확정 아님"
+   "notes": "'없음' 확정 아님",
+   "alias_notes": "비공식 번역 변형: 대지의 굉음(영문명 직역 추정)"
   },
   {
    "boss_id": "BOSS-09",
-   "name_ko": null,
+   "name_ko": "전쟁의 그림자",
    "name_cn": "战争的阴霾",
    "name_en": null,
    "boss_afflatus": "나무",
@@ -11053,11 +11057,12 @@
    "source_urls": [
     "https://res1999.huijiwiki.com/wiki/%E9%AC%83%E6%AF%9B%E9%82%AE%E6%8A%A5"
    ],
-   "notes": "한국어명 미확인"
+   "notes": "",
+   "alias_notes": "비공식 번역 변형: 전쟁의 먹구름"
   },
   {
    "boss_id": "BOSS-10",
-   "name_ko": null,
+   "name_ko": "파괴의 바람",
    "name_cn": "焦土的焚风",
    "name_en": null,
    "boss_afflatus": "암석",
@@ -11086,11 +11091,11 @@
    "source_urls": [
     "https://res1999.huijiwiki.com/wiki/%E9%AC%83%E6%AF%9B%E9%82%AE%E6%8A%A5"
    ],
-   "notes": "한국어명 미확인"
+   "notes": ""
   },
   {
    "boss_id": "BOSS-11",
-   "name_ko": null,
+   "name_ko": "괴물의 표상",
    "name_cn": "怪象的表征",
    "name_en": null,
    "boss_afflatus": "영혼",
@@ -11119,11 +11124,12 @@
    "source_urls": [
     "https://res1999.huijiwiki.com/wiki/%E9%AC%83%E6%AF%9B%E9%82%AE%E6%8A%A5"
    ],
-   "notes": "한국어명 미확인"
+   "notes": "",
+   "alias_notes": "비공식 번역 변형: 괴상의 표징"
   },
   {
    "boss_id": "BOSS-12",
-   "name_ko": null,
+   "name_ko": "속담 속의 기적",
    "name_cn": "古谚中的神迹",
    "name_en": null,
    "boss_afflatus": "암석",
@@ -11152,11 +11158,12 @@
    "source_urls": [
     "https://res1999.huijiwiki.com/wiki/%E9%AC%83%E6%AF%9B%E9%82%AE%E6%8A%A5"
    ],
-   "notes": "어쌔신 크리드 콜라보. 한국어명 미확인. 후지위키 개별 페이지 환경 조건 직접 확인"
+   "notes": "어쌔신 크리드 콜라보. 후지위키 개별 페이지 환경 조건 직접 확인",
+   "alias_notes": "비공식 번역 변형: 고대 속담 속 신적"
   },
   {
    "boss_id": "BOSS-13",
-   "name_ko": null,
+   "name_ko": "공포의 존함",
    "name_cn": "恐惧的名讳",
    "name_en": null,
    "boss_afflatus": "야수",
@@ -11185,7 +11192,7 @@
    "source_urls": [
     "https://res1999.huijiwiki.com/wiki/%E9%AC%83%E6%AF%9B%E9%82%AE%E6%8A%A5"
    ],
-   "notes": "어쌔신 크리드 콜라보. 한국어명 미확인. 후지위키 개별 페이지 직접 확인"
+   "notes": "어쌔신 크리드 콜라보. 후지위키 개별 페이지 직접 확인"
   },
   {
    "boss_id": "BOSS-14",

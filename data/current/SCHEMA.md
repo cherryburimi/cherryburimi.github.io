@@ -1,7 +1,8 @@
-# v10.6-r24 데이터셋 스키마 (schema 1.2.9)
+# v10.6-r26 데이터셋 스키마 (schema 1.3.0)
 
-- **데이터셋 버전**: `v10.6-r24` — 원본 `meta.version` `v10.6` + `manifest.revision` `v10.6-r24`. 폴더명은 화면·스크립트 참조 경로(`data/current/`)를 유지하려고 그대로 두었다(내용·버전은 `manifest.revision`).
-- **스키마 버전**: `1.2.9` — 이 문서의 필드·ID·번호 규칙. 필드 의미가 바뀌면 올린다.
+- **데이터셋 버전**: `v10.6-r26` — 원본 `meta.version` `v10.6` + `manifest.revision` `v10.6-r26`. 폴더명은 화면·스크립트 참조 경로(`data/current/`)를 유지하려고 그대로 두었다(내용·버전은 `manifest.revision`).
+- **스키마 버전**: `1.3.0` — 이 문서의 필드·ID·번호 규칙. 필드 의미가 바뀌면 올린다.
+  - 1.3.0(2026-12-17): **v10.6-r26 통합** — r25 premerge_final 1,019표본(`SMP-2101~3119`) 병합(표본 2,099 → **3,118**), 파티 510 → **917**(K-153-u1 · 신규 최소 파티 406). 표본 신규 필드(`captures`·`damage_share`·`source_images`·`video_labels`·`video_scan`·`witness_turns`·`field_status`·`read_status`·`score_capped`·`score_status`·`card_evidence`·`card_p0_status`·`crawl`·`na_fields`·`slot_order_confirmed`) 수용, `meta.r26_apply`·`manifest.r26_apply`·`manifest.snapshot_r24_final` 추가. 기존 정본 2,099행 값·점수·MMR·`data/inline/data.js`·`v14_mmr.js` 불변.
   - 1.2.9(2026-12-16): **R24 원장 병합(샤드 1)** — 표본 1,676 → **2,099**(다음 번호 `SMP-2101`), 파티 326 → **510**(신규 184 활성). 문서화만 했고 **필드 의미는 바꾸지 않았다**: 표본 `source_images[]` 객체 규격(`{url, role, platform, original, width, height, capture_path}` — SOP v1.11 §4-2 아카라이브 직링크), `excluded_images[]`(`reason`: avatar·channel_icon·emoticon·tiny·placeholder), `crawl`(`html_fetched`·`blocked_429`·`interval_sec`), `captures[].status`(`CAPTURED`/`PENDING_LOCAL_CAPTURE`)·`captures[].restored_from`, `damage_share_note`(Σ피해 ≠ 결과창 점수 근거), `meta.batch1_batch2_backfill`·`meta.r24_apply`, `manifest.r24_apply`·`manifest.snapshot_r23_final`·`manifest.specimen_numbering.hold_note`, 파티 `status` 기본값 `active`. 점수·판·모드·보스·4인·상태 값은 정본 대비 변경 0건이다.
   - 1.2.8(2026-12-15): **R23 보완 패치(④번)** — 명함(P0) 판정 축 `card_p0_status`(`CONFIRMED_P0`/`NON_P0_FOUND`/`NO_EVIDENCE`)·`card_p0_basis`(근거 필드 목록)·`card_evidence[]`(`{field,quote,url}` 원문 발췌)·`card_p0_abbrev`(약칭 인정 17건) 문서화. 기존 `card_status`(카드 판정 신뢰도)와 **다른 축**이며 덮어쓰지 않는다(SOP v1.8 §5-8-4). `card_judged_by` 어휘에 `bilibili_text_scan`(제목·설명·태그·고정댓글 판독) 추가. 데이터셋 버전은 `v10.6-r23` 그대로(보완 패치).
   - 1.2.5(2026-12-15): **R23 보완 패치(③번)** — `specimens.meta.video_labels.videos[]` 에 `result_screen`(status·t·score_printed·verdict)·`captures`·`frames_captured` 추가(영상 라벨 신뢰도 근거). 표본 `note` 플래그 태그 어휘: `[SCREEN_SCORE_CONFIRMED]`·`[SCREEN_SCORE_NEAR]`·`[FLAG_SCORE_PENDING_RUN_IDENTIFICATION]`·`[FLAG_SCORE_UNVERIFIED_SCREEN]`. `clear_count`·`single_battle`(영상 내 전투 1회·타임라인)도 함께 기록. 데이터셋 버전은 `v10.6-r23` 그대로(보완 패치 — 번호를 올리지 않는다).
@@ -16,7 +17,7 @@
   - 1.2.1(2026-12-15): 표본 `row_capture`(표·행·행 단일 캡처 경로·인쇄 총피해/턴평균·match=basis) 추가 — R-B1-UNREAD(못 읽던 표 7개 75행) 행 배정 근거. 표본 `rank_card`에 `summary_card`·`individual_cards`·`members_printed`·`ledger_rank`·`verdict` 확장(레이드 카드 요약/개별 2종 대조).
   - 1.2.0(2026-12-14): 표본 `composition_basis`(direct/party_row/derived)·`composition_evidence`·`composition_direct`·`server_basis`·`member_correction`·`party_id_before_split`·`party_id_before_merge`, 파티 `composition_correction`·`euphoria_variant.differing_members`, tab08 `version_periods`·`server_legend`·`composition_legend` 추가.
   - 1.1.0(2026-12-14): 상태값 `USER_CONFIRMED` 추가(사용자 확인·사용자 기본값 규칙으로 확정된 값). 파티 `split_variant`/`split_reason`/`split_from`(구성 분리), `position_rule_hold`(규칙 적용 보류), 표본 `user_confirmed`/`user_confirmed_at`/`party_id_before_merge`, 파티 `deleted`+`merged_into`(논리 삭제·병합) 명문화.
-- **불변 스냅샷**: `manifest.json` 의 `snapshot.snapshot_id`(`61d55d1f7875a94e9d587944fa5ab81f`, v10.6-r24 — 실제 파일 바이트로 재계산, 직전 v10.6-r23 `47b4f09adbab1101a75a28a3b509ce8d` 는 `snapshot_r23_final` 로 보존), 파일별 `md5`·`sha256`·`bytes`. 판본이 바뀌면 새 스냅샷을 기록한다(그 전 `v10.6-r4` `973aca5e…`·`v10.6-r3` `07aa8e99…` 는 CHANGELOG에 남는다).napshot_r23`, 그 전 `v10.6-r4` `973aca5e…`·`v10.6-r3` `07aa8e99…` 는 CHANGELOG에 남는다).
+- **불변 스냅샷**: `manifest.json` 의 `snapshot.snapshot_id`(`0359010c851df4d92d9e60e3cac57207`, v10.6-r26 — 실제 파일 바이트로 재계산, 직전 v10.6-r24 `?` 는 `snapshot_r24_final` 로 보존), 파일별 `md5`·`sha256`·`bytes`. 판본이 바뀌면 새 스냅샷을 기록한다(그 전 `v10.6-r4` `973aca5e…`·`v10.6-r3` `07aa8e99…` 는 CHANGELOG에 남는다).
 - 원본 JSON 3종은 `downloads/` 의 원본을 기준으로 하되, `v10.6-r3` 는 신규 표본 등록분(`SMP-1599~1612`)과 파티 4건이, `v10.6-r5` 는 사용자 확정 33건 + 서버·기간 정리(이름·판·캐릭터 기본값·새 표본 4)이 반영된 등록본이다. 표본 번호는 불변이다.
 
 ## 파일
@@ -29,16 +30,16 @@
 | `raid_parties.json` | `meta` + `raid_parties[328]` (활성 293 · 중복 35, `RP-0001~0328`) |
 | `tab08.json` | `characters[142]` · `bosses[29]` · `unregistered_characters[4]` · `status_legend` · `extension_slots` |
 | `dataset.js` | 위 3종을 그대로 담은 로더. `window.PICKLE_DATASET_REGISTRY['v10.6-r5']` 등록(자동 생성, 직접 수정 금지) |
-| `CHANGELOG.md` | v10.6 → v10.6-r24 변경 요약 |
+| `CHANGELOG.md` | v10.6 → v10.6-r26 변경 요약 |
 
 ## 로더 계약 (`dataset.js`)
 
 ```js
-window.PICKLE_DATASET_REGISTRY['v10.6-r24'] = {
-  dataset_version: 'v10.6-r24',
-  schema_version: '1.2.9',
+window.PICKLE_DATASET_REGISTRY['v10.6-r26'] = {
+  dataset_version: 'v10.6-r26',
+  schema_version: '1.3.0',
   counts: { parties, specimens, characters, bosses, unregistered_characters },
-  expected: { parties: 466, specimens: 2099, characters: 142, bosses: 29 },
+  expected: { parties: 873, specimens: 3118, characters: 142, bosses: 29 },
   snapshot: { created_at, snapshot_id, files: [{path, bytes, md5, sha256}] },
   meta: { party, specimen, tab08, raid },
   video_labels: specimens.meta.video_labels,
