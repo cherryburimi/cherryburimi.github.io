@@ -1327,6 +1327,13 @@ body[data-vt="1"] .vsortbar{display:inline-flex}
 .pnear .pnear-l li{margin:2px 0;overflow-wrap:anywhere}
 .pnear .pnear-l b{color:var(--tx);font-weight:600}
 .pnear .pnear-l i{font-style:normal;font-family:var(--f-mono);font-size:9px;color:var(--tx-faint)}
+.plovnote{margin:0 0 10px;padding:7px 10px;border:1px solid var(--line-hard);border-radius:8px;background:var(--panel3);font-size:10.5px;line-height:1.6;color:var(--tx-dim);overflow-wrap:anywhere}
+.plovnote>b{display:block;font-family:var(--f-disp);font-size:11.5px;color:var(--gold-hi);letter-spacing:.02em;margin-bottom:2px}
+.plovnote.keep{border-color:rgba(213,118,74,.45)}
+.plovnote.lov>b{color:var(--amber)}
+.plovnote ul{margin:2px 0 0;padding-left:16px}
+.plovnote li{margin:1px 0;overflow-wrap:anywhere}
+.plovnote b{color:var(--tx);font-weight:600}
 .pnear .pnear-l li.act{border-top:1px dotted var(--line-soft);margin-top:5px;padding-top:5px;color:var(--tx-faint)}
 
 .photomodal{position:fixed;inset:0;z-index:80;display:none;background:rgba(6,8,12,.9);
@@ -9061,7 +9068,7 @@ function partyBuild(p){
   var _multiSet=(_setNums.length>1) && !p.isFixedLineup;
   var _wantSet=Number(PT.activeSetByPid && PT.activeSetByPid[String(p.id||p.name)]) || 0;
   var _actSet=(_wantSet && _setNums.indexOf(_wantSet)>=0)? _wantSet : 0;
-  if(!_actSet && _multiSet){
+  if(!_actSet && _multiSet && !p.lovPin){
     for(var _li=0; _li<(p.lineups||[]).length; _li++){
       var _lu=(p.lineups||[])[_li], _lsn=Number(_lu.set)||1, _lmiss=0;
       if(_setNums.indexOf(_lsn)<0) continue;
@@ -9172,11 +9179,13 @@ function partyMissCount(b){
   b.slots.forEach(function(sl){ var o=sl.opts[sl.pick]; if(!o || !o.owned) n++; });
   return n;
 }
+/* r24 요구 1 — 미보유 허용 수는 대여 상태 하나로만 정한다(대여 끔 0 · 대여 켬 1). partyPool·partyNearRows와 같은 규칙. */
+function partyMissCap(){ return (typeof PT!=='undefined' && PT.loan===false)? 0 : 1; }
 function partyCandidates(){
   return partyDefs().map(partyBuild).filter(function(b){
     if(b.have<3) return false;
     
-    return partyMissCount(b)<=1;
+    return partyMissCount(b)<=partyMissCap();
   });
 }
 
@@ -9368,6 +9377,8 @@ function partyGroupMerge(g, q){
   if (d.slots.length > 1) return false;              
   var pos = d.slots[0], cand = d.put[pos];
   if (!cand) return false;
+  /* r24 요구 4 — ♥가 놓인 칸에는 대체 후보를 넣지 않는다(♥ 자리만 고정). */
+  if (g.lovPin && g.lovPin[pos]) return false;
   
   var hasIt = g.opts[pos].some(function (n) { return partyBaseKey(n) === partyBaseKey(cand); });
   if (hasIt) return true;
@@ -9402,7 +9413,8 @@ function partyGroupOk(g){
     
     if (partyLockGuardOn()) { for (var _lk2 = 0; _lk2 < mem.length; _lk2++) { if (partyLockHasName(mem[_lk2])) return false; } }
     for (var m = 0; m < mem.length; m++) { var id = ownIdOf(mem[m]); if (!(id && ownOn(id))) miss++; }
-    if (miss > 1) return false;                      
+    if (miss > partyMissCap()) return false;
+    if (g.lovPin) { for (var _lp = 0; _lp < 4; _lp++) { if (g.lovPin[_lp] && partyBaseKey(mem[_lp]) !== partyBaseKey(((g.members || [])[_lp]) || '')) return false; } }
     var q = idx[partyMemberKey(mem)];
     if (!q) return false;                            
     if ((q.tags || [])[0] !== g.tags[0]) return false;   
@@ -9429,7 +9441,8 @@ function partyGroupLineups(g, maxSets){
     if(!partyEuphOk(members, (g.tags || [])[0])) return;  
     var miss = 0;
     members.forEach(function(n){ var id=ownIdOf(n); if(!(id && ownOn(id))) miss++; });
-    if(miss > 1) return;                               
+    if(miss > partyMissCap()) return;
+    if(g.lovPin){ for(var _lp2=0; _lp2<4; _lp2++){ if(g.lovPin[_lp2] && partyBaseKey(members[_lp2]) !== partyBaseKey(base[_lp2])) return; } }
     var diff = [];
     for(var i=0;i<4;i++){ if(partyBaseKey(members[i]) !== partyBaseKey(base[i])) diff.push(i); }
     seen[k] = 1;
@@ -9454,6 +9467,12 @@ function partyGroupLineups(g, maxSets){
         || (partyMemberKey(a.members) < partyMemberKey(b.members) ? -1 : 1);
   });
   
+  /* r24 요구 4 — ♥ 카드는 ♥가 든 기본 편성이 세트 1이 되게 한다. */
+  if (g.lovPin) {
+    for (var _lp5 = 0; _lp5 < out.length; _lp5++) {
+      if (!out[_lp5].diff.length) { if (_lp5 > 0) out.unshift(out.splice(_lp5, 1)[0]); break; }
+    }
+  }
   var lineups = out.slice(0, cap).map(function(x, i){ x.set = i + 1; return x; });
   return { lineups: lineups, totalSets: out.length };
 }
@@ -9545,7 +9564,9 @@ function partyGroupAddSet(g, q){
   if (partyCommonCount(g.members, q.members) < 2) return false;
   
   var al = partyAlignTo(g, q.members, q.roles);
+  if (g.lovPin) { for (var _lp3 = 0; _lp3 < 4; _lp3++) { if (g.lovPin[_lp3] && partyBaseKey(al.members[_lp3]) !== partyBaseKey(((g.members || [])[_lp3]) || '')) return false; } }
   var ng = partyGroupNew({ src: q.src, members: al.members.slice(), roles: al.roles.slice(), tags: q.tags.slice(), score: q.score || 0 });
+  if (g.lovPin) ng.lovPin = g.lovPin;
   if (!partyGroupOk(ng)) return false;
   if (!g.sets) g.sets = sets;                           
   sets.push(ng);
@@ -9572,11 +9593,14 @@ function partyVariantsFor(g, maxSets){
     if(k===baseK || seen[k]) return;
     var owned=0;
     mem.forEach(function(n){ var id=ownIdOf(n); if(id && ownOn(id)) owned++; });
-    if(owned<2) return;
+    if(owned < 4-partyMissCap()) return;
     
     var al=partyAlignTo(g, mem, (p.roles||[]).slice(0,4));
+    if(g.lovPin){ for(var _lp4=0; _lp4<4; _lp4++){ if(g.lovPin[_lp4] && partyBaseKey(al.members[_lp4]) !== partyBaseKey(((g.members||[])[_lp4])||'')) return; } }
     seen[k]=1;
-    out.push(partyGroupNew({ src:p, members:al.members.slice(), roles:al.roles.slice(), tags:tg, score:apScoreOf(p).score }));
+    var _vg=partyGroupNew({ src:p, members:al.members.slice(), roles:al.roles.slice(), tags:tg, score:apScoreOf(p).score });
+    if(g.lovPin) _vg.lovPin=g.lovPin;
+    out.push(_vg);
   });
   return out.slice(0, Math.max(0, (maxSets||2)-1));
 }
@@ -9643,6 +9667,25 @@ function partyBuiltKey(b){
   return partyMemberKey(m);
 }
 
+/* r24 요구 4 — ♥ 카드도 일반 카드와 같은 병합·세트·변형 단계를 거치되, ♥가 놓인 칸은 고정한다. */
+function partyLovPinOf(members){
+  var ids = [];
+  try{ ids = lovIdsInOrder(); }catch(e){ ids = []; }
+  var out = {};
+  (members || []).forEach(function(n, i){ if (ids.indexOf(lovIdOfAny(n)) >= 0) out[i] = 1; });
+  return out;
+}
+function partyLovGroup(q, pool){
+  var g = partyGroupNew(q);
+  g.lovPin = partyLovPinOf(g.members);
+  var tag = (g.tags || [])[0] || '';
+  var arr = (pool || []).filter(function(x){ return x && x !== q && ((x.tags || [])[0] || '') === tag; });
+  arr.forEach(function(x){ try{ partyGroupMergeAny(g, x); }catch(e){} });
+  arr.forEach(function(x){ try{ partyGroupAddSet(g, x); }catch(e){} });
+  if (g.sets) { arr.forEach(function(x){ try{ partyGroupMergeAny(g, x); }catch(e){} }); }
+  else { var extra = []; try{ extra = partyVariantsFor(g, 3); }catch(e){ extra = []; } if (extra.length) g.sets = [g].concat(extra); }
+  return g;
+}
 function partyLovFront(pool){
   var ids=lovIdsInOrder(), out=[], used={}, covered={};
   if(!ids.length || !pool || !pool.length) return out;
@@ -9664,7 +9707,9 @@ function partyLovFront(pool){
     used[mk]=1;
     memOf(best).forEach(function(x){ if(ids.indexOf(x)>=0) covered[x]=1; });
     var b;
-    try{ b=partyBuild(partyGroupToDef(partyGroupNew(best))); }catch(e){ b=null; }
+    var _ld = null;
+    try{ _ld = partyGroupToDef(partyLovGroup(best, pool)); _ld.lovPin = true; }catch(e){ _ld = null; }
+    try{ b = _ld? partyBuild(_ld) : null; }catch(e){ b=null; }
     if(!b) return;
     b.cycle=0; b.cycleTag='♥ 애정캐'; b.lovFirst=true;
     out.push(b);
@@ -10111,6 +10156,10 @@ function partyLineupToggle(pid){
   for(var qi=0; qi<cands.length; qi++){ if(idx && idx[cands[qi].mem ? partyMemberKey(cands[qi].mem) : '']){ chosen = cands[qi]; break; } }
   if(!chosen){ partyLineupFail(pid, '자료에 없는 조합입니다'); return null; }
   var mem = chosen.mem, roles = chosen.roles;
+  /* r24 요구 1 — 대여를 끄면 미보유 캐릭터는 편성할 수 없다(방어). */
+  if (typeof PT!=='undefined' && PT.loan===false) {
+    for (var _mi = 0; _mi < mem.length; _mi++) { var _mid = ownIdOf(mem[_mi]); if (!(_mid && ownOn(_mid))) return partyLineupFail(pid, '친구 대여를 끄면 미보유 캐릭터는 편성할 수 없습니다'); }
+  }
   var setUse = chosen.set || setNo;
   var fdef = partyFixedDef({ pid:pid, set:setUse, seq:0, mem:mem, roles:roles }, def);
   if(!fdef){ partyLineupFail(pid, '편성 정보를 만들지 못했습니다'); return null; }
@@ -10131,6 +10180,12 @@ function partySelectSet(pid, setNo){
   var def = PT_CARD_DEFS[pid] || partyDefByPid(pid); if(!def) return null;
   var it = partyLineupOf(pid);
   if(partySetConflict(def, setNo, it? pid : null)) return null;
+  /* r24 요구 1 — 대여를 끄면 미보유 캐릭터가 든 세트는 고를 수 없다(방어). */
+  if (typeof PT!=='undefined' && PT.loan===false) {
+    var _sm = [];
+    try{ _sm = partySetMembers(def, setNo) || []; }catch(e){ _sm = []; }
+    for (var _si = 0; _si < _sm.length; _si++) { var _sid = ownIdOf(_sm[_si]); if (!(_sid && ownOn(_sid))) return partyLineupFail(pid, '친구 대여를 끄면 미보유 캐릭터가 든 세트는 고를 수 없습니다'); }
+  }
   partyPickSyncSet(def, setNo);
   PT.activeSetByPid = PT.activeSetByPid || {};
   PT.activeSetByPid[pid] = Number(setNo)||1;
@@ -10314,26 +10369,27 @@ function partyNearHTML(listed){
   if(!info || !info.total) return '';
   var head=[];
   [1,2,3].forEach(function(m){ if(info.n[m]) head.push(m+'명 부족 '+info.n[m]+'개'); });
-  /* 낮은 단계부터, 파티 이름 하나당 한 번, 최대 6줄 */
-  var rows=[], seenName={}, left=6;
+  /* 낮은 단계부터 최대 6줄. r24 교차 지적 — 개수(전체)와 목록(표시분)을 같은 기준으로 밝힌다. */
+  var rows=[], shown={1:0,2:0,3:0}, left=6;
   [1,2,3].forEach(function(m){
     var take=0;
     info.rows[m].forEach(function(r){
       if(left<=0 || take>=3) return;
-      if(seenName[r.name]) return;
-      seenName[r.name]=1; take++; left--;
+      take++; left--; shown[m]++;
       rows.push('<li><b>'+m+'명 부족</b> · '+esc(r.name)+' — <b>'+esc(r.need.join(' · '))+'</b>'
         +(m===1? '만 있으면 완성' : ' 필요')+'</li>');
     });
   });
   var act=[];
   if(rows.length < info.total){
-    act.push('<li class="act">위에는 점수 높은 조합부터 최대 6개만 실었습니다 — 부족 조합은 모두 <b>'+info.total+'개</b>입니다.</li>');
+    var _parts=[];
+    [1,2,3].forEach(function(m){ if(info.n[m]) _parts.push(m+'명 '+shown[m]+'/'+info.n[m]); });
+    act.push('<li class="act">위에는 단계별 최대 3개·모두 6줄까지만 실었습니다 — 표시 <b>'+rows.length+'</b>개 / 부족 조합 <b>'+info.total+'</b>개 ('+_parts.join(' · ')+')</li>');
   }
   if(info.loan){
     act.push('<li class="act">친구 대여 포함이 켜져 있어 1명 부족 조합은 '+(listed? '위 목록에서 대여 1명으로 채워 보여 줍니다' : '여기 세지 않습니다')+'.</li>');
   }else if(info.n[1]){
-    act.push('<li class="act">친구 대여 포함을 켜면 1명 부족 <b>'+info.n[1]+'개</b>가 바로 완성됩니다.</li>');
+    act.push('<li class="act">친구 대여 포함이 꺼져 있어 1명 부족 <b>'+info.n[1]+'</b>개는 완성 추천에 오르지 않고 이 안내에만 표시됩니다 — 켜면 대여 1명으로 바로 완성됩니다.</li>');
   }
   act.push('<li class="act">다음 행동: 아래 01 보유 캐릭터에서 이름을 검색해 체크하면 이 안내에서 빠지고 위 목록으로 올라갑니다.</li>');
   return '<details class="pnear" id="own-near">'
@@ -10341,11 +10397,92 @@ function partyNearHTML(listed){
     + '<i>누르면 조합이 열립니다</i></summary>'
     + '<ul class="pnear-l">'+rows.join('')+act.join('')+'</ul></details>';
 }
+/* r24 요구 1·4 — 저장 편성 보호 안내와 ♥ 미반영 사유. 저장값은 쓰지 않는다. */
+function partyOwnLab(owned){ return owned ? '' : ((typeof PT!=='undefined' && PT.loan===false)? ' · 미보유' : ' · 대여'); }
+function partySavedMissCount(){
+  var n = 0;
+  (PT.lineup || []).forEach(function(it){
+    var miss = 0;
+    (it.mem || []).forEach(function(nm){ var id = ownIdOf(nm); if (!(id && ownOn(id))) miss++; });
+    if (miss > 0) n++;
+  });
+  return n;
+}
+function partyCardPickedIds(list){
+  var out = {};
+  (list || []).forEach(function(b){
+    (b.core || []).forEach(function(c){ if (c && c.id) out[c.id] = 1; });
+    (b.slots || []).forEach(function(sl){ var o = (sl.opts || [])[sl.pick]; if (o && o.id) out[o.id] = 1; });
+  });
+  return out;
+}
+function partyRegHasChar(id){
+  var nm = '';
+  try{ var c = ownById(id); nm = c? ownName(c) : ''; }catch(e){ nm = ''; }
+  var key = partyBaseKey(nm || id), tags = (D.mainTags || []);
+  var info = { has: false, fillable: false };
+  var cap = partyMissCap();
+  (D.parties || []).forEach(function(p){
+    var mem = (p.members || []).slice(0, 4);
+    if (mem.length < 4) return;
+    if (tags.length && tags.indexOf((p.tags || [])[0]) < 0) return;
+    try{ if (!partyRegionOk(mem)) return; }catch(e){}
+    var has = false;
+    for (var i = 0; i < mem.length; i++) { if (partyBaseKey(mem[i]) === key) { has = true; break; } }
+    if (!has) return;
+    info.has = true;
+    if (info.fillable) return;
+    var miss = 0;
+    mem.forEach(function(n){ var cid = ownIdOf(n); if (!(cid && ownOn(cid))) miss++; });
+    if (miss <= cap) info.fillable = true;
+  });
+  return info;
+}
+function partyLovIssues(list){
+  var ids = [];
+  try{ ids = lovIdsInOrder(); }catch(e){ ids = []; }
+  if (!ids.length) return [];
+  var shown = partyCardPickedIds(list), loan = !(typeof PT!=='undefined' && PT.loan===false), out = [];
+  ids.forEach(function(id){
+    if (shown[id]) return;
+    var nm = id;
+    try{ var c = ownById(id); if (c) nm = ownName(c); }catch(e){}
+    var why = '';
+    var reg = partyRegHasChar(id) || { has: false, fillable: false };
+    if (!ownOn(id) && !loan) why = '보유하지 않아 추천에 넣지 못했습니다 — 보유로 체크하거나 친구 대여를 켜면 들어갑니다';
+    else if (!reg.has) why = '이 캐릭터가 포함된 추천 파티가 아직 없습니다';
+    else if (!reg.fillable) why = '이 캐릭터가 포함된 파티는 있지만 지금 보유' + (loan ? '·대여' : '') + '로는 인원이 모자라 추천에 넣지 못했습니다';
+    else why = '카드 상한(12개)에 밀려 표시되지 않았습니다';
+    out.push({ name: nm, why: why });
+  });
+  return out;
+}
+function partyNoticeHTML(list){
+  var h = '';
+  var n = partySavedMissCount();
+  if (n) {
+    var loan = !(typeof PT!=='undefined' && PT.loan===false);
+    h += '<div class="plovnote keep"><b>저장된 편성 안내</b>'
+      + '<span>편성 <b>' + n + '</b>개에 미보유 캐릭터가 있습니다 — '
+      + (loan ? '친구 대여로 채워집니다(대여 켬).'
+              : '이 편성은 그대로 유지됩니다. 새로 고정하려면 친구 대여를 켜거나 카드의 <b>편성됨 ✓</b>를 눌러 해제하세요.')
+      + '</span></div>';
+  }
+  var iss = [];
+  try{ iss = partyLovIssues(list); }catch(e){ iss = []; }
+  if (iss.length) {
+    h += '<div class="plovnote lov"><b>♥ 애정캐 반영 안내</b><ul>'
+      + iss.map(function(x){ return '<li><b>' + esc(x.name) + '</b> — ' + esc(x.why) + '</li>'; }).join('')
+      + '</ul></div>';
+  }
+  return h;
+}
 function partyHTML(){
   var host=$('#own-parties');
   if(!host) return;
   if(!PT.on){ host.hidden=true; host.innerHTML=''; return; }
-  var list=partyList();
+  var allList=partyList();
+  var list=allList;
   if(OV.tags && OV.tags.length) list=list.filter(partyTagOk);
   host.hidden=false;
   if(!list.length){
@@ -10388,7 +10525,7 @@ function partyHTML(){
     }
     _h+='<li>다음 행동: 위 <b>01 보유 캐릭터</b>에서 이름을 검색해 체크하거나, 가진 캐릭터를 모두 등록한 뒤 다시 눌러 주세요.</li>';
     _h+='</ul>';
-    host.innerHTML=_h+partyNearHTML(false);
+    host.innerHTML=(function(){ try{ return partyNoticeHTML(allList); }catch(e){ return ''; } })()+_h+partyNearHTML(false);
     return;
   }
   var usedN=partyUsedIds().length;
@@ -10397,6 +10534,7 @@ function partyHTML(){
     + '<span>'+list.length+'개 파티 · 파티 사용 '+usedN+'명</span>'
     + '<span class="ptip">추천 편성은 1번 → 2번 → 3번 → 4번 자리 순</span>'
     + '</div>';
+  try{ h+=partyNoticeHTML(allList); }catch(e){}
   try{ h+=partyNearHTML(true); }catch(e){}
   var OCC = partyOccupiedIds(null);        
   list.forEach(function(b){
@@ -10470,17 +10608,17 @@ function partyHTML(){
       var _cs=partSets(c.sets, c.name);
       groupOf(c.no).cells.push(
         '<span class="popt pmain core" data-owned="'+(c.owned?'1':'0')+'" data-core="'+esc(c.id||c.name)+'"'+setAttr(_cs)+
-        ' aria-pressed="'+(c.owned?'true':'false')+'" title="'+esc(c.disp+' · '+c.no+'번 '+c.role+(c.owned?'':' · 미보유'))+(multi? ' · '+setTitle(_cs):'')+'">'
+        ' aria-pressed="'+(c.owned?'true':'false')+'" title="'+esc(c.disp+' · '+c.no+'번 '+c.role+partyOwnLab(c.owned))+(multi? ' · '+setTitle(_cs):'')+'">'
         + setsHTML(_cs)+pmFace(c.name, p)+euphBadge(c.name, (p.tags||[])[0], null)
         + ((c.id && occOthers.indexOf(c.id)>=0)? '<span class="pdup">편성중</span>':'')
-        + '<span class="pnm">'+esc(narrowName(c.disp))+'</span><span class="prole">'+c.no+'번 '+esc(c.role)+(c.owned?'':' · 미보유')+'</span></span>');
+        + '<span class="pnm">'+esc(narrowName(c.disp))+'</span><span class="prole">'+c.no+'번 '+esc(c.role)+partyOwnLab(c.owned)+'</span></span>');
     });
     b.slots.forEach(function(s,si){
       var g=groupOf(s.no);
       var order=[s.pick].concat(s.opts.map(function(o,oi){ return oi; }).filter(function(oi){ return oi!==s.pick; }));
       order.forEach(function(oi,k){
         var o=s.opts[oi], alt=(k>0), on=(k===0 && o.owned);
-        var tip=o.disp+' · '+s.role+(o.owned?'':' · 미보유')+((alt&&o.owned)?' — 눌러서 이 캐릭터로 편성':'');
+        var tip=o.disp+' · '+s.role+partyOwnLab(o.owned)+((alt&&o.owned)?' — 눌러서 이 캐릭터로 편성':'');
         
         if(alt && o.id && OCC.indexOf(o.id) >= 0) return;   
         if(alt && isLineup) return;          
@@ -10496,10 +10634,10 @@ function partyHTML(){
             }
           }
           var _ovTip=(_ovAll? ' · 대여 1명 초과 — 이 세트는 편성할 수 없습니다'
-                     : (_ovPlay.length? ' · 미보유 — 세트 '+_ovPlay.join('·')+'에서 이 캐릭터로 편성됩니다'
+                     : (_ovPlay.length? ((typeof PT!=='undefined' && PT.loan===false)? ' · 미보유 — 세트 ' : ' · 대여 — 세트 ')+_ovPlay.join('·')+'에서 이 캐릭터로 편성됩니다'
                         + (_ovOver.length? ' (세트 '+_ovOver.join('·')+'는 대여 1명 초과)':'') : ''));
           if(_ovAll) hasOver=true;
-          g.alts.push('<span class="palt'+(_ovAll?' is-over':'')+'"'+(alt&&_ovAll?' data-rent="over"':'')+' data-owned="'+(o.owned?'1':'0')+'" data-set="'+(Math.min.apply(null, _as)||1)+'" title="'+esc(o.disp+' · '+s.role+(o.owned?'':' · 미보유')+_ovTip)+(multi? ' · '+setTitle(_as):'')+'">'
+          g.alts.push('<span class="palt'+(_ovAll?' is-over':'')+'"'+(alt&&_ovAll?' data-rent="over"':'')+' data-owned="'+(o.owned?'1':'0')+'" data-set="'+(Math.min.apply(null, _as)||1)+'" title="'+esc(o.disp+' · '+s.role+partyOwnLab(o.owned)+_ovTip)+(multi? ' · '+setTitle(_as):'')+'">'
             + setsHTML(_as)
             + partyFaceHTML(o.name)+'</span>');
           return;
@@ -10508,7 +10646,7 @@ function partyHTML(){
         g.cells.push('<button type="button" class="popt pmain" data-party="'+esc(p.id||p.name)+'" data-slot="'+si+'" data-opt="'+oi+'" data-owned="'+(o.owned?'1':'0')+'" data-alt="0" aria-pressed="'+(on?'true':'false')+'"'+setAttr(_ms)+' title="'+esc(tip)+(multi? ' · '+setTitle(_ms):'')+'">'
           + setsHTML(_ms)+pmFace(o.name, p)+euphBadge(o.name, (p.tags||[])[0], null)
           + ((o.id && occOthers.indexOf(o.id)>=0)? '<span class="pdup">편성중</span>':'')
-          + '<span class="pnm">'+esc(narrowName(o.disp))+'</span><span class="prole">'+s.no+'번 '+esc(s.roleReal||s.role)+(o.owned?'':' · 미보유')+'</span></button>');
+          + '<span class="pnm">'+esc(narrowName(o.disp))+'</span><span class="prole">'+s.no+'번 '+esc(s.roleReal||s.role)+partyOwnLab(o.owned)+'</span></button>');
       });
     });
     h+='<div class="pline">';
@@ -11295,7 +11433,7 @@ function ownPhotoCanvas(opts, page){
           g.textAlign='center'; g.fillStyle=m.owned? TX : DIM;
           g.fillText(fit(photoShort(nmTxt), pf2-2, nameFs, nameFs, '600', FONT), x+w/2, nameY);
           g.fillStyle=m.owned? DIM : 'rgba(160,130,120,.95)';
-          g.fillText(fit(m.role+(m.owned?'':' · 미보유'), pf2-2, roleFs, roleFs-1, '400', FONT), x+w/2, roleY);
+          g.fillText(fit(m.role+partyOwnLab(m.owned), pf2-2, roleFs, roleFs-1, '400', FONT), x+w/2, roleY);
           g.textAlign='left';
         } else {
           
