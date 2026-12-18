@@ -3700,7 +3700,7 @@ body[data-view="graphinline"] #v85-list,body[data-view="graphinline"] .v85auto,b
 
 <footer class="pfoot">
   <p class="sig">Reverse : 1999 · DPR Archive</p>
-  <p class="sigmeta" id="deploy-meta">데이터 v10.6-r29 · 콘텐츠 커밋 a02424c · 푸터 스탬프 (이 커밋) · 화면 갱신 2026-12-19</p>
+  <p class="sigmeta" id="deploy-meta">데이터 v10.6-r29 · 콘텐츠 커밋 PENDING · 푸터 스탬프 (이 커밋) · 화면 갱신 2026-12-19</p>
 </footer>
 
 </div>
@@ -4323,8 +4323,8 @@ function renderBanner(env){
     ul.appendChild(li);
   });
   $('#banner-tiny-'+env).textContent = env==='a'
-    ? '＊ 이름 뒤 * = 2026-12-19 기준 한국 서버(4.0) 미출시 캐릭터 · 음역 표기'
-    : '＊ 이름 뒤 * = 한국 서버 미출시 캐릭터 · 이 표의 점수는 나무계시=100 기준 상대값입니다.';
+    ? '＊ 이름 뒤 * = 한국 서버 4.0 기준 미출시 캐릭터(2026-12-19 기준) · 음역 표기'
+    : '＊ 이름 뒤 * = 한국 서버 4.0 기준 미출시 캐릭터 · 이 표의 점수는 나무계시=100 기준 상대값입니다.';
 }
 
 
@@ -5626,7 +5626,7 @@ function renderManBanner(sub){
     });
   }
   var tin=$('#banner-tiny-'+sub);
-  if(tin) tin.textContent='＊ 이름 뒤 * = 2026-12-19 기준 한국 서버(4.0) 미출시 캐릭터 · 음역 표기';
+  if(tin) tin.textContent='＊ 이름 뒤 * = 한국 서버 4.0 기준 미출시 캐릭터(2026-12-19 기준) · 음역 표기';
   var ft=$('#foot-'+sub);
   if(ft) ft.innerHTML=(src.foot||[]).map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('');
 }
@@ -6138,7 +6138,7 @@ function renderRouteBanner(env){
     });
   }
   var tiny=$('#banner-tiny-'+env);
-  if(tiny) tiny.textContent='＊ 파티 이름은 원문 계열 이름을 한국어 표기로 옮겼습니다. 「?」였던 칸은 직접 확인해 주신 정답으로 채웠습니다. 이름 뒤 * = 한국 서버 미출시 캐릭터.';
+  if(tiny) tiny.textContent='＊ 파티 이름은 원문 계열 이름을 한국어 표기로 옮겼습니다. 「?」였던 칸은 직접 확인해 주신 정답으로 채웠습니다. 이름 뒤 * = 한국 서버 4.0 기준 미출시 캐릭터.';
   setBasis('bas-'+env, (t.basis || '') + ' · ' + t.author);
   var bt=$('#btitle-'+env);
   if(bt) bt.textContent=ROUTE[env].label+' · '+(t.sub||'0형상 · 계열별 단일 대상 DPR');
@@ -7457,7 +7457,7 @@ function renderRaidBanner() {
   [['자료 기준', basis + (srcM.title ? ' · 「' + srcM.title + '」' : '')],
    ['단위', '만(10,000) · 9042.4 = 9,042만 4,000점'],
    ['모드', RV.mode === 'manual' ? '수동 전투 · 명함 · 0돌파' : '자동 전투 · 10공명 · 5회 도전 평균'],
-   ['버전', '4.1 · 4.0 · 3.9 · 3.85 · 3.8 — 3.9가 한국 서버 현행, 4.0·4.1은 선행 / 3.85·3.8은 자동 랭킹만'],
+   ['버전', '4.1 · 4.0 · 3.9 · 3.85 · 3.8 — 4.0이 한국 서버 현행(2026-12-17~), 4.1은 선행 / 3.85·3.8은 자동 랭킹만'],
    ['보스별', '보스 이름이 같으면 이전 버전 기록도 함께 점수순으로 — `3.8 버전 기록` 배지, 같은 파티가 최신 버전에 있으면 작게'],
    ['파티', '대표 캐릭터 자리에 그 파티 인원을 표기 — 3개 방이 같은 파티이면 4인, 방마다 다르면 대표 캐릭터(2인 조합이면 2명)'],
    ['배치', '레이드 자동·수동 파티는 인게임 알고리즘 때문에 원본 배치 순서를 그대로 유지합니다. 앞/뒤 버프 위치 기믹은 카드의 「배치」 안내를 보세요.'],
@@ -7468,7 +7468,7 @@ function renderRaidBanner() {
     ul.appendChild(li);
   });
   var t = $('#banner-tiny-r');
-  if (t) t.textContent = '＊ 보스를 탭하면 그 보스의 약점·전장 효과·기믹과 점수순 파티 랭킹이 열립니다. 이름 뒤 * = 한국 서버 미출시 의역.';
+  if (t) t.textContent = '＊ 보스를 탭하면 그 보스의 약점·전장 효과·기믹과 점수순 파티 랭킹이 열립니다. 이름 뒤 * = 한국 서버 4.0 기준 미출시 캐릭터(음역 표기).';
 }
 function teamFaces(names, tag, ver) {
   if (!names || !names.length) return '<p class="tfill">파티 카드 없음</p>';
@@ -15061,6 +15061,7 @@ function notePhotoCanvas(page) {
 <script src="data/current/dataset_p3.js" defer></script>
 <script src="data/current/dataset_p4.js" defer></script>
 <script src="data/current/dataset_p5.js" defer></script>
+<script src="data/current/dataset_p6.js" defer></script>
 <script>
 
 (function () {
