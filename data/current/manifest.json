@@ -1,10 +1,10 @@
 {
- "dataset_version": "v10.6-r28",
+ "dataset_version": "v10.6-r29",
  "schema_version": "1.3.1",
  "base_dataset_version": "v10.6",
- "base_revision": "v10.6-r27",
- "revision": "v10.6-r28",
- "created_at": "2026-12-19T02:00:00+09:00",
+ "base_revision": "v10.6-r28",
+ "revision": "v10.6-r29",
+ "created_at": "2026-12-19T04:00:00+09:00",
  "source_generated_at": "2026-12-19",
  "source_collection": "downloads/cherryburimi_specimens_v10_6.json (1,612행)",
  "user_confirmed_batch": {
@@ -109,19 +109,19 @@
  },
  "snapshot": {
   "immutable": true,
-  "snapshot_id": "342f2f03b958bba60e28aced750bcf6c",
+  "snapshot_id": "201f6e737327c439ec1104003aa7c842",
   "files": [
    {
     "path": "data/current/parties.json",
-    "bytes": 3285410,
-    "md5": "c794a020a61ca7c2e2e0aa39edaec351",
-    "sha256": "4da063cc37624f3c8a3b6289631439916801624215a0d642d14327effe4b7ead"
+    "bytes": 4902320,
+    "md5": "093add095803f08735f798ba4b81da1c",
+    "sha256": "a9adb433adc4f832632c30d4758fbaa55560d7a3a2e669dd295cdec245dc27c8"
    },
    {
     "path": "data/current/specimens.json",
-    "bytes": 20250704,
-    "md5": "4967ed358136d8bd750c8866d70615fc",
-    "sha256": "1c7a06fec1f48c45331778267d9f2260281a707a97b917395b84f7ac952fb908"
+    "bytes": 22737742,
+    "md5": "78d4b36816d3a90f47d137a449f86cab",
+    "sha256": "cb9893b65551bd14376efd1c7c27760474d46f5d66312c8da2c2cbd83a6b8ae8"
    },
    {
     "path": "data/current/tab08.json",
@@ -133,35 +133,35 @@
  },
  "loader": "data/current/dataset.js",
  "counts": {
-  "parties": 2158,
-  "parties_in_file": 2158,
-  "specimens": 4392,
+  "parties": 3011,
+  "parties_in_file": 3011,
+  "specimens": 5244,
   "characters": 142,
   "bosses": 29,
   "unregistered_characters": 4,
-  "parties_active": 2114,
+  "parties_active": 2967,
   "parties_deleted": 44,
   "raid_parties": 328,
   "raid_ranking_specimens": 175,
-  "rollup_excluded": 258,
+  "rollup_excluded": 267,
   "specimens_with_rooms": 21,
   "specimens_with_row_capture": 70,
-  "composition_direct": 3313,
-  "composition_party_row": 810,
+  "composition_direct": 4167,
+  "composition_party_row": 808,
   "composition_derived": 269,
-  "specimens_effective": 4134,
-  "specimens_with_card_capture": 2875,
-  "server_cn": 2109,
+  "specimens_effective": 4977,
+  "specimens_with_card_capture": 3727,
+  "server_cn": 2212,
   "server_unknown": 0,
   "raid_parties_active": 293,
   "raid_parties_duplicate": 35,
   "raid_room_rows": 731,
   "raid_rollup_records": 141,
-  "specimens_with_damage_share": 1342,
+  "specimens_with_damage_share": 1697,
   "specimens_with_video_label": 1167,
   "version_verification_source_table": 287,
   "version_verification_rank_card": 311,
-  "specimens_with_source_urls": 4253,
+  "specimens_with_source_urls": 5105,
   "specimens_with_source_url_scope": 564,
   "source_url_scope_table_post": 462,
   "source_url_scope_room_aggregate": 90,
@@ -198,12 +198,12 @@
  "specimen_numbering": {
   "pattern": "SMP-####",
   "first": "SMP-0001",
-  "last": "SMP-5022",
-  "next": "SMP-5023",
+  "last": "SMP-6351",
+  "next": "SMP-6877",
   "reuse_forbidden": true,
   "renumber_forbidden": true,
   "removal_policy": "logical_exclude (rollup_excluded + duplicate_of)",
-  "hold_note": "SMP-2095 skipped 유지 · 01a(SMP-2101~3119) + 01b~01d(SMP-3120~3455·SMP-4000~5022) 편입 · 01e_HOLD(SMP-3456~3461) 미편입 · 다음 번호 SMP-5023"
+  "hold_note": "SMP-2095 skipped 유지 · r28 SMP-0001~5022 · r29: 에이전트4 v2 SMP-5500~6346(847) + 신규 5건 SMP-6347~6351 편입 · mane 525(SMP-6352~6876)는 배치 검증 FAIL 3,251로 차기 보류(번호 예약·재사용 금지) · NGA_45511702_#0-3 HOLD · 다음 번호 SMP-6877"
  },
  "policies": {
   "delete": {
@@ -294,15 +294,15 @@
  "files": [
   {
    "path": "data/current/parties.json",
-   "bytes": 3285410,
-   "md5": "c794a020a61ca7c2e2e0aa39edaec351",
-   "sha256": "4da063cc37624f3c8a3b6289631439916801624215a0d642d14327effe4b7ead"
+   "bytes": 4902320,
+   "md5": "093add095803f08735f798ba4b81da1c",
+   "sha256": "a9adb433adc4f832632c30d4758fbaa55560d7a3a2e669dd295cdec245dc27c8"
   },
   {
    "path": "data/current/specimens.json",
-   "bytes": 20250704,
-   "md5": "4967ed358136d8bd750c8866d70615fc",
-   "sha256": "1c7a06fec1f48c45331778267d9f2260281a707a97b917395b84f7ac952fb908"
+   "bytes": 22737742,
+   "md5": "78d4b36816d3a90f47d137a449f86cab",
+   "sha256": "cb9893b65551bd14376efd1c7c27760474d46f5d66312c8da2c2cbd83a6b8ae8"
   },
   {
    "path": "data/current/tab08.json",
@@ -2636,6 +2636,52 @@
     "bytes": 12406460,
     "md5": "dd0ba2dcb3484415e1c6f2a7de3d55a7",
     "sha256": "d766c6f3523d67afe772ef39b3d08178767d9fff5c26561299c7780ad7668056"
+   },
+   {
+    "path": "data/current/tab08.json",
+    "bytes": 399221,
+    "md5": "cacf06ffa9fcf0db8f2bf8e407624784",
+    "sha256": "33553b52527a004b78b77f8b4f27c382b1ad5b6e455d74cb7d05ff8aa887fc73"
+   }
+  ]
+ },
+ "r29_apply": {
+  "date": "2026-12-19",
+  "stage": "production — v10.6-r29 실배포",
+  "ledger_before": "v10.6-r28 (표본 4,392 · 파티 2,158[활성 2,114])",
+  "ledger_after": "v10.6-r29 (표본 5244 · 파티 3011[활성 2967] · 유효 4977 · rollup_excluded 267)",
+  "source": "r29 스테이징(work/r29_staging/) — A 원본 확인 4건 · B 에이전트4 v2 847 + 신규 5 · E mane 편성 정정 4건 · C5 B안 3건 · mane 525 제외",
+  "workspace": "work/r29_staging/ · work/r29_site/",
+  "approval": "제미나이 총괄 R2 승인(Q1~Q6) — 2026-12-19",
+  "snapshot_note": "snapshot.files 는 실제 파일 바이트(md5/sha256/bytes)로 계산. 직전 v10.6-r28 snapshot 은 snapshot_r28_final 로 보존.",
+  "schema_changes": [
+   "schema 1.3.1 유지(r27 스키마 그대로, 신규 필드 없음) — r29_apply 메타 추가: 에이전트4 v2 847 + 신규 5 편입 · mane 편성 정정 3건(SMP-2078·1482·1510) · C5 B안 3건 · mane 525 제외"
+  ],
+  "derived_rebuild": "dataset.js + 분할 파트 · data/inline/sample.js(06 인라인) · cand07.js · r26_ref.js(07 참고) · mmr_v4.js(07 MMR v4 TIER1/TIER2)",
+  "verification": "validate_new_sample.py v1.12 --ledger-check(FAIL 0) + test_validate_new_sample.py ALL OK + Playwright 스테이징 — logs/",
+  "known_issues": [
+   "mane 525(SMP-6352~6876)는 배치 검증 FAIL 3,251로 차기 보류.",
+   "C3_EUPH_CONFLICT 잔여 4건(SMP-2114·2249·2254·2320) 현행 유지(사용자 결정).",
+   "SMP-2544 HOLD(현행 유지) · SMP-2175/2573/2586 C5 B안 반영.",
+   "01c·01d 잔여 validator FAIL 16건은 v3 원본 그대로(이번 반영 범위 밖).",
+   "RULE_INFERRED 광상 331슬롯은 규칙 추정이며 캡처 육안 확인이 아니다 — VERIFIED 승격 금지."
+  ]
+ },
+ "snapshot_r28_final": {
+  "immutable": true,
+  "snapshot_id": "342f2f03b958bba60e28aced750bcf6c",
+  "files": [
+   {
+    "path": "data/current/parties.json",
+    "bytes": 3285410,
+    "md5": "c794a020a61ca7c2e2e0aa39edaec351",
+    "sha256": "4da063cc37624f3c8a3b6289631439916801624215a0d642d14327effe4b7ead"
+   },
+   {
+    "path": "data/current/specimens.json",
+    "bytes": 20250704,
+    "md5": "4967ed358136d8bd750c8866d70615fc",
+    "sha256": "1c7a06fec1f48c45331778267d9f2260281a707a97b917395b84f7ac952fb908"
    },
    {
     "path": "data/current/tab08.json",
