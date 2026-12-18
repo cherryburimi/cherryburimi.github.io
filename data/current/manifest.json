@@ -1,11 +1,11 @@
 {
- "dataset_version": "v10.6-r27",
+ "dataset_version": "v10.6-r28",
  "schema_version": "1.3.1",
  "base_dataset_version": "v10.6",
- "base_revision": "v10.6-r26",
- "revision": "v10.6-r27",
- "created_at": "2026-12-18T13:00:00+09:00",
- "source_generated_at": "2026-12-18",
+ "base_revision": "v10.6-r27",
+ "revision": "v10.6-r28",
+ "created_at": "2026-12-19T02:00:00+09:00",
+ "source_generated_at": "2026-12-19",
  "source_collection": "downloads/cherryburimi_specimens_v10_6.json (1,612행)",
  "user_confirmed_batch": {
   "date": "2026-12-14",
@@ -109,19 +109,19 @@
  },
  "snapshot": {
   "immutable": true,
-  "snapshot_id": "3c25c102d8e413468b75a59c48217321",
+  "snapshot_id": "342f2f03b958bba60e28aced750bcf6c",
   "files": [
    {
     "path": "data/current/parties.json",
-    "bytes": 1861539,
-    "md5": "0f05664104bcec26b52a9a91d4bde547",
-    "sha256": "fb6cfc2372ad3962f73a0fef401429e8f7163714aee4cd709a759e6410c1f098"
+    "bytes": 3285410,
+    "md5": "c794a020a61ca7c2e2e0aa39edaec351",
+    "sha256": "4da063cc37624f3c8a3b6289631439916801624215a0d642d14327effe4b7ead"
    },
    {
     "path": "data/current/specimens.json",
-    "bytes": 12406460,
-    "md5": "dd0ba2dcb3484415e1c6f2a7de3d55a7",
-    "sha256": "d766c6f3523d67afe772ef39b3d08178767d9fff5c26561299c7780ad7668056"
+    "bytes": 20250704,
+    "md5": "4967ed358136d8bd750c8866d70615fc",
+    "sha256": "1c7a06fec1f48c45331778267d9f2260281a707a97b917395b84f7ac952fb908"
    },
    {
     "path": "data/current/tab08.json",
@@ -133,35 +133,35 @@
  },
  "loader": "data/current/dataset.js",
  "counts": {
-  "parties": 917,
-  "parties_in_file": 917,
-  "specimens": 3118,
+  "parties": 2158,
+  "parties_in_file": 2158,
+  "specimens": 4392,
   "characters": 142,
   "bosses": 29,
   "unregistered_characters": 4,
-  "parties_active": 873,
+  "parties_active": 2114,
   "parties_deleted": 44,
   "raid_parties": 328,
   "raid_ranking_specimens": 175,
-  "rollup_excluded": 244,
+  "rollup_excluded": 258,
   "specimens_with_rooms": 21,
   "specimens_with_row_capture": 70,
-  "composition_direct": 2039,
+  "composition_direct": 3313,
   "composition_party_row": 810,
   "composition_derived": 269,
-  "specimens_effective": 2874,
-  "specimens_with_card_capture": 1601,
-  "server_cn": 1946,
+  "specimens_effective": 4134,
+  "specimens_with_card_capture": 2875,
+  "server_cn": 2109,
   "server_unknown": 0,
   "raid_parties_active": 293,
   "raid_parties_duplicate": 35,
   "raid_room_rows": 731,
   "raid_rollup_records": 141,
-  "specimens_with_damage_share": 758,
+  "specimens_with_damage_share": 1342,
   "specimens_with_video_label": 1167,
   "version_verification_source_table": 287,
   "version_verification_rank_card": 311,
-  "specimens_with_source_urls": 2979,
+  "specimens_with_source_urls": 4253,
   "specimens_with_source_url_scope": 564,
   "source_url_scope_table_post": 462,
   "source_url_scope_room_aggregate": 90,
@@ -190,7 +190,7 @@
   "specimens_card_p0_non_p0": 1,
   "specimens_card_p0_no_evidence": 5,
   "specimens_card_p0_abbrev_accepted": 17,
-  "score_capped": 47,
+  "score_capped": 60,
   "dealer_top_mismatch": 22,
   "euphoria_rule_inferred_slots": 331,
   "euphoria_base_normalized_slots": 531
@@ -198,12 +198,12 @@
  "specimen_numbering": {
   "pattern": "SMP-####",
   "first": "SMP-0001",
-  "last": "SMP-3119",
-  "next": "SMP-3120",
+  "last": "SMP-5022",
+  "next": "SMP-5023",
   "reuse_forbidden": true,
   "renumber_forbidden": true,
   "removal_policy": "logical_exclude (rollup_excluded + duplicate_of)",
-  "hold_note": "SMP-2095 skipped 유지 · SMP-2101~3119 전원 사용 · SMP-2774 는 SMP-1928 중복으로 rollup_excluded · 다음 번호 SMP-3120"
+  "hold_note": "SMP-2095 skipped 유지 · 01a(SMP-2101~3119) + 01b~01d(SMP-3120~3455·SMP-4000~5022) 편입 · 01e_HOLD(SMP-3456~3461) 미편입 · 다음 번호 SMP-5023"
  },
  "policies": {
   "delete": {
@@ -294,15 +294,15 @@
  "files": [
   {
    "path": "data/current/parties.json",
-   "bytes": 1861539,
-   "md5": "0f05664104bcec26b52a9a91d4bde547",
-   "sha256": "fb6cfc2372ad3962f73a0fef401429e8f7163714aee4cd709a759e6410c1f098"
+   "bytes": 3285410,
+   "md5": "c794a020a61ca7c2e2e0aa39edaec351",
+   "sha256": "4da063cc37624f3c8a3b6289631439916801624215a0d642d14327effe4b7ead"
   },
   {
    "path": "data/current/specimens.json",
-   "bytes": 12406460,
-   "md5": "dd0ba2dcb3484415e1c6f2a7de3d55a7",
-   "sha256": "d766c6f3523d67afe772ef39b3d08178767d9fff5c26561299c7780ad7668056"
+   "bytes": 20250704,
+   "md5": "4967ed358136d8bd750c8866d70615fc",
+   "sha256": "1c7a06fec1f48c45331778267d9f2260281a707a97b917395b84f7ac952fb908"
   },
   {
    "path": "data/current/tab08.json",
@@ -2595,6 +2595,54 @@
    "SMP-2032·2038·3099 는 4인 합이 상한의 2~6배 — 딜표 탭 불일치 가능성으로 격리 검토 표기(cap_quarantine).",
    "SMP-2278 은 4인 구성이 표준과 다른 표본(키페리나 포지션 미표기·광상 미확인) — NEW-534 단독 파티.",
    "P1 슬롯 순서·근거 문구·인적 정정, 파티 재배정 28표본, C13 추정 17표본은 이번 반영 범위 밖(미승인·보류)."
+  ]
+ },
+ "r28_apply": {
+  "date": "2026-12-19",
+  "stage": "production — v10.6-r28 실배포",
+  "ledger_before": "v10.6-r27 (표본 3,118 · 파티 917[활성 873])",
+  "ledger_after": "v10.6-r28 (표본 4392 · 파티 2158[활성 2114] · 유효 4134 · rollup_excluded 258)",
+  "source": "마스터원장 v3 2026-12-19(01a 필드별 채택표 · 01b~01d 1,274건 편입) + 플랫폼 135 최종 QA 백필 9표본 + 사용자 [r28 병합·패치 방향 확정 회신] · 사용자 [r28 R2 실배포 승인]",
+  "adoption_table": "work/r28_staging/r28_01a_field_adoption_table.csv",
+  "workspace": "work/r28_staging/ · work/r28_site/",
+  "approval": "제미나이 총괄 R1 승인(Q1~Q8) · R2 [협업 종료 선언]",
+  "snapshot_note": "snapshot.files 는 실제 파일 바이트(md5/sha256/bytes)로 계산. 직전 v10.6-r27 snapshot 은 snapshot_r27_final 로 보존.",
+  "schema_changes": [
+   "schema 1.3.1 유지(r27 스키마 그대로, 신규 필드 없음) — r28_apply 메타 추가: 01a 채택표 · 01b~01d 편입 1,274건 · QA 백필 9표본 · party_id 재배정 27건 수용 · 중복 격리 SMP-2774·2788·3121·3128"
+  ],
+  "derived_rebuild": "dataset.js + 분할 파트 · data/inline/sample.js(06 인라인) · cand07.js · r26_ref.js(07 참고)",
+  "verification": "validate_new_sample.py v1.12 --ledger-check(FAIL 0·WARN 12) + test_validate_new_sample.py(253 OK) + Playwright 스테이징 — logs/",
+  "known_issues": [
+   "C3_EUPH_CONFLICT 잔여 4건(SMP-2114·2249·2254·2320) — 사용자 결정으로 현행 유지(파티 분리 미실시).",
+   "01c·01d 잔여 validator FAIL 16건은 v3 원본 그대로(이번 반영 범위 밖).",
+   "RULE_INFERRED 광상 331슬롯은 규칙 추정이며 캡처 육안 확인이 아니다 — VERIFIED 승격 금지.",
+   "DUAL→REVIEW 슬롯은 판정 전까지 null 유지.",
+   "SMP-2151·2152·2154·2544·2175·2501·2506·2573·2586·2751 clear_time 보류(r27 유지) · SMP-2213 r27 정본 유지(103,278,556, score_capped:false).",
+   "01e_HOLD 6건(SMP-3456~3461) 미편입 · 에이전트 4(847+5)·에이전트 1(mane 544)·tab08 확장·MMR v4 범위 제외."
+  ]
+ },
+ "snapshot_r27_final": {
+  "immutable": true,
+  "snapshot_id": "3c25c102d8e413468b75a59c48217321",
+  "files": [
+   {
+    "path": "data/current/parties.json",
+    "bytes": 1861539,
+    "md5": "0f05664104bcec26b52a9a91d4bde547",
+    "sha256": "fb6cfc2372ad3962f73a0fef401429e8f7163714aee4cd709a759e6410c1f098"
+   },
+   {
+    "path": "data/current/specimens.json",
+    "bytes": 12406460,
+    "md5": "dd0ba2dcb3484415e1c6f2a7de3d55a7",
+    "sha256": "d766c6f3523d67afe772ef39b3d08178767d9fff5c26561299c7780ad7668056"
+   },
+   {
+    "path": "data/current/tab08.json",
+    "bytes": 399221,
+    "md5": "cacf06ffa9fcf0db8f2bf8e407624784",
+    "sha256": "33553b52527a004b78b77f8b4f27c382b1ad5b6e455d74cb7d05ff8aa887fc73"
+   }
   ]
  }
 }

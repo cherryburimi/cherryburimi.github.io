@@ -1,5 +1,19 @@
 # v10.6-r10 (2026-12-14) — 4회차: 사용자 승인 11건 정정 (제미나이 R1 승인)
 
+## v10.6-r28 (2026-12-19) — 마스터원장 v3 병합(01a 채택표 · 01b~01d 편입) · QA 백필 9표본 · R27 UI/SEO 잔여 6건 — 실배포
+
+- 근거: 사용자 `[r28 병합·패치 방향 확정 회신]`(2026-12-19) · `[r28 R2 실배포 승인]` · 제미나이 총괄 **R1 승인(Q1~Q8)** · **R2 [협업 종료 선언]**. 작업장 `work/r28_staging/` · `work/r28_site/`.
+- 규모: **표본 4,392**(r27 3,118 + 01b 336 · 01c 348 · 01d 590 = 1,274 신규 편입) · **유효 4,134** · **파티 2,158(활성 2,114)** · `rollup_excluded` 258 · 스키마 **1.3.1**(유지) · snapshot `342f2f03b958bba60e28aced750bcf6c`.
+- **01a(1,019건) 필드별 채택표**(`r28_01a_field_adoption_table.csv` 242행): r27 정본 베이스 유지 — v3 개선 채택은 clear_time 40 · total_damage 6 · damage_share 신규 47 · capture_path 7. r27 승인분(`euphoria_rule_inferred` 331 · `score_capped` 21→`60` 전체 · `dealer_top_mismatch` 22 · `cap_*` · `euphoria_normalized_from` 531 · `SMP-2278` 근거 note) 전원 보존.
+- **보류 유지**: `SMP-2151·2152·2154`(r27 값) · `SMP-2213`(r27 정본 `103,278,556`, `score_capped:false` — 사용자 확정 A) · `SMP-2544`+C5_PERIOD 7건(clear_time r27) · DUAL→REVIEW 슬롯 null. v3 신규 메타 스키마·회원 인적 변경 9표본·damage_share 값 변경 32표본 보류.
+- **party_id 재배정 28건 중 27건 수용**(`SMP-2888` 제외 — `K-153-u1` 유지). `C3_EUPH_CONFLICT` 36→4 잔여(`SMP-2114·2249·2254·2320`)는 사용자 결정으로 현행 유지. `SMP-2104` `mode: 공동 보도` 수용.
+- **중복 3자 대조**: `01b SMP-3128` = r27 `SMP-1928`, `01b SMP-3121` = r27 `SMP-2044` — 정본 `SMP-1928`·`SMP-2044` 유지, `SMP-2774·2788·3121·3128` `duplicate_of`+`rollup_excluded` 격리.
+- **플랫폼 135 QA 백필 9표본**: clear_time 6(`2888·2889·2890·2892·2893·2916`) · damage_share 3(`2858·2863·2895`, `platform_135_QA/…` 경로). `01e_HOLD` 6건은 HOLD 미편입.
+- **R27 UI/SEO 잔여 6건**: `data/inline/data.js` 514.6→522.5(8곳) · `sitemap.xml` lastmod 2026-12-19(4) · 정적 3페이지 `<title>`+`og:title` 버전 제거 · `08 bossHTML` alt 보완 · `ownLightSync → own-party-desc` 동기화 · 오탈자 3곳. 버전 표기 `v10.6-r27` → `v10.6-r28` 일괄 갱신.
+- **파생 층 재계산**: 06 인라인 **3,195행**(이상치 143 · 원문 직접 2,414·파티 행 상속 781) · dataset.js 5분할(미니앱 5,120KB/파일 제한) · 07 참고 `r26_ref.js` rev r28 · 01 참고 풀 재계산.
+- **불변**: `v14_mmr.js`(정식 98팀·정식 MMR) 무수정 · 로컬 저장값 87키 보존 · 정적 3페이지 표 값(r23 스냅샷) 불변(문구·버전만).
+- 검증: `validate_new_sample.py v1.12 --ledger-check` **FAIL 0 · WARN 12** · 단위 테스트 **253 OK** · Playwright 스테이징 1280/390/320 통과.
+
 ## v10.6-r27 (2026-12-18) — 총괄 심의 5건 · 최신 메타 확보분 · UI 8건·tab08 영문명 통합
 
 - 근거: 사용자 `[총괄 회신] R27 심의 안건 5건 결정 + witness_turns 질의 답변 + 최신 확보분 공유`(2026-12-18 11:59) · 제미나이 총괄 **R1 승인(Q1~Q8 전건)**. 작업장 `work/r27_merged_stage/` · `work/r27_site/` · `work/r27_ui_tab08_staging/`.
