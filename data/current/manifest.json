@@ -1,11 +1,11 @@
 {
- "dataset_version": "v10.6-r26",
- "schema_version": "1.3.0",
+ "dataset_version": "v10.6-r27",
+ "schema_version": "1.3.1",
  "base_dataset_version": "v10.6",
- "base_revision": "v10.6-r24",
- "revision": "v10.6-r26",
- "created_at": "2026-12-17T16:00:00+09:00",
- "source_generated_at": "2026-12-17",
+ "base_revision": "v10.6-r26",
+ "revision": "v10.6-r27",
+ "created_at": "2026-12-18T13:00:00+09:00",
+ "source_generated_at": "2026-12-18",
  "source_collection": "downloads/cherryburimi_specimens_v10_6.json (1,612행)",
  "user_confirmed_batch": {
   "date": "2026-12-14",
@@ -109,25 +109,25 @@
  },
  "snapshot": {
   "immutable": true,
-  "snapshot_id": "0359010c851df4d92d9e60e3cac57207",
+  "snapshot_id": "3c25c102d8e413468b75a59c48217321",
   "files": [
    {
     "path": "data/current/parties.json",
-    "bytes": 1861139,
-    "md5": "62e91f03a24167c2482e64904ea3dd81",
-    "sha256": "497268a45e2279eb1f5dff5aa2044b8f520f78fc7c598f7bf1559caa566c3886"
+    "bytes": 1861539,
+    "md5": "0f05664104bcec26b52a9a91d4bde547",
+    "sha256": "fb6cfc2372ad3962f73a0fef401429e8f7163714aee4cd709a759e6410c1f098"
    },
    {
     "path": "data/current/specimens.json",
-    "bytes": 12272192,
-    "md5": "9f2047c6c2cf8676e882df71a572bcb2",
-    "sha256": "d97df14c76294f2ac603848db997a92937234a9cc899a1d73f310f52bf9a032f"
+    "bytes": 12406460,
+    "md5": "dd0ba2dcb3484415e1c6f2a7de3d55a7",
+    "sha256": "d766c6f3523d67afe772ef39b3d08178767d9fff5c26561299c7780ad7668056"
    },
    {
     "path": "data/current/tab08.json",
-    "bytes": 399070,
-    "md5": "174d194ff749996574c85b0732431db7",
-    "sha256": "b0301ff690b558080324da4b9c3a903a4056fd5305ca4473f9851797d76ccbd7"
+    "bytes": 399221,
+    "md5": "cacf06ffa9fcf0db8f2bf8e407624784",
+    "sha256": "33553b52527a004b78b77f8b4f27c382b1ad5b6e455d74cb7d05ff8aa887fc73"
    }
   ]
  },
@@ -143,13 +143,13 @@
   "parties_deleted": 44,
   "raid_parties": 328,
   "raid_ranking_specimens": 175,
-  "rollup_excluded": 243,
+  "rollup_excluded": 244,
   "specimens_with_rooms": 21,
   "specimens_with_row_capture": 70,
   "composition_direct": 2039,
   "composition_party_row": 810,
   "composition_derived": 269,
-  "specimens_effective": 2875,
+  "specimens_effective": 2874,
   "specimens_with_card_capture": 1601,
   "server_cn": 1946,
   "server_unknown": 0,
@@ -189,7 +189,11 @@
   "specimens_card_p0_confirmed": 83,
   "specimens_card_p0_non_p0": 1,
   "specimens_card_p0_no_evidence": 5,
-  "specimens_card_p0_abbrev_accepted": 17
+  "specimens_card_p0_abbrev_accepted": 17,
+  "score_capped": 47,
+  "dealer_top_mismatch": 22,
+  "euphoria_rule_inferred_slots": 331,
+  "euphoria_base_normalized_slots": 531
  },
  "specimen_numbering": {
   "pattern": "SMP-####",
@@ -199,7 +203,7 @@
   "reuse_forbidden": true,
   "renumber_forbidden": true,
   "removal_policy": "logical_exclude (rollup_excluded + duplicate_of)",
-  "hold_note": "SMP-2095 skipped 유지 · SMP-2101~3119 전원 사용 · 다음 번호 SMP-3120"
+  "hold_note": "SMP-2095 skipped 유지 · SMP-2101~3119 전원 사용 · SMP-2774 는 SMP-1928 중복으로 rollup_excluded · 다음 번호 SMP-3120"
  },
  "policies": {
   "delete": {
@@ -290,21 +294,21 @@
  "files": [
   {
    "path": "data/current/parties.json",
-   "bytes": 1861139,
-   "md5": "62e91f03a24167c2482e64904ea3dd81",
-   "sha256": "497268a45e2279eb1f5dff5aa2044b8f520f78fc7c598f7bf1559caa566c3886"
+   "bytes": 1861539,
+   "md5": "0f05664104bcec26b52a9a91d4bde547",
+   "sha256": "fb6cfc2372ad3962f73a0fef401429e8f7163714aee4cd709a759e6410c1f098"
   },
   {
    "path": "data/current/specimens.json",
-   "bytes": 12272192,
-   "md5": "9f2047c6c2cf8676e882df71a572bcb2",
-   "sha256": "d97df14c76294f2ac603848db997a92937234a9cc899a1d73f310f52bf9a032f"
+   "bytes": 12406460,
+   "md5": "dd0ba2dcb3484415e1c6f2a7de3d55a7",
+   "sha256": "d766c6f3523d67afe772ef39b3d08178767d9fff5c26561299c7780ad7668056"
   },
   {
    "path": "data/current/tab08.json",
-   "bytes": 399070,
-   "md5": "174d194ff749996574c85b0732431db7",
-   "sha256": "b0301ff690b558080324da4b9c3a903a4056fd5305ca4473f9851797d76ccbd7"
+   "bytes": 399221,
+   "md5": "cacf06ffa9fcf0db8f2bf8e407624784",
+   "sha256": "33553b52527a004b78b77f8b4f27c382b1ad5b6e455d74cb7d05ff8aa887fc73"
   }
  ],
  "dealer_conflicts_r7": {
@@ -2548,6 +2552,49 @@
    "신규 표본 대부분(766/821 유효)은 dealer_afflatus_status 미기록 → r25 요구2 상성 보정 unknown 원값 처리.",
    "SMP-2888 K-153-u1 은 안조 날라 광상 UNVERIFIED(null) 유지(전원 BASE 확정 아님).",
    "v1.13 후보: 무효 근거 151칸·C31 settle_check 2종·중복 캡처 2건(이번에 SMP-2736/2748 제거됨)."
+  ]
+ },
+ "snapshot_r26_final": {
+  "immutable": true,
+  "snapshot_id": "0359010c851df4d92d9e60e3cac57207",
+  "files": [
+   {
+    "path": "data/current/parties.json",
+    "bytes": 1861139,
+    "md5": "62e91f03a24167c2482e64904ea3dd81",
+    "sha256": "497268a45e2279eb1f5dff5aa2044b8f520f78fc7c598f7bf1559caa566c3886"
+   },
+   {
+    "path": "data/current/specimens.json",
+    "bytes": 12272192,
+    "md5": "9f2047c6c2cf8676e882df71a572bcb2",
+    "sha256": "d97df14c76294f2ac603848db997a92937234a9cc899a1d73f310f52bf9a032f"
+   },
+   {
+    "path": "data/current/tab08.json",
+    "bytes": 399070,
+    "md5": "174d194ff749996574c85b0732431db7",
+    "sha256": "b0301ff690b558080324da4b9c3a903a4056fd5305ca4473f9851797d76ccbd7"
+   }
+  ]
+ },
+ "r27_apply": {
+  "date": "2026-12-18",
+  "ledger_before": "v10.6-r26 (표본 3,118 · 파티 917 · rollup_excluded 243)",
+  "ledger_after": "v10.6-r27 (표본 3118 · 파티 917[활성 873] · rollup_excluded 244)",
+  "source": "R27 정정 대조표(수집2팀 30파트·01a~01e 육안감사·에이전트3 C13) + 총괄 심의 5건 결정(2026-12-18) + Drive raid-additional-captures-20261218(1XVbdtI…)·raid-priority-captures-20261218(19qp_lk6…)",
+  "workspace": "work/r27_merged_stage/ · work/r27_site/",
+  "snapshot_note": "snapshot.files 는 실제 파일 바이트(md5/sha256/bytes)로 계산. 직전 v10.6-r26 snapshot 은 snapshot_r26_final 로 보존.",
+  "schema_changes": [
+   "schema 1.3.1 — score_capped·cap_damage·cap_basis·cap_quarantine·cap_flag_only·damage_share_sum(안건3), dealer_top_mismatch·dealer_top_mismatch_detail(안건4), euphoria_status=RULE_INFERRED·euphoria_rule_inferred(안건2), euphoria_normalized_from(안건5), meta.r27_apply·manifest.r27_apply·manifest.snapshot_r26_final"
+  ],
+  "verification": "verify_r27.py + validate_new_sample.py v1.12 --ledger-check — logs/",
+  "known_issues": [
+   "RULE_INFERRED 광상 331슬롯은 규칙 추정이며 캡처 육안 확인이 아니다 — VERIFIED 로 승격 금지(총괄 2026-12-18).",
+   "DUAL→REVIEW 23슬롯은 판정 전까지 null(미확인) 유지.",
+   "SMP-2032·2038·3099 는 4인 합이 상한의 2~6배 — 딜표 탭 불일치 가능성으로 격리 검토 표기(cap_quarantine).",
+   "SMP-2278 은 4인 구성이 표준과 다른 표본(키페리나 포지션 미표기·광상 미확인) — NEW-534 단독 파티.",
+   "P1 슬롯 순서·근거 문구·인적 정정, 파티 재배정 28표본, C13 추정 17표본은 이번 반영 범위 밖(미승인·보류)."
   ]
  }
 }

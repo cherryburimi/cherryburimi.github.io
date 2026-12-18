@@ -1,5 +1,21 @@
 # v10.6-r10 (2026-12-14) — 4회차: 사용자 승인 11건 정정 (제미나이 R1 승인)
 
+## v10.6-r27 (2026-12-18) — 총괄 심의 5건 · 최신 메타 확보분 · UI 8건·tab08 영문명 통합
+
+- 근거: 사용자 `[총괄 회신] R27 심의 안건 5건 결정 + witness_turns 질의 답변 + 최신 확보분 공유`(2026-12-18 11:59) · 제미나이 총괄 **R1 승인(Q1~Q8 전건)**. 작업장 `work/r27_merged_stage/` · `work/r27_site/` · `work/r27_ui_tab08_staging/`.
+- 규모: **표본 3,118 그대로**(신규 없음 · `SMP-2774` 논리 격리) · **유효 2,874**(rollup_excluded 244) · **파티 917(활성 873)** — 구성 변경 1건(`NEW-534`) · 스키마 **1.3.1** · snapshot `3c25c102d8e413468b75a59c48217321`.
+- **안건 1 — P0 확정 23표본 50필드**: 육안검증 딜표 7표본(28필드)·30파트 mismatch·체크시트 2건 반영. `SMP-1868`·`SMP-1914`의 흐린 `clear_time`은 **보류 유지**. `total_damage`가 1만 격자가 아닌 3표본(`1457`·`1585`·`1588`)은 `score_precision=raw_integer`로 바꿔 v1.12 C18을 통과시켰다(원문 화면 정수 그대로).
+- **안건 2 — 광상 규칙 채움**: `SINGLE→1광상` **331슬롯**만 `euphoria_status=RULE_INFERRED`(+`euphoria_rule_inferred`)로 반영 — **VERIFIED 승격 없음**. `DUAL→REVIEW` 24슬롯(2광상 22·1광상 1·BASE 1)은 총괄 결정대로 **null 보류**(01a 감사본의 REC_APPROVED 확정도 이번에는 반영하지 않았다).
+- **안건 3 — 상한 표기 47행**: `score_capped=true` 전수 통일(A 20·B 5·C 22) · `cap_damage`(=표기 상한)·`cap_basis` 기록 · `total_damage` 원문 유지 · 4인 합은 `damage_share_sum` **25행**(A·B)로 보존 · `SMP-2032·2038·3099`는 `cap_quarantine`(4인 합이 상한의 2~6배, 기계적 치환 금지) · B형 5행(`1578·1968·2022·2305·3106`)은 `cap_flag_only`.
+- **안건 4 — 딜러≠피해 1위 22표본**: 포지션 교체 없음. `dealer_top_mismatch`·`dealer_top_mismatch_detail` 기록 + 06 표본 행 flags `m`(`1위≠딜러`) 배지(데이터·UI). 07·04 미노출(총괄 Q5).
+- **안건 5 — '미광상' 531슬롯 → BASE**: 189표본 531슬롯 정규화, `euphoria_normalized_from`·근거 문구 `→ 광상 없음(BASE)` 통일. `euphoria_status`는 보존(VERIFIED 326·UNVERIFIED 205). `bili_card_r3` 57표본 필드 검사 — 26표본은 표본 내 1·2광상 보유, 31표본은 미보유(카드 축, UNVERIFIED 유지).
+- **최신 메타 확보분**(Drive `raid-additional-captures-20261218`·`raid-priority-captures-20261218`, 읽기 전용): `SMP-3087·3090·3092·3093` clear_time 복구 + 3087·3090 전투통계 피해량 4필드 + 캡처 연결 · `SMP-2278` 4인 확정(**키페리나** 4,389/0.03%, 기믹 即興咒語 392,404/2.26% 제외 · `NEW-534` slots·party_name 갱신) · `SMP-2774` `duplicate_of=SMP-1928`+`rollup_excluded`(총점·clear_time·4인 전건 일치) · `SMP-2788`은 팀 SMP-3121 동일 런 비고만.
+- **UI 8건 + tab08 영문명**(기존 제미나이 R1 승인분 통합): 04 범위/표 필터, 05·03 범위·0건 안내, 06 통계·cbasis, 07 컷 예시, 홈 정적 요약, `/mmr/` 20위, 02 URL·칩·그래프 라벨·`window.RV`. `tab08` BOSS-25 `name_en=Insatiable Bloodsucker Type II` · BOSS-29 `name_en=Remains of the Era`.
+- **파생 층 재계산**: 06 인라인 **2,226행**(이상치 119 · 직접 1,445·상속 781) · 07 참고 `r26_ref.js` rev r27 **265행**(2순위 33·3순위 178·4순위 51·값 없음 3) · 01 참고 풀 4.2 **4**·4.1 **14**·4.0 **32**(광상 정규화로 참고 단위가 등록 파티와 겹쳐 감소 — 총괄 Q7 승인).
+- **불변**: `data/inline/data.js`·`v14_mmr.js`(정식 98팀·정식 MMR) 무수정 · 정적 3페이지 표 값(r23 스냅샷) 불변(문구·버전만) · 로컬 저장값 87키 보존.
+- **미반영(보류)**: P1 슬롯 순서 11·근거 문구 81·인적 2, 파티 재배정 28표본, C13 추정 17표본 — 총괄 Q8 승인 범위.
+- 검증: `validate_new_sample.py v1.12 --ledger-check` **FAIL 0 · WARN 12** · 단위 테스트 253 OK · Playwright 스테이징 60/60 PASS.
+
 ## v10.6-r26 (2026-12-17) — r25 premerge_final 병합 + r25 설계 구현 + r24 검수 수정 통합
 
 - 근거: 사용자 최종 지시 2026-12-17 «실배포까지 다 해줘» · «제미나이 권고안이 나의 승인이야» · «둘 다 r26으로 수집팀꺼랑 합쳐서 실배포까지 마쳐». 제미나이 총괄 R1(병합·설계) → R2(무결 검증) 승인 — `work/r26_merged_stage/logs/`.

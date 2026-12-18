@@ -57,7 +57,11 @@
    "센츄리온 1광상 usage_note·archetype_basis·evidence 갱신(총괄 r4 Q3) · notes에 정정 이력과 사이트 [\"변위\"] 표기 불일치 기록(총괄 r4 Q6)",
    "euphoria_2stage 센츄리온 행·difference_summary가 자동 재계산됨(1광상 술식 · 2광상 변위)"
   ],
-  "version_periods": "2026-12-14 v10.6-r6 갱신 (한섭 4.0 2026-12-17 · 3.85 정본 · rotation)"
+  "version_periods": "2026-12-14 v10.6-r6 갱신 (한섭 4.0 2026-12-17 · 3.85 정본 · rotation)",
+  "name_en_r27": {
+   "BOSS-25": "Insatiable Bloodsucker Type II",
+   "BOSS-29": "Remains of the Era"
+  }
  },
  "status_legend": {
   "VERIFIED": "출처로 확인된 값",
@@ -11576,7 +11580,7 @@
    "boss_id": "BOSS-25",
    "name_ko": "급성 선홍증·Ⅱ형",
    "name_cn": "急性猩红症·Ⅱ型",
-   "name_en": null,
+   "name_en": "Insatiable Bloodsucker Type II",
    "boss_afflatus": null,
    "counter_afflatus": [
     "암석",
@@ -11718,7 +11722,7 @@
    "boss_id": "BOSS-29",
    "name_ko": "시대의 유물",
    "name_cn": "时代遗留物",
-   "name_en": null,
+   "name_en": "Remains of the Era",
    "boss_afflatus": null,
    "counter_afflatus": [
     "암석",
