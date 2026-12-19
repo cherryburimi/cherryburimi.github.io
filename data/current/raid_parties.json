@@ -32,7 +32,7 @@
    },
    "basis": {
     "label_diff": "표본 «급성 선홍증»(BOSS-17, 3.8 정규 시즌 보스) ↔ rooms «급성 선홍증·Ⅱ형»(BOSS-25, 3.9 출시) — tab08 season_bosses.release 로 3.8 판에 ·Ⅱ형이 있을 수 없음을 확인",
-    "boss_error": "표본이 정본 — tab08 season_bosses.seasons 로 3.7(지난날의 영광·한계 초월의 죄수·Ⅱ형·탈피의 잔향) / 4.0(탄환의 겨울·태양의 총신·신앙의 이동·Ⅱ형) 정규 보스와 일치. rooms 는 4.1 보스를 물려받은 오기"
+    "boss_error": "표본이 정본 — tab08 season_bosses.seasons 로 3.7(지난날의 영광·한계 초월의 죄수·Ⅱ형·탈피의 잔향) / 4.0(탄환의 겨울·태양의 충신·신앙의 이동·Ⅱ형) 정규 보스와 일치. rooms 는 4.1 보스를 물려받은 오기"
    },
    "validator": "C6_ROOMS — rooms[b].boss_name ↔ 표본 boss_name 불일치 FAIL (v1.7)"
   },
@@ -112,7 +112,7 @@
    "rooms": {
     "b1": {
      "sample_id": "SMP-0282",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 9219800,
      "score_precision": "10k_2dp",
      "basis": "score_boss"
@@ -190,7 +190,7 @@
    "rooms": {
     "b1": {
      "sample_id": "SMP-0286",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 6309100,
      "score_precision": "10k_2dp",
      "basis": "score_boss"
@@ -268,7 +268,7 @@
    "rooms": {
     "b1": {
      "sample_id": "SMP-0290",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 9000500,
      "score_precision": "10k_2dp",
      "basis": "score_boss"
@@ -346,7 +346,7 @@
    "rooms": {
     "b1": {
      "sample_id": "SMP-0332",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 5842400,
      "score_precision": "10k_2dp",
      "basis": "score_boss"
@@ -424,7 +424,7 @@
    "rooms": {
     "b1": {
      "sample_id": "SMP-0297",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 13628100,
      "score_precision": "10k_2dp",
      "basis": "score_boss"
@@ -502,7 +502,7 @@
    "rooms": {
     "b1": {
      "sample_id": "SMP-0299",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 11557300,
      "score_precision": "10k_2dp",
      "basis": "score_boss"
@@ -580,7 +580,7 @@
    "rooms": {
     "b1": {
      "sample_id": "SMP-0303",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 7779700,
      "score_precision": "10k_2dp",
      "basis": "score_boss"
@@ -658,7 +658,7 @@
    "rooms": {
     "b1": {
      "sample_id": "SMP-0383",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 8432700,
      "score_precision": "10k_2dp",
      "basis": "score_boss"
@@ -814,7 +814,7 @@
    "rooms": {
     "b1": {
      "sample_id": "SMP-0320",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 6686100,
      "score_precision": "10k_2dp",
      "basis": "score_boss"
@@ -892,7 +892,7 @@
    "rooms": {
     "b1": {
      "sample_id": "SMP-0324",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 14894500,
      "score_precision": "10k_2dp",
      "basis": "score_boss"
@@ -1048,7 +1048,7 @@
    "rooms": {
     "b1": {
      "sample_id": "SMP-0334",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 6248900,
      "score_precision": "10k_2dp",
      "basis": "score_boss"
@@ -1204,7 +1204,7 @@
    "rooms": {
     "b1": {
      "sample_id": "SMP-0341",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 9476400,
      "score_precision": "10k_2dp",
      "basis": "value_sig",
@@ -1292,7 +1292,7 @@
    "rooms": {
     "b1": {
      "sample_id": "SMP-0345",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 12683200,
      "score_precision": "10k_2dp",
      "basis": "score_boss"
@@ -1448,7 +1448,7 @@
    "rooms": {
     "b1": {
      "sample_id": "SMP-0329",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 16754000,
      "score_precision": "10k_1dp",
      "basis": "score_boss"
@@ -1526,7 +1526,7 @@
    "rooms": {
     "b1": {
      "sample_id": "SMP-0354",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 7683000,
      "score_precision": "10k_1dp",
      "basis": "value_sig"
@@ -1601,7 +1601,7 @@
    "rooms": {
     "b1": {
      "sample_id": "SMP-0358",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 11042600,
      "score_precision": "10k_2dp",
      "basis": "score_boss"
@@ -1679,7 +1679,7 @@
    "rooms": {
     "b1": {
      "sample_id": "SMP-0365",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 5315000,
      "score_precision": "10k_1dp",
      "basis": "value_sig"
@@ -1762,7 +1762,7 @@
    "rooms": {
     "b1": {
      "sample_id": "SMP-0369",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 15247900,
      "score_precision": "10k_2dp",
      "basis": "score_boss"
@@ -1840,7 +1840,7 @@
    "rooms": {
     "b1": {
      "sample_id": "SMP-0374",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 8432700,
      "score_precision": "10k_2dp",
      "basis": "score_boss"
@@ -1996,7 +1996,7 @@
    "rooms": {
     "b1": {
      "sample_id": "SMP-0385",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 9963200,
      "score_precision": "10k_2dp",
      "basis": "score_boss"
@@ -2074,7 +2074,7 @@
    "rooms": {
     "b1": {
      "sample_id": "SMP-0379",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 5512300,
      "score_precision": "10k_2dp",
      "basis": "score_boss"
@@ -2308,7 +2308,7 @@
    "rooms": {
     "b1": {
      "sample_id": "SMP-0388",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 9830200,
      "score_precision": "10k_2dp",
      "basis": "score_boss"
@@ -2393,7 +2393,7 @@
     },
     "b2": {
      "sample_id": "SMP-0690",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 11462000,
      "score_precision": "10k_1dp",
      "basis": "value_only"
@@ -2468,7 +2468,7 @@
     },
     "b2": {
      "sample_id": "SMP-0573",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 10424000,
      "score_precision": "10k_1dp",
      "basis": "value_sig"
@@ -2543,7 +2543,7 @@
     },
     "b2": {
      "sample_id": "SMP-0575",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 14146000,
      "score_precision": "10k_1dp",
      "basis": "value_sig"
@@ -2618,7 +2618,7 @@
     },
     "b2": {
      "sample_id": "SMP-0668",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 13581000,
      "score_precision": "10k_1dp",
      "basis": "value_only"
@@ -2693,7 +2693,7 @@
     },
     "b2": {
      "sample_id": "SMP-0580",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 7911000,
      "score_precision": "10k_1dp",
      "basis": "value_sig"
@@ -2768,7 +2768,7 @@
     },
     "b2": {
      "sample_id": "SMP-0609",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 6018000,
      "score_precision": "10k_1dp",
      "basis": "value_only"
@@ -2843,7 +2843,7 @@
     },
     "b2": {
      "sample_id": "SMP-0587",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 7472000,
      "score_precision": "10k_1dp",
      "basis": "value_sig"
@@ -2996,7 +2996,7 @@
     },
     "b2": {
      "sample_id": "SMP-0649",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 11450000,
      "score_precision": "10k_1dp",
      "basis": "value_sig"
@@ -3071,7 +3071,7 @@
     },
     "b2": {
      "sample_id": "SMP-0631",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 11689000,
      "score_precision": "10k_1dp",
      "basis": "value_only"
@@ -3146,7 +3146,7 @@
     },
     "b2": {
      "sample_id": "SMP-0692",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 10087000,
      "score_precision": "10k_1dp",
      "basis": "value_only"
@@ -3221,7 +3221,7 @@
     },
     "b2": {
      "sample_id": "SMP-0602",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 10903000,
      "score_precision": "10k_1dp",
      "basis": "value_sig"
@@ -3296,7 +3296,7 @@
     },
     "b2": {
      "sample_id": "SMP-0608",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 6078000,
      "score_precision": "10k_1dp",
      "basis": "value_sig"
@@ -3371,7 +3371,7 @@
     },
     "b2": {
      "sample_id": "SMP-0612",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 31606000,
      "score_precision": "10k_1dp",
      "basis": "value_sig"
@@ -3446,7 +3446,7 @@
     },
     "b2": {
      "sample_id": "SMP-0617",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 7594000,
      "score_precision": "10k_1dp",
      "basis": "value_sig"
@@ -3521,7 +3521,7 @@
     },
     "b2": {
      "sample_id": "SMP-0620",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 6468000,
      "score_precision": "10k_1dp",
      "basis": "value_sig"
@@ -3596,7 +3596,7 @@
     },
     "b2": {
      "sample_id": "SMP-0624",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 26283000,
      "score_precision": "10k_1dp",
      "basis": "value_sig"
@@ -3671,7 +3671,7 @@
     },
     "b2": {
      "sample_id": "SMP-0628",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 12049000,
      "score_precision": "10k_1dp",
      "basis": "value_sig"
@@ -3824,7 +3824,7 @@
     },
     "b2": {
      "sample_id": "SMP-0641",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 21204000,
      "score_precision": "10k_1dp",
      "basis": "value_sig"
@@ -3977,7 +3977,7 @@
     },
     "b2": {
      "sample_id": "SMP-0686",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 12742000,
      "score_precision": "10k_1dp",
      "basis": "value_only"
@@ -4052,7 +4052,7 @@
     },
     "b2": {
      "sample_id": "SMP-0655",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 12555000,
      "score_precision": "10k_1dp",
      "basis": "value_sig"
@@ -4205,7 +4205,7 @@
     },
     "b2": {
      "sample_id": "SMP-0661",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 16239000,
      "score_precision": "10k_1dp",
      "basis": "value_sig"
@@ -4436,7 +4436,7 @@
     },
     "b2": {
      "sample_id": "SMP-0679",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 17312000,
      "score_precision": "10k_1dp",
      "basis": "value_sig"
@@ -4511,7 +4511,7 @@
     },
     "b2": {
      "sample_id": "SMP-0673",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 11888000,
      "score_precision": "10k_1dp",
      "basis": "value_only"
@@ -4898,7 +4898,7 @@
     },
     "b2": {
      "sample_id": "SMP-0695",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 9594000,
      "score_precision": "10k_1dp",
      "basis": "value_sig"
@@ -4973,7 +4973,7 @@
     },
     "b2": {
      "sample_id": null,
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 33429000,
      "score_precision": "10k_1dp",
      "basis": "shared_clear:SMP-0424"
@@ -6254,7 +6254,7 @@
     },
     "b2": {
      "sample_id": "SMP-0999",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 11998400,
      "score_precision": "10k_2dp",
      "basis": "score_boss"
@@ -6329,7 +6329,7 @@
     },
     "b2": {
      "sample_id": "SMP-1002",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 9688600,
      "score_precision": "10k_2dp",
      "basis": "score_boss"
@@ -6404,7 +6404,7 @@
     },
     "b2": {
      "sample_id": "SMP-1004",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 16319000,
      "score_precision": "10k_1dp",
      "basis": "score_boss"
@@ -6479,7 +6479,7 @@
     },
     "b2": {
      "sample_id": "SMP-1009",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 11265000,
      "score_precision": "10k_1dp",
      "basis": "value_sig"
@@ -6554,7 +6554,7 @@
     },
     "b2": {
      "sample_id": "SMP-1014",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 13309000,
      "score_precision": "10k_1dp",
      "basis": "value_only"
@@ -6707,7 +6707,7 @@
     },
     "b2": {
      "sample_id": "SMP-1017",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 14794000,
      "score_precision": "10k_1dp",
      "basis": "value_sig"
@@ -6782,7 +6782,7 @@
     },
     "b2": {
      "sample_id": "SMP-1025",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 29687100,
      "score_precision": "10k_2dp",
      "basis": "score_boss"
@@ -6857,7 +6857,7 @@
     },
     "b2": {
      "sample_id": "SMP-1022",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 7381000,
      "score_precision": "10k_1dp",
      "basis": "value_sig"
@@ -7010,7 +7010,7 @@
     },
     "b2": {
      "sample_id": "SMP-1033",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 11893300,
      "score_precision": "10k_2dp",
      "basis": "score_boss"
@@ -7085,7 +7085,7 @@
     },
     "b2": {
      "sample_id": "SMP-1036",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 12109300,
      "score_precision": "10k_2dp",
      "basis": "score_boss"
@@ -7160,7 +7160,7 @@
     },
     "b2": {
      "sample_id": "SMP-1040",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 16387900,
      "score_precision": "10k_2dp",
      "basis": "score_boss"
@@ -7313,7 +7313,7 @@
     },
     "b2": {
      "sample_id": "SMP-1047",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 8591200,
      "score_precision": "10k_2dp",
      "basis": "score_boss"
@@ -7388,7 +7388,7 @@
     },
     "b2": {
      "sample_id": "SMP-1051",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 20433100,
      "score_precision": "10k_2dp",
      "basis": "score_boss"
@@ -7463,7 +7463,7 @@
     },
     "b2": {
      "sample_id": "SMP-1058",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 13055200,
      "score_precision": "10k_2dp",
      "basis": "score_boss"
@@ -7538,7 +7538,7 @@
     },
     "b2": {
      "sample_id": "SMP-1062",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 7310300,
      "score_precision": "10k_2dp",
      "basis": "score_boss"
@@ -7613,7 +7613,7 @@
     },
     "b2": {
      "sample_id": "SMP-1066",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 12334400,
      "score_precision": "10k_2dp",
      "basis": "score_boss"
@@ -7688,7 +7688,7 @@
     },
     "b2": {
      "sample_id": "SMP-1073",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 16514700,
      "score_precision": "10k_2dp",
      "basis": "score_boss"
@@ -7763,7 +7763,7 @@
     },
     "b2": {
      "sample_id": "SMP-1087",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 7373300,
      "score_precision": "10k_2dp",
      "basis": "score_boss"
@@ -7838,7 +7838,7 @@
     },
     "b2": {
      "sample_id": "SMP-1079",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 9228600,
      "score_precision": "10k_2dp",
      "basis": "score_boss"
@@ -7913,7 +7913,7 @@
     },
     "b2": {
      "sample_id": "SMP-1083",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 13567800,
      "score_precision": "10k_2dp",
      "basis": "score_boss"
@@ -8066,7 +8066,7 @@
     },
     "b2": {
      "sample_id": "SMP-1090",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 11054100,
      "score_precision": "10k_2dp",
      "basis": "score_boss"
@@ -8141,7 +8141,7 @@
     },
     "b2": {
      "sample_id": "SMP-1094",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 22472500,
      "score_precision": "10k_2dp",
      "basis": "score_boss"
@@ -8294,7 +8294,7 @@
     },
     "b2": {
      "sample_id": "SMP-1100",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 12395100,
      "score_precision": "10k_2dp",
      "basis": "score_boss"
@@ -8447,7 +8447,7 @@
     },
     "b2": {
      "sample_id": "SMP-1112",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 11616400,
      "score_precision": "10k_2dp",
      "basis": "score_boss"
@@ -8522,7 +8522,7 @@
     },
     "b2": {
      "sample_id": "SMP-1119",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 10390400,
      "score_precision": "10k_2dp",
      "basis": "score_boss"
@@ -8597,7 +8597,7 @@
     },
     "b2": {
      "sample_id": "SMP-1123",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 7142300,
      "score_precision": "10k_2dp",
      "basis": "score_boss"
@@ -9832,12 +9832,12 @@
    "room": "1·2·3번방",
    "room_code": "b1+b2+b3",
    "boss_name": null,
-   "fixed_dealer": "사냥 훈장의 마녀 릴리아",
+   "fixed_dealer": "사냥 서약의 마녀 릴리아",
    "fixed_dealer_source": "member_position",
    "members": [
     {
      "slot_no": 1,
-     "character_name": "사냥 훈장의 마녀 릴리아",
+     "character_name": "사냥 서약의 마녀 릴리아",
      "position": "딜러",
      "euphoria_state": "BASE"
     },
@@ -9860,7 +9860,7 @@
      "euphoria_state": "BASE"
     }
    ],
-   "party_signature": "37:1광상|리아논:BASE|사냥 훈장의 마녀 릴리아:BASE|페르히타:BASE",
+   "party_signature": "37:1광상|리아논:BASE|사냥 서약의 마녀 릴리아:BASE|페르히타:BASE",
    "composition_basis": "derived",
    "position_known": 4,
    "euphoria_known": 4,
@@ -10991,12 +10991,12 @@
    "room": "1번방",
    "room_code": "b1",
    "boss_name": "탄환의 겨울",
-   "fixed_dealer": "사냥 훈장의 마녀 릴리아",
+   "fixed_dealer": "사냥 서약의 마녀 릴리아",
    "fixed_dealer_source": "member_position",
    "members": [
     {
      "slot_no": 1,
-     "character_name": "사냥 훈장의 마녀 릴리아",
+     "character_name": "사냥 서약의 마녀 릴리아",
      "position": "딜러",
      "euphoria_state": "BASE"
     },
@@ -11019,7 +11019,7 @@
      "euphoria_state": "BASE"
     }
    ],
-   "party_signature": "37:1광상|J:BASE|리아논:BASE|사냥 훈장의 마녀 릴리아:BASE",
+   "party_signature": "37:1광상|J:BASE|리아논:BASE|사냥 서약의 마녀 릴리아:BASE",
    "composition_basis": "direct",
    "position_known": 4,
    "euphoria_known": 4,
@@ -11037,12 +11037,12 @@
    "room": "1번방",
    "room_code": "b1",
    "boss_name": "탄환의 겨울",
-   "fixed_dealer": "사냥 훈장의 마녀 릴리아",
+   "fixed_dealer": "사냥 서약의 마녀 릴리아",
    "fixed_dealer_source": "member_position",
    "members": [
     {
      "slot_no": 1,
-     "character_name": "사냥 훈장의 마녀 릴리아",
+     "character_name": "사냥 서약의 마녀 릴리아",
      "position": "딜러",
      "euphoria_state": "BASE"
     },
@@ -11065,7 +11065,7 @@
      "euphoria_state": "BASE"
     }
    ],
-   "party_signature": "37:BASE|J:BASE|리아논:BASE|사냥 훈장의 마녀 릴리아:BASE",
+   "party_signature": "37:BASE|J:BASE|리아논:BASE|사냥 서약의 마녀 릴리아:BASE",
    "composition_basis": "direct",
    "position_known": 4,
    "euphoria_known": 4,
@@ -11450,7 +11450,7 @@
    "rank": 2,
    "room": "2번방",
    "room_code": "b2",
-   "boss_name": "태양의 총신",
+   "boss_name": "태양의 충신",
    "fixed_dealer": "베릴",
    "fixed_dealer_source": "member_position",
    "members": [
@@ -11816,7 +11816,7 @@
    "rank": null,
    "room": "2번방",
    "room_code": "b2",
-   "boss_name": "태양의 총신",
+   "boss_name": "태양의 충신",
    "fixed_dealer": "쌍둥이",
    "fixed_dealer_source": "member_position",
    "members": [
@@ -12008,7 +12008,7 @@
    "rooms": {
     "b1": {
      "sample_id": "SMP-1623",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 24892000,
      "score_precision": "10k_1dp",
      "basis": "existing_row"
@@ -13275,7 +13275,7 @@
     },
     "b2": {
      "sample_id": "SMP-0392",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 18213000,
      "score_precision": "10k_1dp",
      "basis": "score_boss"
@@ -13361,7 +13361,7 @@
     },
     "b2": {
      "sample_id": "SMP-0432",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 16929000,
      "score_precision": "10k_1dp",
      "basis": "score_boss"
@@ -13437,7 +13437,7 @@
    "rooms": {
     "b1": {
      "sample_id": "SMP-0417",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 28302000,
      "score_precision": "10k_1dp",
      "basis": "score_boss"
@@ -13524,7 +13524,7 @@
    "rooms": {
     "b1": {
      "sample_id": "SMP-0436",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 23578000,
      "score_precision": "10k_1dp",
      "basis": "score_boss"
@@ -13610,7 +13610,7 @@
    "rooms": {
     "b1": {
      "sample_id": "SMP-0420",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 16434000,
      "score_precision": "10k_1dp",
      "basis": "score_boss"
@@ -13697,7 +13697,7 @@
    "rooms": {
     "b1": {
      "sample_id": "SMP-0396",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 12755000,
      "score_precision": "10k_1dp",
      "basis": "score_boss"
@@ -13786,7 +13786,7 @@
    "rooms": {
     "b1": {
      "sample_id": "SMP-0411",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 13390000,
      "score_precision": "10k_1dp",
      "basis": "score_boss"
@@ -13873,7 +13873,7 @@
    "rooms": {
     "b1": {
      "sample_id": "SMP-0409",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 25680000,
      "score_precision": "10k_1dp",
      "basis": "score_boss"
@@ -13959,7 +13959,7 @@
    "rooms": {
     "b1": {
      "sample_id": "SMP-0424",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 33429000,
      "score_precision": "10k_1dp",
      "basis": "score_boss"
@@ -14894,7 +14894,7 @@
     },
     "b2": {
      "sample_id": "SMP-0698",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 47377000,
      "score_precision": "10k_1dp",
      "basis": "score_boss"
@@ -14979,7 +14979,7 @@
     },
     "b2": {
      "sample_id": "SMP-0727",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 23114000,
      "score_precision": "10k_1dp",
      "basis": "existing_row"
@@ -15063,7 +15063,7 @@
     },
     "b2": {
      "sample_id": "SMP-0702",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 24531000,
      "score_precision": "10k_1dp",
      "basis": "score_boss"
@@ -15147,7 +15147,7 @@
     },
     "b2": {
      "sample_id": null,
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 18658000,
      "score_precision": "10k_1dp",
      "basis": "shared_clear:SMP-0734",
@@ -15232,7 +15232,7 @@
     },
     "b2": {
      "sample_id": null,
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 16434000,
      "score_precision": "10k_1dp",
      "basis": "shared_clear:SMP-0394"
@@ -15316,7 +15316,7 @@
     },
     "b2": {
      "sample_id": "SMP-0705",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 17612000,
      "score_precision": "10k_1dp",
      "basis": "score_boss"
@@ -15401,7 +15401,7 @@
     },
     "b2": {
      "sample_id": "SMP-0699",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 25085000,
      "score_precision": "10k_1dp",
      "basis": "score_boss"
@@ -15484,7 +15484,7 @@
     },
     "b2": {
      "sample_id": "SMP-0713",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 15404000,
      "score_precision": "10k_1dp",
      "basis": "score_boss"
@@ -15568,7 +15568,7 @@
     },
     "b2": {
      "sample_id": "SMP-1133",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 50412000,
      "score_precision": "10k_1dp",
      "basis": "existing_row"
@@ -15652,7 +15652,7 @@
     },
     "b2": {
      "sample_id": null,
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 23114000,
      "score_precision": "10k_1dp",
      "basis": "shared_clear:SMP-0727"
@@ -15735,7 +15735,7 @@
     },
     "b2": {
      "sample_id": null,
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 19845000,
      "score_precision": "10k_1dp",
      "basis": "shared_clear:SMP-1201"
@@ -15820,7 +15820,7 @@
     },
     "b2": {
      "sample_id": null,
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 25085000,
      "score_precision": "10k_1dp",
      "basis": "shared_clear:SMP-0699"
@@ -15904,7 +15904,7 @@
     },
     "b2": {
      "sample_id": "SMP-1143",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 16182000,
      "score_precision": "10k_1dp",
      "basis": "score_boss"
@@ -15988,7 +15988,7 @@
     },
     "b2": {
      "sample_id": "SMP-1136",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 24160000,
      "score_precision": "10k_1dp",
      "basis": "score_boss"
@@ -16072,7 +16072,7 @@
     },
     "b2": {
      "sample_id": null,
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 16434000,
      "score_precision": "10k_1dp",
      "basis": "shared_clear:SMP-0394"
@@ -16158,7 +16158,7 @@
     },
     "b2": {
      "sample_id": "SMP-1131",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 23012000,
      "score_precision": "10k_1dp",
      "basis": "existing_row"
@@ -16242,7 +16242,7 @@
     },
     "b2": {
      "sample_id": "SMP-1147",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 30432000,
      "score_precision": "10k_1dp",
      "basis": "score_boss"
@@ -16325,7 +16325,7 @@
     },
     "b2": {
      "sample_id": "SMP-1229",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 19119000,
      "score_precision": "10k_1dp",
      "basis": "score_boss"
@@ -16410,7 +16410,7 @@
     },
     "b2": {
      "sample_id": "SMP-1242",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 15404000,
      "score_precision": "10k_1dp",
      "basis": "score_boss"
@@ -16494,7 +16494,7 @@
     },
     "b2": {
      "sample_id": "SMP-1150",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 13408000,
      "score_precision": "10k_1dp",
      "basis": "score_boss"
@@ -16577,7 +16577,7 @@
     },
     "b2": {
      "sample_id": null,
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 26019000,
      "score_precision": "10k_1dp",
      "basis": "shared_clear:SMP-0704"
@@ -16660,7 +16660,7 @@
     },
     "b2": {
      "sample_id": null,
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 33429000,
      "score_precision": "10k_1dp",
      "basis": "shared_clear:SMP-0424"
@@ -16745,7 +16745,7 @@
     },
     "b2": {
      "sample_id": "SMP-1154",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 25501000,
      "score_precision": "10k_1dp",
      "basis": "score_boss"
@@ -16828,7 +16828,7 @@
     },
     "b2": {
      "sample_id": "SMP-1232",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 14629000,
      "score_precision": "10k_1dp",
      "basis": "score_boss"
@@ -16911,7 +16911,7 @@
     },
     "b2": {
      "sample_id": "SMP-1157",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 16100000,
      "score_precision": "10k_1dp",
      "basis": "score_boss"
@@ -16995,7 +16995,7 @@
     },
     "b2": {
      "sample_id": "SMP-1161",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 20243000,
      "score_precision": "10k_1dp",
      "basis": "score_boss"
@@ -17079,7 +17079,7 @@
     },
     "b2": {
      "sample_id": "SMP-1162",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 12837000,
      "score_precision": "10k_1dp",
      "basis": "score_boss"
@@ -17162,7 +17162,7 @@
     },
     "b2": {
      "sample_id": "SMP-1256",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 21333000,
      "score_precision": "10k_1dp",
      "basis": "score_boss"
@@ -17245,7 +17245,7 @@
     },
     "b2": {
      "sample_id": "SMP-1262",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 22135000,
      "score_precision": "10k_1dp",
      "basis": "score_boss"
@@ -17328,7 +17328,7 @@
     },
     "b2": {
      "sample_id": null,
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 17612000,
      "score_precision": "10k_1dp",
      "basis": "shared_clear:SMP-0705"
@@ -17412,7 +17412,7 @@
     },
     "b2": {
      "sample_id": "SMP-1166",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 12564000,
      "score_precision": "10k_1dp",
      "basis": "score_boss"
@@ -17496,7 +17496,7 @@
     },
     "b2": {
      "sample_id": "SMP-1168",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 17459000,
      "score_precision": "10k_1dp",
      "basis": "score_boss"
@@ -17581,7 +17581,7 @@
     },
     "b2": {
      "sample_id": "SMP-1170",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 20215000,
      "score_precision": "10k_1dp",
      "basis": "score_boss"
@@ -17665,7 +17665,7 @@
     },
     "b2": {
      "sample_id": "SMP-1127",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 17276000,
      "score_precision": "10k_1dp",
      "basis": "score_boss"
@@ -17748,7 +17748,7 @@
     },
     "b2": {
      "sample_id": "SMP-1206",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 10445000,
      "score_precision": "10k_1dp",
      "basis": "score_boss"
@@ -17832,7 +17832,7 @@
     },
     "b2": {
      "sample_id": "SMP-1173",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 18099000,
      "score_precision": "10k_1dp",
      "basis": "score_boss"
@@ -17916,7 +17916,7 @@
     },
     "b2": {
      "sample_id": "SMP-1265",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 16657000,
      "score_precision": "10k_1dp",
      "basis": "score_boss"
@@ -18001,7 +18001,7 @@
     },
     "b2": {
      "sample_id": "SMP-1177",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 10117000,
      "score_precision": "10k_1dp",
      "basis": "score_boss"
@@ -18273,12 +18273,12 @@
     "total": 8004.4,
     "team_label": "狩勋女巫红弩箭"
    },
-   "fixed_dealer": "사냥 훈장의 마녀 릴리아",
+   "fixed_dealer": "사냥 서약의 마녀 릴리아",
    "fixed_dealer_source": "row_members",
    "members": [
     {
      "slot_no": 1,
-     "character_name": "사냥 훈장의 마녀 릴리아",
+     "character_name": "사냥 서약의 마녀 릴리아",
      "position": "딜러",
      "euphoria_state": "BASE"
     },
@@ -18301,7 +18301,7 @@
      "euphoria_state": "BASE"
     }
    ],
-   "party_signature": "37:1광상|리아논:BASE|사냥 훈장의 마녀 릴리아:BASE|페르히타:BASE",
+   "party_signature": "37:1광상|리아논:BASE|사냥 서약의 마녀 릴리아:BASE|페르히타:BASE",
    "composition_basis": "card_read",
    "position_known": 4,
    "euphoria_known": 4,
@@ -20670,7 +20670,7 @@
    "rooms": {
     "b1": {
      "sample_id": "SMP-0325",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 21030200,
      "score_precision": "10k_2dp",
      "basis": "score_boss"
@@ -20756,7 +20756,7 @@
    "rooms": {
     "b1": {
      "sample_id": "SMP-0361",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 12245300,
      "score_precision": "10k_2dp",
      "basis": "score_boss"
@@ -20842,7 +20842,7 @@
    "rooms": {
     "b1": {
      "sample_id": "SMP-0313",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 8424000,
      "score_precision": "10k_1dp",
      "basis": "score_boss"
@@ -20928,7 +20928,7 @@
    "rooms": {
     "b1": {
      "sample_id": "SMP-0306",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 5671000,
      "score_precision": "10k_1dp",
      "basis": "score_boss"
@@ -21014,7 +21014,7 @@
    "rooms": {
     "b1": {
      "sample_id": "SMP-0316",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 10807100,
      "score_precision": "10k_2dp",
      "basis": "score_boss"
@@ -21522,7 +21522,7 @@
     },
     "b2": {
      "sample_id": "SMP-1054",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 26643500,
      "score_precision": "10k_2dp",
      "basis": "score_boss"
@@ -21545,12 +21545,12 @@
     "total": 7556.12,
     "team_label": "狩勘女巫红弩箭"
    },
-   "fixed_dealer": "사냥 훈장의 마녀 릴리아",
+   "fixed_dealer": "사냥 서약의 마녀 릴리아",
    "fixed_dealer_source": "row_members",
    "members": [
     {
      "slot_no": 1,
-     "character_name": "사냥 훈장의 마녀 릴리아",
+     "character_name": "사냥 서약의 마녀 릴리아",
      "position": "딜러",
      "euphoria_state": "BASE"
     },
@@ -21573,7 +21573,7 @@
      "euphoria_state": "1광상"
     }
    ],
-   "party_signature": "37:1광상|J:1광상|리아논:BASE|사냥 훈장의 마녀 릴리아:BASE",
+   "party_signature": "37:1광상|J:1광상|리아논:BASE|사냥 서약의 마녀 릴리아:BASE",
    "composition_basis": "card_read",
    "position_known": 4,
    "euphoria_known": 4,
@@ -21608,7 +21608,7 @@
     },
     "b2": {
      "sample_id": "SMP-1103",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 11544000,
      "score_precision": "10k_1dp",
      "basis": "score_boss"
@@ -21691,7 +21691,7 @@
     },
     "b2": {
      "sample_id": "SMP-1106",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 11234300,
      "score_precision": "10k_2dp",
      "basis": "score_boss"
@@ -21774,7 +21774,7 @@
     },
     "b2": {
      "sample_id": "SMP-1027",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 6828000,
      "score_precision": "10k_1dp",
      "basis": "score_boss"
@@ -21857,7 +21857,7 @@
     },
     "b2": {
      "sample_id": "SMP-1115",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 7633000,
      "score_precision": "10k_1dp",
      "basis": "score_boss"
@@ -22521,7 +22521,7 @@
     },
     "b2": {
      "sample_id": "SMP-1030",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 25026000,
      "score_precision": "10k_1dp",
      "basis": "composition_only"
@@ -22767,7 +22767,7 @@
     },
     "b2": {
      "sample_id": "SMP-1223",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 44043000,
      "score_precision": "10k_1dp",
      "basis": "composition_only"
@@ -22781,12 +22781,12 @@
     "team_label": "狩勋女巫红弩箭",
     "evidence": "C1 — 무효 카드 재분류로 카드 근거 확보"
    },
-   "fixed_dealer": "사냥 훈장의 마녀 릴리아",
+   "fixed_dealer": "사냥 서약의 마녀 릴리아",
    "fixed_dealer_source": "row_members",
    "members": [
     {
      "slot_no": 1,
-     "character_name": "사냥 훈장의 마녀 릴리아",
+     "character_name": "사냥 서약의 마녀 릴리아",
      "position": "딜러",
      "euphoria_state": "BASE"
     },
@@ -22809,7 +22809,7 @@
      "euphoria_state": "1광상"
     }
    ],
-   "party_signature": "37:1광상|J:1광상|리아논:BASE|사냥 훈장의 마녀 릴리아:BASE",
+   "party_signature": "37:1광상|J:1광상|리아논:BASE|사냥 서약의 마녀 릴리아:BASE",
    "composition_basis": "card_read",
    "position_known": 4,
    "euphoria_known": 4,
@@ -22916,7 +22916,7 @@
    "rooms": {
     "b1": {
      "sample_id": "SMP-0428",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 20750000,
      "score_precision": "10k_1dp",
      "basis": "composition_only"
@@ -23433,7 +23433,7 @@
     },
     "b2": {
      "sample_id": null,
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 53291000,
      "score_precision": "10k_1dp",
      "basis": "card_read",
@@ -23528,7 +23528,7 @@
    "rooms": {
     "b1": {
      "sample_id": null,
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 16662000,
      "score_precision": "10k_1dp",
      "basis": "shared_clear:SMP-0430",
@@ -23631,7 +23631,7 @@
    "rooms": {
     "b1": {
      "sample_id": "SMP-0430",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 16662000,
      "score_precision": "10k_1dp",
      "basis": "existing_row"
@@ -23657,7 +23657,7 @@
    "sample_id": "SMP-0430",
    "room_code": "b1",
    "room": "1번방",
-   "boss_name": "태양의 총신"
+   "boss_name": "태양의 충신"
   },
   {
    "raid_party_id": "RP-0309",
@@ -23734,7 +23734,7 @@
    "rooms": {
     "b1": {
      "sample_id": null,
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 13470000,
      "score_precision": "10k_1dp",
      "basis": "shared_clear:SMP-0441",
@@ -23837,7 +23837,7 @@
    "rooms": {
     "b1": {
      "sample_id": "SMP-0441",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 13470000,
      "score_precision": "10k_1dp",
      "basis": "existing_row"
@@ -23863,7 +23863,7 @@
    "sample_id": "SMP-0441",
    "room_code": "b1",
    "room": "1번방",
-   "boss_name": "태양의 총신"
+   "boss_name": "태양의 충신"
   },
   {
    "raid_party_id": "RP-0311",
@@ -23940,7 +23940,7 @@
    "rooms": {
     "b1": {
      "sample_id": "SMP-0397",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 27334000,
      "score_precision": "10k_1dp",
      "basis": "existing_row"
@@ -24050,7 +24050,7 @@
     },
     "b2": {
      "sample_id": "SMP-0721",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 53291000,
      "score_precision": "10k_1dp",
      "basis": "existing_row"
@@ -24153,7 +24153,7 @@
     },
     "b2": {
      "sample_id": "SMP-0724",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 46970000,
      "score_precision": "10k_1dp",
      "basis": "existing_row",
@@ -24257,7 +24257,7 @@
     },
     "b2": {
      "sample_id": null,
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 46970000,
      "score_precision": "10k_1dp",
      "basis": "shared_clear:SMP-0724",
@@ -24361,7 +24361,7 @@
     },
     "b2": {
      "sample_id": "SMP-0734",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 18658000,
      "score_precision": "10k_1dp",
      "basis": "existing_row"
@@ -24463,7 +24463,7 @@
     },
     "b2": {
      "sample_id": "SMP-1613",
-     "boss_name": "태양의 총신",
+     "boss_name": "태양의 충신",
      "total_damage": 12195500,
      "score_precision": "10k_2dp",
      "basis": "existing_row"
@@ -24481,7 +24481,7 @@
    "sample_id": "SMP-1613",
    "room_code": "b2",
    "room": "2번방",
-   "boss_name": "태양의 총신"
+   "boss_name": "태양의 충신"
   },
   {
    "raid_party_id": "RP-0317",

@@ -1,5 +1,20 @@
 # v10.6-r10 (2026-12-14) — 4회차: 사용자 승인 11건 정정 (제미나이 R1 승인)
 
+## v10.6-r35 (2026-12-20) — SCHEMA 1.5.0 · 검증기 v1.16(C40~C52) · 7단계 화면 기준 · r35 형상 395건(325+70) · SMP-3099↔6312·SMP-1769↔4826 병합 · 이름 정본 통일(태양의 충신·사냥 서약의 마녀 릴리아) · 글린두르 4성 — 스테이징
+
+- 근거: 제미나이 총괄 R5(`work/r35_dryrun_20261220/gemini_r5_response.md`, 드라이런 APPROVED) · R1(`work/r35_staging_20261220/gemini_r1_response.md`, Q1 SMP-4826 물리삭제 A · Q2 글린두르 4성 · Q3 r26_ref 표시 문자열 치환 · Q4 홈 정적 요약 축약). 작업장 `work/r35_staging_20261220/`(스테이징 전용 — 정본·라이브·미니앱·Drive 무수정).
+- 규모: **표본 5,825 → 5,823**(물리 삭제 2) · **유효 4,872 → 4,870** · rollup_excluded **953** 유지 · **파티 3,683(활성 3,547 · deleted 136)** · 스키마 **1.5.0** · snapshot `a83e63d941d42770a296a2ae5f305d75`.
+- **SCHEMA 1.5.0 · 검증기 v1.16**: 신규 7종 필드(`screen_type` 8종 · `track` · `ui_lang` 5종 · `discard_reasons` 6종 · `adopted_fields` 10종 · `portray_source` 4종 · `is_assist` Boolean) · `kind` 10종(`raid_clear`·`psychube_card` 추가) · `eidolon` 공식 제거 · `euphoria_status` `PRE_RELEASE` 추가 · C40~C52(필드 존재 트리거, `--ledger-check` WARN 13 유지 · `--handoff` 엄격) · `DELETED_SMP_IDS` **92**(SMP-6312·SMP-4826 추가).
+- **드라이런 a~e 정규화**: `card_p0_status` 775→3값(`CONFIRMED_P0` 1,162 · `NON_P0_FOUND` 221 · `NO_EVIDENCE` 1,004 · null 3,437) · `eidolon` 76슬롯 → `portray` 72·`is_assist` true 9·null 4 · `RULE_INFERRED` 335슬롯 null 원복 · `PRE_RELEASE` 유효 62슬롯 · r35 325건(strict 21 · ranking 302 · NON_P0 2) 주입.
+- **샤드1 실물 프레임 확정분 +70건 = r35 총 395건**: `SMP-1853`(`CONFIRMED_P0` · `portray_source` `gauge_screen` · 4슬롯 portray 0 · `2_detail_party` t=7.5 · `6_battle_stat` t=578.5 캡처·수치) + `BV13SH56QE7B` 6★ 직접 유효 69건(`text_meta_ranking_rule` · `card_p0_basis` [rule_notice, title] · 규칙 카드 `1.全6星角色均为0塑。`) → `text_meta_ranking_rule` 371 · `text_meta_strict` 20 · `thumbnail_meta` 1 · `gauge_screen` 1. 5★ 29건 보류 유지.
+- **확정 데이터**: `SMP-3099 ↔ SMP-6312` 병합(SMP-3099 다중 출처 YouTube primary·Bilibili secondary `role` secondary 정규화 · source_author Neko Gamers · NON_P0_FOUND(All P5 제목) · 시각 10:46:21) · `SMP-1769 ↔ SMP-4826` 병합(SMP-1769 정본: clear_time/server_basis 13:36:14→13:56:14 · `数据总览(전체 데이터)` · damage_share 신설 브룸 7,940,913/74.43% · SMP-4826 물리 삭제) · 고아 파티 `ag4_p813`·`C10-SMP-4826` 논리 삭제 · `SMP-1568` 확정(사용자 "썸네일 p0 auto": 자동 · CONFIRMED_P0 · `thumbnail_meta` · 4슬롯 portray 0) · `MSG-01`/`MSG-08` 확인불가 유지 종결 기록.
+- **이름 표기 정본 통일**: `태양의 총신`→`태양의 충신`(specimens 339표본 · tab08 9곳 · parties·raid_parties·ssot_chars/ssot.js·note.js·raidindex.js·r26_ref.js·index.html·raid/index.html) · `사냥 훈장의 마녀 릴리아`→`사냥 서약의 마녀 릴리아`(specimens·parties·raid_parties·r26_ref.js·index.html·06 인라인; `릴리아` 본래 캐릭터는 별도 유지, ssot `ko_old`·alias는 구명칭 기록 보존). `r26_ref.js`는 표시 문자열만 치환(payload 깊은 비교 완전 동일 · md5 `1c4394cc…`→`f840710c…`, R1 Q3 승인).
+- **글린두르(CHR-026) star 3→4**: 한국 앱스토어 4.0 버전 기록·인벤·GameWith·yuanaruru 위키·Prydwen·Fandom 전원 4성 확인(R1 Q2 승인). `ssot_chars.json`·`ssot.js`.
+- **UI·문서**: 홈 정적 요약(`#seo-summary`) 축약(R1 Q4 승인 — 값·링크·표·면책 유지) · index 별칭맵 자기매핑 제거 · 표기 정리 문구 제거 · README 최신화(v10.6-r35).
+- **파생 층**: 06 인라인 유효 **3,933 → 3,931행** · 명함 {미확인 2,694 · 명함 1,019 · 비명함 218} · 상한 71 · ≥90M 148 · 186그룹 · cand07 42선 · dataset 7분할 재생성(p1~p7 3.67~3.94MB, 여유 1.30MB↑) · 정적 3페이지 r35 스냅샷 · manifest v10.6-r35·schema 1.5.0.
+- **불변**: `v14_mmr.js`·`mmr_v4.js` 무수정 · 07 정식 98팀 MMR(1388.2/522.5)·07 MMR v4 수치 불변 · `data.js`·저장값 87키 보존.
+- 검증: v1.16 `--ledger-check` **PASS · FAIL 0 · WARN 13** · 단위 테스트 **288/288 OK** · 고정 회귀·사진·종합 검증 결과는 `work/r35_staging_20261220/R35_PRE_STAGING_REPORT.md`.
+
 ## v10.6-r34 (2026-12-19) — v3 26행 병합(9 삭제·15 유지·2 확인불가) · 3건 정정 · 게이지 P0 SOP · 스테이징
 
 - 근거: 제미나이 총괄 R1 판정(`work/r34_staging_20261219/gemini_r1_response.md`) · 사용자 승인 `[추천] 네! 전체 재료 묶어서 r34 제미나이 설계·스테이징 착수해 줘`. 작업장 `work/r34_staging_20261219/`(스테이징 전용 — 정본·라이브·미니앱·Drive 무수정).

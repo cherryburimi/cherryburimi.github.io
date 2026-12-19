@@ -1,11 +1,11 @@
 {
- "dataset_version": "v10.6-r34",
- "schema_version": "1.4.1",
+ "dataset_version": "v10.6-r35",
+ "schema_version": "1.5.0",
  "base_dataset_version": "v10.6",
  "base_revision": "v10.6-r29",
- "revision": "v10.6-r34",
- "created_at": "2026-12-19T20:37:26+09:00",
- "source_generated_at": "2026-12-19",
+ "revision": "v10.6-r35",
+ "created_at": "2026-12-20T01:49:53+09:00",
+ "source_generated_at": "2026-12-20",
  "source_collection": "downloads/cherryburimi_specimens_v10_6.json (1,612행)",
  "user_confirmed_batch": {
   "date": "2026-12-14",
@@ -109,25 +109,25 @@
  },
  "snapshot": {
   "immutable": true,
-  "snapshot_id": "689d27444b3f3a88c6364fd809f0b6ed",
+  "snapshot_id": "a83e63d941d42770a296a2ae5f305d75",
   "files": [
    {
     "path": "data/current/parties.json",
-    "bytes": 5061678,
-    "md5": "0a47a4eff7ef27c214f8203371fbda4f",
-    "sha256": "0050e6b6d0126f12ddc6027c39e05fe592d0bf2122e0aa4578352613f8e1ae9f"
+    "bytes": 5062419,
+    "md5": "d6afed074735748bf2cb6040c20a3fe6",
+    "sha256": "026d3ad316c33d9ae268cd43779635d5e57bc2323e3bff86acb62d288185d585"
    },
    {
     "path": "data/current/specimens.json",
-    "bytes": 25606552,
-    "md5": "3980a880c806e9d00e52922bab55fd91",
-    "sha256": "6f1a981b4671362ef6762154f012dfd7ccb46f25719fa12f8de906994253d758"
+    "bytes": 25864381,
+    "md5": "b940b2f62119808c1f44a6ce0643c26a",
+    "sha256": "92f0b27ae9e6b0a96800b7d62c72e73deb3aa027c9cb01d27cb152e48cea6238"
    },
    {
     "path": "data/current/tab08.json",
     "bytes": 404190,
-    "md5": "b06d36965a1db05a1210d6b7c629d87d",
-    "sha256": "c97505a19f1cf7161af8dfeff66faa933852da181cd9d0eddb7a9142be637178"
+    "md5": "3b06c99004fac1aee1065ba662a29fee",
+    "sha256": "e4c6a66c99514db91d204aac08c72a69cf237ec5169fe821c29b1f7783ed2606"
    }
   ]
  },
@@ -135,23 +135,23 @@
  "counts": {
   "parties": 3683,
   "parties_in_file": 3683,
-  "specimens": 5825,
+  "specimens": 5823,
   "characters": 142,
   "bosses": 29,
   "unregistered_characters": 4,
-  "parties_active": 3549,
-  "parties_deleted": 134,
+  "parties_active": 3547,
+  "parties_deleted": 136,
   "raid_parties": 328,
   "raid_ranking_specimens": 175,
   "rollup_excluded": 953,
   "specimens_with_rooms": 21,
   "specimens_with_row_capture": 70,
-  "composition_direct": 4093,
+  "composition_direct": 4091,
   "composition_party_row": 808,
   "composition_derived": 269,
-  "specimens_effective": 4872,
-  "specimens_with_card_capture": 3653,
-  "server_cn": 2310,
+  "specimens_effective": 4870,
+  "specimens_with_card_capture": 3651,
+  "server_cn": 2308,
   "server_unknown": 303,
   "raid_parties_active": 293,
   "raid_parties_duplicate": 35,
@@ -208,8 +208,8 @@
   "reuse_forbidden": true,
   "renumber_forbidden": true,
   "removal_policy": "physical_delete",
-  "hold_note": "SMP-2095 skipped 유지 · mane 525(SMP-6352~6876) 예약·미편입 · 01e HOLD(SMP-3456~3461) · 다음 번호 SMP-7548 · r33 물리 삭제 81 + r34 물리 삭제 9 = 누적 90(deleted_specimens) — 재사용·재부여 금지 · v1.15 C1_SAMPLE_ID: 예약/HOLD/skip/물리 삭제 번호 사용 시 FAIL",
-  "deleted_count": 90,
+  "hold_note": "SMP-2095 skipped 유지 · mane 525(SMP-6352~6876) 예약·미편입 · 01e HOLD(SMP-3456~3461) · 다음 번호 SMP-7548 · r33 물리 삭제 81 + r34 물리 삭제 9 + r35 물리 삭제 2(SMP-6312·SMP-4826) = 누적 92(deleted_specimens) — 재사용·재부여 금지 · v1.16 C1_SAMPLE_ID: 예약/HOLD/skip/물리 삭제 번호 사용 시 FAIL",
+  "deleted_count": 92,
   "deleted_specimens": [
    "SMP-1932",
    "SMP-3129",
@@ -296,11 +296,13 @@
    "SMP-4816",
    "SMP-4820",
    "SMP-4823",
+   "SMP-4826",
    "SMP-4828",
    "SMP-4850",
    "SMP-4905",
    "SMP-4921",
-   "SMP-4922"
+   "SMP-4922",
+   "SMP-6312"
   ]
  },
  "policies": {
@@ -392,21 +394,21 @@
  "files": [
   {
    "path": "data/current/parties.json",
-   "bytes": 5061678,
-   "md5": "0a47a4eff7ef27c214f8203371fbda4f",
-   "sha256": "0050e6b6d0126f12ddc6027c39e05fe592d0bf2122e0aa4578352613f8e1ae9f"
+   "bytes": 5062419,
+   "md5": "d6afed074735748bf2cb6040c20a3fe6",
+   "sha256": "026d3ad316c33d9ae268cd43779635d5e57bc2323e3bff86acb62d288185d585"
   },
   {
    "path": "data/current/specimens.json",
-   "bytes": 25606552,
-   "md5": "3980a880c806e9d00e52922bab55fd91",
-   "sha256": "6f1a981b4671362ef6762154f012dfd7ccb46f25719fa12f8de906994253d758"
+   "bytes": 25864381,
+   "md5": "b940b2f62119808c1f44a6ce0643c26a",
+   "sha256": "92f0b27ae9e6b0a96800b7d62c72e73deb3aa027c9cb01d27cb152e48cea6238"
   },
   {
    "path": "data/current/tab08.json",
    "bytes": 404190,
-   "md5": "b06d36965a1db05a1210d6b7c629d87d",
-   "sha256": "c97505a19f1cf7161af8dfeff66faa933852da181cd9d0eddb7a9142be637178"
+   "md5": "3b06c99004fac1aee1065ba662a29fee",
+   "sha256": "e4c6a66c99514db91d204aac08c72a69cf237ec5169fe821c29b1f7783ed2606"
   }
  ],
  "dealer_conflicts_r7": {
@@ -2950,11 +2952,13 @@
   "SMP-4816",
   "SMP-4820",
   "SMP-4823",
+  "SMP-4826",
   "SMP-4828",
   "SMP-4850",
   "SMP-4905",
   "SMP-4921",
-  "SMP-4922"
+  "SMP-4922",
+  "SMP-6312"
  ],
  "r33_apply": {
   "date": "2026-12-19",
@@ -3108,6 +3112,121 @@
     "bytes": 399221,
     "md5": "cacf06ffa9fcf0db8f2bf8e407624784",
     "sha256": "33553b52527a004b78b77f8b4f27c382b1ad5b6e455d74cb7d05ff8aa887fc73"
+   }
+  ]
+ },
+ "r35_apply": {
+  "date": "2026-12-20",
+  "revision": "v10.6-r35",
+  "schema": "1.5.0",
+  "basis": "제미나이 총괄 R5(드라이런 APPROVED) · R1(2026-12-20: Q1 SMP-4826 물리삭제 A · Q2 글린두르 4성 · Q3 r26_ref 문자열 치환 · Q4 정적 요약 축약)",
+  "validator": "v1.16 (DELETED_SMP_IDS 92 · C40~C52 · C35_P0_GAUGE WARN · --ledger-check PASS FAIL 0 WARN 13)",
+  "dryrun_ae": "card_p0_status 775→3값 · eidolon 76슬롯 제거 · RULE_INFERRED 335슬롯 원복 · PRE_RELEASE 유효 62슬롯 · r35 325건 주입",
+  "injection_extra_70": "SMP-1853 gauge_screen(2_detail_party t=7.5 · 6_battle_stat t=578.5) 1건 + BV13SH56QE7B 6★ 직접 유효 69건(text_meta_ranking_rule) → r35 총 395건 편입 · 보류 5★ 29건",
+  "deleted_specimens": [
+   "SMP-6312",
+   "SMP-4826"
+  ],
+  "deleted_total": 92,
+  "merged": {
+   "SMP-3099←SMP-6312": {
+    "orphan_party_deleted": "ag4_p813"
+   },
+   "SMP-1769←SMP-4826": {
+    "orphan_party_deleted": "C10-SMP-4826"
+   }
+  },
+  "edited": [
+   "SMP-3099 다중 출처(YouTube primary·Bilibili secondary) · source_author Neko Gamers · NON_P0_FOUND(All P5 제목) · 시각 10:46:21 정리",
+   "SMP-1568 확정: mode 자동 · CONFIRMED_P0 · portray_source thumbnail_meta · 4슬롯 portray 0",
+   "SMP-1853: CONFIRMED_P0 · gauge_screen · 4슬롯 portray 0 · 2_detail_party·6_battle_stat 캡처 추가",
+   "SMP-1769: clear_time/server_basis 13:36:14→13:56:14 · composition_evidence 数据总览(전체 데이터) 탭 · damage_share 신설(브룸 7,940,913/74.43%)",
+   "MSG-01·MSG-08 확인불가 유지 종결 기록",
+   "글린두르(CHR-026) star 3→4 (ssot_chars.json · ssot.js)"
+  ],
+  "name_fix": {
+   "boss": "태양의 총신 → 태양의 충신 (specimens·parties·raid_parties·tab08·ssot·note.js·raidindex.js·r26_ref.js·index.html·raid/index.html)",
+   "character": "사냥 훈장의 마녀 릴리아 → 사냥 서약의 마녀 릴리아 (specimens·parties·raid_parties·r26_ref.js·index.html·06 인라인)"
+  },
+  "parties": {
+   "active": 3547,
+   "deleted": 136,
+   "deleted_parties_added": [
+    "ag4_p813",
+    "C10-SMP-4826"
+   ]
+  },
+  "unchanged": "v14_mmr.js · mmr_v4.js · raid_parties 수치 · data.js · 07 정식 98팀 MMR · 07 MMR v4 수치 · 저장값 87키",
+  "r26_ref_js": "표시 문자열만 치환(총신→충신 12 · 훈장→서약 28) — payload 깊은 비교 완전 동일, md5 1c4394cc→f840710c (제미나이 R1 Q3 승인)",
+  "ledger_after": "표본 5823 · 유효 4870 · rollup_excluded 953 · 파티 3683(활성 3547 · deleted 136)",
+  "counts_skipped": {
+   "specimens_score_precision_10k_1dp": [
+    1465,
+    1469
+   ],
+   "specimens_with_source_urls": [
+    5686,
+    5105
+   ],
+   "specimens_with_source_url_scope": [
+    923,
+    564
+   ],
+   "specimens_version_misang": [
+    0,
+    17
+   ],
+   "specimens_version_verification_post_date": [
+    1208,
+    492
+   ],
+   "specimens_version_verification_clear_time": [
+    3084,
+    24
+   ],
+   "specimens_video_label_confidence_high": [
+    1153,
+    813
+   ],
+   "specimens_with_total_damage": [
+    5399,
+    1623
+   ],
+   "specimens_total_damage_null": [
+    426,
+    53
+   ],
+   "specimens_total_damage_raw_integer": [
+    3795,
+    15
+   ],
+   "specimens_with_rooms": [
+    872,
+    21
+   ]
+  }
+ },
+ "snapshot_pre_r35": {
+  "immutable": true,
+  "snapshot_id": "689d27444b3f3a88c6364fd809f0b6ed",
+  "files": [
+   {
+    "path": "data/current/parties.json",
+    "bytes": 5061678,
+    "md5": "0a47a4eff7ef27c214f8203371fbda4f",
+    "sha256": "0050e6b6d0126f12ddc6027c39e05fe592d0bf2122e0aa4578352613f8e1ae9f"
+   },
+   {
+    "path": "data/current/specimens.json",
+    "bytes": 25606552,
+    "md5": "3980a880c806e9d00e52922bab55fd91",
+    "sha256": "6f1a981b4671362ef6762154f012dfd7ccb46f25719fa12f8de906994253d758"
+   },
+   {
+    "path": "data/current/tab08.json",
+    "bytes": 404190,
+    "md5": "b06d36965a1db05a1210d6b7c629d87d",
+    "sha256": "c97505a19f1cf7161af8dfeff66faa933852da181cd9d0eddb7a9142be637178"
    }
   ]
  }

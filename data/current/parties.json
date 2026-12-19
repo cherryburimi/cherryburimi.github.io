@@ -124,9 +124,9 @@
    "mode null → 자동/수동 미상으로 06 통계·필터·07 MMR 계산에서 제외(별도 접힘 블록 표시)"
   ],
   "party_master_count": 285,
-  "deleted_count": 134,
+  "deleted_count": 136,
   "rule": "표본 집계 필드(sample_ids·card_specimen_stats) 미저장 — 로드 시 파생 뷰",
-  "active_count": 3549,
+  "active_count": 3547,
   "changes_v10_6_r17": [
    "N-EUPH-K202 — K-202 4인·포지션·광상 정정(레굴루스 딜러 2광상·코펠리아) 후 q020 병합",
    "R-S8-4 — SMP-1543·1545·1546·1548 4인 정정(파티 재정의 · K-124→v119 · K-127→v114 병합)",
@@ -206,6 +206,16 @@
     "C5-SMP-4577",
     "q071-e2",
     "NEW-S2-066"
+   ]
+  },
+  "r35_apply": {
+   "date": "2026-12-20",
+   "revision": "v10.6-r35",
+   "note": "r35 — SMP-3099↔SMP-6312 · SMP-1769↔SMP-4826 동일클리어 병합(표본 2건 물리삭제) → 고아 파티 ag4_p813 · C10-SMP-4826 논리 삭제(status=\"deleted\", sample_ids 보존, deleted_at, r35_note).",
+   "deleted_parties_added": 2,
+   "deleted_parties": [
+    "ag4_p813",
+    "C10-SMP-4826"
    ]
   }
  },
@@ -2580,12 +2590,12 @@
   },
   {
    "party_id": "q022",
-   "party_name": "사냥 훈장의 마녀 릴리아 간파 파티",
+   "party_name": "사냥 서약의 마녀 릴리아 간파 파티",
    "party_archetype": "통찰",
    "slots": [
     {
      "slot_no": 1,
-     "character_name": "사냥 훈장의 마녀 릴리아",
+     "character_name": "사냥 서약의 마녀 릴리아",
      "position": "딜러",
      "euphoria_state": "미광상",
      "position_status": "VERIFIED",
@@ -2618,7 +2628,7 @@
    ],
    "base_character_cn": {
     "character_name": "사냥 서약의 마녀 릴리아",
-    "tab08_name": "사냥 훈장의 마녀 릴리아",
+    "tab08_name": "사냥 서약의 마녀 릴리아",
     "status": "VERIFIED",
     "note": "중섭 기준 캐릭터의 한섭 그룹 출시일 없음"
    },
@@ -2640,7 +2650,7 @@
    "raw_version": "4.0",
    "raw_source_party_id": "q022",
    "raw_dealer_characters": [
-    "사냥 훈장의 마녀 릴리아"
+    "사냥 서약의 마녀 릴리아"
    ],
    "raw_tanker_characters": [
     "J"
@@ -2652,7 +2662,7 @@
    "raw_position_note": "원문 roles 병합",
    "raw_euphoria_note": "원문 euphState 병합",
    "euphoria_states_observed": {
-    "사냥 훈장의 마녀 릴리아": [
+    "사냥 서약의 마녀 릴리아": [
      "미광상"
     ],
     "리아논": [
@@ -2672,10 +2682,10 @@
    "card_judged_at": "2026-12-12T23:45:00+09:00",
    "status": "active",
    "merged_into": null,
-   "party_signature": "37:1광상|J:1광상|리아논:BASE|사냥 훈장의 마녀 릴리아:BASE",
-   "fixed_dealer": "사냥 훈장의 마녀 릴리아",
+   "party_signature": "37:1광상|J:1광상|리아논:BASE|사냥 서약의 마녀 릴리아:BASE",
+   "fixed_dealer": "사냥 서약의 마녀 릴리아",
    "fixed_dealer_source": "slot_dealer",
-   "dealer_label": "사냥 훈장의 마녀 릴리아",
+   "dealer_label": "사냥 서약의 마녀 릴리아",
    "dealer_label_source": "raw_dealer_characters_order"
   },
   {
@@ -9454,12 +9464,12 @@
   },
   {
    "party_id": "q079",
-   "party_name": "사냥 훈장의 마녀 릴리아 간파 파티",
+   "party_name": "사냥 서약의 마녀 릴리아 간파 파티",
    "party_archetype": "통찰",
    "slots": [
     {
      "slot_no": 1,
-     "character_name": "사냥 훈장의 마녀 릴리아",
+     "character_name": "사냥 서약의 마녀 릴리아",
      "position": "딜러",
      "euphoria_state": "미광상",
      "position_status": "VERIFIED",
@@ -9514,7 +9524,7 @@
    "raw_version": "4.1",
    "raw_source_party_id": "q079",
    "raw_dealer_characters": [
-    "사냥 훈장의 마녀 릴리아"
+    "사냥 서약의 마녀 릴리아"
    ],
    "raw_tanker_characters": [
     "페르히타"
@@ -9525,7 +9535,7 @@
    "raw_position_note": "원문 roles 병합",
    "raw_euphoria_note": "원문 euphState 병합",
    "euphoria_states_observed": {
-    "사냥 훈장의 마녀 릴리아": [
+    "사냥 서약의 마녀 릴리아": [
      "미광상"
     ],
     "37": [
@@ -9545,10 +9555,10 @@
    "card_judged_at": "2026-12-12T23:45:00+09:00",
    "status": "active",
    "merged_into": null,
-   "party_signature": "37:1광상|리아논:BASE|사냥 훈장의 마녀 릴리아:BASE|페르히타:BASE",
-   "fixed_dealer": "사냥 훈장의 마녀 릴리아",
+   "party_signature": "37:1광상|리아논:BASE|사냥 서약의 마녀 릴리아:BASE|페르히타:BASE",
+   "fixed_dealer": "사냥 서약의 마녀 릴리아",
    "fixed_dealer_source": "slot_dealer",
-   "dealer_label": "사냥 훈장의 마녀 릴리아",
+   "dealer_label": "사냥 서약의 마녀 릴리아",
    "dealer_label_source": "raw_dealer_characters_order"
   },
   {
@@ -12609,12 +12619,12 @@
   },
   {
    "party_id": "q112",
-   "party_name": "사냥 훈장의 마녀 릴리아 간파 파티",
+   "party_name": "사냥 서약의 마녀 릴리아 간파 파티",
    "party_archetype": "간파",
    "slots": [
     {
      "slot_no": 1,
-     "character_name": "사냥 훈장의 마녀 릴리아",
+     "character_name": "사냥 서약의 마녀 릴리아",
      "position": "딜러",
      "euphoria_state": "미광상",
      "position_status": "VERIFIED",
@@ -12675,7 +12685,7 @@
    "raw_version": "4.1",
    "raw_source_party_id": "q112",
    "raw_dealer_characters": [
-    "사냥 훈장의 마녀 릴리아"
+    "사냥 서약의 마녀 릴리아"
    ],
    "raw_tanker_characters": [
     "페르히타"
@@ -12687,7 +12697,7 @@
    "raw_position_note": "원문 roles 병합",
    "raw_euphoria_note": "원문 euphState 병합",
    "euphoria_states_observed": {
-    "사냥 훈장의 마녀 릴리아": [
+    "사냥 서약의 마녀 릴리아": [
      "미광상"
     ],
     "갈기 모래": [
@@ -12707,10 +12717,10 @@
    "card_judged_at": "2026-12-12T23:45:00+09:00",
    "status": "active",
    "merged_into": null,
-   "party_signature": "37:1광상|갈기 모래:2광상|사냥 훈장의 마녀 릴리아:BASE|페르히타:BASE",
-   "fixed_dealer": "사냥 훈장의 마녀 릴리아",
+   "party_signature": "37:1광상|갈기 모래:2광상|사냥 서약의 마녀 릴리아:BASE|페르히타:BASE",
+   "fixed_dealer": "사냥 서약의 마녀 릴리아",
    "fixed_dealer_source": "slot_dealer",
-   "dealer_label": "사냥 훈장의 마녀 릴리아",
+   "dealer_label": "사냥 서약의 마녀 릴리아",
    "dealer_label_source": "raw_dealer_characters_order"
   },
   {
@@ -25544,7 +25554,7 @@
     },
     {
      "slot_no": 2,
-     "character_name": "사냥 훈장의 마녀 릴리아",
+     "character_name": "사냥 서약의 마녀 릴리아",
      "position": "딜러",
      "euphoria_state": "미광상",
      "position_status": "VERIFIED",
@@ -25552,7 +25562,7 @@
      "euphoria_archetype": null,
      "euphoria_archetype_match": null,
      "euphoria_archetype_note": "1광상 계열 술식/추가 행동 · 2광상 계열 추가 행동 — 파티 계열 '간파' · 두 단계 계열 어디에도 없음 → 계열 판별 불가",
-     "euphoria_evidence": "탭08: 사냥 훈장의 마녀 릴리아 1·2광상 미구현 → 미광상"
+     "euphoria_evidence": "탭08: 사냥 서약의 마녀 릴리아 1·2광상 미구현 → 미광상"
     },
     {
      "slot_no": 3,
@@ -25604,7 +25614,7 @@
    "dealer_assignment": {
     "characters": [
      "37",
-     "사냥 훈장의 마녀 릴리아"
+     "사냥 서약의 마녀 릴리아"
     ],
     "tier": 2,
     "source": "party_name(2인)",
@@ -25643,10 +25653,10 @@
    "merged_into": "q079",
    "merge_reason": "중복 감사 merge_plan — 정본 q079",
    "status": "deleted",
-   "party_signature": "37:1광상|리아논:BASE|사냥 훈장의 마녀 릴리아:BASE|페르히타:BASE",
+   "party_signature": "37:1광상|리아논:BASE|사냥 서약의 마녀 릴리아:BASE|페르히타:BASE",
    "fixed_dealer": null,
    "fixed_dealer_source": "ambiguous_or_none",
-   "dealer_label": "37·사냥 훈장의 마녀 릴리아",
+   "dealer_label": "37·사냥 서약의 마녀 릴리아",
    "dealer_label_source": "slot_dealer",
    "verification_status_before_r23_cleanup": "UNVERIFIED",
    "verification_note": "논리 삭제·병합 파티 — verification_status 를 MERGED 로 통일(2026-12-15 정비, §6-4)",
@@ -26563,7 +26573,7 @@
     },
     {
      "slot_no": 2,
-     "character_name": "사냥 훈장의 마녀 릴리아",
+     "character_name": "사냥 서약의 마녀 릴리아",
      "position": "딜러",
      "euphoria_state": "미광상",
      "position_status": "VERIFIED",
@@ -26573,7 +26583,7 @@
      "euphoria_archetype_note": "1광상 계열 술식/추가 행동 · 2광상 계열 추가 행동 — 파티 계열 '술식' = 1광상 계열 전용(서로소)",
      "euphoria_candidate": "1광상",
      "euphoria_candidate_evidence": "계열 정황(R10) — 파티 계열 '술식' = 1광상 계열 전용(1광상 술식/추가 행동 · 2광상 추가 행동) · 원문·표본 표기 없음 → 상태 미확정",
-     "euphoria_evidence": "탭08: 사냥 훈장의 마녀 릴리아 1·2광상 미구현 → 미광상"
+     "euphoria_evidence": "탭08: 사냥 서약의 마녀 릴리아 1·2광상 미구현 → 미광상"
     },
     {
      "slot_no": 3,
@@ -26624,7 +26634,7 @@
    "dealer_assignment": {
     "characters": [
      "J",
-     "사냥 훈장의 마녀 릴리아"
+     "사냥 서약의 마녀 릴리아"
     ],
     "tier": 2,
     "source": "party_name(2인)",
@@ -26663,10 +26673,10 @@
    "merged_into": "q022",
    "merge_reason": "중복 감사 merge_plan — 정본 q022",
    "status": "deleted",
-   "party_signature": "37:1광상|J:1광상|리아논:BASE|사냥 훈장의 마녀 릴리아:BASE",
+   "party_signature": "37:1광상|J:1광상|리아논:BASE|사냥 서약의 마녀 릴리아:BASE",
    "fixed_dealer": null,
    "fixed_dealer_source": "ambiguous_or_none",
-   "dealer_label": "J·사냥 훈장의 마녀 릴리아",
+   "dealer_label": "J·사냥 서약의 마녀 릴리아",
    "dealer_label_source": "slot_dealer",
    "verification_status_before_r23_cleanup": "UNVERIFIED",
    "verification_note": "논리 삭제·병합 파티 — verification_status 를 MERGED 로 통일(2026-12-15 정비, §6-4)",
@@ -27010,12 +27020,12 @@
   },
   {
    "party_id": "K-228",
-   "party_name": "사냥 훈장의 마녀 릴리아 술식 파티",
+   "party_name": "사냥 서약의 마녀 릴리아 술식 파티",
    "party_archetype": "술식",
    "slots": [
     {
      "slot_no": 1,
-     "character_name": "사냥 훈장의 마녀 릴리아",
+     "character_name": "사냥 서약의 마녀 릴리아",
      "position": "딜러",
      "position_status": "UNVERIFIED",
      "euphoria_state": "미광상",
@@ -27084,7 +27094,7 @@
     "candidates": [],
     "pending": [],
     "secondary_dealers": [
-     "사냥 훈장의 마녀 릴리아"
+     "사냥 서약의 마녀 릴리아"
     ],
     "secondary_note": "구성원 역할 이력 다수결·고정 규칙으로 딜러가 된 추가 딜러(파티명·dl 부여 아님)"
    },
@@ -27117,10 +27127,10 @@
    "merged_into": "q022",
    "merge_reason": "정정 후 다른 활성 파티와 4인·광상 시그니처 동일 — 정본은 가족 합계 큰 쪽",
    "status": "deleted",
-   "party_signature": "37:1광상|J:1광상|리아논:BASE|사냥 훈장의 마녀 릴리아:BASE",
+   "party_signature": "37:1광상|J:1광상|리아논:BASE|사냥 서약의 마녀 릴리아:BASE",
    "fixed_dealer": null,
    "fixed_dealer_source": "ambiguous_or_none",
-   "dealer_label": "사냥 훈장의 마녀 릴리아·J",
+   "dealer_label": "사냥 서약의 마녀 릴리아·J",
    "dealer_label_source": "slot_dealer",
    "verification_status_before_r23_cleanup": "VERIFIED",
    "verification_note": "논리 삭제·병합 파티 — verification_status 를 MERGED 로 통일(2026-12-15 정비, §6-4)",
@@ -28252,7 +28262,7 @@
    "slots": [
     {
      "slot_no": 1,
-     "character_name": "사냥 훈장의 마녀 릴리아",
+     "character_name": "사냥 서약의 마녀 릴리아",
      "position": "딜러",
      "euphoria_state": "미광상",
      "position_status": "VERIFIED",
@@ -28260,7 +28270,7 @@
      "euphoria_archetype": null,
      "euphoria_archetype_match": null,
      "euphoria_archetype_note": "1광상 계열 술식/추가 행동 · 2광상 계열 추가 행동 — 파티 계열 '간파' · 두 단계 계열 어디에도 없음 → 계열 판별 불가",
-     "euphoria_evidence": "탭08: 사냥 훈장의 마녀 릴리아 1·2광상 미구현 → 미광상"
+     "euphoria_evidence": "탭08: 사냥 서약의 마녀 릴리아 1·2광상 미구현 → 미광상"
     },
     {
      "slot_no": 2,
@@ -28322,7 +28332,7 @@
    "raw_euphoria_note": "광상 상태 원문 없음",
    "dealer_assignment": {
     "characters": [
-     "사냥 훈장의 마녀 릴리아"
+     "사냥 서약의 마녀 릴리아"
     ],
     "tier": 2,
     "source": "party_name",
@@ -28359,10 +28369,10 @@
    "merged_into": "q112",
    "merge_reason": "중복 감사 merge_plan — 정본 q112",
    "status": "deleted",
-   "party_signature": "37:1광상|갈기 모래:UNK|사냥 훈장의 마녀 릴리아:BASE|페르히타:BASE",
-   "fixed_dealer": "사냥 훈장의 마녀 릴리아",
+   "party_signature": "37:1광상|갈기 모래:UNK|사냥 서약의 마녀 릴리아:BASE|페르히타:BASE",
+   "fixed_dealer": "사냥 서약의 마녀 릴리아",
    "fixed_dealer_source": "slot_dealer",
-   "dealer_label": "사냥 훈장의 마녀 릴리아",
+   "dealer_label": "사냥 서약의 마녀 릴리아",
    "dealer_label_source": "slot_dealer",
    "verification_status_before_r23_cleanup": "UNVERIFIED",
    "verification_note": "논리 삭제·병합 파티 — verification_status 를 MERGED 로 통일(2026-12-15 정비, §6-4)",
@@ -30221,7 +30231,7 @@
     },
     {
      "slot_no": 2,
-     "character_name": "사냥 훈장의 마녀 릴리아",
+     "character_name": "사냥 서약의 마녀 릴리아",
      "position": "딜러",
      "euphoria_state": "미광상",
      "position_status": "VERIFIED",
@@ -30229,7 +30239,7 @@
      "euphoria_archetype": null,
      "euphoria_archetype_match": null,
      "euphoria_archetype_note": "1광상 계열 술식/추가 행동 · 2광상 계열 추가 행동 — 파티 계열 '여광' · 두 단계 계열 어디에도 없음 → 계열 판별 불가",
-     "euphoria_evidence": "탭08: 사냥 훈장의 마녀 릴리아 1·2광상 미구현 → 미광상"
+     "euphoria_evidence": "탭08: 사냥 서약의 마녀 릴리아 1·2광상 미구현 → 미광상"
     },
     {
      "slot_no": 3,
@@ -30288,7 +30298,7 @@
     "candidates": [],
     "pending": [],
     "secondary_dealers": [
-     "사냥 훈장의 마녀 릴리아"
+     "사냥 서약의 마녀 릴리아"
     ],
     "secondary_note": "구성원 역할 이력 다수결·고정 규칙으로 딜러가 된 추가 딜러(파티명·dl 부여 아님)"
    },
@@ -30319,10 +30329,10 @@
    "card_judged_at": "2026-12-12T23:45:00+09:00",
    "status": "active",
    "merged_into": null,
-   "party_signature": "몰디르:1광상|베릴:1광상|브룸:BASE|사냥 훈장의 마녀 릴리아:BASE",
+   "party_signature": "몰디르:1광상|베릴:1광상|브룸:BASE|사냥 서약의 마녀 릴리아:BASE",
    "fixed_dealer": null,
    "fixed_dealer_source": "ambiguous_or_none",
-   "dealer_label": "베릴·사냥 훈장의 마녀 릴리아",
+   "dealer_label": "베릴·사냥 서약의 마녀 릴리아",
    "dealer_label_source": "slot_dealer"
   },
   {
@@ -30633,7 +30643,7 @@
     "candidates": [],
     "pending": [],
     "secondary_dealers": [
-     "사냥 훈장의 마녀 릴리아"
+     "사냥 서약의 마녀 릴리아"
     ],
     "secondary_note": "구성원 역할 이력 다수결·고정 규칙으로 딜러가 된 추가 딜러(파티명·dl 부여 아님)"
    },
@@ -35205,12 +35215,12 @@
   },
   {
    "party_id": "q022-e4",
-   "party_name": "사냥 훈장의 마녀 릴리아 간파 파티",
+   "party_name": "사냥 서약의 마녀 릴리아 간파 파티",
    "party_archetype": "통찰",
    "slots": [
     {
      "slot_no": 1,
-     "character_name": "사냥 훈장의 마녀 릴리아",
+     "character_name": "사냥 서약의 마녀 릴리아",
      "position": "딜러",
      "euphoria_state": "미광상",
      "position_status": "USER_CONFIRMED",
@@ -35251,7 +35261,7 @@
    ],
    "base_character_cn": {
     "character_name": "사냥 서약의 마녀 릴리아",
-    "tab08_name": "사냥 훈장의 마녀 릴리아",
+    "tab08_name": "사냥 서약의 마녀 릴리아",
     "status": "VERIFIED",
     "note": "중섭 기준 캐릭터의 한섭 그룹 출시일 없음"
    },
@@ -35273,7 +35283,7 @@
    "raw_version": "4.0",
    "raw_source_party_id": "q022",
    "raw_dealer_characters": [
-    "사냥 훈장의 마녀 릴리아"
+    "사냥 서약의 마녀 릴리아"
    ],
    "raw_tanker_characters": [
     "J"
@@ -35284,7 +35294,7 @@
    "raw_position_note": "원문 roles 병합",
    "raw_euphoria_note": "원문 euphState 병합",
    "euphoria_states_observed": {
-    "사냥 훈장의 마녀 릴리아": [
+    "사냥 서약의 마녀 릴리아": [
      "미광상"
     ],
     "리아논": [
@@ -35302,7 +35312,7 @@
    "card_evidence_source": "소속 표본 집계(15건: yes 15)",
    "card_judged_by": "specimen_aggregate",
    "card_judged_at": "2026-12-12T23:45:00+09:00",
-   "party_name_display": "사냥 훈장의 마녀 릴리아 간파 파티",
+   "party_name_display": "사냥 서약의 마녀 릴리아 간파 파티",
    "split_from": "q022",
    "split_at": "2026-12-14T12:40:00+09:00",
    "split_reason": "사용자 확인(2026-12-14): 표본 광상 상태가 달라 별도 파티로 분리(사용자 G-EUPH-CONFLICT — 광상이 다르면 다른 파티)",
@@ -35310,7 +35320,7 @@
     "role": "variant",
     "label": "광상 적용(관측)",
     "signature": {
-     "사냥 훈장의 마녀 릴리아": "미광상",
+     "사냥 서약의 마녀 릴리아": "미광상",
      "리아논": "미광상",
      "37": "1광상",
      "J": "미광상"
@@ -35321,20 +35331,20 @@
    },
    "status": "active",
    "merged_into": null,
-   "party_signature": "37:1광상|J:BASE|리아논:BASE|사냥 훈장의 마녀 릴리아:BASE",
-   "fixed_dealer": "사냥 훈장의 마녀 릴리아",
+   "party_signature": "37:1광상|J:BASE|리아논:BASE|사냥 서약의 마녀 릴리아:BASE",
+   "fixed_dealer": "사냥 서약의 마녀 릴리아",
    "fixed_dealer_source": "slot_dealer",
-   "dealer_label": "사냥 훈장의 마녀 릴리아",
+   "dealer_label": "사냥 서약의 마녀 릴리아",
    "dealer_label_source": "raw_dealer_characters_order"
   },
   {
    "party_id": "q022-base",
-   "party_name": "사냥 훈장의 마녀 릴리아 간파 파티",
+   "party_name": "사냥 서약의 마녀 릴리아 간파 파티",
    "party_archetype": "통찰",
    "slots": [
     {
      "slot_no": 1,
-     "character_name": "사냥 훈장의 마녀 릴리아",
+     "character_name": "사냥 서약의 마녀 릴리아",
      "position": "딜러",
      "euphoria_state": "미광상",
      "position_status": "USER_CONFIRMED",
@@ -35375,7 +35385,7 @@
    ],
    "base_character_cn": {
     "character_name": "사냥 서약의 마녀 릴리아",
-    "tab08_name": "사냥 훈장의 마녀 릴리아",
+    "tab08_name": "사냥 서약의 마녀 릴리아",
     "status": "VERIFIED",
     "note": "중섭 기준 캐릭터의 한섭 그룹 출시일 없음"
    },
@@ -35397,7 +35407,7 @@
    "raw_version": "4.0",
    "raw_source_party_id": "q022",
    "raw_dealer_characters": [
-    "사냥 훈장의 마녀 릴리아"
+    "사냥 서약의 마녀 릴리아"
    ],
    "raw_tanker_characters": [
     "J"
@@ -35406,7 +35416,7 @@
    "raw_position_note": "원문 roles 병합",
    "raw_euphoria_note": "원문 euphState 병합",
    "euphoria_states_observed": {
-    "사냥 훈장의 마녀 릴리아": [
+    "사냥 서약의 마녀 릴리아": [
      "미광상"
     ],
     "리아논": [
@@ -35424,7 +35434,7 @@
    "card_evidence_source": "소속 표본 집계(15건: yes 15)",
    "card_judged_by": "specimen_aggregate",
    "card_judged_at": "2026-12-12T23:45:00+09:00",
-   "party_name_display": "사냥 훈장의 마녀 릴리아 간파 파티",
+   "party_name_display": "사냥 서약의 마녀 릴리아 간파 파티",
    "split_from": "q022",
    "split_at": "2026-12-14T12:40:00+09:00",
    "split_reason": "사용자 확인(2026-12-14): 표본 광상 상태가 달라 별도 파티로 분리(사용자 G-EUPH-CONFLICT — 광상이 다르면 다른 파티)",
@@ -35432,7 +35442,7 @@
     "role": "base",
     "label": "광상 미적용(관측)",
     "signature": {
-     "사냥 훈장의 마녀 릴리아": "미광상",
+     "사냥 서약의 마녀 릴리아": "미광상",
      "리아논": "미광상",
      "37": "미광상",
      "J": "미광상"
@@ -35444,10 +35454,10 @@
    },
    "status": "active",
    "merged_into": null,
-   "party_signature": "37:BASE|J:BASE|리아논:BASE|사냥 훈장의 마녀 릴리아:BASE",
-   "fixed_dealer": "사냥 훈장의 마녀 릴리아",
+   "party_signature": "37:BASE|J:BASE|리아논:BASE|사냥 서약의 마녀 릴리아:BASE",
+   "fixed_dealer": "사냥 서약의 마녀 릴리아",
    "fixed_dealer_source": "slot_dealer",
-   "dealer_label": "사냥 훈장의 마녀 릴리아",
+   "dealer_label": "사냥 서약의 마녀 릴리아",
    "dealer_label_source": "raw_dealer_characters_order"
   },
   {
@@ -44593,11 +44603,11 @@
   },
   {
    "party_id": "q022-u1",
-   "party_name": "사냥 훈장의 마녀 릴리아·J·37·리아논 파티",
+   "party_name": "사냥 서약의 마녀 릴리아·J·37·리아논 파티",
    "slots": [
     {
      "slot_no": 1,
-     "character_name": "사냥 훈장의 마녀 릴리아",
+     "character_name": "사냥 서약의 마녀 릴리아",
      "position": "딜러",
      "euphoria_state": "미광상",
      "position_status": "VERIFIED",
@@ -60506,11 +60516,11 @@
   },
   {
    "party_id": "NEW-608",
-   "party_name": "사냥 훈장의 마녀 릴리아·37·리아논·페르히타 파티",
+   "party_name": "사냥 서약의 마녀 릴리아·37·리아논·페르히타 파티",
    "slots": [
     {
      "slot_no": 1,
-     "character_name": "사냥 훈장의 마녀 릴리아",
+     "character_name": "사냥 서약의 마녀 릴리아",
      "position": "딜러",
      "euphoria_state": "미광상",
      "position_status": "VERIFIED",
@@ -60641,11 +60651,11 @@
   },
   {
    "party_id": "NEW-611",
-   "party_name": "사냥 훈장의 마녀 릴리아·37·리아논·J 파티",
+   "party_name": "사냥 서약의 마녀 릴리아·37·리아논·J 파티",
    "slots": [
     {
      "slot_no": 1,
-     "character_name": "사냥 훈장의 마녀 릴리아",
+     "character_name": "사냥 서약의 마녀 릴리아",
      "position": "딜러",
      "euphoria_state": "미광상",
      "position_status": "VERIFIED",
@@ -67078,12 +67088,14 @@
     }
    ],
    "verification_status": "UNVERIFIED",
-   "status": "active",
+   "status": "deleted",
    "merged_into": null,
    "sample_ids": [
     "SMP-4826"
    ],
-   "r28_note": "v3 01b~01d 신규 편입(r28)"
+   "r28_note": "v3 01b~01d 신규 편입(r28)",
+   "deleted_at": "2026-12-20",
+   "r35_note": "동일클리어 중복(SMP-4826→SMP-1769) 표본 물리삭제에 따른 고아 파티 논리삭제 (r35 · 제미나이 R1 Q1 A)"
   },
   {
    "party_id": "C10-SMP-4827",
@@ -158580,12 +158592,12 @@
   },
   {
    "party_id": "ag4_p813",
-   "party_name": "사냥 훈장의 마녀 릴리아·37·J·안안 리 파티",
+   "party_name": "사냥 서약의 마녀 릴리아·37·J·안안 리 파티",
    "party_archetype": null,
    "slots": [
     {
      "slot_no": 1,
-     "character_name": "사냥 훈장의 마녀 릴리아",
+     "character_name": "사냥 서약의 마녀 릴리아",
      "position": "딜러",
      "euphoria_state": "미광상",
      "position_status": "VERIFIED",
@@ -158617,12 +158629,14 @@
     }
    ],
    "verification_status": "UNVERIFIED",
-   "status": "active",
+   "status": "deleted",
    "merged_into": null,
    "sample_ids": [
     "SMP-6312"
    ],
-   "r29_note": "r29 에이전트 4 v2/신규 5건 편입 — 표본별 파티(ag4_pN)"
+   "r29_note": "r29 에이전트 4 v2/신규 5건 편입 — 표본별 파티(ag4_pN)",
+   "deleted_at": "2026-12-20",
+   "r35_note": "동일클리어 병합(SMP-6312→SMP-3099) 표본 물리삭제에 따른 고아 파티 논리삭제 (r35)"
   },
   {
    "party_id": "ag4_p814",
@@ -160466,12 +160480,12 @@
   },
   {
    "party_id": "A3-P-001",
-   "party_name": "사냥 훈장의 마녀 릴리아·37·리아논·페르히타 파티",
+   "party_name": "사냥 서약의 마녀 릴리아·37·리아논·페르히타 파티",
    "party_archetype": null,
    "slots": [
     {
      "slot_no": 1,
-     "character_name": "사냥 훈장의 마녀 릴리아",
+     "character_name": "사냥 서약의 마녀 릴리아",
      "position": "딜러",
      "euphoria_state": null,
      "position_status": "VERIFIED",
@@ -160696,12 +160710,12 @@
   },
   {
    "party_id": "A3-P-006",
-   "party_name": "사냥 훈장의 마녀 릴리아·37·리아논·페르히타 파티",
+   "party_name": "사냥 서약의 마녀 릴리아·37·리아논·페르히타 파티",
    "party_archetype": null,
    "slots": [
     {
      "slot_no": 1,
-     "character_name": "사냥 훈장의 마녀 릴리아",
+     "character_name": "사냥 서약의 마녀 릴리아",
      "position": "딜러",
      "euphoria_state": null,
      "position_status": "VERIFIED",
@@ -187008,12 +187022,12 @@
   },
   {
    "party_id": "r30a2_p258",
-   "party_name": "사냥 훈장의 마녀 릴리아·37·J·리아논 파티",
+   "party_name": "사냥 서약의 마녀 릴리아·37·J·리아논 파티",
    "party_archetype": null,
    "slots": [
     {
      "slot_no": 1,
-     "character_name": "사냥 훈장의 마녀 릴리아",
+     "character_name": "사냥 서약의 마녀 릴리아",
      "position": null,
      "euphoria_state": null,
      "position_status": "UNVERIFIED",
@@ -188296,12 +188310,12 @@
   },
   {
    "party_id": "r30a2_p286",
-   "party_name": "사냥 훈장의 마녀 릴리아·37·루부스카·리아논 파티",
+   "party_name": "사냥 서약의 마녀 릴리아·37·루부스카·리아논 파티",
    "party_archetype": null,
    "slots": [
     {
      "slot_no": 1,
-     "character_name": "사냥 훈장의 마녀 릴리아",
+     "character_name": "사냥 서약의 마녀 릴리아",
      "position": null,
      "euphoria_state": null,
      "position_status": "UNVERIFIED",

@@ -2,11 +2,11 @@
 
 리버스: 1999 4인 파티의 DPR·레이드 추천·MMR을 정리한 **비공식 팬 도구**입니다.
 
-- 사이트: <https://cherryburimi.github.io/reverse1999-dpr/>
+- 사이트: <https://cherryburimi.github.io/>
 - 정적 페이지: [/dpr/](https://cherryburimi.github.io/dpr/) · [/raid/](https://cherryburimi.github.io/raid/) · [/mmr/](https://cherryburimi.github.io/mmr/)
 - 본 미니앱: `af31d5a7-625f-4eda-8859-afb4681327ea` (같은 `index.html`·같은 데이터)
-- 데이터 판본: **v10.6-r23** (스키마 1.2.8 · 정본은 `data/current/manifest.json`)
-- 화면 갱신: 2026-12-16
+- 데이터 판본: **v10.6-r35** (스키마 1.5.0 · 정본은 `data/current/manifest.json`)
+- 화면 갱신: 2026-12-20
 
 ## 화면 구성 (8탭)
 
@@ -17,8 +17,8 @@
 | 03 명함 DPR | 폭우과산일기 평가표 — 수동일반 10턴 / 수동레이드 15턴 / 자동 / 구간 DPR(3.3·3.2) |
 | 04 명함 수동 DPR | 아이스후드 판본 — 일반·레이드 4.1~ / ~4.0, 판본 합본 |
 | 05 풀형상 수동 DPR | 기린Kt 판본 — 상성/비상성 총피해 |
-| 06 실측 표본 | 레이드 실측 표본 983행, 버전·보스·전투방식·상태·중복 필터 |
-| 07 MMR 부록 | 4인 고정 파티 MMR(v14) · 등급 · 수동/자동 비율 |
+| 06 실측 표본 | 레이드 실측 표본 3,931행, 버전·보스·전투방식·상태·중복 필터 |
+| 07 MMR 부록 | 4인 고정 파티 MMR(v14) · 등급 · 수동/자동 비율 · MMR v4(TIER1/TIER2) |
 | 08 비고 | 캐릭터 한·중·영·일 명칭, 레이드 버전·방 대조, 용어 대조표 |
 
 ## 구조
@@ -35,13 +35,14 @@ sitemap.xml robots.txt
 - 폴더명은 버전 중립(`data/current/`)입니다. 판본은 `manifest.json`과 푸터가 정본입니다.
 - 화면 상태는 주소 해시(`#tab03?sub=br&dm=graph`)에 남습니다 — 링크·새로고침으로 같은 화면을 재현합니다.
 - 데이터 값은 임의로 고치지 않습니다. 값 변경은 `data/current/` 원장 갱신과 `manifest.json` 판본 표기로만 합니다.
+- 원장 규격은 `data/current/SCHEMA.md`(SCHEMA 1.5.0 — 7단계 화면 `screen_type`·`track`·`ui_lang`, 형상 `portray_source`·`is_assist`, 광상 `PRE_RELEASE`)를 따릅니다.
 
 ## 배포
 
 1. `main`에 커밋 → GitHub Pages가 자동 반영됩니다.
 2. 본 미니앱은 같은 폴더를 `mini-app update`로 올립니다(저장값은 그대로).
-3. 배포 후 확인: 콘솔 오류 0 · `/dpr/`·`/raid/`·`/mmr/` 200 · 정적 상위 5행 ↔ 메인 03·07 상위 5 일치 · 사용자 저장값 유지.
+3. 배포 후 확인: 콘솔 오류 0 · `/dpr/`·`/raid/`·`/mmr/` 200 · 정적 상위 8행 ↔ 메인 03 상위 8 일치 · 사용자 저장값 유지.
 
 ## 이전 기록
 
-2026-12-16 이전의 개발 일지는 [`CHANGELOG.md`](CHANGELOG.md)로 옮겼습니다.
+2026-12-16 이전의 개발 일지는 [`CHANGELOG.md`](CHANGELOG.md)로 옮겼습니다. 원장 개정 이력은 `data/current/CHANGELOG.md`에 있습니다.
