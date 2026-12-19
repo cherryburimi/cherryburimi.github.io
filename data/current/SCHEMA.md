@@ -1,7 +1,13 @@
-# v10.6-r30 데이터셋 스키마 (schema 1.3.1)
+# v10.6-r33 데이터셋 스키마 (schema 1.4.0)
 
-- **데이터셋 버전**: `v10.6-r30` — 원본 `meta.version` `v10.6` + `manifest.revision` `v10.6-r30`. 폴더명은 화면·스크립트 참조 경로(`data/current/`)를 유지하려고 그대로 두었다(내용·버전은 `manifest.revision`).
-- **스키마 버전**: `1.3.1` — 이 문서의 필드·ID·번호 규칙. 필드 의미가 바뀌면 올린다.
+- **데이터셋 버전**: `v10.6-r33` — 원본 `meta.version` `v10.6` + `manifest.revision` `v10.6-r33`. 폴더명은 화면·스크립트 참조 경로(`data/current/`)를 유지하려고 그대로 두었다(내용·버전은 `manifest.revision`).
+- **스키마 버전**: `1.4.0` — 이 문서의 필드·ID·번호 규칙. 필드 의미가 바뀌면 올린다.
+  - 1.4.0-r33(2026-12-19): **v10.6-r33 r33 원장 물리 삭제(81) + 영상 우선 다중 출처 스키마** — 표본 **5,834**(유효 **4,881** · rollup_excluded 953 유지) · 파티 3,683(활성 **3,558** · deleted **125**) · 06 인라인 유효 **3,941행**.
+    - **물리 삭제 81건**: 06 중복 89쌍 중 핵심축(4인 순서무관·버전·모드·보스·서버·총피해) 일치 81쌍의 높은 ID 81건을 `specimens.json` 에서 제거(`manifest.specimen_numbering.removal_policy="physical_delete"` · `deleted_specimens[81]` · `meta.r33_apply`). 삭제 전 keep 표본 빈 필드에 `source_author` 74건 · `clear_time` 51건(충돌 3건 SMP-1684·2023·2065 제외) fallback 승계. 삭제 번호는 **재사용·재부여 금지** — 검증기 v1.14 `DELETED_SMP_IDS` C1_SAMPLE_ID FAIL · `next_smp_id` SMP-7548 유지.
+    - **상충 8쌍**: 7쌍(높은 ID SMP-4279·4165·4828·4154·4024·3132·4577)은 삭제 보류·원문 위임(06 `r[12]=1` 유지) · SMP-2240↔2268은 별개 클리어 2건으로 분리 확정(둘 다 유지, `r[12]=0`).
+    - **고아 파티 논리 삭제 81**: `parties.json` 의 고아 자동 파티 81개 `status="deleted"`(행·`sample_ids` 감사 추적 보존, `merged_into` 미지정, `r33_note`) · `meta.active_count=3558` · `meta.deleted_count=125`(기준선 38↔실제 44 불일치 정정).
+    - **다중 출처(영상 우선) 스키마 신설(선택 필드)**: `source_primary_url` · `source_urls`(영상 우선 정렬) · `source_metadata[{url, kind, platform, role}]` — `source_urls` 2개 이상 표본에만 선택 적용. `platform` enum `youtube|bilibili|arca|naver_cafe|other` · `kind` `video|article` · `role` `primary|secondary`(primary 정확히 1개=최상단). 대표 우선순위: 영상(YouTube > Bilibili) 중 결과창·클리어 시각 직접 확인 → 없으면 원작자 커뮤니티 글(Arca/Cafe) → 미러·재업로드는 항상 보조. 상한 동점은 원문 실사로 동일 클리어 100% 확정 시에만 병합(r34+). 검증기 **v1.14 C34_SOURCE_MULTI** — 기존 원장 행은 새 필드가 없어 영향 없음.
+    - **불변**: `v14_mmr.js`·`mmr_v4.js`·`r26_ref.js`·`tab08.json`·`raid_parties.json` 무수정 · 07 정식 98팀 MMR(1388.2/522.5)·07 MMR v4 수치 불변 · 명함(P0) 1,015 불변.
   - 1.3.1-r30(2026-12-19): **v10.6-r30 r30 최종 편입 v2(전건 격리)** — 표본 5,915 · 유효 4,962 · rollup_excluded 953(신규 격리 685: VERSION_NULL_UNVERIFIED 25 · MODE_NULL_UNVERIFIED 5 · CAPTURES_MISSING 655) · 파티 3,683(활성 3,639) · 신규 편입 SMP-6877~7547(671). **신규 필드 없음**(스키마 1.3.1 유지) — 격리 표본에 `rollup_exclusion_reason`·`rollup_exclusion_subreason`·`rollup_exclusion_detail`, 재가공 근거 `r30_v2_schema`, `boss_canon_status`·`boss_id_canon`·`name_match_status` 등 선택 필드 추가. `v14_mmr.js`·`mmr_v4.js`·`r26_ref.js`·`tab08.json` 무수정.
   - 1.3.1-r29(2026-12-19): **v10.6-r29 통합** — 에이전트4 v2 847 + 신규 5편입 · mane 편성 정정 4건 · C5 B안 3건(SMP-2175·2573·2586) · mane 525 차기 보류. 표본 5,244 · 파티 3,011(활성 2,967) · 유효 4,977. **신규 필드 없음**(스키마 1.3.1 유지) · meta/manifest `r29_apply`·`manifest.snapshot_r28_final` 추가. `v14_mmr.js` 정식 98팀 MMR 불변(재계산 98/98 diff 0.0).
   - 1.3.1-r28(2026-12-19): **v10.6-r28 통합** — 마스터원장 v3 병합(01a 필드별 채택표 · 01b~01d 1,274건 신규 편입) + 플랫폼 135 QA 백필 9표본 + party_id 재배정 27건 수용 + 중복 격리(SMP-2774·2788·3121·3128). 표본 4,392 · 파티 2,158(활성 2,114) · 유효 4,134. **신규 필드 없음**(스키마 1.3.1 유지) · meta/manifest `r28_apply`·`manifest.snapshot_r27_final` 추가. `v14_mmr.js` 정식 98팀 MMR·정적 3페이지 표 값(r23 스냅샷) 불변.
@@ -21,7 +27,7 @@
   - 1.2.1(2026-12-15): 표본 `row_capture`(표·행·행 단일 캡처 경로·인쇄 총피해/턴평균·match=basis) 추가 — R-B1-UNREAD(못 읽던 표 7개 75행) 행 배정 근거. 표본 `rank_card`에 `summary_card`·`individual_cards`·`members_printed`·`ledger_rank`·`verdict` 확장(레이드 카드 요약/개별 2종 대조).
   - 1.2.0(2026-12-14): 표본 `composition_basis`(direct/party_row/derived)·`composition_evidence`·`composition_direct`·`server_basis`·`member_correction`·`party_id_before_split`·`party_id_before_merge`, 파티 `composition_correction`·`euphoria_variant.differing_members`, tab08 `version_periods`·`server_legend`·`composition_legend` 추가.
   - 1.1.0(2026-12-14): 상태값 `USER_CONFIRMED` 추가(사용자 확인·사용자 기본값 규칙으로 확정된 값). 파티 `split_variant`/`split_reason`/`split_from`(구성 분리), `position_rule_hold`(규칙 적용 보류), 표본 `user_confirmed`/`user_confirmed_at`/`party_id_before_merge`, 파티 `deleted`+`merged_into`(논리 삭제·병합) 명문화.
-- **불변 스냅샷**: `manifest.json` 의 `snapshot.snapshot_id`(`e53cb88e7b9938dfb44a29c44dee4e84`, v10.6-r30 — 실제 파일 바이트로 재계산, 직전 v10.6-r29 `201f6e73…` 는 `snapshot_r30_final_v1`·r29 `snapshot_r29_final` 로 보존), 파일별 `md5`·`sha256`·`bytes`. 판본이 바뀌면 새 스냅샷을 기록한다(그 전 `v10.6-r4` `973aca5e…`·`v10.6-r3` `07aa8e99…` 는 CHANGELOG에 남는다).
+- **불변 스냅샷**: `manifest.json` 의 `snapshot.snapshot_id`(`12ae2dc0fe891a6a296576df4eb946f3`, v10.6-r33 — 실제 파일 바이트로 재계산, 직전 v10.6-r30 `e53cb88e…` 는 `snapshot_pre_r33` 로 보존), 파일별 `md5`·`sha256`·`bytes`. 판본이 바뀌면 새 스냅샷을 기록한다(그 전 `v10.6-r4` `973aca5e…`·`v10.6-r3` `07aa8e99…` 는 CHANGELOG에 남는다).
 - 원본 JSON 3종은 `downloads/` 의 원본을 기준으로 하되, `v10.6-r3` 는 신규 표본 등록분(`SMP-1599~1612`)과 파티 4건이, `v10.6-r5` 는 사용자 확정 33건 + 서버·기간 정리(이름·판·캐릭터 기본값·새 표본 4)이 반영된 등록본이다. 표본 번호는 불변이다.
 
 ## 파일
@@ -29,8 +35,8 @@
 | 파일 | 내용 |
 |---|---|
 | `manifest.json` | 버전 2종, 건수, 스냅샷 파일 md5, 표본 번호 규칙, 삭제·병합 정책, `verification_summary` |
-| `parties.json` | `meta` + `parties[326]` (활성 282 · 논리 삭제 44) |
-| `specimens.json` | `meta` + `specimens[1676]` (`SMP-0001~1676`, 집계 제외 198 · 유효 1,478) |
+| `parties.json` | `meta` + `parties[3683]` (활성 3,558 · 논리 삭제 125) |
+| `specimens.json` | `meta` + `specimens[5834]` (`SMP-0001~7547`, 물리 삭제 81 제외 · rollup_excluded 953 · 유효 4,881) |
 | `raid_parties.json` | `meta` + `raid_parties[328]` (활성 293 · 중복 35, `RP-0001~0328`) |
 | `tab08.json` | `characters[142]` · `bosses[29]` · `unregistered_characters[4]` · `status_legend` · `extension_slots` |
 | `dataset.js` | 위 3종을 그대로 담은 로더. `window.PICKLE_DATASET_REGISTRY['v10.6-r5']` 등록(자동 생성, 직접 수정 금지) |
@@ -126,11 +132,27 @@ window.PICKLE_DATASET_REGISTRY['v10.6-r26'] = {
 | `video_label`·`video_labels`·`video_label_confidence` | 출처 영상의 4종 라벨(`raid_ranking`·`single_party_single_clear`·`single_party_multi_clear`·`multi_party_multi_clear`·`unverified`)과 신뢰도. 카탈로그는 `specimens.meta.video_labels`(영상 127편) |
 | `video_labels.videos[].result_screen`·`captures`·`frames_captured` | 영상 라벨 신뢰도 근거 — 결과 화면 캡처 시각(`t`)·화면 인쇄 점수(`score_printed`)·판정(`verdict`), 캡처 파일 경로 목록 |
 
+## 다중 출처 (multi-source) — 영상 우선 (r33 스키마 1.4.0)
+
+같은 표본(클리어)에 출처 URL 이 2개 이상이면 아래 선택 필드로 정리한다. **r33 은 스키마·검증 규칙만 반영**하고 실제 필드 확장·병합은 위임 확인 결과를 받아 r34+ 에 적용한다.
+
+| 필드 | 설명 |
+|---|---|
+| `source_primary_url` | 최우선 대표 출처 URL — `source_urls[0]` 과 같아야 한다 |
+| `source_urls[]` | 출처 URL 목록 — **영상 우선 정렬**: 영상(YouTube > Bilibili)을 먼저, 글·미러는 뒤. 같은 URL 중복 금지 |
+| `source_metadata[]` | 선택 상세 메타 — **`source_urls` 가 2개 이상인 표본에만 허용**. `{url, kind, platform, role}` |
+
+- 대표(primary) 우선순위: ① 영상 플랫폼(YouTube > Bilibili) 중 결과창·클리어 시각이 직접 확인되는 영상 ② 영상이 없거나 같으면 최초 등록·원작자 직필 커뮤니티 글(Arca/Cafe) ③ 미러·재업로드·외부 사이트는 항상 보조(`secondary`).
+- `platform` enum: `youtube` · `bilibili` · `arca` · `naver_cafe` · `other`
+- `kind` enum: `video` · `article` / `role` enum: `primary` · `secondary` (`role=primary` 는 정확히 1개, 첫 항목·`source_primary_url` 과 일치)
+- 병합 원칙: 상한 동점(102M·200M 등)은 원문 실사로 동일인·동일 클리어임이 100% 확정된 경우에만 1개 표본으로 병합하고 나머지 URL 을 보조로 추가한 뒤 중복 행을 삭제한다. 확정 전에는 임의 병합 금지(독립 표본 유지).
+- 검증기 v1.14 `C34_SOURCE_MULTI`: 위 규칙을 검사한다(새 필드가 있는 표본만). 레거시 `source_urls`(영상보다 글이 앞선 5행 등)는 새 필드가 없으므로 이 검사 대상이 아니며 r34 정규화 전까지 그대로 둔다.
+
 ## ID·번호 규칙
 
 1. **표본 번호 불변**: `SMP-0001`부터 순차. 기존 번호는 변경·재사용 금지.
-2. **신규 번호**: 현재 마지막 `SMP-1676` → 다음은 **`SMP-1677`**(`manifest.specimen_numbering.next`). 번호는 4자리 이상 zero-pad.
-3. **삭제는 논리 삭제**: 레코드에 `deleted: true` 를 남기고 목록에서 제외한다. 물리 삭제·번호 재배열 금지.
+2. **신규 번호**: 마지막 `SMP-7547` → 다음은 **`SMP-7548`**(`manifest.specimen_numbering.next`). 번호는 4자리 이상 zero-pad. 예약·HOLD·skip·물리 삭제 번호는 사용 금지(검증기 v1.14 C1_SAMPLE_ID FAIL).
+3. **삭제**: 기본은 논리 삭제(`deleted: true` · `duplicate_of`/`rollup_excluded`). **r33 예외 — 중복 81건 물리 삭제**: `manifest.specimen_numbering.removal_policy="physical_delete"` · `deleted_specimens[81]` 에 번호를 명기하고 레코드를 제거한다. 삭제 번호는 **재사용·재부여 영구 금지**(검증기 v1.14 `DELETED_SMP_IDS` C1 FAIL). 번호 재배열 금지.
 4. **병합**: 흡수된 레코드에 `merged_into`(대상 `party_id` 또는 `sample_id`)를 적고, `merged_into` 대상은 반드시 존재해야 한다.
 5. `party_id` 는 중복 금지. 광상 상태가 다른 조합은 별도 `party_id`(`-base`/`-eN`)로 분리한다.
 

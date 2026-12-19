@@ -1,5 +1,18 @@
 # v10.6-r10 (2026-12-14) — 4회차: 사용자 승인 11건 정정 (제미나이 R1 승인)
 
+## v10.6-r33 (2026-12-19) — 중복 89쌍 중 81건 원장 물리 삭제 · 고아 파티 81 논리 삭제 · 영상 우선 다중 출처 스키마 · 검증기 v1.14 — 실배포
+
+- 근거: 사용자 승인 `[추천] 81쌍 높은 ID 물리 삭제 + SMP-2240·2268 별개 분리 + 고아 파티 81개 논리 삭제 + 검증기 v1.14 + r33 동시 실배포 진행` · 제미나이 총괄 R1(Q1~Q7)·R2(C1~C5) 승인. 작업장 `work/r33_dup_delete_20261219/`(설계) · `work/r33_deploy_20261219/`(실행).
+- 규모: **표본 5,915 → 5,834** · **유효 4,962 → 4,881** · rollup_excluded **953** 유지 · **파티 3,683(활성 3,558 · deleted 125)** · 스키마 **1.4.0** · snapshot `12ae2dc0fe891a6a296576df4eb946f3`.
+- **물리 삭제 81건**: 중복 89쌍 중 핵심축 일치 81쌍의 높은 ID 81건(`work/r33_dup_delete_20261219/delete81_ids.txt`)을 `specimens.json` 에서 제거. 삭제 전 keep 표본 빈 필드에 `source_author` **74** · `clear_time` **51**(충돌 3건 SMP-1684·2023·2065 제외) fallback 승계. 광상·딜비중 미세 차이는 keep 정본 유지.
+- **상충 8쌍**: 7쌍(높은 ID SMP-4279·4165·4828·4154·4024·3132·4577)은 삭제 보류·원문 위임(06 `r[12]=1` 유지) · **SMP-2240↔2268** 은 별개 클리어 2건으로 분리 확정(둘 다 유지, `r[12]=0`).
+- **번호 관리**: `manifest.specimen_numbering.removal_policy="physical_delete"` · `deleted_specimens[81]` · `next` **SMP-7548** 유지 · 재사용·재부여 금지. 검증기 **v1.14** `DELETED_SMP_IDS` 81개 C1_SAMPLE_ID FAIL.
+- **고아 파티 81 논리 삭제**: 자동 파티 81개 `status="deleted"`(행·`sample_ids` 보존, `merged_into` 미지정, `r33_note`) · `meta.active_count=3558` · `meta.deleted_count=125`(기준선 38↔실제 44 불일치 시정). K-408 기존 dangling 유지.
+- **다중 출처(영상 우선) 스키마 1.4.0**: `source_primary_url` · `source_urls`(영상 우선 정렬) · `source_metadata[{url, kind, platform, role}]`(2개 이상 표본만) · platform enum `youtube|bilibili|arca|naver_cafe|other` · 검증기 v1.14 `C34_SOURCE_MULTI`. 실제 병합은 위임 확인 후 r34+.
+- **파생 층**: 06 인라인 유효 **4,022 → 3,941행**(`r[12]` 중복 등재 7 · 명함 1,015 / 비명함 215 / 미확인 2,711 · 상한 72 · ≥90M 150) · dataset 7분할 재생성(v10.6-r33) · 홈 정적 요약·정적 3페이지 스냅샷 문구 r33 갱신 · `smp_id_summary.json` `numbering.deleted` 81 신설.
+- **불변**: `v14_mmr.js`·`mmr_v4.js`·`r26_ref.js` 무수정 · `tab08.json`·`raid_parties.json` 무수정 · 07 정식 98팀 MMR(1388.2/522.5)·07 MMR v4 수치 불변 · 명함(P0) 1,015 불변 · 저장값 87키 보존.
+- 검증: `validate_new_sample.py v1.14 --ledger-check` **PASS · FAIL 0 · WARN 13** · 삭제 번호 재사용 FAIL·다중 출처 규칙 테스트 PASS · 고정 회귀 **107/107 PASS** · 스테이징·라이브 Playwright(390/360/320/1280) 콘솔 오류 0.
+
 ## v10.6-r30 (2026-12-19) — r30 최종 편입 v2(전건 격리) — 실배포
 
 - 근거: 사용자 `[피클 지시문] 제미나이 판정 반영: v1.14 예외 기각 · 전건 격리(rollup_excluded: true) 후 r30 마감` + `[추가 지시문] 에이전트 2 C6_ROTATION·C6_RELEASE 최종 6건 반영`(2026-12-19). 작업장 `work/r30_final_v2_20261219/`.

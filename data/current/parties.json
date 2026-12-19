@@ -124,9 +124,9 @@
    "mode null → 자동/수동 미상으로 06 통계·필터·07 MMR 계산에서 제외(별도 접힘 블록 표시)"
   ],
   "party_master_count": 285,
-  "deleted_count": 38,
+  "deleted_count": 125,
   "rule": "표본 집계 필드(sample_ids·card_specimen_stats) 미저장 — 로드 시 파생 뷰",
-  "active_count": 3639,
+  "active_count": 3558,
   "changes_v10_6_r17": [
    "N-EUPH-K202 — K-202 4인·포지션·광상 정정(레굴루스 딜러 2광상·코펠리아) 후 q020 병합",
    "R-S8-4 — SMP-1543·1545·1546·1548 4인 정정(파티 재정의 · K-124→v119 · K-127→v114 병합)",
@@ -184,6 +184,12 @@
     "new_parties": 671,
     "party_count_after_final": 3683
    }
+  },
+  "r33_apply": {
+   "date": "2026-12-19",
+   "revision": "v10.6-r33",
+   "note": "r33 — 중복 표본 81건 물리 삭제로 고아가 된 자동 파티 81개 논리 삭제(status=\"deleted\", merged_into 미지정, r33_note, sample_ids 감사 추적 보존). meta.deleted_count 기준선 불일치(38↔실제 44)를 실제 행 기준 125로 정정.",
+   "deleted_parties_added": 81
   }
  },
  "parties": [
@@ -64185,12 +64191,13 @@
     }
    ],
    "verification_status": "UNVERIFIED",
-   "status": "active",
+   "status": "deleted",
    "merged_into": null,
    "sample_ids": [
     "SMP-4351"
    ],
-   "r28_note": "v3 01b~01d 신규 편입(r28)"
+   "r28_note": "v3 01b~01d 신규 편입(r28)",
+   "r33_note": "Deleted duplicate specimen cleanup (r33) — logical delete (kept for history)"
   },
   {
    "party_id": "C1-SMP-4352",
@@ -64461,12 +64468,13 @@
     }
    ],
    "verification_status": "UNVERIFIED",
-   "status": "active",
+   "status": "deleted",
    "merged_into": null,
    "sample_ids": [
     "SMP-4357"
    ],
-   "r28_note": "v3 01b~01d 신규 편입(r28)"
+   "r28_note": "v3 01b~01d 신규 편입(r28)",
+   "r33_note": "Deleted duplicate specimen cleanup (r33) — logical delete (kept for history)"
   },
   {
    "party_id": "C1-SMP-4358",
@@ -64645,12 +64653,13 @@
     }
    ],
    "verification_status": "UNVERIFIED",
-   "status": "active",
+   "status": "deleted",
    "merged_into": null,
    "sample_ids": [
     "SMP-4361"
    ],
-   "r28_note": "v3 01b~01d 신규 편입(r28)"
+   "r28_note": "v3 01b~01d 신규 편입(r28)",
+   "r33_note": "Deleted duplicate specimen cleanup (r33) — logical delete (kept for history)"
   },
   {
    "party_id": "C1-SMP-4362",
@@ -64737,12 +64746,13 @@
     }
    ],
    "verification_status": "UNVERIFIED",
-   "status": "active",
+   "status": "deleted",
    "merged_into": null,
    "sample_ids": [
     "SMP-4363"
    ],
-   "r28_note": "v3 01b~01d 신규 편입(r28)"
+   "r28_note": "v3 01b~01d 신규 편입(r28)",
+   "r33_note": "Deleted duplicate specimen cleanup (r33) — logical delete (kept for history)"
   },
   {
    "party_id": "C1-SMP-4364",
@@ -64783,12 +64793,13 @@
     }
    ],
    "verification_status": "UNVERIFIED",
-   "status": "active",
+   "status": "deleted",
    "merged_into": null,
    "sample_ids": [
     "SMP-4364"
    ],
-   "r28_note": "v3 01b~01d 신규 편입(r28)"
+   "r28_note": "v3 01b~01d 신규 편입(r28)",
+   "r33_note": "Deleted duplicate specimen cleanup (r33) — logical delete (kept for history)"
   },
   {
    "party_id": "C1-SMP-4365",
@@ -65289,12 +65300,13 @@
     }
    ],
    "verification_status": "UNVERIFIED",
-   "status": "active",
+   "status": "deleted",
    "merged_into": null,
    "sample_ids": [
     "SMP-4375"
    ],
-   "r28_note": "v3 01b~01d 신규 편입(r28)"
+   "r28_note": "v3 01b~01d 신규 편입(r28)",
+   "r33_note": "Deleted duplicate specimen cleanup (r33) — logical delete (kept for history)"
   },
   {
    "party_id": "C1-SMP-4376",
@@ -65657,12 +65669,13 @@
     }
    ],
    "verification_status": "UNVERIFIED",
-   "status": "active",
+   "status": "deleted",
    "merged_into": null,
    "sample_ids": [
     "SMP-4383"
    ],
-   "r28_note": "v3 01b~01d 신규 편입(r28)"
+   "r28_note": "v3 01b~01d 신규 편입(r28)",
+   "r33_note": "Deleted duplicate specimen cleanup (r33) — logical delete (kept for history)"
   },
   {
    "party_id": "C1-SMP-4384",
@@ -65749,12 +65762,13 @@
     }
    ],
    "verification_status": "UNVERIFIED",
-   "status": "active",
+   "status": "deleted",
    "merged_into": null,
    "sample_ids": [
     "SMP-4385"
    ],
-   "r28_note": "v3 01b~01d 신규 편입(r28)"
+   "r28_note": "v3 01b~01d 신규 편입(r28)",
+   "r33_note": "Deleted duplicate specimen cleanup (r33) — logical delete (kept for history)"
   },
   {
    "party_id": "C1-SMP-4386",
@@ -65795,12 +65809,13 @@
     }
    ],
    "verification_status": "UNVERIFIED",
-   "status": "active",
+   "status": "deleted",
    "merged_into": null,
    "sample_ids": [
     "SMP-4386"
    ],
-   "r28_note": "v3 01b~01d 신규 편입(r28)"
+   "r28_note": "v3 01b~01d 신규 편입(r28)",
+   "r33_note": "Deleted duplicate specimen cleanup (r33) — logical delete (kept for history)"
   },
   {
    "party_id": "C1-SMP-4387",
@@ -65841,12 +65856,13 @@
     }
    ],
    "verification_status": "UNVERIFIED",
-   "status": "active",
+   "status": "deleted",
    "merged_into": null,
    "sample_ids": [
     "SMP-4387"
    ],
-   "r28_note": "v3 01b~01d 신규 편입(r28)"
+   "r28_note": "v3 01b~01d 신규 편입(r28)",
+   "r33_note": "Deleted duplicate specimen cleanup (r33) — logical delete (kept for history)"
   },
   {
    "party_id": "C1-SMP-4388",
@@ -66255,12 +66271,13 @@
     }
    ],
    "verification_status": "UNVERIFIED",
-   "status": "active",
+   "status": "deleted",
    "merged_into": null,
    "sample_ids": [
     "SMP-4396"
    ],
-   "r28_note": "v3 01b~01d 신규 편입(r28)"
+   "r28_note": "v3 01b~01d 신규 편입(r28)",
+   "r33_note": "Deleted duplicate specimen cleanup (r33) — logical delete (kept for history)"
   },
   {
    "party_id": "C1-SMP-4397",
@@ -66715,12 +66732,13 @@
     }
    ],
    "verification_status": "UNVERIFIED",
-   "status": "active",
+   "status": "deleted",
    "merged_into": null,
    "sample_ids": [
     "SMP-4813"
    ],
-   "r28_note": "v3 01b~01d 신규 편입(r28)"
+   "r28_note": "v3 01b~01d 신규 편입(r28)",
+   "r33_note": "Deleted duplicate specimen cleanup (r33) — logical delete (kept for history)"
   },
   {
    "party_id": "C10-SMP-4815",
@@ -66761,12 +66779,13 @@
     }
    ],
    "verification_status": "UNVERIFIED",
-   "status": "active",
+   "status": "deleted",
    "merged_into": null,
    "sample_ids": [
     "SMP-4815"
    ],
-   "r28_note": "v3 01b~01d 신규 편입(r28)"
+   "r28_note": "v3 01b~01d 신규 편입(r28)",
+   "r33_note": "Deleted duplicate specimen cleanup (r33) — logical delete (kept for history)"
   },
   {
    "party_id": "C10-SMP-4816",
@@ -66807,12 +66826,13 @@
     }
    ],
    "verification_status": "UNVERIFIED",
-   "status": "active",
+   "status": "deleted",
    "merged_into": null,
    "sample_ids": [
     "SMP-4816"
    ],
-   "r28_note": "v3 01b~01d 신규 편입(r28)"
+   "r28_note": "v3 01b~01d 신규 편입(r28)",
+   "r33_note": "Deleted duplicate specimen cleanup (r33) — logical delete (kept for history)"
   },
   {
    "party_id": "C10-SMP-4817",
@@ -66899,12 +66919,13 @@
     }
    ],
    "verification_status": "UNVERIFIED",
-   "status": "active",
+   "status": "deleted",
    "merged_into": null,
    "sample_ids": [
     "SMP-4820"
    ],
-   "r28_note": "v3 01b~01d 신규 편입(r28)"
+   "r28_note": "v3 01b~01d 신규 편입(r28)",
+   "r33_note": "Deleted duplicate specimen cleanup (r33) — logical delete (kept for history)"
   },
   {
    "party_id": "C10-SMP-4823",
@@ -66945,12 +66966,13 @@
     }
    ],
    "verification_status": "UNVERIFIED",
-   "status": "active",
+   "status": "deleted",
    "merged_into": null,
    "sample_ids": [
     "SMP-4823"
    ],
-   "r28_note": "v3 01b~01d 신규 편입(r28)"
+   "r28_note": "v3 01b~01d 신규 편입(r28)",
+   "r33_note": "Deleted duplicate specimen cleanup (r33) — logical delete (kept for history)"
   },
   {
    "party_id": "C10-SMP-4825",
@@ -67727,12 +67749,13 @@
     }
    ],
    "verification_status": "UNVERIFIED",
-   "status": "active",
+   "status": "deleted",
    "merged_into": null,
    "sample_ids": [
     "SMP-4850"
    ],
-   "r28_note": "v3 01b~01d 신규 편입(r28)"
+   "r28_note": "v3 01b~01d 신규 편입(r28)",
+   "r33_note": "Deleted duplicate specimen cleanup (r33) — logical delete (kept for history)"
   },
   {
    "party_id": "C11-SMP-4851",
@@ -69337,12 +69360,13 @@
     }
    ],
    "verification_status": "UNVERIFIED",
-   "status": "active",
+   "status": "deleted",
    "merged_into": null,
    "sample_ids": [
     "SMP-4905"
    ],
-   "r28_note": "v3 01b~01d 신규 편입(r28)"
+   "r28_note": "v3 01b~01d 신규 편입(r28)",
+   "r33_note": "Deleted duplicate specimen cleanup (r33) — logical delete (kept for history)"
   },
   {
    "party_id": "C12-SMP-4906",
@@ -69889,12 +69913,13 @@
     }
    ],
    "verification_status": "UNVERIFIED",
-   "status": "active",
+   "status": "deleted",
    "merged_into": null,
    "sample_ids": [
     "SMP-4921"
    ],
-   "r28_note": "v3 01b~01d 신규 편입(r28)"
+   "r28_note": "v3 01b~01d 신규 편입(r28)",
+   "r33_note": "Deleted duplicate specimen cleanup (r33) — logical delete (kept for history)"
   },
   {
    "party_id": "C12-SMP-4922",
@@ -69935,12 +69960,13 @@
     }
    ],
    "verification_status": "UNVERIFIED",
-   "status": "active",
+   "status": "deleted",
    "merged_into": null,
    "sample_ids": [
     "SMP-4922"
    ],
-   "r28_note": "v3 01b~01d 신규 편입(r28)"
+   "r28_note": "v3 01b~01d 신규 편입(r28)",
+   "r33_note": "Deleted duplicate specimen cleanup (r33) — logical delete (kept for history)"
   },
   {
    "party_id": "C12-SMP-4923",
@@ -73155,12 +73181,13 @@
     }
    ],
    "verification_status": "UNVERIFIED",
-   "status": "active",
+   "status": "deleted",
    "merged_into": null,
    "sample_ids": [
     "SMP-4402"
    ],
-   "r28_note": "v3 01b~01d 신규 편입(r28)"
+   "r28_note": "v3 01b~01d 신규 편입(r28)",
+   "r33_note": "Deleted duplicate specimen cleanup (r33) — logical delete (kept for history)"
   },
   {
    "party_id": "C2-SMP-4403",
@@ -73247,12 +73274,13 @@
     }
    ],
    "verification_status": "UNVERIFIED",
-   "status": "active",
+   "status": "deleted",
    "merged_into": null,
    "sample_ids": [
     "SMP-4404"
    ],
-   "r28_note": "v3 01b~01d 신규 편입(r28)"
+   "r28_note": "v3 01b~01d 신규 편입(r28)",
+   "r33_note": "Deleted duplicate specimen cleanup (r33) — logical delete (kept for history)"
   },
   {
    "party_id": "C2-SMP-4405",
@@ -74305,12 +74333,13 @@
     }
    ],
    "verification_status": "UNVERIFIED",
-   "status": "active",
+   "status": "deleted",
    "merged_into": null,
    "sample_ids": [
     "SMP-4427"
    ],
-   "r28_note": "v3 01b~01d 신규 편입(r28)"
+   "r28_note": "v3 01b~01d 신규 편입(r28)",
+   "r33_note": "Deleted duplicate specimen cleanup (r33) — logical delete (kept for history)"
   },
   {
    "party_id": "C2-SMP-4428",
@@ -77571,12 +77600,13 @@
     }
    ],
    "verification_status": "UNVERIFIED",
-   "status": "active",
+   "status": "deleted",
    "merged_into": null,
    "sample_ids": [
     "SMP-4498"
    ],
-   "r28_note": "v3 01b~01d 신규 편입(r28)"
+   "r28_note": "v3 01b~01d 신규 편입(r28)",
+   "r33_note": "Deleted duplicate specimen cleanup (r33) — logical delete (kept for history)"
   },
   {
    "party_id": "C4-SMP-4499",
@@ -77939,12 +77969,13 @@
     }
    ],
    "verification_status": "UNVERIFIED",
-   "status": "active",
+   "status": "deleted",
    "merged_into": null,
    "sample_ids": [
     "SMP-4506"
    ],
-   "r28_note": "v3 01b~01d 신규 편입(r28)"
+   "r28_note": "v3 01b~01d 신규 편입(r28)",
+   "r33_note": "Deleted duplicate specimen cleanup (r33) — logical delete (kept for history)"
   },
   {
    "party_id": "C4-SMP-4507",
@@ -78077,12 +78108,13 @@
     }
    ],
    "verification_status": "UNVERIFIED",
-   "status": "active",
+   "status": "deleted",
    "merged_into": null,
    "sample_ids": [
     "SMP-4509"
    ],
-   "r28_note": "v3 01b~01d 신규 편입(r28)"
+   "r28_note": "v3 01b~01d 신규 편입(r28)",
+   "r33_note": "Deleted duplicate specimen cleanup (r33) — logical delete (kept for history)"
   },
   {
    "party_id": "C4-SMP-4510",
@@ -78123,12 +78155,13 @@
     }
    ],
    "verification_status": "UNVERIFIED",
-   "status": "active",
+   "status": "deleted",
    "merged_into": null,
    "sample_ids": [
     "SMP-4510"
    ],
-   "r28_note": "v3 01b~01d 신규 편입(r28)"
+   "r28_note": "v3 01b~01d 신규 편입(r28)",
+   "r33_note": "Deleted duplicate specimen cleanup (r33) — logical delete (kept for history)"
   },
   {
    "party_id": "C4-SMP-4511",
@@ -78169,12 +78202,13 @@
     }
    ],
    "verification_status": "UNVERIFIED",
-   "status": "active",
+   "status": "deleted",
    "merged_into": null,
    "sample_ids": [
     "SMP-4511"
    ],
-   "r28_note": "v3 01b~01d 신규 편입(r28)"
+   "r28_note": "v3 01b~01d 신규 편입(r28)",
+   "r33_note": "Deleted duplicate specimen cleanup (r33) — logical delete (kept for history)"
   },
   {
    "party_id": "C4-SMP-4512",
@@ -78215,12 +78249,13 @@
     }
    ],
    "verification_status": "UNVERIFIED",
-   "status": "active",
+   "status": "deleted",
    "merged_into": null,
    "sample_ids": [
     "SMP-4512"
    ],
-   "r28_note": "v3 01b~01d 신규 편입(r28)"
+   "r28_note": "v3 01b~01d 신규 편입(r28)",
+   "r33_note": "Deleted duplicate specimen cleanup (r33) — logical delete (kept for history)"
   },
   {
    "party_id": "C4-SMP-4513",
@@ -78307,12 +78342,13 @@
     }
    ],
    "verification_status": "UNVERIFIED",
-   "status": "active",
+   "status": "deleted",
    "merged_into": null,
    "sample_ids": [
     "SMP-4514"
    ],
-   "r28_note": "v3 01b~01d 신규 편입(r28)"
+   "r28_note": "v3 01b~01d 신규 편입(r28)",
+   "r33_note": "Deleted duplicate specimen cleanup (r33) — logical delete (kept for history)"
   },
   {
    "party_id": "C4-SMP-4515",
@@ -78353,12 +78389,13 @@
     }
    ],
    "verification_status": "UNVERIFIED",
-   "status": "active",
+   "status": "deleted",
    "merged_into": null,
    "sample_ids": [
     "SMP-4515"
    ],
-   "r28_note": "v3 01b~01d 신규 편입(r28)"
+   "r28_note": "v3 01b~01d 신규 편입(r28)",
+   "r33_note": "Deleted duplicate specimen cleanup (r33) — logical delete (kept for history)"
   },
   {
    "party_id": "C4-SMP-4516",
@@ -78399,12 +78436,13 @@
     }
    ],
    "verification_status": "UNVERIFIED",
-   "status": "active",
+   "status": "deleted",
    "merged_into": null,
    "sample_ids": [
     "SMP-4516"
    ],
-   "r28_note": "v3 01b~01d 신규 편입(r28)"
+   "r28_note": "v3 01b~01d 신규 편입(r28)",
+   "r33_note": "Deleted duplicate specimen cleanup (r33) — logical delete (kept for history)"
   },
   {
    "party_id": "C4-SMP-4517",
@@ -81113,12 +81151,13 @@
     }
    ],
    "verification_status": "UNVERIFIED",
-   "status": "active",
+   "status": "deleted",
    "merged_into": null,
    "sample_ids": [
     "SMP-4576"
    ],
-   "r28_note": "v3 01b~01d 신규 편입(r28)"
+   "r28_note": "v3 01b~01d 신규 편입(r28)",
+   "r33_note": "Deleted duplicate specimen cleanup (r33) — logical delete (kept for history)"
   },
   {
    "party_id": "C5-SMP-4577",
@@ -81665,12 +81704,13 @@
     }
    ],
    "verification_status": "UNVERIFIED",
-   "status": "active",
+   "status": "deleted",
    "merged_into": null,
    "sample_ids": [
     "SMP-4588"
    ],
-   "r28_note": "v3 01b~01d 신규 편입(r28)"
+   "r28_note": "v3 01b~01d 신규 편입(r28)",
+   "r33_note": "Deleted duplicate specimen cleanup (r33) — logical delete (kept for history)"
   },
   {
    "party_id": "C5-SMP-4589",
@@ -81711,12 +81751,13 @@
     }
    ],
    "verification_status": "UNVERIFIED",
-   "status": "active",
+   "status": "deleted",
    "merged_into": null,
    "sample_ids": [
     "SMP-4589"
    ],
-   "r28_note": "v3 01b~01d 신규 편입(r28)"
+   "r28_note": "v3 01b~01d 신규 편입(r28)",
+   "r33_note": "Deleted duplicate specimen cleanup (r33) — logical delete (kept for history)"
   },
   {
    "party_id": "C5-SMP-4590",
@@ -87599,12 +87640,13 @@
     }
    ],
    "verification_status": "UNVERIFIED",
-   "status": "active",
+   "status": "deleted",
    "merged_into": null,
    "sample_ids": [
     "SMP-4717"
    ],
-   "r28_note": "v3 01b~01d 신규 편입(r28)"
+   "r28_note": "v3 01b~01d 신규 편입(r28)",
+   "r33_note": "Deleted duplicate specimen cleanup (r33) — logical delete (kept for history)"
   },
   {
    "party_id": "C8-SMP-4718",
@@ -87783,12 +87825,13 @@
     }
    ],
    "verification_status": "UNVERIFIED",
-   "status": "active",
+   "status": "deleted",
    "merged_into": null,
    "sample_ids": [
     "SMP-4721"
    ],
-   "r28_note": "v3 01b~01d 신규 편입(r28)"
+   "r28_note": "v3 01b~01d 신규 편입(r28)",
+   "r33_note": "Deleted duplicate specimen cleanup (r33) — logical delete (kept for history)"
   },
   {
    "party_id": "C8-SMP-4722",
@@ -88289,12 +88332,13 @@
     }
    ],
    "verification_status": "UNVERIFIED",
-   "status": "active",
+   "status": "deleted",
    "merged_into": null,
    "sample_ids": [
     "SMP-4732"
    ],
-   "r28_note": "v3 01b~01d 신규 편입(r28)"
+   "r28_note": "v3 01b~01d 신규 편입(r28)",
+   "r33_note": "Deleted duplicate specimen cleanup (r33) — logical delete (kept for history)"
   },
   {
    "party_id": "C8-SMP-4733",
@@ -89577,12 +89621,13 @@
     }
    ],
    "verification_status": "UNVERIFIED",
-   "status": "active",
+   "status": "deleted",
    "merged_into": null,
    "sample_ids": [
     "SMP-4762"
    ],
-   "r28_note": "v3 01b~01d 신규 편입(r28)"
+   "r28_note": "v3 01b~01d 신규 편입(r28)",
+   "r33_note": "Deleted duplicate specimen cleanup (r33) — logical delete (kept for history)"
   },
   {
    "party_id": "C9-SMP-4763",
@@ -89669,12 +89714,13 @@
     }
    ],
    "verification_status": "UNVERIFIED",
-   "status": "active",
+   "status": "deleted",
    "merged_into": null,
    "sample_ids": [
     "SMP-4764"
    ],
-   "r28_note": "v3 01b~01d 신규 편입(r28)"
+   "r28_note": "v3 01b~01d 신규 편입(r28)",
+   "r33_note": "Deleted duplicate specimen cleanup (r33) — logical delete (kept for history)"
   },
   {
    "party_id": "C9-SMP-4765",
@@ -89715,12 +89761,13 @@
     }
    ],
    "verification_status": "UNVERIFIED",
-   "status": "active",
+   "status": "deleted",
    "merged_into": null,
    "sample_ids": [
     "SMP-4765"
    ],
-   "r28_note": "v3 01b~01d 신규 편입(r28)"
+   "r28_note": "v3 01b~01d 신규 편입(r28)",
+   "r33_note": "Deleted duplicate specimen cleanup (r33) — logical delete (kept for history)"
   },
   {
    "party_id": "C9-SMP-4766",
@@ -89807,12 +89854,13 @@
     }
    ],
    "verification_status": "UNVERIFIED",
-   "status": "active",
+   "status": "deleted",
    "merged_into": null,
    "sample_ids": [
     "SMP-4767"
    ],
-   "r28_note": "v3 01b~01d 신규 편입(r28)"
+   "r28_note": "v3 01b~01d 신규 편입(r28)",
+   "r33_note": "Deleted duplicate specimen cleanup (r33) — logical delete (kept for history)"
   },
   {
    "party_id": "C9-SMP-4768",
@@ -89991,12 +90039,13 @@
     }
    ],
    "verification_status": "UNVERIFIED",
-   "status": "active",
+   "status": "deleted",
    "merged_into": null,
    "sample_ids": [
     "SMP-4771"
    ],
-   "r28_note": "v3 01b~01d 신규 편입(r28)"
+   "r28_note": "v3 01b~01d 신규 편입(r28)",
+   "r33_note": "Deleted duplicate specimen cleanup (r33) — logical delete (kept for history)"
   },
   {
    "party_id": "C9-SMP-4772",
@@ -90129,12 +90178,13 @@
     }
    ],
    "verification_status": "UNVERIFIED",
-   "status": "active",
+   "status": "deleted",
    "merged_into": null,
    "sample_ids": [
     "SMP-4774"
    ],
-   "r28_note": "v3 01b~01d 신규 편입(r28)"
+   "r28_note": "v3 01b~01d 신규 편입(r28)",
+   "r33_note": "Deleted duplicate specimen cleanup (r33) — logical delete (kept for history)"
   },
   {
    "party_id": "C9-SMP-4776",
@@ -90221,12 +90271,13 @@
     }
    ],
    "verification_status": "UNVERIFIED",
-   "status": "active",
+   "status": "deleted",
    "merged_into": null,
    "sample_ids": [
     "SMP-4777"
    ],
-   "r28_note": "v3 01b~01d 신규 편입(r28)"
+   "r28_note": "v3 01b~01d 신규 편입(r28)",
+   "r33_note": "Deleted duplicate specimen cleanup (r33) — logical delete (kept for history)"
   },
   {
    "party_id": "C9-SMP-4778",
@@ -90313,12 +90364,13 @@
     }
    ],
    "verification_status": "UNVERIFIED",
-   "status": "active",
+   "status": "deleted",
    "merged_into": null,
    "sample_ids": [
     "SMP-4779"
    ],
-   "r28_note": "v3 01b~01d 신규 편입(r28)"
+   "r28_note": "v3 01b~01d 신규 편입(r28)",
+   "r33_note": "Deleted duplicate specimen cleanup (r33) — logical delete (kept for history)"
   },
   {
    "party_id": "C9-SMP-4780",
@@ -90359,12 +90411,13 @@
     }
    ],
    "verification_status": "UNVERIFIED",
-   "status": "active",
+   "status": "deleted",
    "merged_into": null,
    "sample_ids": [
     "SMP-4780"
    ],
-   "r28_note": "v3 01b~01d 신규 편입(r28)"
+   "r28_note": "v3 01b~01d 신규 편입(r28)",
+   "r33_note": "Deleted duplicate specimen cleanup (r33) — logical delete (kept for history)"
   },
   {
    "party_id": "C9-SMP-4781",
@@ -90451,12 +90504,13 @@
     }
    ],
    "verification_status": "UNVERIFIED",
-   "status": "active",
+   "status": "deleted",
    "merged_into": null,
    "sample_ids": [
     "SMP-4782"
    ],
-   "r28_note": "v3 01b~01d 신규 편입(r28)"
+   "r28_note": "v3 01b~01d 신규 편입(r28)",
+   "r33_note": "Deleted duplicate specimen cleanup (r33) — logical delete (kept for history)"
   },
   {
    "party_id": "C9-SMP-4783",
@@ -90497,12 +90551,13 @@
     }
    ],
    "verification_status": "UNVERIFIED",
-   "status": "active",
+   "status": "deleted",
    "merged_into": null,
    "sample_ids": [
     "SMP-4783"
    ],
-   "r28_note": "v3 01b~01d 신규 편입(r28)"
+   "r28_note": "v3 01b~01d 신규 편입(r28)",
+   "r33_note": "Deleted duplicate specimen cleanup (r33) — logical delete (kept for history)"
   },
   {
    "party_id": "C9-SMP-4784",
@@ -90635,12 +90690,13 @@
     }
    ],
    "verification_status": "UNVERIFIED",
-   "status": "active",
+   "status": "deleted",
    "merged_into": null,
    "sample_ids": [
     "SMP-4786"
    ],
-   "r28_note": "v3 01b~01d 신규 편입(r28)"
+   "r28_note": "v3 01b~01d 신규 편입(r28)",
+   "r33_note": "Deleted duplicate specimen cleanup (r33) — logical delete (kept for history)"
   },
   {
    "party_id": "C9-SMP-4787",
@@ -90773,12 +90829,13 @@
     }
    ],
    "verification_status": "UNVERIFIED",
-   "status": "active",
+   "status": "deleted",
    "merged_into": null,
    "sample_ids": [
     "SMP-4789"
    ],
-   "r28_note": "v3 01b~01d 신규 편입(r28)"
+   "r28_note": "v3 01b~01d 신규 편입(r28)",
+   "r33_note": "Deleted duplicate specimen cleanup (r33) — logical delete (kept for history)"
   },
   {
    "party_id": "C9-SMP-4790",
@@ -90819,12 +90876,13 @@
     }
    ],
    "verification_status": "UNVERIFIED",
-   "status": "active",
+   "status": "deleted",
    "merged_into": null,
    "sample_ids": [
     "SMP-4790"
    ],
-   "r28_note": "v3 01b~01d 신규 편입(r28)"
+   "r28_note": "v3 01b~01d 신규 편입(r28)",
+   "r33_note": "Deleted duplicate specimen cleanup (r33) — logical delete (kept for history)"
   },
   {
    "party_id": "C9-SMP-4791",
@@ -90865,12 +90923,13 @@
     }
    ],
    "verification_status": "UNVERIFIED",
-   "status": "active",
+   "status": "deleted",
    "merged_into": null,
    "sample_ids": [
     "SMP-4791"
    ],
-   "r28_note": "v3 01b~01d 신규 편입(r28)"
+   "r28_note": "v3 01b~01d 신규 편입(r28)",
+   "r33_note": "Deleted duplicate specimen cleanup (r33) — logical delete (kept for history)"
   },
   {
    "party_id": "C9-SMP-4792",
@@ -103011,12 +103070,13 @@
     }
    ],
    "verification_status": "UNVERIFIED",
-   "status": "active",
+   "status": "deleted",
    "merged_into": null,
    "sample_ids": [
     "SMP-3129"
    ],
-   "r28_note": "v3 01b~01d 신규 편입(r28)"
+   "r28_note": "v3 01b~01d 신규 편입(r28)",
+   "r33_note": "Deleted duplicate specimen cleanup (r33) — logical delete (kept for history)"
   },
   {
    "party_id": "NEW-YT-011",
@@ -103057,12 +103117,13 @@
     }
    ],
    "verification_status": "UNVERIFIED",
-   "status": "active",
+   "status": "deleted",
    "merged_into": null,
    "sample_ids": [
     "SMP-3130"
    ],
-   "r28_note": "v3 01b~01d 신규 편입(r28)"
+   "r28_note": "v3 01b~01d 신규 편입(r28)",
+   "r33_note": "Deleted duplicate specimen cleanup (r33) — logical delete (kept for history)"
   },
   {
    "party_id": "NEW-YT-012",
@@ -103103,12 +103164,13 @@
     }
    ],
    "verification_status": "UNVERIFIED",
-   "status": "active",
+   "status": "deleted",
    "merged_into": null,
    "sample_ids": [
     "SMP-3131"
    ],
-   "r28_note": "v3 01b~01d 신규 편입(r28)"
+   "r28_note": "v3 01b~01d 신규 편입(r28)",
+   "r33_note": "Deleted duplicate specimen cleanup (r33) — logical delete (kept for history)"
   },
   {
    "party_id": "NEW-YT-013",
@@ -103195,12 +103257,13 @@
     }
    ],
    "verification_status": "UNVERIFIED",
-   "status": "active",
+   "status": "deleted",
    "merged_into": null,
    "sample_ids": [
     "SMP-3133"
    ],
-   "r28_note": "v3 01b~01d 신규 편입(r28)"
+   "r28_note": "v3 01b~01d 신규 편입(r28)",
+   "r33_note": "Deleted duplicate specimen cleanup (r33) — logical delete (kept for history)"
   },
   {
    "party_id": "NEW-YT-015",
@@ -103287,12 +103350,13 @@
     }
    ],
    "verification_status": "UNVERIFIED",
-   "status": "active",
+   "status": "deleted",
    "merged_into": null,
    "sample_ids": [
     "SMP-3135"
    ],
-   "r28_note": "v3 01b~01d 신규 편입(r28)"
+   "r28_note": "v3 01b~01d 신규 편입(r28)",
+   "r33_note": "Deleted duplicate specimen cleanup (r33) — logical delete (kept for history)"
   },
   {
    "party_id": "NEW-YT-017",
@@ -103379,12 +103443,13 @@
     }
    ],
    "verification_status": "UNVERIFIED",
-   "status": "active",
+   "status": "deleted",
    "merged_into": null,
    "sample_ids": [
     "SMP-3137"
    ],
-   "r28_note": "v3 01b~01d 신규 편입(r28)"
+   "r28_note": "v3 01b~01d 신규 편입(r28)",
+   "r33_note": "Deleted duplicate specimen cleanup (r33) — logical delete (kept for history)"
   },
   {
    "party_id": "NEW-YT-019",
@@ -103931,12 +103996,13 @@
     }
    ],
    "verification_status": "UNVERIFIED",
-   "status": "active",
+   "status": "deleted",
    "merged_into": null,
    "sample_ids": [
     "SMP-3149"
    ],
-   "r28_note": "v3 01b~01d 신규 편입(r28)"
+   "r28_note": "v3 01b~01d 신규 편입(r28)",
+   "r33_note": "Deleted duplicate specimen cleanup (r33) — logical delete (kept for history)"
   },
   {
    "party_id": "NEW-YT-031",
@@ -103977,12 +104043,13 @@
     }
    ],
    "verification_status": "UNVERIFIED",
-   "status": "active",
+   "status": "deleted",
    "merged_into": null,
    "sample_ids": [
     "SMP-3150"
    ],
-   "r28_note": "v3 01b~01d 신규 편입(r28)"
+   "r28_note": "v3 01b~01d 신규 편입(r28)",
+   "r33_note": "Deleted duplicate specimen cleanup (r33) — logical delete (kept for history)"
   },
   {
    "party_id": "NEW-YT-032",
@@ -104069,12 +104136,13 @@
     }
    ],
    "verification_status": "UNVERIFIED",
-   "status": "active",
+   "status": "deleted",
    "merged_into": null,
    "sample_ids": [
     "SMP-3152"
    ],
-   "r28_note": "v3 01b~01d 신규 편입(r28)"
+   "r28_note": "v3 01b~01d 신규 편입(r28)",
+   "r33_note": "Deleted duplicate specimen cleanup (r33) — logical delete (kept for history)"
   },
   {
    "party_id": "NEW-YT-034",
@@ -104299,12 +104367,13 @@
     }
    ],
    "verification_status": "UNVERIFIED",
-   "status": "active",
+   "status": "deleted",
    "merged_into": null,
    "sample_ids": [
     "SMP-3157"
    ],
-   "r28_note": "v3 01b~01d 신규 편입(r28)"
+   "r28_note": "v3 01b~01d 신규 편입(r28)",
+   "r33_note": "Deleted duplicate specimen cleanup (r33) — logical delete (kept for history)"
   },
   {
    "party_id": "NEW-YT-039",
@@ -104483,12 +104552,13 @@
     }
    ],
    "verification_status": "UNVERIFIED",
-   "status": "active",
+   "status": "deleted",
    "merged_into": null,
    "sample_ids": [
     "SMP-3161"
    ],
-   "r28_note": "v3 01b~01d 신규 편입(r28)"
+   "r28_note": "v3 01b~01d 신규 편입(r28)",
+   "r33_note": "Deleted duplicate specimen cleanup (r33) — logical delete (kept for history)"
   },
   {
    "party_id": "NEW-YT-043",
@@ -104575,12 +104645,13 @@
     }
    ],
    "verification_status": "UNVERIFIED",
-   "status": "active",
+   "status": "deleted",
    "merged_into": null,
    "sample_ids": [
     "SMP-3163"
    ],
-   "r28_note": "v3 01b~01d 신규 편입(r28)"
+   "r28_note": "v3 01b~01d 신규 편입(r28)",
+   "r33_note": "Deleted duplicate specimen cleanup (r33) — logical delete (kept for history)"
   },
   {
    "party_id": "NEW-YT-045",
@@ -104713,12 +104784,13 @@
     }
    ],
    "verification_status": "UNVERIFIED",
-   "status": "active",
+   "status": "deleted",
    "merged_into": null,
    "sample_ids": [
     "SMP-3166"
    ],
-   "r28_note": "v3 01b~01d 신규 편입(r28)"
+   "r28_note": "v3 01b~01d 신규 편입(r28)",
+   "r33_note": "Deleted duplicate specimen cleanup (r33) — logical delete (kept for history)"
   },
   {
    "party_id": "NEW-YT-048",
@@ -104897,12 +104969,13 @@
     }
    ],
    "verification_status": "UNVERIFIED",
-   "status": "active",
+   "status": "deleted",
    "merged_into": null,
    "sample_ids": [
     "SMP-3170"
    ],
-   "r28_note": "v3 01b~01d 신규 편입(r28)"
+   "r28_note": "v3 01b~01d 신규 편입(r28)",
+   "r33_note": "Deleted duplicate specimen cleanup (r33) — logical delete (kept for history)"
   },
   {
    "party_id": "NEW-YT-052",
@@ -105035,12 +105108,13 @@
     }
    ],
    "verification_status": "UNVERIFIED",
-   "status": "active",
+   "status": "deleted",
    "merged_into": null,
    "sample_ids": [
     "SMP-4001"
    ],
-   "r28_note": "v3 01b~01d 신규 편입(r28)"
+   "r28_note": "v3 01b~01d 신규 편입(r28)",
+   "r33_note": "Deleted duplicate specimen cleanup (r33) — logical delete (kept for history)"
   },
   {
    "party_id": "T2-SMP-4002",
@@ -105127,12 +105201,13 @@
     }
    ],
    "verification_status": "UNVERIFIED",
-   "status": "active",
+   "status": "deleted",
    "merged_into": null,
    "sample_ids": [
     "SMP-4003"
    ],
-   "r28_note": "v3 01b~01d 신규 편입(r28)"
+   "r28_note": "v3 01b~01d 신규 편입(r28)",
+   "r33_note": "Deleted duplicate specimen cleanup (r33) — logical delete (kept for history)"
   },
   {
    "party_id": "T2-SMP-4004",
@@ -105265,12 +105340,13 @@
     }
    ],
    "verification_status": "UNVERIFIED",
-   "status": "active",
+   "status": "deleted",
    "merged_into": null,
    "sample_ids": [
     "SMP-4006"
    ],
-   "r28_note": "v3 01b~01d 신규 편입(r28)"
+   "r28_note": "v3 01b~01d 신규 편입(r28)",
+   "r33_note": "Deleted duplicate specimen cleanup (r33) — logical delete (kept for history)"
   },
   {
    "party_id": "T2-SMP-4007",
@@ -106737,12 +106813,13 @@
     }
    ],
    "verification_status": "UNVERIFIED",
-   "status": "active",
+   "status": "deleted",
    "merged_into": null,
    "sample_ids": [
     "SMP-4038"
    ],
-   "r28_note": "v3 01b~01d 신규 편입(r28)"
+   "r28_note": "v3 01b~01d 신규 편입(r28)",
+   "r33_note": "Deleted duplicate specimen cleanup (r33) — logical delete (kept for history)"
   },
   {
    "party_id": "T2-SMP-4039",
@@ -106967,12 +107044,13 @@
     }
    ],
    "verification_status": "UNVERIFIED",
-   "status": "active",
+   "status": "deleted",
    "merged_into": null,
    "sample_ids": [
     "SMP-4043"
    ],
-   "r28_note": "v3 01b~01d 신규 편입(r28)"
+   "r28_note": "v3 01b~01d 신규 편입(r28)",
+   "r33_note": "Deleted duplicate specimen cleanup (r33) — logical delete (kept for history)"
   },
   {
    "party_id": "T2-SMP-4044",
@@ -107151,12 +107229,13 @@
     }
    ],
    "verification_status": "UNVERIFIED",
-   "status": "active",
+   "status": "deleted",
    "merged_into": null,
    "sample_ids": [
     "SMP-4047"
    ],
-   "r28_note": "v3 01b~01d 신규 편입(r28)"
+   "r28_note": "v3 01b~01d 신규 편입(r28)",
+   "r33_note": "Deleted duplicate specimen cleanup (r33) — logical delete (kept for history)"
   },
   {
    "party_id": "T2-SMP-4048",
@@ -111889,12 +111968,13 @@
     }
    ],
    "verification_status": "UNVERIFIED",
-   "status": "active",
+   "status": "deleted",
    "merged_into": null,
    "sample_ids": [
     "SMP-4150"
    ],
-   "r28_note": "v3 01b~01d 신규 편입(r28)"
+   "r28_note": "v3 01b~01d 신규 편입(r28)",
+   "r33_note": "Deleted duplicate specimen cleanup (r33) — logical delete (kept for history)"
   },
   {
    "party_id": "T2-SMP-4151",
@@ -113499,12 +113579,13 @@
     }
    ],
    "verification_status": "UNVERIFIED",
-   "status": "active",
+   "status": "deleted",
    "merged_into": null,
    "sample_ids": [
     "SMP-4185"
    ],
-   "r28_note": "v3 01b~01d 신규 편입(r28)"
+   "r28_note": "v3 01b~01d 신규 편입(r28)",
+   "r33_note": "Deleted duplicate specimen cleanup (r33) — logical delete (kept for history)"
   },
   {
    "party_id": "T2-SMP-4186",
@@ -116903,12 +116984,13 @@
     }
    ],
    "verification_status": "UNVERIFIED",
-   "status": "active",
+   "status": "deleted",
    "merged_into": null,
    "sample_ids": [
     "SMP-4259"
    ],
-   "r28_note": "v3 01b~01d 신규 편입(r28)"
+   "r28_note": "v3 01b~01d 신규 편입(r28)",
+   "r33_note": "Deleted duplicate specimen cleanup (r33) — logical delete (kept for history)"
   },
   {
    "party_id": "T2-SMP-4260",
@@ -116949,12 +117031,13 @@
     }
    ],
    "verification_status": "UNVERIFIED",
-   "status": "active",
+   "status": "deleted",
    "merged_into": null,
    "sample_ids": [
     "SMP-4260"
    ],
-   "r28_note": "v3 01b~01d 신규 편입(r28)"
+   "r28_note": "v3 01b~01d 신규 편입(r28)",
+   "r33_note": "Deleted duplicate specimen cleanup (r33) — logical delete (kept for history)"
   },
   {
    "party_id": "T2-SMP-4261",
@@ -117639,12 +117722,13 @@
     }
    ],
    "verification_status": "UNVERIFIED",
-   "status": "active",
+   "status": "deleted",
    "merged_into": null,
    "sample_ids": [
     "SMP-4275"
    ],
-   "r28_note": "v3 01b~01d 신규 편입(r28)"
+   "r28_note": "v3 01b~01d 신규 편입(r28)",
+   "r33_note": "Deleted duplicate specimen cleanup (r33) — logical delete (kept for history)"
   },
   {
    "party_id": "T2-SMP-4276",
@@ -118191,12 +118275,13 @@
     }
    ],
    "verification_status": "UNVERIFIED",
-   "status": "active",
+   "status": "deleted",
    "merged_into": null,
    "sample_ids": [
     "SMP-4287"
    ],
-   "r28_note": "v3 01b~01d 신규 편입(r28)"
+   "r28_note": "v3 01b~01d 신규 편입(r28)",
+   "r33_note": "Deleted duplicate specimen cleanup (r33) — logical delete (kept for history)"
   },
   {
    "party_id": "T2-SMP-4288",
@@ -119157,12 +119242,13 @@
     }
    ],
    "verification_status": "UNVERIFIED",
-   "status": "active",
+   "status": "deleted",
    "merged_into": null,
    "sample_ids": [
     "SMP-4308"
    ],
-   "r28_note": "v3 01b~01d 신규 편입(r28)"
+   "r28_note": "v3 01b~01d 신규 편입(r28)",
+   "r33_note": "Deleted duplicate specimen cleanup (r33) — logical delete (kept for history)"
   },
   {
    "party_id": "T2-SMP-4309",
@@ -120353,12 +120439,13 @@
     }
    ],
    "verification_status": "UNVERIFIED",
-   "status": "active",
+   "status": "deleted",
    "merged_into": null,
    "sample_ids": [
     "SMP-4334"
    ],
-   "r28_note": "v3 01b~01d 신규 편입(r28)"
+   "r28_note": "v3 01b~01d 신규 편입(r28)",
+   "r33_note": "Deleted duplicate specimen cleanup (r33) — logical delete (kept for history)"
   },
   {
    "party_id": "T2-SMP-4335",
