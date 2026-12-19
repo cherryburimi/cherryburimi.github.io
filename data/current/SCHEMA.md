@@ -1,7 +1,14 @@
-# v10.6-r33 데이터셋 스키마 (schema 1.4.0)
+# v10.6-r34 데이터셋 스키마 (schema 1.4.1)
 
-- **데이터셋 버전**: `v10.6-r33` — 원본 `meta.version` `v10.6` + `manifest.revision` `v10.6-r33`. 폴더명은 화면·스크립트 참조 경로(`data/current/`)를 유지하려고 그대로 두었다(내용·버전은 `manifest.revision`).
-- **스키마 버전**: `1.4.0` — 이 문서의 필드·ID·번호 규칙. 필드 의미가 바뀌면 올린다.
+- **데이터셋 버전**: `v10.6-r34` — 원본 `meta.version` `v10.6` + `manifest.revision` `v10.6-r33`. 폴더명은 화면·스크립트 참조 경로(`data/current/`)를 유지하려고 그대로 두었다(내용·버전은 `manifest.revision`).
+- **스키마 버전**: `1.4.1` — 이 문서의 필드·ID·번호 규칙. 필드 의미가 바뀌면 올린다.
+  - 1.4.1-r34(2026-12-19): **v10.6-r34 r34 통합 정비(v3 26행 병합 9 · 3건 정정 · 게이지 P0 SOP)** — 표본 **5,825**(유효 **4,872** · rollup_excluded 953 유지) · 파티 3,683(활성 **3,549** · deleted **134**) · 06 인라인 유효 **3,933행**.
+    - **물리 삭제 9건**: 동일클리어 병합 9쌍의 delete `SMP-4279·4165·4828·4154·4024·3132·4577·1932·3237` 제거(deleted_specimens 누적 90) · 고아 파티 9개 논리 삭제(`deleted_at`·`r34_note`). 번호 재사용 금지(검증기 v1.15 `DELETED_SMP_IDS` 90).
+    - **정정·백필**: SMP-1697(mode 수동·clear_time 13:57:10·author Twaril) · SMP-1711(clear_time 2025-01-26 20:11:15·Lord) · SMP-1736(버틴) · SMP-1895(Nyx) · SMP-2069(人可) · SMP-2252(NON_P0_FOUND·보조 URL) · SMP-1923(clear_time 14:44:17·イルカ(ドア)) · SMP-2270(CN 4.0·damage_share) · SMP-2149(CN 3.6·미러) · SMP-6063(score_capped true) · SMP-3251(원본 BV1Zz9aBWEgR·damage_share·麒麟Kt·score_capped true) · SMP-1949/2033/2038/2034/2037/2019(clear_time·damage_share·카페 URL 정리) · SMP-2250(미러) · SMP-1193(clear_time 2026-09-28 22:43:14·total_damage 37,357,666·원본 BV1tZaW6YE6H). 다중 URL 표본만 `source_primary_url`+`source_metadata` 배열(2건 이상) 규격 적용.
+    - **3건 정정**: SMP-6007(total_damage 20,615,199·score_capped false·damage_share_sum 34,621,746·card_p0 CONFIRMED_P0 게이지 근거·리아논 euphoria BASE) · SMP-3252(score_capped true·cap_damage 200,000,000·damage_share_sum·card_p0 NON_P0_FOUND·captures) · SMP-3099(cap_quarantine 해제·clear_time 2026-09-24 10:46:21·captures). SMP-3099↔SMP-6312 중복 후보는 note만(보류).
+    - **SOP v1.13 §5-8-3(신설)**: 로스터/편성 화면 영문명 아래 가로 5칸 게이지는 형상(돌파) 단계 — 점등 0칸=0형상(P0). 4인 전원 식별 프레임에 한해 `card_p0_status=CONFIRMED_P0` 간접 UI 근거 허용(`card_p0_basis`에 게이지 명시 · `card_evidence` 캡처 경로). 검증기 **v1.15 C35_P0_GAUGE**(WARN) — 게이지 근거인데 캡처 증빙 누락 시 경고.
+        - **광상(euphoria_state) 버전 원칙(R1d · 사용자 스티어링 2026-12-19)**: `tab08` 1광상 출시 판 ≤ 표본 판이면 빈 광상 기본 적용(1광상 · `RULE_INFERRED`), 미출시·미구현은 `BASE`(VERIFIED). SMP-6007 레콜레타·J 1광상 / 리아논·미스 스트레인저 BASE · SMP-1568 울리히 1광상→BASE(출시 4.1 > 표본 3.6 GL) · SMP-1949 이졸데 1광상 / 베릴·로렌츠·리아논 BASE · SMP-2019 투스 페어리 1광상 / 노사전·키페리나·리아논 BASE · 미구현 10표본(쌍둥이·리아논·헤도네·에버에코) 40슬롯 BASE · SMP-6063 note 정리(값 불변) — 총 53슬롯.
+- **불변**: `v14_mmr.js`·`mmr_v4.js`·`r26_ref.js`·`tab08.json`·`raid_parties.json` 무수정 · 07 정식 98팀 MMR(1388.2/522.5)·07 MMR v4 수치 불변 · 저장값 87키 보존.
   - 1.4.0-r33(2026-12-19): **v10.6-r33 r33 원장 물리 삭제(81) + 영상 우선 다중 출처 스키마** — 표본 **5,834**(유효 **4,881** · rollup_excluded 953 유지) · 파티 3,683(활성 **3,558** · deleted **125**) · 06 인라인 유효 **3,941행**.
     - **물리 삭제 81건**: 06 중복 89쌍 중 핵심축(4인 순서무관·버전·모드·보스·서버·총피해) 일치 81쌍의 높은 ID 81건을 `specimens.json` 에서 제거(`manifest.specimen_numbering.removal_policy="physical_delete"` · `deleted_specimens[81]` · `meta.r33_apply`). 삭제 전 keep 표본 빈 필드에 `source_author` 74건 · `clear_time` 51건(충돌 3건 SMP-1684·2023·2065 제외) fallback 승계. 삭제 번호는 **재사용·재부여 금지** — 검증기 v1.14 `DELETED_SMP_IDS` C1_SAMPLE_ID FAIL · `next_smp_id` SMP-7548 유지.
     - **상충 8쌍**: 7쌍(높은 ID SMP-4279·4165·4828·4154·4024·3132·4577)은 삭제 보류·원문 위임(06 `r[12]=1` 유지) · SMP-2240↔2268은 별개 클리어 2건으로 분리 확정(둘 다 유지, `r[12]=0`).
@@ -27,7 +34,7 @@
   - 1.2.1(2026-12-15): 표본 `row_capture`(표·행·행 단일 캡처 경로·인쇄 총피해/턴평균·match=basis) 추가 — R-B1-UNREAD(못 읽던 표 7개 75행) 행 배정 근거. 표본 `rank_card`에 `summary_card`·`individual_cards`·`members_printed`·`ledger_rank`·`verdict` 확장(레이드 카드 요약/개별 2종 대조).
   - 1.2.0(2026-12-14): 표본 `composition_basis`(direct/party_row/derived)·`composition_evidence`·`composition_direct`·`server_basis`·`member_correction`·`party_id_before_split`·`party_id_before_merge`, 파티 `composition_correction`·`euphoria_variant.differing_members`, tab08 `version_periods`·`server_legend`·`composition_legend` 추가.
   - 1.1.0(2026-12-14): 상태값 `USER_CONFIRMED` 추가(사용자 확인·사용자 기본값 규칙으로 확정된 값). 파티 `split_variant`/`split_reason`/`split_from`(구성 분리), `position_rule_hold`(규칙 적용 보류), 표본 `user_confirmed`/`user_confirmed_at`/`party_id_before_merge`, 파티 `deleted`+`merged_into`(논리 삭제·병합) 명문화.
-- **불변 스냅샷**: `manifest.json` 의 `snapshot.snapshot_id`(`12ae2dc0fe891a6a296576df4eb946f3`, v10.6-r33 — 실제 파일 바이트로 재계산, 직전 v10.6-r30 `e53cb88e…` 는 `snapshot_pre_r33` 로 보존), 파일별 `md5`·`sha256`·`bytes`. 판본이 바뀌면 새 스냅샷을 기록한다(그 전 `v10.6-r4` `973aca5e…`·`v10.6-r3` `07aa8e99…` 는 CHANGELOG에 남는다).
+- **불변 스냅샷**: `manifest.json` 의 `snapshot.snapshot_id`(`689d27444b3f3a88c6364fd809f0b6ed`, v10.6-r34 — 실제 파일 바이트로 재계산, 직전 v10.6-r33 `12ae2dc0…` 는 `snapshot_pre_r34` 로 보존, v10.6-r30 `e53cb88e…` 는 `snapshot_pre_r33`), 파일별 `md5`·`sha256`·`bytes`. 판본이 바뀌면 새 스냅샷을 기록한다(그 전 `v10.6-r4` `973aca5e…`·`v10.6-r3` `07aa8e99…` 는 CHANGELOG에 남는다).
 - 원본 JSON 3종은 `downloads/` 의 원본을 기준으로 하되, `v10.6-r3` 는 신규 표본 등록분(`SMP-1599~1612`)과 파티 4건이, `v10.6-r5` 는 사용자 확정 33건 + 서버·기간 정리(이름·판·캐릭터 기본값·새 표본 4)이 반영된 등록본이다. 표본 번호는 불변이다.
 
 ## 파일
@@ -35,8 +42,8 @@
 | 파일 | 내용 |
 |---|---|
 | `manifest.json` | 버전 2종, 건수, 스냅샷 파일 md5, 표본 번호 규칙, 삭제·병합 정책, `verification_summary` |
-| `parties.json` | `meta` + `parties[3683]` (활성 3,558 · 논리 삭제 125) |
-| `specimens.json` | `meta` + `specimens[5834]` (`SMP-0001~7547`, 물리 삭제 81 제외 · rollup_excluded 953 · 유효 4,881) |
+| `parties.json` | `meta` + `parties[3683]` (활성 3,549 · 논리 삭제 134) |
+| `specimens.json` | `meta` + `specimens[5825]` (`SMP-0001~7547`, 물리 삭제 90 제외 · rollup_excluded 953 · 유효 4,872) |
 | `raid_parties.json` | `meta` + `raid_parties[328]` (활성 293 · 중복 35, `RP-0001~0328`) |
 | `tab08.json` | `characters[142]` · `bosses[29]` · `unregistered_characters[4]` · `status_legend` · `extension_slots` |
 | `dataset.js` | 위 3종을 그대로 담은 로더. `window.PICKLE_DATASET_REGISTRY['v10.6-r5']` 등록(자동 생성, 직접 수정 금지) |

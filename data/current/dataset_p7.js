@@ -1,5 +1,5 @@
 /*! data/current/dataset.js — 자동 생성(R30, work/r30_final_v2_20261219/build_dataset_r30_v2.py · JSON 공백 최소화 동치, r33 재생성). 직접 수정 금지. */
-/*! v10.6-r33 데이터셋 7분할 최종 — 앞 파트 뒤에 로드되어 등록한다(순서 어긋나면 조용히 빠진다). */
+/*! v10.6-r34 데이터셋 7분할 최종 — 앞 파트 뒤에 로드되어 등록한다(순서 어긋나면 조용히 빠진다). */
 (function(){
 var G=window.__PICKLE_DS_R26_STAGE;
 if(!G||!G.SA||!G.Smeta||!G.SP){window.PICKLE_DS_R26_PARTIAL=1;return;}
@@ -10,10 +10,10 @@ var S={meta:G.Smeta,specimens:G.SA.concat([{"sample_id":"SMP-6338","party_id":"a
 
 var DV={parties:{},raidByParent:{}};
 (function(){var byP={},byA={},byR={};S.specimens.forEach(function(s){(byP[s.party_id]=byP[s.party_id]||[]).push(s.sample_id);(byA[s.assigned_party_id||s.party_id]=byA[s.assigned_party_id||s.party_id]||[]).push(s.sample_id);});RP.raid_parties.forEach(function(r){(byR[r.parent_party_id]=byR[r.parent_party_id]||[]).push(r.raid_party_id);});P.parties.forEach(function(p){DV.parties[p.party_id]={sample_ids:byP[p.party_id]||[],assigned_sample_ids:byA[p.party_id]||[],raid_party_ids:byR[p.party_id]||[]};p.sample_ids=DV.parties[p.party_id].sample_ids;p.raid_party_ids=DV.parties[p.party_id].raid_party_ids;});})();
-var rec={dataset_version:"v10.6-r33",schema_version:"1.4.0",base_revision:"v10.6-r29",
-snapshot:{created_at:"2026-12-19T17:30:58+09:00",snapshot_id:"12ae2dc0fe891a6a296576df4eb946f3",files:[{"path":"data/current/parties.json","bytes":5059916,"md5":"aa80761b468f1c91831dbe7f1179a28f","sha256":"1547d8c1543c4316aeba19d65a0127886317935c4e62d9f1a7cd2ab26d1c047c"},{"path":"data/current/specimens.json","bytes":25625259,"md5":"08a6bfcee146bf5507a441fbbe3d9824","sha256":"47e80720a427abd0c87b80ab8aa136898f7b89a4de293fc7ee4398356f0e8676"},{"path":"data/current/tab08.json","bytes":399221,"md5":"cacf06ffa9fcf0db8f2bf8e407624784","sha256":"33553b52527a004b78b77f8b4f27c382b1ad5b6e455d74cb7d05ff8aa887fc73"}]},
-counts:{parties:3558,specimens:5834,characters:142,bosses:29,unregistered_characters:4,raid_parties:328,rollup_excluded:953,specimens_effective:4881},
-expected:{parties:3558,specimens:5834,characters:142,bosses:29},
+var rec={dataset_version:"v10.6-r34",schema_version:"1.4.1",base_revision:"v10.6-r29",
+snapshot:{created_at:"2026-12-19T20:37:26+09:00",snapshot_id:"689d27444b3f3a88c6364fd809f0b6ed",files:[{"path":"data/current/parties.json","bytes":5061678,"md5":"0a47a4eff7ef27c214f8203371fbda4f","sha256":"0050e6b6d0126f12ddc6027c39e05fe592d0bf2122e0aa4578352613f8e1ae9f"},{"path":"data/current/specimens.json","bytes":25606552,"md5":"3980a880c806e9d00e52922bab55fd91","sha256":"6f1a981b4671362ef6762154f012dfd7ccb46f25719fa12f8de906994253d758"},{"path":"data/current/tab08.json","bytes":404190,"md5":"b06d36965a1db05a1210d6b7c629d87d","sha256":"c97505a19f1cf7161af8dfeff66faa933852da181cd9d0eddb7a9142be637178"}]},
+counts:{parties:3549,specimens:5825,characters:142,bosses:29,unregistered_characters:4,raid_parties:328,rollup_excluded:953,specimens_effective:4872},
+expected:{parties:3549,specimens:5825,characters:142,bosses:29},
 meta:{party:P.meta||{},specimen:S.meta||{},tab08:T.meta||{},raid:RP.meta||{}},status_legend:T.status_legend||{},
 extension_slots:T.extension_slots||{},video_labels:(S.meta&&S.meta.video_labels)||{},
 parties:P.parties||[],specimens:S.specimens||[],raid_parties:RP.raid_parties||[],

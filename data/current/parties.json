@@ -124,9 +124,9 @@
    "mode null → 자동/수동 미상으로 06 통계·필터·07 MMR 계산에서 제외(별도 접힘 블록 표시)"
   ],
   "party_master_count": 285,
-  "deleted_count": 125,
+  "deleted_count": 134,
   "rule": "표본 집계 필드(sample_ids·card_specimen_stats) 미저장 — 로드 시 파생 뷰",
-  "active_count": 3558,
+  "active_count": 3549,
   "changes_v10_6_r17": [
    "N-EUPH-K202 — K-202 4인·포지션·광상 정정(레굴루스 딜러 2광상·코펠리아) 후 q020 병합",
    "R-S8-4 — SMP-1543·1545·1546·1548 4인 정정(파티 재정의 · K-124→v119 · K-127→v114 병합)",
@@ -190,6 +190,23 @@
    "revision": "v10.6-r33",
    "note": "r33 — 중복 표본 81건 물리 삭제로 고아가 된 자동 파티 81개 논리 삭제(status=\"deleted\", merged_into 미지정, r33_note, sample_ids 감사 추적 보존). meta.deleted_count 기준선 불일치(38↔실제 44)를 실제 행 기준 125로 정정.",
    "deleted_parties_added": 81
+  },
+  "r34_apply": {
+   "date": "2026-12-19",
+   "revision": "v10.6-r34",
+   "note": "r34 — 동일클리어 병합(v3 9건)으로 표본 9건 물리삭제 → 고아 파티 9개 논리 삭제(status=\"deleted\", sample_ids 보존, deleted_at, r34_note).",
+   "deleted_parties_added": 9,
+   "deleted_parties": [
+    "T2-SMP-4279",
+    "T2-SMP-4165",
+    "C10-SMP-4828",
+    "T2-SMP-4154",
+    "T2-SMP-4024",
+    "NEW-YT-013",
+    "C5-SMP-4577",
+    "q071-e2",
+    "NEW-S2-066"
+   ]
   }
  },
  "parties": [
@@ -37921,7 +37938,9 @@
    ],
    "verification_status": "VERIFIED",
    "split_from": "q071",
-   "status": "active"
+   "status": "deleted",
+   "deleted_at": "2026-12-19",
+   "r34_note": "동일클리어 병합으로 표본 물리삭제에 따른 고아 파티 논리삭제 (r34)"
   },
   {
    "party_id": "K-314",
@@ -67151,12 +67170,14 @@
     }
    ],
    "verification_status": "UNVERIFIED",
-   "status": "active",
+   "status": "deleted",
    "merged_into": null,
    "sample_ids": [
     "SMP-4828"
    ],
-   "r28_note": "v3 01b~01d 신규 편입(r28)"
+   "r28_note": "v3 01b~01d 신규 편입(r28)",
+   "deleted_at": "2026-12-19",
+   "r34_note": "동일클리어 병합으로 표본 물리삭제에 따른 고아 파티 논리삭제 (r34)"
   },
   {
    "party_id": "C10-SMP-4829",
@@ -81198,12 +81219,14 @@
     }
    ],
    "verification_status": "UNVERIFIED",
-   "status": "active",
+   "status": "deleted",
    "merged_into": null,
    "sample_ids": [
     "SMP-4577"
    ],
-   "r28_note": "v3 01b~01d 신규 편입(r28)"
+   "r28_note": "v3 01b~01d 신규 편입(r28)",
+   "deleted_at": "2026-12-19",
+   "r34_note": "동일클리어 병합으로 표본 물리삭제에 따른 고아 파티 논리삭제 (r34)"
   },
   {
    "party_id": "C5-SMP-4578",
@@ -92582,12 +92605,14 @@
     }
    ],
    "verification_status": "UNVERIFIED",
-   "status": "active",
+   "status": "deleted",
    "merged_into": null,
    "sample_ids": [
     "SMP-3237"
    ],
-   "r28_note": "v3 01b~01d 신규 편입(r28)"
+   "r28_note": "v3 01b~01d 신규 편입(r28)",
+   "deleted_at": "2026-12-19",
+   "r34_note": "동일클리어 병합으로 표본 물리삭제에 따른 고아 파티 논리삭제 (r34)"
   },
   {
    "party_id": "NEW-S2-067",
@@ -103211,12 +103236,14 @@
     }
    ],
    "verification_status": "UNVERIFIED",
-   "status": "active",
+   "status": "deleted",
    "merged_into": null,
    "sample_ids": [
     "SMP-3132"
    ],
-   "r28_note": "v3 01b~01d 신규 편입(r28)"
+   "r28_note": "v3 01b~01d 신규 편입(r28)",
+   "deleted_at": "2026-12-19",
+   "r34_note": "동일클리어 병합으로 표본 물리삭제에 따른 고아 파티 논리삭제 (r34)"
   },
   {
    "party_id": "NEW-YT-014",
@@ -106169,12 +106196,14 @@
     }
    ],
    "verification_status": "UNVERIFIED",
-   "status": "active",
+   "status": "deleted",
    "merged_into": null,
    "sample_ids": [
     "SMP-4024"
    ],
-   "r28_note": "v3 01b~01d 신규 편입(r28)"
+   "r28_note": "v3 01b~01d 신규 편입(r28)",
+   "deleted_at": "2026-12-19",
+   "r34_note": "동일클리어 병합으로 표본 물리삭제에 따른 고아 파티 논리삭제 (r34)"
   },
   {
    "party_id": "T2-SMP-4025",
@@ -112153,12 +112182,14 @@
     }
    ],
    "verification_status": "UNVERIFIED",
-   "status": "active",
+   "status": "deleted",
    "merged_into": null,
    "sample_ids": [
     "SMP-4154"
    ],
-   "r28_note": "v3 01b~01d 신규 편입(r28)"
+   "r28_note": "v3 01b~01d 신규 편입(r28)",
+   "deleted_at": "2026-12-19",
+   "r34_note": "동일클리어 병합으로 표본 물리삭제에 따른 고아 파티 논리삭제 (r34)"
   },
   {
    "party_id": "T2-SMP-4155",
@@ -112659,12 +112690,14 @@
     }
    ],
    "verification_status": "UNVERIFIED",
-   "status": "active",
+   "status": "deleted",
    "merged_into": null,
    "sample_ids": [
     "SMP-4165"
    ],
-   "r28_note": "v3 01b~01d 신규 편입(r28)"
+   "r28_note": "v3 01b~01d 신규 편입(r28)",
+   "deleted_at": "2026-12-19",
+   "r34_note": "동일클리어 병합으로 표본 물리삭제에 따른 고아 파티 논리삭제 (r34)"
   },
   {
    "party_id": "T2-SMP-4166",
@@ -117907,12 +117940,14 @@
     }
    ],
    "verification_status": "UNVERIFIED",
-   "status": "active",
+   "status": "deleted",
    "merged_into": null,
    "sample_ids": [
     "SMP-4279"
    ],
-   "r28_note": "v3 01b~01d 신규 편입(r28)"
+   "r28_note": "v3 01b~01d 신규 편입(r28)",
+   "deleted_at": "2026-12-19",
+   "r34_note": "동일클리어 병합으로 표본 물리삭제에 따른 고아 파티 논리삭제 (r34)"
   },
   {
    "party_id": "T2-SMP-4280",

@@ -61,7 +61,8 @@
   "name_en_r27": {
    "BOSS-25": "Insatiable Bloodsucker Type II",
    "BOSS-29": "Remains of the Era"
-  }
+  },
+  "reference_split_r34": "CHR-003 name_ko → \"사냥 서약의 마녀 릴리아\" · characters.name_status 추가(ssot_chars 동기). unregistered_characters 4건은 감사 흔적 보존."
  },
  "status_legend": {
   "VERIFIED": "출처로 확인된 값",
@@ -162,7 +163,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": "글섭 미출시 (2026-12-12 기준)"
+   "notes": "글섭 미출시 (2026-12-12 기준)",
+   "name_status": "CN_ADVANCE_TEMP_KO"
   },
   {
    "character_id": "CHR-002",
@@ -236,11 +238,12 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": "글섭 미출시"
+   "notes": "글섭 미출시",
+   "name_status": "CN_ADVANCE_TEMP_KO"
   },
   {
    "character_id": "CHR-003",
-   "name_ko": "사냥 훈장의 마녀 릴리아",
+   "name_ko": "사냥 서약의 마녀 릴리아",
    "name_en": "Huntsworn Lilya",
    "name_cn": "狩勋女巫红弩箭",
    "roster_status": "BASELINE_139",
@@ -309,7 +312,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": "글섭 미출시; 글섭 4.0 2026-12-17 예정"
+   "notes": "글섭 미출시; 글섭 4.0 2026-12-17 예정",
+   "name_status": "KR_4_0_PENDING_VERIFY"
   },
   {
    "character_id": "CHR-004",
@@ -383,7 +387,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": "글섭 3.9 후반 배너 시작일"
+   "notes": "글섭 3.9 후반 배너 시작일",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-005",
@@ -456,7 +461,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": ""
+   "notes": "",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-006",
@@ -529,7 +535,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": "동시 출시"
+   "notes": "동시 출시",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-007",
@@ -604,7 +611,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": "동시 출시"
+   "notes": "동시 출시",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-008",
@@ -678,7 +686,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": ""
+   "notes": "",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-009",
@@ -752,7 +761,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": ""
+   "notes": "",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-010",
@@ -825,7 +835,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": ""
+   "notes": "",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-011",
@@ -898,7 +909,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": ""
+   "notes": "",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-012",
@@ -971,7 +983,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": ""
+   "notes": "",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-013",
@@ -1044,9 +1057,10 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": "사이트 표기: 실버윙 이글",
+   "notes": "원천 키: 실버윙 이글 (화면 표기: 은빛 이글)",
    "official_kr_name": "은빛 이글",
-   "alias_notes": "사용자 확인(2026-12-12) — 공식 한글 명칭은 '은빛 이글'. 파티·표본 데이터의 키 '실버윙 이글'은 name_en(Silverwing Eagle) 음역 별칭이며 같은 캐릭터(CHR-013). 별개 캐릭터 '이글'(CHR-104, Eagle)과 다름."
+   "alias_notes": "사용자 확인(2026-12-12) — 공식 한글 명칭은 '은빛 이글'. 파티·표본 데이터의 키 '실버윙 이글'은 name_en(Silverwing Eagle) 음역 별칭이며 같은 캐릭터(CHR-013). 별개 캐릭터 '이글'(CHR-104, Eagle)과 다름.",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-014",
@@ -1119,7 +1133,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": "3.7 무료 캐릭터; 출시일 표에 날짜 없음, 3.7 시작일 기준"
+   "notes": "3.7 무료 캐릭터; 출시일 표에 날짜 없음, 3.7 시작일 기준",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-015",
@@ -1192,7 +1207,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": ""
+   "notes": "",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-016",
@@ -1266,7 +1282,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": ""
+   "notes": "",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-017",
@@ -1339,7 +1356,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": ""
+   "notes": "",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-018",
@@ -1412,7 +1430,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": ""
+   "notes": "",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-019",
@@ -1485,7 +1504,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": ""
+   "notes": "",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-020",
@@ -1559,7 +1579,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": ""
+   "notes": "",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-021",
@@ -1633,7 +1654,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": ""
+   "notes": "",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-022",
@@ -1707,7 +1729,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": ""
+   "notes": "",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-023",
@@ -1781,7 +1804,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": ""
+   "notes": "",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-024",
@@ -1854,7 +1878,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": ""
+   "notes": "",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-025",
@@ -1927,7 +1952,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": "중섭 4.0 후반; 글섭 미출시, 2027-01-07 예정(일부 보도는 01-17로 표기, 충돌)"
+   "notes": "중섭 4.0 후반; 글섭 미출시, 2027-01-07 예정(일부 보도는 01-17로 표기, 충돌)",
+   "name_status": "KR_4_0_PENDING_VERIFY"
   },
   {
    "character_id": "CHR-026",
@@ -2000,7 +2026,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": "후지위키 실장일 2026-09-24(4.0); 구글 AI 검색 경유 4.0 업데이트 공지(9/24 점검·글린두르 추가)와 교차확인 완료. 한섭 그룹 미출시(4.0 2026-12-17 예정)"
+   "notes": "후지위키 실장일 2026-09-24(4.0); 구글 AI 검색 경유 4.0 업데이트 공지(9/24 점검·글린두르 추가)와 교차확인 완료. 한섭 그룹 미출시(4.0 2026-12-17 예정)",
+   "name_status": "KR_4_0_PENDING_VERIFY"
   },
   {
    "character_id": "CHR-027",
@@ -2073,7 +2100,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": ""
+   "notes": "",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-028",
@@ -2146,7 +2174,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": ""
+   "notes": "",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-029",
@@ -2219,7 +2248,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": "동시 출시"
+   "notes": "동시 출시",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-030",
@@ -2293,7 +2323,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": "동시 출시"
+   "notes": "동시 출시",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-031",
@@ -2366,7 +2397,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": "동시 출시"
+   "notes": "동시 출시",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-032",
@@ -2440,7 +2472,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": ""
+   "notes": "",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-033",
@@ -2513,7 +2546,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": ""
+   "notes": "",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-034",
@@ -2586,7 +2620,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": ""
+   "notes": "",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-035",
@@ -2659,7 +2694,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": ""
+   "notes": "",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-036",
@@ -2732,7 +2768,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": ""
+   "notes": "",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-037",
@@ -2806,7 +2843,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": ""
+   "notes": "",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-038",
@@ -2879,7 +2917,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": ""
+   "notes": "",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-039",
@@ -2953,7 +2992,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": ""
+   "notes": "",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-040",
@@ -3026,7 +3066,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": ""
+   "notes": "",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-041",
@@ -3100,7 +3141,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": ""
+   "notes": "",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-042",
@@ -3173,7 +3215,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": ""
+   "notes": "",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-043",
@@ -3246,7 +3289,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": ""
+   "notes": "",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-044",
@@ -3319,7 +3363,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": ""
+   "notes": "",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-045",
@@ -3392,7 +3437,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": ""
+   "notes": "",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-046",
@@ -3465,7 +3511,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": ""
+   "notes": "",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-047",
@@ -3538,7 +3585,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": ""
+   "notes": "",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-048",
@@ -3611,7 +3659,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": ""
+   "notes": "",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-049",
@@ -3684,7 +3733,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": ""
+   "notes": "",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-050",
@@ -3758,7 +3808,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": ""
+   "notes": "",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-051",
@@ -3834,7 +3885,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": ""
+   "notes": "",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-052",
@@ -3909,7 +3961,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": ""
+   "notes": "",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-053",
@@ -3983,7 +4036,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": ""
+   "notes": "",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-054",
@@ -4057,7 +4111,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": ""
+   "notes": "",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-055",
@@ -4131,7 +4186,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": ""
+   "notes": "",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-056",
@@ -4205,7 +4261,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": ""
+   "notes": "",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-057",
@@ -4279,7 +4336,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": ""
+   "notes": "",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-058",
@@ -4353,7 +4411,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": ""
+   "notes": "",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-059",
@@ -4427,7 +4486,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": ""
+   "notes": "",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-060",
@@ -4501,7 +4561,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": ""
+   "notes": "",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-061",
@@ -4575,7 +4636,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": ""
+   "notes": "",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-062",
@@ -4649,7 +4711,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": ""
+   "notes": "",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-063",
@@ -4724,7 +4787,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": ""
+   "notes": "",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-064",
@@ -4800,7 +4864,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": ""
+   "notes": "",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-065",
@@ -4875,7 +4940,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": ""
+   "notes": "",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-066",
@@ -4949,7 +5015,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": ""
+   "notes": "",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-067",
@@ -5023,7 +5090,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": ""
+   "notes": "",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-068",
@@ -5097,7 +5165,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": ""
+   "notes": "",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-069",
@@ -5171,7 +5240,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": "글섭 1.7 배너 시작일"
+   "notes": "글섭 1.7 배너 시작일",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-070",
@@ -5245,7 +5315,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": ""
+   "notes": "",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-071",
@@ -5319,7 +5390,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": ""
+   "notes": "",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-072",
@@ -5393,7 +5465,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": ""
+   "notes": "",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-073",
@@ -5467,7 +5540,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": ""
+   "notes": "",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-074",
@@ -5563,7 +5637,8 @@
      ]
     }
    },
-   "notes": ""
+   "notes": "",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-075",
@@ -5637,7 +5712,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": ""
+   "notes": "",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-076",
@@ -5711,7 +5787,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": ""
+   "notes": "",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-077",
@@ -5785,7 +5862,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": ""
+   "notes": "",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-078",
@@ -5859,7 +5937,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": ""
+   "notes": "",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-079",
@@ -5953,7 +6032,8 @@
      ]
     }
    },
-   "notes": ""
+   "notes": "",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-080",
@@ -6027,7 +6107,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": ""
+   "notes": "",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-081",
@@ -6122,7 +6203,8 @@
      ]
     }
    },
-   "notes": "글섭 1.3 후반 배너 시작일"
+   "notes": "글섭 1.3 후반 배너 시작일",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-082",
@@ -6196,7 +6278,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": ""
+   "notes": "",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-083",
@@ -6288,7 +6371,8 @@
      ]
     }
    },
-   "notes": ""
+   "notes": "",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-084",
@@ -6362,7 +6446,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": ""
+   "notes": "",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-085",
@@ -6436,7 +6521,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": ""
+   "notes": "",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-086",
@@ -6510,7 +6596,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": ""
+   "notes": "",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-087",
@@ -6584,7 +6671,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": ""
+   "notes": "",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-088",
@@ -6658,7 +6746,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": ""
+   "notes": "",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-089",
@@ -6732,7 +6821,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": "런칭 캐릭터"
+   "notes": "런칭 캐릭터",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-090",
@@ -6806,7 +6896,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": "런칭 캐릭터"
+   "notes": "런칭 캐릭터",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-091",
@@ -6880,7 +6971,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": "런칭 캐릭터"
+   "notes": "런칭 캐릭터",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-092",
@@ -6954,7 +7046,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": "런칭 캐릭터"
+   "notes": "런칭 캐릭터",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-093",
@@ -7028,7 +7121,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": "런칭 캐릭터"
+   "notes": "런칭 캐릭터",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-094",
@@ -7102,7 +7196,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": "런칭 캐릭터"
+   "notes": "런칭 캐릭터",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-095",
@@ -7176,7 +7271,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": "런칭 캐릭터"
+   "notes": "런칭 캐릭터",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-096",
@@ -7270,7 +7366,8 @@
      ]
     }
    },
-   "notes": "런칭 캐릭터"
+   "notes": "런칭 캐릭터",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-097",
@@ -7344,7 +7441,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": "런칭 캐릭터"
+   "notes": "런칭 캐릭터",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-098",
@@ -7418,7 +7516,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": "런칭 캐릭터"
+   "notes": "런칭 캐릭터",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-099",
@@ -7492,7 +7591,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": "런칭 캐릭터"
+   "notes": "런칭 캐릭터",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-100",
@@ -7566,7 +7666,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": "런칭 캐릭터"
+   "notes": "런칭 캐릭터",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-101",
@@ -7639,7 +7740,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": "런칭 캐릭터"
+   "notes": "런칭 캐릭터",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-102",
@@ -7712,7 +7814,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": "런칭 캐릭터"
+   "notes": "런칭 캐릭터",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-103",
@@ -7803,7 +7906,8 @@
      ]
     }
    },
-   "notes": "런칭 캐릭터"
+   "notes": "런칭 캐릭터",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-104",
@@ -7876,7 +7980,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": "런칭 캐릭터"
+   "notes": "런칭 캐릭터",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-105",
@@ -7949,7 +8054,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": "런칭 캐릭터"
+   "notes": "런칭 캐릭터",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-106",
@@ -8042,7 +8148,8 @@
      ]
     }
    },
-   "notes": "런칭 캐릭터"
+   "notes": "런칭 캐릭터",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-107",
@@ -8115,7 +8222,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": "런칭 캐릭터"
+   "notes": "런칭 캐릭터",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-108",
@@ -8188,7 +8296,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": "런칭 캐릭터"
+   "notes": "런칭 캐릭터",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-109",
@@ -8261,7 +8370,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": "런칭 캐릭터"
+   "notes": "런칭 캐릭터",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-110",
@@ -8357,7 +8467,8 @@
      ]
     }
    },
-   "notes": "런칭 캐릭터"
+   "notes": "런칭 캐릭터",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-111",
@@ -8450,7 +8561,8 @@
      ]
     }
    },
-   "notes": "런칭 캐릭터"
+   "notes": "런칭 캐릭터",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-112",
@@ -8523,7 +8635,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": "런칭 캐릭터"
+   "notes": "런칭 캐릭터",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-113",
@@ -8596,7 +8709,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": "런칭 캐릭터"
+   "notes": "런칭 캐릭터",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-114",
@@ -8669,7 +8783,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": "런칭 캐릭터"
+   "notes": "런칭 캐릭터",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-115",
@@ -8742,7 +8857,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": "런칭 캐릭터"
+   "notes": "런칭 캐릭터",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-116",
@@ -8815,7 +8931,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": "런칭 캐릭터"
+   "notes": "런칭 캐릭터",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-117",
@@ -8888,7 +9005,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": "런칭 캐릭터"
+   "notes": "런칭 캐릭터",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-118",
@@ -8961,7 +9079,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": "런칭 캐릭터"
+   "notes": "런칭 캐릭터",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-119",
@@ -9034,7 +9153,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": "런칭 캐릭터"
+   "notes": "런칭 캐릭터",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-120",
@@ -9107,7 +9227,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": "런칭 캐릭터"
+   "notes": "런칭 캐릭터",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-121",
@@ -9180,7 +9301,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": "런칭 캐릭터"
+   "notes": "런칭 캐릭터",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-122",
@@ -9253,7 +9375,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": "런칭 캐릭터"
+   "notes": "런칭 캐릭터",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-123",
@@ -9326,7 +9449,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": "런칭 캐릭터"
+   "notes": "런칭 캐릭터",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-124",
@@ -9399,7 +9523,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": "런칭 캐릭터"
+   "notes": "런칭 캐릭터",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-125",
@@ -9492,7 +9617,8 @@
      ]
     }
    },
-   "notes": "런칭 캐릭터"
+   "notes": "런칭 캐릭터",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-126",
@@ -9565,7 +9691,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": "런칭 캐릭터"
+   "notes": "런칭 캐릭터",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-127",
@@ -9638,7 +9765,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": "런칭 캐릭터"
+   "notes": "런칭 캐릭터",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-128",
@@ -9711,7 +9839,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": "런칭 캐릭터"
+   "notes": "런칭 캐릭터",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-129",
@@ -9784,7 +9913,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": "런칭 캐릭터"
+   "notes": "런칭 캐릭터",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-130",
@@ -9857,7 +9987,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": "런칭 캐릭터"
+   "notes": "런칭 캐릭터",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-131",
@@ -9930,7 +10061,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": "런칭 캐릭터"
+   "notes": "런칭 캐릭터",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-132",
@@ -10003,7 +10135,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": "런칭 캐릭터"
+   "notes": "런칭 캐릭터",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-133",
@@ -10076,7 +10209,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": "런칭 캐릭터"
+   "notes": "런칭 캐릭터",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-134",
@@ -10149,7 +10283,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": "런칭 캐릭터"
+   "notes": "런칭 캐릭터",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-135",
@@ -10222,7 +10357,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": "런칭 캐릭터"
+   "notes": "런칭 캐릭터",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-136",
@@ -10295,7 +10431,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": "런칭 캐릭터"
+   "notes": "런칭 캐릭터",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-137",
@@ -10368,7 +10505,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": "런칭 캐릭터"
+   "notes": "런칭 캐릭터",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-138",
@@ -10441,7 +10579,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": "런칭 캐릭터"
+   "notes": "런칭 캐릭터",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-139",
@@ -10534,7 +10673,8 @@
      ]
     }
    },
-   "notes": "출처 표의 중섭 날짜가 정식 출시(2023-05-31) 이전이라 확인 필요"
+   "notes": "출처 표의 중섭 날짜가 정식 출시(2023-05-31) 이전이라 확인 필요",
+   "name_status": "KR_OFFICIAL"
   },
   {
    "character_id": "CHR-140",
@@ -10607,7 +10747,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": "중섭 4.2 전반 픽업 12/10~12/31"
+   "notes": "중섭 4.2 전반 픽업 12/10~12/31",
+   "name_status": "CN_ADVANCE_TEMP_KO"
   },
   {
    "character_id": "CHR-141",
@@ -10680,7 +10821,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": "중섭 4.2 후반 픽업 12/31~1/21 예정(2026-12-12 기준 미출시). 구글 AI 검색 재확인: 미밐 정리 후반 픽업 12/31 시작, 4.2 하편 12/31 5:00 개시와 정합. 일부 AI 정리글은 하편 일정 미공표로 표기해 PENDING_APPROVAL 유지"
+   "notes": "중섭 4.2 후반 픽업 12/31~1/21 예정(2026-12-12 기준 미출시). 구글 AI 검색 재확인: 미밐 정리 후반 픽업 12/31 시작, 4.2 하편 12/31 5:00 개시와 정합. 일부 AI 정리글은 하편 일정 미공표로 표기해 PENDING_APPROVAL 유지",
+   "name_status": "CN_ADVANCE_TEMP_KO"
   },
   {
    "character_id": "CHR-142",
@@ -10753,7 +10895,8 @@
      "notes": "광상 미구현(2026-12-12 기준)"
     }
    },
-   "notes": "중섭 4.2 배포 5성; 隙中仙境 12/10 10:00 개시·주요 보상 波泽蒂로 획득일 2026-12-10 확인(구글 AI 검색 경유 샤오미 게임센터 공지+타오신윈 교차). 한글명은 보제토 채택(미밐·루리웹·아카라이브 다수 표기; 보체토는 유튜브 1건, 보세타는 AI 정리글 표기로 비채택)"
+   "notes": "중섭 4.2 배포 5성; 隙中仙境 12/10 10:00 개시·주요 보상 波泽蒂로 획득일 2026-12-10 확인(구글 AI 검색 경유 샤오미 게임센터 공지+타오신윈 교차). 한글명은 보제토 채택(미밐·루리웹·아카라이브 다수 표기; 보체토는 유튜브 1건, 보세타는 AI 정리글 표기로 비채택)",
+   "name_status": "CN_ADVANCE_TEMP_KO"
   }
  ],
  "bosses": [
