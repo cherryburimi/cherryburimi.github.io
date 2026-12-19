@@ -696,6 +696,8 @@ label.search:not(.fsearch), button.onlyfav, button.star{display:none !important}
 .apltop .pg[data-g="B+"],.apltop .pg[data-g="B"]{color:var(--tx-dim)}
 .apltop .pg[data-g="C"]{color:var(--tx-faint)}
 .apltop .pg[data-g="?"]{color:var(--amber);border-color:rgba(213,118,74,.5)}
+.apltop b.apl-phidden{color:var(--tx-faint);font-size:15px;letter-spacing:0}
+.apl.aplref[data-ref-hidden="1"]{background:rgba(201,168,108,.03)}
 
 .apltop .aprw{font-style:normal;font-family:var(--f-body);font-size:8.5px;color:var(--amber);
   border:1px solid rgba(213,118,74,.45);border-radius:6px;padding:0 3px;line-height:1.4;white-space:nowrap}
@@ -3225,9 +3227,12 @@ body[data-view="graphinline"] #v85-list,body[data-view="graphinline"] .v85auto,b
 #v4mmr table.v4tbl tr.t2 td{color:var(--tx-dim)}
 #v4mmr .v4tag{display:inline-block;margin-left:4px;padding:0 4px;border:1px solid var(--line-hard);border-radius:3px;font-family:var(--f-mono);font-size:7.5px;color:var(--tx-faint)}
 #v4mmr .v4foot{margin:8px 0 0;font-size:9px;line-height:1.65;color:var(--tx-faint);word-break:keep-all;overflow-wrap:anywhere}
+#v4mmr .v4warn{margin:6px 0 8px;padding:6px 8px;border:1px solid rgba(213,118,74,.45);border-radius:6px;background:rgba(213,118,74,.08);font-size:9.5px;line-height:1.65;color:var(--tx-dim);word-break:keep-all;overflow-wrap:anywhere}
+#v4mmr .v4warn b{color:var(--amber);font-weight:700}
+#v4mmr .v4common{color:var(--tx-dim)}
   </style>
   <details id="v4mmr" aria-label="07 MMR v4 검증 구간 안내">
-    <summary><span class="v4b">v4 검증</span><b>07 MMR v4 — TIER1 검증 구간 · TIER2 참고 구간</b><span class="v4sum" id="v4mmr-sum">불러오는 중…</span></summary>
+    <summary><span class="v4b">v4 검증</span><b>07 MMR v4 — TIER1 이론값 검증 구간 · TIER2 이론값 없음 · 참고 구간</b><span class="v4sum" id="v4mmr-sum">불러오는 중…</span></summary>
     <div class="v4body" id="v4mmr-body"></div>
   </details>
   <script>/* 07 MMR v4 렌더러 — window.MMRV4(인라인 데이터)만 읽어 표시. 정식 98 순위(v14)는 건드리지 않는다. */
@@ -3259,24 +3264,28 @@ body[data-view="graphinline"] #v85-list,body[data-view="graphinline"] .v85auto,b
       + '<span>min n_anchor <b>'+g.min_n_anchor+'</b> ≥ 3 <i>'+ok+'</i></span>'
       + '<span class="wide">평균 구간 폭 '+fmt(g.width_abs)+' ('+fmt(g.width_pct)+'%) · 합산 감사('+V.combined_audit.n_eval+') MAE '+fmt(V.combined_audit.mae)+' · 적중률 '+fmt(V.combined_audit.coverage_pct)+'% · ρ '+(V.combined_audit.spearman_rho>0?'+':'')+V.combined_audit.spearman_rho.toFixed(4)+'</span>'
       + '</div>';
-    h += '<h3 class="v4h">TIER1 — 이론 보유 '+V.tier1.length+'파티 검증 구간 <span>L 하한 · M 추정 · U 상한 · Conformal 80% · L 내림차순</span></h3>';
-    h += '<p class="v4sub">배지 <b>검증 C1 80%</b>=게이트를 통과한 C1 추정 구간 · <b>광상 미확인</b>=딜러 광상 표기(null)를 BASE로 간주하지 않음. M은 mmr2 actual-masked LOO 점추정입니다.</p>';
+    h += '<p class="v4sub v4common" id="v4-common-note">※ <b>표본(n) 우열 아님</b> — 표본 수 n이 많은 파티가 더 우월하다는 뜻이 아닙니다. TIER 라벨은 이론값 보유 여부 기준입니다: <b>TIER1 = 이론값 검증 구간</b> · <b>TIER2 = 이론값 없음 · 참고 구간</b>.</p>';
+    var _unk = V.tier1.filter(function(r){ return String(r.badge||'').indexOf('UNKNOWN_NULL')>=0; }).length;
+    var _unkPct = (100*_unk/V.tier1.length).toFixed(1);
+    h += '<p class="v4warn" id="v4-euph-warn"><b>광상 미확인 '+_unk+'/'+V.tier1.length+'('+_unkPct+'%)</b> — TIER1 '+V.tier1.length+'파티 중 '+_unk+'파티는 딜러 광상 표기가 null(「광상 미확인」 배지)입니다. M4 확정분 25파티(100슬롯)와 누락 4파티(16슬롯 · 미확인 유지)로 나뉘며, 29파티 전부가 확정된 것은 아닙니다. 광상 미확인 구간 폭은 상수 124.6~125.9(평균 125.62) 그대로이며 조정하지 않았습니다.</p>';
+    h += '<h3 class="v4h">TIER1 — 이론값 검증 구간 · 이론 보유 '+V.tier1.length+'파티 <span>L 하한 · M 추정 · U 상한 · Conformal 80% · L 내림차순 · 표본(n) 우열 아님</span></h3>';
+    h += '<p class="v4sub">배지 <b>검증 C1 80%</b>=게이트를 통과한 C1 추정 구간 · <b>광상 미확인</b>=딜러 광상 표기(null)를 BASE로 간주하지 않음. M은 mmr2 actual-masked LOO 점추정입니다. 표본(n) 우열 아님.</p>';
     h += '<div class="v4wrap"><table class="v4tbl" id="v4-t1"><thead><tr><th>#</th><th>파티</th><th>판</th><th>배지</th><th>L</th><th>M</th><th>U</th><th>앵커</th></tr></thead><tbody>';
     V.tier1.forEach(function(r){
       h += '<tr><td>'+r.i+'</td><td>'+esc(r.name)+' <span class="v4tag">'+esc(r.tag||'')+'</span></td><td>'+esc(r.ver)+'</td><td class="v4bg">'+badge(r.badge)+'</td><td class="v4m">'+fmt(r.L)+'</td><td>'+fmt(r.M)+'</td><td>'+fmt(r.U)+'</td><td>'+r.n+'</td></tr>';
     });
     h += '</tbody></table></div>';
-    h += '<h3 class="v4h">TIER2 — 이론 미보유 '+V.tier2.length+'파티 참고 구간 <span>단일 점값 없음 · L~U 구간만 · 배지 분리 · 정식 순위와 혼합 금지</span></h3>';
-    h += '<p class="v4sub">이론 지표가 없어 엔진이 추정하지 못하는 파티입니다. 참고 구간(2단계 앙상블 v2e)과 배지만 보여 주며 본 순위·TIER1과 섞지 않습니다. 배지: <b>이론 없음</b> · <b>광상 미확인</b> · <b>같은 계열 대체</b> · <b>같은 판 대체</b>.</p>';
+    h += '<h3 class="v4h">TIER2 — 이론값 없음 · 참고 구간 · 이론 미보유 '+V.tier2.length+'파티 <span>단일 점값 없음 · L~U 구간만 · 배지 분리 · 정식 순위와 혼합 금지 · 표본(n) 우열 아님</span></h3>';
+    h += '<p class="v4sub">이론 지표가 없어 엔진이 추정하지 못하는 파티입니다. 참고 구간(2단계 앙상블 v2e)과 배지만 보여 주며 본 순위·TIER1과 섞지 않습니다. 배지: <b>이론 없음</b> · <b>광상 미확인</b> · <b>같은 계열 대체</b> · <b>같은 판 대체</b>. 표본(n) 우열 아님.</p>';
     h += '<div class="v4wrap"><table class="v4tbl" id="v4-t2"><thead><tr><th>#</th><th>파티</th><th>판</th><th>배지</th><th>L</th><th>U</th><th>앵커</th></tr></thead><tbody>';
     V.tier2.forEach(function(r){
       h += '<tr class="t2"><td>'+r.i+'</td><td>'+esc(r.name)+' <span class="v4tag">'+esc(r.tag||'')+'</span></td><td>'+esc(r.ver)+'</td><td class="v4bg">'+badge(r.badge)+'</td><td>'+fmt(r.L)+'</td><td>'+fmt(r.U)+'</td><td>'+r.n+'</td></tr>';
     });
     h += '</tbody></table></div>';
-    h += '<p class="v4foot">※ TIER1 '+V.tier1.length+'파티 · TIER2 '+V.tier2.length+'파티 = 정식 우주(110파티) 안의 정식 98팀입니다. 기존 「참고 MMR 포함 보기」(2~4순위 · 우주 밖 신규 4인 단위)와는 모집단이 달라 따로 둡니다. TIER2 참고 구간은 MAE '+fmt(t2.mae_v2e)+' · 적중률 '+fmt(t2.coverage_pct)+'% · 평균 폭 '+fmt(t2.width_abs)+' ('+fmt(t2.width_pct)+'%). 상태: 제미나이 총괄 R2 승인 · '+esc(V.rev)+' · '+esc(V.built)+'.</p>';
+    h += '<p class="v4foot">※ TIER1(이론값 검증 구간) '+V.tier1.length+'파티 · TIER2(이론값 없음 · 참고 구간) '+V.tier2.length+'파티 = 정식 우주(110파티) 안의 정식 98팀입니다. 기존 「참고 MMR 포함 보기」(2~4순위 · 우주 밖 신규 4인 단위)와는 모집단이 달라 따로 둡니다. 표본(n) 우열 아님. TIER2(이론값 없음 · 참고 구간)은 MAE '+fmt(t2.mae_v2e)+' · 적중률 '+fmt(t2.coverage_pct)+'% · 평균 폭 '+fmt(t2.width_abs)+' ('+fmt(t2.width_pct)+'%). 상태: 제미나이 총괄 R2 승인 · '+esc(V.rev)+' · '+esc(V.built)+'.</p>';
     host.innerHTML = h;
     var sm = document.getElementById('v4mmr-sum');
-    if(sm) sm.textContent = 'TIER1 '+V.tier1.length+' · TIER2 '+V.tier2.length+' · MAE '+fmt(g.mae)+' · 적중률 '+fmt(g.coverage_pct)+'% · ρ +'+g.spearman_rho.toFixed(4)+' · 게이트 '+(g.all_gates_pass?'ALL PASS':'FAIL');
+    if(sm) sm.textContent = 'TIER1 이론값 검증 구간 '+V.tier1.length+' · TIER2 이론값 없음 · 참고 구간 '+V.tier2.length+' · MAE '+fmt(g.mae)+' · 적중률 '+fmt(g.coverage_pct)+'% · ρ +'+g.spearman_rho.toFixed(4)+' · 표본(n) 우열 아님 · 게이트 '+(g.all_gates_pass?'ALL PASS':'FAIL');
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', render); else render();
 })();</script>
@@ -3700,7 +3709,7 @@ body[data-view="graphinline"] #v85-list,body[data-view="graphinline"] .v85auto,b
 
 <footer class="pfoot">
   <p class="sig">Reverse : 1999 · DPR Archive</p>
-  <p class="sigmeta" id="deploy-meta">데이터 v10.6-r29 · 콘텐츠 커밋 848d5f3 · 푸터 스탬프 (이 커밋) · 화면 갱신 2026-12-19</p>
+  <p class="sigmeta" id="deploy-meta">데이터 v10.6-r29 · 콘텐츠 커밋 PENDING · 푸터 스탬프 · 화면 갱신 2026-12-19</p>
 </footer>
 
 </div>
@@ -10675,13 +10684,15 @@ function partyNoticeHTML(list){
 function ownRefBand(){
   try{ var R=window.R26_REF; if(!R||!R.bands) return null; return R.bands[REGION]||null; }catch(e){ return null; }
 }
-function ownRefCardHTML(u){
+var OWN_PROXY_HIDE=true;   /* C안 — 01 참고 풀 대리값 숨김 기본 ON. 끄면 원래 대리값·순서 그대로 복원 */
+function ownRefCardHTML(u,idx){
   var eu=u.eu||{}, euOpt={};
   Object.keys(eu).forEach(function(nm){ euOpt[nm]=(eu[nm]==='1광상'?'1':(eu[nm]==='2광상'?'2':'')); });
   var mem=(u.m||[]);
-  var mmrtxt=(u.p!=null)? ('참고 MMR '+Number(u.p).toFixed(1)) : '참고 MMR —';
-  var mmrEm=(u.p!=null)? ('대리('+(u.t||'')+'순위)') : '';
-  var h='<article class="refcard" data-ref-unit="'+esc(mem.join('|'))+'" data-ref-proxy="'+(u.p!=null?'1':'0')+'" data-ref-n="'+u.n+'">';
+  var hideNow=(u.p!=null && OWN_PROXY_HIDE);
+  var mmrtxt=(u.p!=null)? (hideNow? '참고 MMR 숨김' : ('참고 MMR '+Number(u.p).toFixed(1))) : '참고 MMR —';
+  var mmrEm=(u.p!=null)? (hideNow? ('대리값 숨김('+(u.t||'')+'순위)') : ('대리('+(u.t||'')+'순위)')) : '';
+  var h='<article class="refcard" data-ref-unit="'+esc(mem.join('|'))+'" data-ref-proxy="'+(u.p!=null?'1':'0')+'" data-ref-n="'+u.n+'" data-ref-idx="'+(idx==null?-1:idx)+'" data-ref-hidden="'+(hideNow?'1':'0')+'">';
   h+='<div class="pcard-h"><b class="pname">'+esc((u.dl? (u.dl+' ') : '')+'참고 파티 · '+mem.join(' · '))+'</b>'
     +'<span class="pref-tier">'+(u.t? (u.t+'순위 참고') : '순위 없음')+'</span>'
     +(u.new? '<span class="pref-new">신규</span>' : '')+'</div>';
@@ -10711,8 +10722,12 @@ function ownRefPoolHTML(){
   var loanAllowed=(typeof PT!=='undefined' && PT.loan!==false) ? 1 : 0;
   var list=all.filter(function(u){ return ownRefFeasible(u, loanAllowed); });
   if(!list.length) return '';
-  var h='<div class="prefhead" id="own-refpool-head"><b>참고 풀</b><span>요구 2 편입 참고 파티 '+list.length+'단위 · 참고 MMR 내림차순</span>';
-  h+='<p class="prefnote" id="own-refpool-note">'+((band.proxyCount>0)
+  var h='<div class="prefhead" id="own-refpool-head"><b>참고 풀</b><span>요구 2 편입 참고 파티 '+list.length+'단위 · 대리값 숨김 · 순위 그룹 내 참고 순서</span>'
+    +'<button type="button" class="fbtn" id="own-ref-proxy-toggle" aria-pressed="'+(OWN_PROXY_HIDE?'true':'false')+'">'+(OWN_PROXY_HIDE?'☑':'☐')+' 대리값 숨김 (C안)</button>';
+  h+='<p class="prefnote" id="own-refpool-note"><b>「대리값 숨김 · 순위 그룹 내 참고 순서」</b> — '+((OWN_PROXY_HIDE)
+      ? ('대리값 p 보유 행(이 판본 대리 '+band.proxyCount+'행)은 수치를 숨겼습니다. 행 수 유지 · 각 순위 그룹 내 기존 순서를 그대로 둡니다(재정렬 없음). 숨김 토글을 끄면 원래 대리값과 순서가 그대로 복원됩니다. ')
+      : '대리값 표시 복원 상태입니다 — 숨김 토글을 켜기 전의 원래 대리값과 순서가 그대로 복원되었습니다. ')
+      +((band.proxyCount>0)
       ? '참고 MMR은 지금 대리 값입니다 — 정본 엔진 산출값으로 바뀌면 값과 순서가 달라질 수 있습니다.'
       : '참고 MMR은 정본 엔진 산출값입니다.')+'</p>';
   var fb=(band.fallback||[]);
@@ -10721,13 +10736,14 @@ function ownRefPoolHTML(){
       +'<button type="button" class="fbtn" id="own-ref-fb-btn" aria-expanded="false">4.1 판본 참고 후보 '+fb.length+'단위 더 보기</button></p>';
   }
   h+='</div>';
-  h+='<div class="pref-list" id="own-ref-list">'+list.map(ownRefCardHTML).join('')+'</div>';
+  h+='<div class="pref-list" id="own-ref-list">'+list.map(function(u,i){ return ownRefCardHTML(u,i); }).join('')+'</div>';
   if(REGION==='4.2' && fb.length){
     h+='<div id="own-ref-fb" hidden><div class="prefhead"><b>4.1 판본 참고 후보</b><span>'+fb.length+'단위 · 4.2 참고 풀에 없는 단위</span></div>'
-      +'<div class="pref-list">'+fb.map(ownRefCardHTML).join('')+'</div></div>';
+      +'<div class="pref-list">'+fb.map(function(u,i){ return ownRefCardHTML(u,i); }).join('')+'</div></div>';
   }
   return h;
 }
+try{ window.__ownRefProxyToggle=function(){ OWN_PROXY_HIDE=!OWN_PROXY_HIDE; try{ partyHTML(); }catch(e){} }; }catch(e){}
 
 function partyHTML(){
   var host=$('#own-parties');
@@ -12628,18 +12644,27 @@ function apRefRowHTML(u){
   var eu=apRefEuph(u), t=u.t, is2=(t===2);
   var lab=is2 ? '2순위 참고 (같은 4인 · 광상 다름)' : (t? (t+'순위 참고') : '참고 MMR 없음');
   var euOpt={}; Object.keys(u.eu||{}).forEach(function(nm){ var s=u.eu[nm]; euOpt[nm]=(s==='1광상'?'1':(s==='2광상'?'2':'')); });
-  var h='<div class="apl aplref" data-ref-tier="'+(t||'none')+'" data-ref-proxy="'+(u.p!=null?'1':'0')+'" data-ref-n="'+u.n+'">';
+  var ridx=-1; try{ ridx=(window.R26_REF&&window.R26_REF.rows07)? window.R26_REF.rows07.indexOf(u) : -1; }catch(e){}
+  var rid=(ridx>=0)? ('R07-'+('000'+(ridx+1)).slice(-3)) : '';
+  var isNone=(u.p==null);
+  var hideNow=(u.p!=null && AP_PROXY_HIDE);
+  var h='<div class="apl aplref" data-ref-tier="'+(t||'none')+'" data-ref-proxy="'+(u.p!=null?'1':'0')+'" data-ref-n="'+u.n+'" data-ref-idx="'+ridx+'"'+(rid? ' data-ref-id="'+rid+'"':'')+' data-ref-hidden="'+(hideNow?'1':'0')+'"'+(isNone? ' data-ref-match="NO_PARENT_MATCH"':'')+'>';
   h+='<span class="aplr"><span class="apref-rank">—</span><i class="apref-eu" title="'+esc(eu.tip)+'">'+esc(eu.t)+'</i></span>';
   h+='<span class="aplf">'+gFacesHTML(u.m||[], {euphState:euOpt, np:false})+'</span>';
   h+='<span class="apln"><b class="aplname">'+esc(lab)+'</b>'
     +(u.dl? '<span class="apmeta"><u>딜러</u><b class="apdl">'+esc(u.dl)+'</b></span>' : '')
     +'<i class="revid s06" title="같은 4인 구성의 06 실측 표본 수(이상치 제외)">06 구성 '+u.n+'건</i></span>';
   if(u.p!=null){
-    h+='<span class="apls"><span class="apltop ref"><b>'+apFmt(u.p)+'</b><em title="대리 proxy — 정본 엔진 산출 전에는 대리 값입니다">대리</em><i class="pg" data-g="참고">참고</i></span>'
-      +'<span class="aplsub"><i>'+(t? (t+'순위 참고') : '참고')+'</i><u>·</u><b>대리('+(t||'')+'순위)</b></span></span>';
+    if(hideNow){
+      h+='<span class="apls"><span class="apltop ref"><b class="apl-phidden" title="대리값 숨김(C안) — 숨김 토글을 끄면 원래 대리값이 그대로 복원됩니다">숨김</b><em>대리값 숨김</em><i class="pg" data-g="참고">참고</i></span>'
+        +'<span class="aplsub"><i>'+(t? (t+'순위 참고') : '참고')+'</i><u>·</u><b>대리값 숨김</b></span></span>';
+    }else{
+      h+='<span class="apls"><span class="apltop ref"><b>'+apFmt(u.p)+'</b><em title="대리 proxy — 정본 엔진 산출 전에는 대리 값입니다">대리</em><i class="pg" data-g="참고">참고</i></span>'
+        +'<span class="aplsub"><i>'+(t? (t+'순위 참고') : '참고')+'</i><u>·</u><b>대리('+(t||'')+'순위)</b></span></span>';
+    }
   }else{
     h+='<span class="apls"><span class="apltop ref"><b class="apl-na">—</b><em></em><i class="pg" data-g="참고">참고</i></span>'
-      +'<span class="aplsub"><i>참고 MMR 없음</i></span></span>';
+      +'<span class="aplsub"><i>참고 MMR 없음</i><u>·</u><b>NO_PARENT_MATCH</b></span></span>';
   }
   h+='</div>';
   return h;
@@ -12654,10 +12679,15 @@ function apRefBarHTML(d){
     +'<button type="button" class="aprefchip" data-reftier="3" aria-pressed="'+(AP_REF_FOLD[3]?'true':'false')+'">3순위 '+(c.t3||0)+'</button>'
     +'<button type="button" class="aprefchip" data-reftier="4" aria-pressed="'+(AP_REF_FOLD[4]?'true':'false')+'">4순위 '+(c.t4||0)+'</button>'
     +'<button type="button" class="aprefchip aprefall" data-refall="1">전체 펼치기</button>'
+    +'<button type="button" class="aprefchip aprefhide" id="apref-proxy-toggle" aria-pressed="'+(AP_PROXY_HIDE?'true':'false')+'">'+(AP_PROXY_HIDE?'☑':'☐')+' 대리값 숨김 (C안)</button>'
     +'</div>';
-  h+='<p class="aprefnote">'+(proxyLen>0
-      ? '참고 MMR은 지금 대리 값입니다 — 정본 엔진 산출값으로 바뀌면 값과 순서가 달라질 수 있습니다.'
-      : '참고 MMR은 정본 엔진 산출값입니다.')+'</p>';
+  h+='<p class="aprefnote" id="apref-canote"><b>「대리값 숨김 · 순위 그룹 내 참고 순서」</b> — '
+    + (AP_PROXY_HIDE
+        ? ('대리값 p 보유 '+proxyLen+'행은 수치를 숨겼습니다. 행 수 '+rows.length+' 유지(2순위 '+(c.t2||0)+' · 3순위 '+(c.t3||0)+' · 4순위 '+(c.t4||0)+' · 값없음 '+(c.none||0)+' · 값없음 5행 NO_PARENT_MATCH 격리) · 각 순위 그룹 내 기존 순서를 그대로 둡니다(재정렬 없음). 숨김 토글을 끄면 원래 대리값과 순서가 그대로 복원됩니다.')
+        : '대리값 표시 복원 상태입니다 — 숨김 토글을 켜기 전의 원래 대리값과 순서가 그대로 복원되었습니다.')
+    + (proxyLen>0
+      ? ' 참고 MMR은 지금 대리 값입니다 — 정본 엔진 산출값으로 바뀌면 값과 순서가 달라질 수 있습니다.'
+      : ' 참고 MMR은 정본 엔진 산출값입니다.')+'</p>';
   h+='</div>';
   return h;
 }
@@ -12737,6 +12767,7 @@ function apListHTML(){
 }
 var AP_LOVONLY=false;
 var AP_REFON=false;                        /* r26 — 참고 MMR 포함 보기: 기본 OFF · 새로고침 시 OFF(저장 안 함) */
+var AP_PROXY_HIDE=true;                    /* C안 — 대리값 숨김 기본 ON. 끄면 원래 대리값·순서 그대로 복원 */
 var AP_REF_FOLD={2:true,3:false,4:false};  /* 첫 화면 2순위 펼침 · 3·4순위 접힘(접힌 군 DOM 미생성) */
 var AP_LOVONLY=false;      
 
@@ -12870,7 +12901,7 @@ function apApplyProfilePreset(){
 var AP_SIG='';
 function apSig(){
   var o=REC.o||{}, l=REC.l||{}, f=REC.f||{};
-  return PROF+'|'+AP_R.m+'|'+AP_R.a+'|'+(AP_GROUP||'-')+'|'+(AP_LOVONLY?1:0)+'|'+(AP_REFON?1:0)+'-'+(AP_REF_FOLD[2]?1:0)+(AP_REF_FOLD[3]?1:0)+(AP_REF_FOLD[4]?1:0)
+  return PROF+'|'+AP_R.m+'|'+AP_R.a+'|'+(AP_GROUP||'-')+'|'+(AP_LOVONLY?1:0)+'|'+(AP_REFON?1:0)+'-'+(AP_REF_FOLD[2]?1:0)+(AP_REF_FOLD[3]?1:0)+(AP_REF_FOLD[4]?1:0)+'|'+(AP_PROXY_HIDE?1:0)
     +'|'+Object.keys(o).sort().join(',')+'|'+Object.keys(l).sort().join(',')+'|'+Object.keys(f).sort().join(',');
 }
 function renderX(){
@@ -12912,9 +12943,10 @@ function apBindControls(){
   if(rk && rk.getAttribute('data-refb')!=='1'){
     rk.setAttribute('data-refb','1');
     rk.addEventListener('click', function(e){
-      var b=e.target && e.target.closest ? e.target.closest('[data-reftier],[data-refall]') : null;
+      var b=e.target && e.target.closest ? e.target.closest('[data-reftier],[data-refall],#apref-proxy-toggle') : null;
       if(!b) return;
-      if(b.hasAttribute('data-refall')){ AP_REF_FOLD={2:true,3:true,4:true}; }
+      if(b.id==='apref-proxy-toggle'){ AP_PROXY_HIDE=!AP_PROXY_HIDE; AP_SIG=''; }
+      else if(b.hasAttribute('data-refall')){ AP_REF_FOLD={2:true,3:true,4:true}; }
       else { var t=Number(b.getAttribute('data-reftier')); AP_REF_FOLD[t]=!AP_REF_FOLD[t]; }
       var tb2=$('#ap-rank'); if(tb2) tb2.innerHTML=apListHTML();
     });
@@ -16689,9 +16721,11 @@ button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible,
   ld.textContent=JSON.stringify(o);
 }catch(e){}})();</script>
 
-<script>/* r26 — 01 참고 풀 4.2 폴백 펼치기(문서 단위 위임) */
+<script>/* r26 — 01 참고 풀 대리값 숨김(C안) 토글 + 4.2 폴백 펼치기(문서 단위 위임) */
 (function(){
   document.addEventListener('click', function(e){
+    var tg=e.target && e.target.closest ? e.target.closest('#own-ref-proxy-toggle') : null;
+    if(tg){ try{ if(typeof window.__ownRefProxyToggle==='function') window.__ownRefProxyToggle(); }catch(err){} return; }
     var b=e.target && e.target.closest ? e.target.closest('#own-ref-fb-btn') : null;
     if(!b) return;
     var box=document.getElementById('own-ref-fb'); if(!box) return;
@@ -16735,6 +16769,10 @@ button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible,
 .prefhead{margin:12px 0 6px;padding:8px 10px;border:1px solid var(--line-soft);border-radius:8px;background:rgba(201,168,108,.06)}
 .prefhead>b{font-size:12px;color:var(--gold-hi)}
 .prefhead>span{margin-left:6px;font-size:10px;color:var(--tx-dim)}
+#own-refpool-head{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+#own-refpool-head>span{margin-left:0}
+#own-refpool-head>#own-refpool-note{flex:1 1 100%;margin:4px 0 0}
+#own-refpool-head>#own-ref-proxy-toggle{margin-left:auto}
 .prefnote{margin:4px 0 0;font-size:9.5px;line-height:1.55;color:var(--tx-faint);word-break:keep-all}
 #own-ref-fb-btn{min-height:32px;margin-left:4px}
 .refcard{border:1px solid var(--line-soft);border-radius:8px;background:var(--panel);padding:8px 9px 9px;margin:5px 0;min-width:0}
