@@ -3353,7 +3353,7 @@ body[data-view="graphinline"] #v85-list,body[data-view="graphinline"] .v85auto,b
     var V = window.MMRV5; var host = document.getElementById('v4mmr-body-v5'); if(!V||!host) return;
     var m = V.final_metrics_tier1, g = V.maintain_gate, t2 = V.final_metrics_tier2;
     var h = '';
-    h += '<p class="v4note"><b>07 MMR v5 (Prior–Empirical Hybrid)</b>는 <b>TIER1 51</b>에 이론 앵커(μ_theory_cal = C1 mmr2 actual-masked 이론-only LOO)를, 실측 보정은 v2e 앙상블 LOO(μ_emp)로 두는 제미나이 총괄 R1·R1b 확정 설계의 스테이징 결과입니다. R1b-FIX 실측 신뢰도 게이트에서 TIER1은 실측 혼합이 LOO MAE를 악화시켜 <b>w=1.00(μ_post = μ_theory_cal)</b>으로 고정되어 기존 v4 기준선을 100% 보존합니다. <b>TIER2 47</b>은 이론이 없어 w=0(μ_post = μ_emp · 실측 참고 구간)이며, <b>n_eff&lt;1</b> 팀은 HOLD(비노출)입니다. <b>정식 98팀 순위(v14)는 그대로</b>이며 이 블록은 검증·참고 구역입니다. 상태: 스테이징 — 제미나이 총괄 R2 승인 대기.</p>';
+    h += '<p class="v4note"><b>07 MMR v5 (Prior–Empirical Hybrid)</b>는 <b>TIER1 51</b>에 이론 앵커(μ_theory_cal = C1 mmr2 actual-masked 이론-only LOO)를, 실측 보정은 v2e 앙상블 LOO(μ_emp)로 두는 제미나이 총괄 R1·R1b 확정 설계의 스테이징 결과입니다. R1b-FIX 실측 신뢰도 게이트에서 TIER1은 실측 혼합이 LOO MAE를 악화시켜 <b>w=1.00(μ_post = μ_theory_cal)</b>으로 고정되어 기존 v4 기준선을 100% 보존합니다. <b>TIER2 47</b>은 이론이 없어 w=0(μ_post = μ_emp · 실측 참고 구간)이며, <b>n_eff&lt;1</b> 팀은 HOLD(비노출)입니다. <b>정식 98팀 순위(v14)는 그대로</b>이며 이 블록은 검증·참고 구역입니다. 상태: 실배포 완료 (제미나이 총괄 R2 FINAL APPROVED).</p>';
     h += '<div class="v4gate">'
       + '<span>MAE <b>'+fmt(m.mae)+'</b> ≤ 46.735 <i>'+(g.mae_le_46_735?'✓':'✗')+'</i></span>'
       + '<span>적중률 <b>'+fmt(m.coverage_pct)+'%</b> ('+m.covered+'/'+m.n+') ≥ 41/51 <i>'+(g.covered_ge_41_51?'✓':'✗')+'</i></span>'
