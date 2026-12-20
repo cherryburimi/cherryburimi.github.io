@@ -5,7 +5,7 @@
 - 사이트: <https://cherryburimi.github.io/>
 - 정적 페이지: [/dpr/](https://cherryburimi.github.io/dpr/) · [/raid/](https://cherryburimi.github.io/raid/) · [/mmr/](https://cherryburimi.github.io/mmr/)
 - 배포: GitHub Pages(`cherryburimi.github.io`) 전용 — 2026-12-20부터 앱 내 미니앱 동기화는 중단
-- 데이터 판본: **v10.6-r37** (스키마 1.5.1 · 정본은 `data/current/manifest.json`)
+- 데이터 판본: **v10.6-r38** (스키마 1.5.2 · 정본은 `data/current/manifest.json`)
 - 화면 갱신: 2026-12-20
 
 ## 화면 구성 (8탭)
@@ -35,7 +35,7 @@ sitemap.xml robots.txt
 - 폴더명은 버전 중립(`data/current/`)입니다. 판본은 `manifest.json`과 푸터가 정본입니다.
 - 화면 상태는 주소 해시(`#tab03?sub=br&dm=graph`)에 남습니다 — 링크·새로고침으로 같은 화면을 재현합니다.
 - 데이터 값은 임의로 고치지 않습니다. 값 변경은 `data/current/` 원장 갱신과 `manifest.json` 판본 표기로만 합니다.
-- 원장 규격은 `data/current/SCHEMA.md`(SCHEMA 1.5.1 — 7단계 화면 `screen_type`·`track`·`ui_lang`, 형상 `portray_source`·`is_assist`·`portray_exempt`(5★ 이하 면제), 광상 `PRE_RELEASE`)를 따릅니다.
+- 원장 규격은 `data/current/SCHEMA.md`(SCHEMA 1.5.2 — 7단계 화면 `screen_type`·`track`·`ui_lang`, 형상 `portray_source`·`is_assist`·`portray_exempt`(5★ 이하 면제 · 6★ 0명 파티 P0 · 대여 포함 P0), 광상 `PRE_RELEASE`)를 따릅니다.
 
 ## 배포
 

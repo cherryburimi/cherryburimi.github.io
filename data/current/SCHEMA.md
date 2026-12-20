@@ -1,14 +1,25 @@
-# v10.6-r37 데이터셋 스키마 (schema 1.5.1) — 표준 적용본
+# v10.6-r38 데이터셋 스키마 (schema 1.5.2) — 표준 적용본
 
-- **상태**: **적용본 — r35(1.5.0) · r37(1.5.1) 원장 반영 완료** (2026-12-20 · r35 `v10.6-r35` · r37 `v10.6-r37`)
+- **상태**: **적용본 — r35(1.5.0) · r37(1.5.1) · r38(1.5.2) 원장 반영 완료** (2026-12-20 · r35 `v10.6-r35` · r37 `v10.6-r37` · r38 `v10.6-r38`)
   - 1.5.0 은 r35 드라이런(`work/r35_dryrun_20261220/`)에서 검증 후 `v10.6-r35` 원장에 반영됐고(325건 주입 → 395건), **1.5.1 은 r37(`v10.6-r37` · `work/r37_staging_20261220/`)** 에서 5★ 이하 형상 검증 면제(A안 · 제미나이 총괄 R1 Q1~Q9)를 반영해 `members[].portray_exempt` 신설 · `portray_source` 정의 확장 · `card_p0_status` 의미 명문화를 추가한다.
+  - **1.5.2 는 r38(`v10.6-r38` · `work/r38_staging_20261220/`)** 에서 사용자 확정 정책 3건(① 6★ 0명 파티 CONFIRMED_P0 ② 5★ 이하 슬롯 null+STAR_LE_5 통일 ③ 대여 포함 전원 0칸 CONFIRMED_P0)을 명문화한 **문서 개정**이다. 검증기 v1.17 은 무수정(정책 3건 모두 기계적 허용 — `--ledger-check` PASS · FAIL 0 · WARN 28 · 단위 304/304).
   - 1.4.1 문서의 나머지 절(파일 목록·로더 계약·탭08·레이드 파티·ID 규칙·표본 등록 규칙·검증)은 그대로 유효하며, 이 문서는 **1.5.0·1.5.1 에서 바뀌는 필드·enum·규칙**을 정의한다.
-- **기준선**: v10.6-r36 · SCHEMA 1.5.0 · 검증기 v1.16 (`--ledger-check` PASS · FAIL 0 · WARN 13) → **r37: SCHEMA 1.5.1 · 검증기 v1.17 (`--ledger-check` PASS · FAIL 0 · WARN 13 · 단위 304/304)**
+- **기준선**: v10.6-r36 · SCHEMA 1.5.0 · 검증기 v1.16 (`--ledger-check` PASS · FAIL 0 · WARN 13) → r37: SCHEMA 1.5.1 · 검증기 v1.17 (`--ledger-check` PASS · FAIL 0 · WARN 13 · 단위 304/304) → **r38: SCHEMA 1.5.2 · 검증기 v1.17 무수정 (`--ledger-check` PASS · FAIL 0 · WARN 28(C14 15·C44 12·C18 1) · 단위 304/304)**
 - **참조 설계**: `work/r35_design_20261219/R35_GEMINI_DESIGN_PROPOSAL.md`(R1·R2·R3-Q1~Q3 합성안. R3-Q4·R4 표는 모델 드리프트로 폐기) · r37 `work/r37_staging_20261220/gemini_r1_response.md`(Q1~Q17 확정) · `work/r37_handoff_verify_20261220/R37_HANDOFF_AUDIT_REPORT.md` §7
 
 ---
 
 ## 1. 1.5.0 · 1.5.1 변경 요약
+
+### 1-0. 1.5.2 변경 (r38 · 사용자 확정 정책 3건 명문화 · 문서 개정만)
+
+| 구분 | 항목 | 내용 |
+|---|---|---|
+| 정책① | 6★ 0명 파티 `CONFIRMED_P0` | 파티 4인 전원이 5★ 이하(6★ 슬롯 0명)이고 상세 편성창 5칸 게이지 0칸(또는 텍스트 근거)이면 `CONFIRMED_P0` 로 인정한다. 이때 4슬롯 전원은 정책②에 따라 `portray: null` + `portray_exempt: "STAR_LE_5"` 다. r38 대상: `SMP-4914`·`SMP-5669`·`SMP-6018` |
+| 정책② | 5★ 이하 슬롯 `portray: null` + `STAR_LE_5` 통일 | 5★ 이하 슬롯은 **근거(게이지 점등·텍스트)가 있더라도** `portray: null` + `portray_exempt: "STAR_LE_5"` 로 통일한다. 6★ 슬롯은 `portray: 0`(CONFIRMED_P0) 이다. 6★ 0명 파티처럼 전 슬롯이 5★ 이하이면 전 슬롯이 면제다. r38 대상: P0 89표본 · 125슬롯 |
+| 정책③ | 대여(`is_assist: true`) 포함 파티 P0 | `is_assist: true` 대여 슬롯이 포함되어 있어도 파티 4인 전원 게이지 0칸(또는 텍스트 근거)이면 `CONFIRMED_P0` 로 인정한다. 해당 슬롯에 `is_assist: true` 를 기록한다. r38 대상: `SMP-4834`(소더비) |
+| 문서 범위 | 변경 없음(검증기) | SCHEMA 1.5.2 는 문구 명문화만 수행한다 — 검증기 v1.17 규칙(C40~C54), enum, 필드 형식은 변경하지 않는다. r38 `card_judged_by: "r38_gemini_r1_verdict"` · `card_judged_at: "2026-12-20"` |
+| 적용 내역 | r38 1,222표본 | §5-3 참조 |
 
 ### 1-1. 1.5.1 변경 (r37 · 5★ 이하 형상 검증 면제 A안)
 
@@ -119,7 +130,7 @@
 | 필드 | 형식 | 설명 |
 |---|---|---|
 | `portray` | 정수 `0~5` 또는 `null` | 부분 관측은 확인된 슬롯만 정수, 미확인은 `null`. 추론 금지 |
-| `portray_exempt` | `"STAR_LE_5"` 또는 생략(**r37 1.5.1 신설**) | 5★ 이하 슬롯 형상 검증 면제 표식. 이 표식이 있으면 `portray` 는 `null` 이어야 한다. 6★ 슬롯에는 붙이지 않는다 |
+| `portray_exempt` | `"STAR_LE_5"` 또는 생략(**r37 1.5.1 신설** · **r38 1.5.2 정책② 통일**) | 5★ 이하 슬롯 형상 검증 면제 표식. 이 표식이 있으면 `portray` 는 `null` 이어야 한다. 6★ 슬롯에는 붙이지 않는다. r38부터는 `portray_source` 종류(게이지·텍스트)와 무관하게 5★ 이하 슬롯은 근거가 있어도 `portray: null` + `STAR_LE_5` 로 통일한다 |
 | `is_assist` | **Boolean `true`/`false`/`null`** | `协助`/협력 대여 배지. 화면 미확인은 `null` (**문자열 `unknown` 금지**). `portray` 와 독립 |
 
 ### 3-3. `eidolon` 정규화·제거
@@ -149,7 +160,7 @@
 | `UNVERIFIED` 477 · `UNKNOWN` 282 | 759 / 740 | `NO_EVIDENCE` |
 
 - 표준 enum 은 `CONFIRMED_P0` / `NON_P0_FOUND` / `NO_EVIDENCE` (+ null) 세 값뿐이며 `UNVERIFIED`·`UNKNOWN`·`P0_*`·`ALL_P0`·`NON_P0_*` 는 스키마 밖이다.
-- **의미(r37 1.5.1 명문화)**: `CONFIRMED_P0` 는 **파티 단위 0塑(명함) 조건 충족**을 뜻한다 — 형상 근거가 있는 슬롯(보통 6★)은 `portray: 0`, 5★ 이하 면제 슬롯은 `portray: null` + `portray_exempt: "STAR_LE_5"` 허용(4슬롯 전원 `portray: 0` 확인을 뜻하지 않는다).
+- **의미(r37 1.5.1 명문화 · r38 1.5.2 보강)**: `CONFIRMED_P0` 는 **파티 단위 0塑(명함) 조건 충족**을 뜻한다 — 형상 근거가 있는 슬롯(보통 6★)은 `portray: 0`, 5★ 이하 면제 슬롯은 `portray: null` + `portray_exempt: "STAR_LE_5"` (4슬롯 전원 `portray: 0` 확인을 뜻하지 않는다). 정책①(6★ 0명 파티도 P0) · 정책③(대여 슬롯 포함 전원 0칸도 P0)도 이 의미에 포함된다.
 - `card_p0_basis`·`card_evidence[].field` 표준 어휘(신규 기입분): `title` · `description` · `rule_notice` (기존 자유 문자열은 r35 드라이런 범위에서 전수 개명하지 않음 — 차기 정리 대상).
 
 ---
@@ -192,9 +203,18 @@
 - **규칙 범위 확정 — `BV13SH56QE7B`·`BV1xa1jzsEx2`(수집팀 공식 확인 2026-12-20)**: 공식 규칙 카드(`1.全6星角色均为0塑。`)가 기준이며 제목·댓글 약칭(`全0塑造`/`全都是0塑`)이 섞인 것 · A안(5★ 이하 형상 검증 제외 · 6★ 0塑 충족 시 파티 `CONFIRMED_P0` 승격) 처리로 확정 — `meta.r37_apply.evidence_addendum.rule_scope_confirmation` 기록.
 - `card_comments_audit`(r37 선택 기록 필드 — 검증기 규칙 대상 아님 · 댓글 전수 감사 증빙 구조체) · `meta.r37_apply.evidence_addendum`.
 
+### 5-3. r38 승격·교정 1,222표본 (2026-12-20 · 제미나이 R1 Q1~Q14 전건 승인 · SCHEMA 1.5.2)
+
+- **고유 1,222표본**(원천 합 1,226 − 중복 SMP-ID 4 병합: `SMP-2164`·`SMP-2165`·`SMP-3159`·`SMP-3160`): `CONFIRMED_P0` 388(텍스트 309 · 게이지 79) · `NON_P0_FOUND` 834(텍스트 693 · 게이지 141).
+- 원천: G1095(MID 504 + A23 556 + SUPP 25 + SUPP3 11, 3414 격리 후) · S2 신규 56(6018 정책① 교정 포함) · S1 13+교정 3 · 57링크 확정 55(HOLD 2 제외). 미포함 19표본(a23 6★0명 P0 17 + `SMP-6070`·`6071`)은 r39 이월 · `SMP-5844` 승격 취소.
+- 패치: 텍스트 P0 → `portray_source: text_meta_strict` + `card_p0_basis`/`card_evidence`(quote·url) · 게이지 P0 → `portray_source: gauge_screen` + `card_p0_basis: ["게이지(상세 편성창 5칸 가로 게이지 0칸 점등)"]` + `card_evidence`(field detail·quote·url·t·path) + `captures[]` `{kind: detail, screen_type: 2_detail_party, t, ui_lang?, status: CAPTURED, path, source_url, note}`(track 미기재 — C51A 방지) · NON → `card_p0_status: NON_P0_FOUND` + 판정 메타만 · 멤버: 6★ `portray: 0`(1,427슬롯) · 5★ 이하 `portray: null` + `STAR_LE_5`(125슬롯) · assist 6표본 `is_assist: true`.
+- 이관·격리: `SMP-4584→1590` · `SMP-3414→2063` · `SMP-1692→3196` · `SMP-4794→1768` 논리 격리(`rollup_excluded`+`duplicate_of`+사유) · 고아 파티 3 논리 삭제 · 멤버 정정 36표본 · `SMP-4441` clear_time 23:13:38 정정.
+- 원장 후: 표본 5,823 · 유효 4,866 · `rollup_excluded` 957 · 파티 3,683(활성 3,544·deleted 139) · 삭제 92 · `card_p0_status` CONFIRMED_P0 1,582 / NON_P0_FOUND 1,055 / NO_EVIDENCE 697 / null 2,489 · `portray_source` text_meta_strict 329 / text_meta_ranking_rule 403 / thumbnail_meta 1 / gauge_screen 80.
+- 무수정: `v14_mmr.js`·`mmr_v4.js`·`r26_ref.js`·`raid_parties.json`·`data.js`. 민감도 기록(재계산 미실시): v4 S2 공급 official98 +14표본(9 TIER1 파티)·제거 0 · v14 공급 셀 29개 변동 가능.
+
 ---
 
-## 6. 검증기 v1.16~v1.17 규칙 표 (C40~C54)
+## 6. 검증기 v1.16~v1.17 규칙 표 (C40~C54) — r38: v1.17 무수정(정책 3건 기계적 허용, FAIL 0)
 
 원칙: **필드 존재 기반 트리거(Field-Presence Trigger)**. 신규 규칙은 해당 신규 필드(`screen_type`·`track`·`ui_lang`·`portray_source`·`is_assist`·`discard_reasons`·`adopted_fields`·`is_auto`·`euphoria_status` PRE_RELEASE)가 있을 때만 발동한다.
 `--ledger-check`(원장 자체 검사)는 레거시 유예, `--handoff`(1단계 인계)는 엄격(FAIL)이다.

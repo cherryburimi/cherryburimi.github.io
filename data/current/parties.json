@@ -124,9 +124,9 @@
    "mode null → 자동/수동 미상으로 06 통계·필터·07 MMR 계산에서 제외(별도 접힘 블록 표시)"
   ],
   "party_master_count": 285,
-  "deleted_count": 136,
+  "deleted_count": 139,
   "rule": "표본 집계 필드(sample_ids·card_specimen_stats) 미저장 — 로드 시 파생 뷰",
-  "active_count": 3547,
+  "active_count": 3544,
   "changes_v10_6_r17": [
    "N-EUPH-K202 — K-202 4인·포지션·광상 정정(레굴루스 딜러 2광상·코펠리아) 후 q020 병합",
    "R-S8-4 — SMP-1543·1545·1546·1548 4인 정정(파티 재정의 · K-124→v119 · K-127→v114 병합)",
@@ -58521,7 +58521,7 @@
   },
   {
    "party_id": "NEW-564",
-   "party_name": "코르부스·울리히·카론·플러터 페이지 파티",
+   "party_name": "코르부스·이니그마·카론·플러터 페이지 파티",
    "slots": [
     {
      "slot_no": 1,
@@ -58533,7 +58533,7 @@
     },
     {
      "slot_no": 2,
-     "character_name": "울리히",
+     "character_name": "이니그마",
      "position": "서폿",
      "euphoria_state": "미광상",
      "position_status": "VERIFIED",
@@ -77187,7 +77187,7 @@
   },
   {
    "party_id": "C3-SMP-4489",
-   "party_name": "릴리아·플러터 페이지·브룸·로페라 파티",
+   "party_name": "릴리아·플러터 페이지·슬라우치 햇·로페라 파티",
    "party_archetype": null,
    "slots": [
     {
@@ -77208,7 +77208,7 @@
     },
     {
      "slot_no": 3,
-     "character_name": "브룸",
+     "character_name": "슬라우치 햇",
      "position": "서폿",
      "euphoria_state": "미광상",
      "position_status": "VERIFIED",
@@ -79910,7 +79910,7 @@
   },
   {
    "party_id": "C5-SMP-4549",
-   "party_name": "코르부스·베릴·카론·이니그마 파티",
+   "party_name": "코르부스·브룸·카론·이니그마 파티",
    "party_archetype": null,
    "slots": [
     {
@@ -79923,7 +79923,7 @@
     },
     {
      "slot_no": 2,
-     "character_name": "베릴",
+     "character_name": "브룸",
      "position": "서폿",
      "euphoria_state": "미광상",
      "position_status": "VERIFIED",
@@ -79956,12 +79956,12 @@
   },
   {
    "party_id": "C5-SMP-4550",
-   "party_name": "정화광·투스 페어리·키페리나·안안 리 파티",
+   "party_name": "노사전·투스 페어리·키페리나·안안 리 파티",
    "party_archetype": null,
    "slots": [
     {
      "slot_no": 1,
-     "character_name": "정화광",
+     "character_name": "노사전",
      "position": "딜러",
      "euphoria_state": "미광상",
      "position_status": "VERIFIED",
@@ -80232,7 +80232,7 @@
   },
   {
    "party_id": "C5-SMP-4556",
-   "party_name": "플러터 페이지·베릴·카론·이니그마 파티",
+   "party_name": "플러터 페이지·브룸·카론·이니그마 파티",
    "party_archetype": null,
    "slots": [
     {
@@ -80245,7 +80245,7 @@
     },
     {
      "slot_no": 2,
-     "character_name": "베릴",
+     "character_name": "브룸",
      "position": "딜러",
      "euphoria_state": "미광상",
      "position_status": "VERIFIED",
@@ -80324,7 +80324,7 @@
   },
   {
    "party_id": "C5-SMP-4558",
-   "party_name": "양월·마샤·플러터 페이지·노초결 파티",
+   "party_name": "양월·마샤·플러터 페이지·정화광 파티",
    "party_archetype": null,
    "slots": [
     {
@@ -80353,7 +80353,7 @@
     },
     {
      "slot_no": 4,
-     "character_name": "노초결",
+     "character_name": "정화광",
      "position": "서폿",
      "euphoria_state": "미광상",
      "position_status": "VERIFIED",
@@ -80370,7 +80370,7 @@
   },
   {
    "party_id": "C5-SMP-4559",
-   "party_name": "울리히·베릴·카론·이니그마 파티",
+   "party_name": "울리히·브룸·카론·이니그마 파티",
    "party_archetype": null,
    "slots": [
     {
@@ -80383,7 +80383,7 @@
     },
     {
      "slot_no": 2,
-     "character_name": "베릴",
+     "character_name": "브룸",
      "position": "딜러",
      "euphoria_state": "미광상",
      "position_status": "VERIFIED",
@@ -80462,7 +80462,7 @@
   },
   {
    "party_id": "C5-SMP-4561",
-   "party_name": "플러터 페이지·베릴·안조 날라·이니그마 파티",
+   "party_name": "플러터 페이지·브룸·안조 날라·이니그마 파티",
    "party_archetype": null,
    "slots": [
     {
@@ -80475,7 +80475,7 @@
     },
     {
      "slot_no": 2,
-     "character_name": "베릴",
+     "character_name": "브룸",
      "position": "서폿",
      "euphoria_state": "미광상",
      "position_status": "VERIFIED",
@@ -80554,12 +80554,12 @@
   },
   {
    "party_id": "C5-SMP-4563",
-   "party_name": "베릴·코르부스·플러터 페이지·이니그마 파티",
+   "party_name": "브룸·코르부스·플러터 페이지·이니그마 파티",
    "party_archetype": null,
    "slots": [
     {
      "slot_no": 1,
-     "character_name": "베릴",
+     "character_name": "브룸",
      "position": "딜러",
      "euphoria_state": "미광상",
      "position_status": "VERIFIED",
@@ -80784,7 +80784,7 @@
   },
   {
    "party_id": "C5-SMP-4568",
-   "party_name": "이니그마·베릴·리아논·미스 스트레인저 파티",
+   "party_name": "이니그마·브룸·리아논·미스 스트레인저 파티",
    "party_archetype": null,
    "slots": [
     {
@@ -80797,7 +80797,7 @@
     },
     {
      "slot_no": 2,
-     "character_name": "베릴",
+     "character_name": "브룸",
      "position": "딜러",
      "euphoria_state": "1광상",
      "position_status": "VERIFIED",
@@ -81060,7 +81060,7 @@
   },
   {
    "party_id": "C5-SMP-4574",
-   "party_name": "이니그마·카론·리아논·베릴 파티",
+   "party_name": "이니그마·카론·리아논·브룸 파티",
    "party_archetype": null,
    "slots": [
     {
@@ -81089,7 +81089,7 @@
     },
     {
      "slot_no": 4,
-     "character_name": "베릴",
+     "character_name": "브룸",
      "position": "딜러",
      "euphoria_state": "미광상",
      "position_status": "VERIFIED",
@@ -81106,7 +81106,7 @@
   },
   {
    "party_id": "C5-SMP-4575",
-   "party_name": "이니그마·리아논·베릴·코르부스 파티",
+   "party_name": "이니그마·리아논·브룸·코르부스 파티",
    "party_archetype": null,
    "slots": [
     {
@@ -81127,7 +81127,7 @@
     },
     {
      "slot_no": 3,
-     "character_name": "베릴",
+     "character_name": "브룸",
      "position": "딜러",
      "euphoria_state": "미광상",
      "position_status": "VERIFIED",
@@ -81560,12 +81560,14 @@
     }
    ],
    "verification_status": "UNVERIFIED",
-   "status": "active",
+   "status": "deleted",
    "merged_into": null,
    "sample_ids": [
     "SMP-4584"
    ],
-   "r28_note": "v3 01b~01d 신규 편입(r28)"
+   "r28_note": "v3 01b~01d 신규 편입(r28)",
+   "deleted_at": "2026-12-20",
+   "r38_note": "r38 논리 격리(중복·오식별)로 유효 표본 0이 된 고아 파티 논리 삭제(제미나이 R1 Q7-A, r34 선례)"
   },
   {
    "party_id": "C5-SMP-4585",
@@ -81661,7 +81663,7 @@
   },
   {
    "party_id": "C5-SMP-4587",
-   "party_name": "코르부스·베릴·이니그마·리아논 파티",
+   "party_name": "코르부스·브룸·이니그마·리아논 파티",
    "party_archetype": null,
    "slots": [
     {
@@ -81674,7 +81676,7 @@
     },
     {
      "slot_no": 2,
-     "character_name": "베릴",
+     "character_name": "브룸",
      "position": "서폿",
      "euphoria_state": "미광상",
      "position_status": "VERIFIED",
@@ -82629,7 +82631,7 @@
   },
   {
    "party_id": "C6-SMP-4608",
-   "party_name": "코르부스·이니그마·리아논·카론 파티",
+   "party_name": "코르부스·이니그마·리아논·플러터 페이지 파티",
    "party_archetype": null,
    "slots": [
     {
@@ -82658,7 +82660,7 @@
     },
     {
      "slot_no": 4,
-     "character_name": "카론",
+     "character_name": "플러터 페이지",
      "position": "서폿",
      "euphoria_state": "미광상",
      "position_status": "VERIFIED",
@@ -82859,7 +82861,7 @@
   },
   {
    "party_id": "C6-SMP-4613",
-   "party_name": "안조 날라·베릴·이니그마·코르부스 파티",
+   "party_name": "안조 날라·브룸·이니그마·코르부스 파티",
    "party_archetype": null,
    "slots": [
     {
@@ -82872,7 +82874,7 @@
     },
     {
      "slot_no": 2,
-     "character_name": "베릴",
+     "character_name": "브룸",
      "position": "서폿",
      "euphoria_state": "미광상",
      "position_status": "VERIFIED",
@@ -82951,12 +82953,12 @@
   },
   {
    "party_id": "C6-SMP-4615",
-   "party_name": "베릴·리아논·코르부스·이니그마 파티",
+   "party_name": "브룸·리아논·코르부스·이니그마 파티",
    "party_archetype": null,
    "slots": [
     {
      "slot_no": 1,
-     "character_name": "베릴",
+     "character_name": "브룸",
      "position": "딜러",
      "euphoria_state": "미광상",
      "position_status": "VERIFIED",
@@ -83595,12 +83597,12 @@
   },
   {
    "party_id": "C6-SMP-4629",
-   "party_name": "정화광·투스 페어리·키페리나·안안 리 파티",
+   "party_name": "노사전·투스 페어리·키페리나·안안 리 파티",
    "party_archetype": null,
    "slots": [
     {
      "slot_no": 1,
-     "character_name": "정화광",
+     "character_name": "노사전",
      "position": "딜러",
      "euphoria_state": "미광상",
      "position_status": "VERIFIED",
@@ -83687,7 +83689,7 @@
   },
   {
    "party_id": "C6-SMP-4631",
-   "party_name": "이니그마·카론·코르부스·베릴 파티",
+   "party_name": "이니그마·카론·코르부스·플러터 페이지 파티",
    "party_archetype": null,
    "slots": [
     {
@@ -83716,7 +83718,7 @@
     },
     {
      "slot_no": 4,
-     "character_name": "베릴",
+     "character_name": "플러터 페이지",
      "position": "서폿",
      "euphoria_state": "미광상",
      "position_status": "VERIFIED",
@@ -83779,12 +83781,12 @@
   },
   {
    "party_id": "C6-SMP-4633",
-   "party_name": "베릴·카론·코르부스·이니그마 파티",
+   "party_name": "브룸·카론·코르부스·이니그마 파티",
    "party_archetype": null,
    "slots": [
     {
      "slot_no": 1,
-     "character_name": "베릴",
+     "character_name": "브룸",
      "position": "딜러",
      "euphoria_state": "미광상",
      "position_status": "VERIFIED",
@@ -83825,7 +83827,7 @@
   },
   {
    "party_id": "C6-SMP-4634",
-   "party_name": "이니그마·카론·베릴·리아논 파티",
+   "party_name": "이니그마·카론·브룸·리아논 파티",
    "party_archetype": null,
    "slots": [
     {
@@ -83846,7 +83848,7 @@
     },
     {
      "slot_no": 3,
-     "character_name": "베릴",
+     "character_name": "브룸",
      "position": "딜러",
      "euphoria_state": "미광상",
      "position_status": "VERIFIED",
@@ -83871,7 +83873,7 @@
   },
   {
    "party_id": "C6-SMP-4635",
-   "party_name": "안조 날라·플러터 페이지·베릴·마샤 파티",
+   "party_name": "안조 날라·플러터 페이지·브룸·마샤 파티",
    "party_archetype": null,
    "slots": [
     {
@@ -83892,7 +83894,7 @@
     },
     {
      "slot_no": 3,
-     "character_name": "베릴",
+     "character_name": "브룸",
      "position": "서폿",
      "euphoria_state": "미광상",
      "position_status": "VERIFIED",
@@ -83917,7 +83919,7 @@
   },
   {
    "party_id": "C6-SMP-4636",
-   "party_name": "안조 날라·카론·베릴·파투투 파티",
+   "party_name": "안조 날라·카론·브룸·파투투 파티",
    "party_archetype": null,
    "slots": [
     {
@@ -83938,7 +83940,7 @@
     },
     {
      "slot_no": 3,
-     "character_name": "베릴",
+     "character_name": "브룸",
      "position": "서폿",
      "euphoria_state": "미광상",
      "position_status": "VERIFIED",
@@ -83963,7 +83965,7 @@
   },
   {
    "party_id": "C6-SMP-4637",
-   "party_name": "코르부스·베릴·이니그마·리아논 파티",
+   "party_name": "코르부스·브룸·이니그마·리아논 파티",
    "party_archetype": null,
    "slots": [
     {
@@ -83976,7 +83978,7 @@
     },
     {
      "slot_no": 2,
-     "character_name": "베릴",
+     "character_name": "브룸",
      "position": "서폿",
      "euphoria_state": "미광상",
      "position_status": "VERIFIED",
@@ -85665,7 +85667,7 @@
   },
   {
    "party_id": "C7-SMP-4674",
-   "party_name": "이니그마·카론·리아논·이글 파티",
+   "party_name": "이니그마·카론·리아논·은빛 이글 파티",
    "party_archetype": null,
    "slots": [
     {
@@ -85694,7 +85696,7 @@
     },
     {
      "slot_no": 4,
-     "character_name": "이글",
+     "character_name": "은빛 이글",
      "position": "서폿",
      "euphoria_state": "미광상",
      "position_status": "VERIFIED",
@@ -85711,7 +85713,7 @@
   },
   {
    "party_id": "C7-SMP-4675",
-   "party_name": "이니그마·카론·플러터 페이지·베릴 파티",
+   "party_name": "이니그마·카론·플러터 페이지·브룸 파티",
    "party_archetype": null,
    "slots": [
     {
@@ -85740,7 +85742,7 @@
     },
     {
      "slot_no": 4,
-     "character_name": "베릴",
+     "character_name": "브룸",
      "position": "서폿",
      "euphoria_state": "미광상",
      "position_status": "VERIFIED",
@@ -91102,12 +91104,14 @@
     }
    ],
    "verification_status": "UNVERIFIED",
-   "status": "active",
+   "status": "deleted",
    "merged_into": null,
    "sample_ids": [
     "SMP-4794"
    ],
-   "r28_note": "v3 01b~01d 신규 편입(r28)"
+   "r28_note": "v3 01b~01d 신규 편입(r28)",
+   "deleted_at": "2026-12-20",
+   "r38_note": "r38 논리 격리(중복·오식별)로 유효 표본 0이 된 고아 파티 논리 삭제(제미나이 R1 Q7-A, r34 선례)"
   },
   {
    "party_id": "C9-SMP-4795",
@@ -93553,7 +93557,7 @@
   },
   {
    "party_id": "NEW-S2-087",
-   "party_name": "마커스·빌라·투스 페어리·아르고스 파티",
+   "party_name": "마커스·빌라·투스 페어리·아브구스트 파티",
    "party_archetype": null,
    "slots": [
     {
@@ -93582,7 +93586,7 @@
     },
     {
      "slot_no": 4,
-     "character_name": "아르고스",
+     "character_name": "아브구스트",
      "position": "서폿",
      "euphoria_state": "미광상",
      "position_status": "VERIFIED",
@@ -100766,12 +100770,14 @@
     }
    ],
    "verification_status": "UNVERIFIED",
-   "status": "active",
+   "status": "deleted",
    "merged_into": null,
    "sample_ids": [
     "SMP-3414"
    ],
-   "r28_note": "v3 01b~01d 신규 편입(r28)"
+   "r28_note": "v3 01b~01d 신규 편입(r28)",
+   "deleted_at": "2026-12-20",
+   "r38_note": "r38 논리 격리(중복·오식별)로 유효 표본 0이 된 고아 파티 논리 삭제(제미나이 R1 Q7-A, r34 선례)"
   },
   {
    "party_id": "NEW-S2-244",
@@ -103497,12 +103503,12 @@
   },
   {
    "party_id": "NEW-YT-019",
-   "party_name": "히사베스·플러터 페이지·마샤·빌라 파티",
+   "party_name": "윈드송·플러터 페이지·마샤·빌라 파티",
    "party_archetype": null,
    "slots": [
     {
      "slot_no": 1,
-     "character_name": "히사베스",
+     "character_name": "윈드송",
      "position": "딜러",
      "euphoria_state": "미광상",
      "position_status": "VERIFIED",
@@ -103543,12 +103549,12 @@
   },
   {
    "party_id": "NEW-YT-020",
-   "party_name": "히사베스·플러터 페이지·6·빌라 파티",
+   "party_name": "윈드송·플러터 페이지·6·빌라 파티",
    "party_archetype": null,
    "slots": [
     {
      "slot_no": 1,
-     "character_name": "히사베스",
+     "character_name": "윈드송",
      "position": "딜러",
      "euphoria_state": "미광상",
      "position_status": "VERIFIED",
@@ -113086,12 +113092,12 @@
   },
   {
    "party_id": "T2-SMP-4174",
-   "party_name": "센츄리온·스파토데아·6·메디슨 포켓 파티",
+   "party_name": "제시카·스파토데아·6·벌룬 파티 파티",
    "party_archetype": null,
    "slots": [
     {
      "slot_no": 1,
-     "character_name": "센츄리온",
+     "character_name": "제시카",
      "position": "딜러",
      "euphoria_state": "미광상",
      "position_status": "VERIFIED",
@@ -113115,7 +113121,7 @@
     },
     {
      "slot_no": 4,
-     "character_name": "메디슨 포켓",
+     "character_name": "벌룬 파티",
      "position": "서폿",
      "euphoria_state": "미광상",
      "position_status": "VERIFIED",
@@ -115111,7 +115117,7 @@
   },
   {
    "party_id": "T2-SMP-4218",
-   "party_name": "윈드송·6·이졸데·빌라 파티",
+   "party_name": "윈드송·6·네크롤로지스트·빌라 파티",
    "party_archetype": null,
    "slots": [
     {
@@ -115132,7 +115138,7 @@
     },
     {
      "slot_no": 3,
-     "character_name": "이졸데",
+     "character_name": "네크롤로지스트",
      "position": "서폿",
      "euphoria_state": "미광상",
      "position_status": "VERIFIED",
@@ -115387,12 +115393,12 @@
   },
   {
    "party_id": "T2-SMP-4224",
-   "party_name": "뉴바벨·J·빌라·제멜바이스 파티",
+   "party_name": "아브구스트·J·로렐라이·벌룬 파티 파티",
    "party_archetype": null,
    "slots": [
     {
      "slot_no": 1,
-     "character_name": "뉴바벨",
+     "character_name": "아브구스트",
      "position": "딜러",
      "euphoria_state": "미광상",
      "position_status": "VERIFIED",
@@ -115408,7 +115414,7 @@
     },
     {
      "slot_no": 3,
-     "character_name": "빌라",
+     "character_name": "로렐라이",
      "position": "서폿",
      "euphoria_state": "미광상",
      "position_status": "VERIFIED",
@@ -115416,7 +115422,7 @@
     },
     {
      "slot_no": 4,
-     "character_name": "제멜바이스",
+     "character_name": "벌룬 파티",
      "position": "서폿",
      "euphoria_state": "미광상",
      "position_status": "VERIFIED",
@@ -115801,12 +115807,12 @@
   },
   {
    "party_id": "T2-SMP-4233",
-   "party_name": "곡랑·이졸데·6·메디슨 포켓 파티",
+   "party_name": "제시카·이졸데·6·메디슨 포켓 파티",
    "party_archetype": null,
    "slots": [
     {
      "slot_no": 1,
-     "character_name": "곡랑",
+     "character_name": "제시카",
      "position": "딜러",
      "euphoria_state": "미광상",
      "position_status": "VERIFIED",
@@ -115893,12 +115899,12 @@
   },
   {
    "party_id": "T2-SMP-4235",
-   "party_name": "마커스·이졸데·벌룬 파티·에즈라 파티",
+   "party_name": "스파토데아·이졸데·벌룬 파티·에즈라 파티",
    "party_archetype": null,
    "slots": [
     {
      "slot_no": 1,
-     "character_name": "마커스",
+     "character_name": "스파토데아",
      "position": "딜러",
      "euphoria_state": "미광상",
      "position_status": "VERIFIED",
@@ -159703,7 +159709,7 @@
   },
   {
    "party_id": "ag4_p837",
-   "party_name": "6·투스 페어리·벌룬 파티·37 파티",
+   "party_name": "6·투스 페어리·찰리·37 파티",
    "party_archetype": null,
    "slots": [
     {
@@ -159724,7 +159730,7 @@
     },
     {
      "slot_no": 3,
-     "character_name": "벌룬 파티",
+     "character_name": "찰리",
      "position": "탱커",
      "euphoria_state": "미광상",
      "position_status": "VERIFIED",

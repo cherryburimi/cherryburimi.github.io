@@ -1,10 +1,10 @@
 {
- "dataset_version": "v10.6-r37",
- "schema_version": "1.5.1",
+ "dataset_version": "v10.6-r38",
+ "schema_version": "1.5.2",
  "base_dataset_version": "v10.6",
  "base_revision": "v10.6-r29",
- "revision": "v10.6-r37",
- "created_at": "2026-12-20T11:19:46+09:00",
+ "revision": "v10.6-r38",
+ "created_at": "2026-12-20T18:57:01+09:00",
  "source_generated_at": "2026-12-20",
  "source_collection": "downloads/cherryburimi_specimens_v10_6.json (1,612행)",
  "user_confirmed_batch": {
@@ -109,19 +109,19 @@
  },
  "snapshot": {
   "immutable": true,
-  "snapshot_id": "3c06ea58e25e1ff66e738551e788cef6",
+  "snapshot_id": "0e1362f1574e9ea68bf7fff6385b39cc",
   "files": [
    {
     "path": "data/current/parties.json",
-    "bytes": 5062616,
-    "md5": "6b68969042ca963b9e88232f3fe28139",
-    "sha256": "890a92dfd50a974822f98c313329d684bed828a7e3ae64b1fbad20ae788985ad"
+    "bytes": 5063263,
+    "md5": "896fb46b62a4cf0960dc78f638b18380",
+    "sha256": "77e003d067acdddebd279de54e4c8b6131f43bb63f661dacc945f3de419eddcd"
    },
    {
     "path": "data/current/specimens.json",
-    "bytes": 25891562,
-    "md5": "64becb899a5b32459292fc8a51e81d5a",
-    "sha256": "4088f1f1c9f5b88777f92f9bf9a08b8a50616c54dcf736ca4a9729f324291ed6"
+    "bytes": 26233333,
+    "md5": "9af780168991ee573bc1ff37bf312d29",
+    "sha256": "42782290cf8baf8f9c9c00ae8663b1c3e0986e5ff28c0257d9aff8b6edb5eb20"
    },
    {
     "path": "data/current/tab08.json",
@@ -139,17 +139,17 @@
   "characters": 142,
   "bosses": 29,
   "unregistered_characters": 4,
-  "parties_active": 3547,
-  "parties_deleted": 136,
+  "parties_active": 3544,
+  "parties_deleted": 139,
   "raid_parties": 328,
   "raid_ranking_specimens": 175,
-  "rollup_excluded": 953,
+  "rollup_excluded": 957,
   "specimens_with_rooms": 21,
   "specimens_with_row_capture": 70,
   "composition_direct": 4091,
   "composition_party_row": 808,
   "composition_derived": 269,
-  "specimens_effective": 4870,
+  "specimens_effective": 4866,
   "specimens_with_card_capture": 3651,
   "server_cn": 2308,
   "server_unknown": 303,
@@ -198,7 +198,20 @@
    "VERSION_NULL_UNVERIFIED": 25,
    "MODE_NULL_UNVERIFIED": 5,
    "CAPTURES_MISSING": 655
-  }
+  },
+  "card_p0_status": {
+   "None": 2489,
+   "CONFIRMED_P0": 1582,
+   "NON_P0_FOUND": 1055,
+   "NO_EVIDENCE": 697
+  },
+  "portray_source": {
+   "text_meta_strict": 329,
+   "text_meta_ranking_rule": 403,
+   "thumbnail_meta": 1,
+   "gauge_screen": 80
+  },
+  "deleted_count": 92
  },
  "specimen_numbering": {
   "pattern": "SMP-####",
@@ -394,15 +407,15 @@
  "files": [
   {
    "path": "data/current/parties.json",
-   "bytes": 5062616,
-   "md5": "6b68969042ca963b9e88232f3fe28139",
-   "sha256": "890a92dfd50a974822f98c313329d684bed828a7e3ae64b1fbad20ae788985ad"
+   "bytes": 5063263,
+   "md5": "896fb46b62a4cf0960dc78f638b18380",
+   "sha256": "77e003d067acdddebd279de54e4c8b6131f43bb63f661dacc945f3de419eddcd"
   },
   {
    "path": "data/current/specimens.json",
-   "bytes": 25891562,
-   "md5": "64becb899a5b32459292fc8a51e81d5a",
-   "sha256": "4088f1f1c9f5b88777f92f9bf9a08b8a50616c54dcf736ca4a9729f324291ed6"
+   "bytes": 26233333,
+   "md5": "9af780168991ee573bc1ff37bf312d29",
+   "sha256": "42782290cf8baf8f9c9c00ae8663b1c3e0986e5ff28c0257d9aff8b6edb5eb20"
   },
   {
    "path": "data/current/tab08.json",
@@ -3347,5 +3360,160 @@
   },
   "unchanged": "표본 5,823 · 유효 4,870 · 격리 953 · 파티 3,683(활성 3,547·deleted 136) · 삭제 92 · v14_mmr.js·mmr_v4.js·r26_ref.js·raid_parties.json 무수정 · 07 정식 98팀·MMR v4 수치 불변 · 06 인라인 3,931행 불변",
   "ledger_after": "표본 5823 · 유효 4870 · rollup_excluded 953 · 파티 3683(활성 3547 · deleted 136)"
+ },
+ "snapshot_pre_r38": {
+  "immutable": true,
+  "snapshot_id": "3c06ea58e25e1ff66e738551e788cef6",
+  "files": [
+   {
+    "path": "data/current/parties.json",
+    "bytes": 5062616,
+    "md5": "6b68969042ca963b9e88232f3fe28139",
+    "sha256": "890a92dfd50a974822f98c313329d684bed828a7e3ae64b1fbad20ae788985ad"
+   },
+   {
+    "path": "data/current/specimens.json",
+    "bytes": 25891562,
+    "md5": "64becb899a5b32459292fc8a51e81d5a",
+    "sha256": "4088f1f1c9f5b88777f92f9bf9a08b8a50616c54dcf736ca4a9729f324291ed6"
+   },
+   {
+    "path": "data/current/tab08.json",
+    "bytes": 404193,
+    "md5": "53fe058fa2ff956dc3478e20e6a00d58",
+    "sha256": "08949b8f85d66ed81b3a80bde25eb413c909c4195b16c480bf1b4cc0e3356ee2"
+   }
+  ]
+ },
+ "r38_apply": {
+  "date": "2026-12-20",
+  "revision": "v10.6-r38",
+  "schema": "1.5.2",
+  "validator": "v1.17",
+  "basis": "제미나이 총괄 R1(2026-12-20, Q1~Q14 전건 승인) · 감사 보고서 7종(SUPP3·S2·S1·PART1/2·SUPP·MID·A23) · 사용자 확정 정책 3건",
+  "scope": {
+   "targets_unique": 1222,
+   "raw_union": 1226,
+   "dedup_merged": [
+    "SMP-2164",
+    "SMP-2165",
+    "SMP-3159",
+    "SMP-3160"
+   ],
+   "CONFIRMED_P0": 388,
+   "NON_P0_FOUND": 834,
+   "text": 1002,
+   "gauge": 220,
+   "p0_text": 309,
+   "p0_gauge": 79,
+   "non_gauge_recorded": 0,
+   "deferred_r39_excluded": "a23 6★0명 P0 17 + SMP-6070/6071(is_assist P0) 2 = 19표본 · SMP-5844 승격 취소(NO_EVIDENCE 유지)"
+  },
+  "policies": {
+   "p1_6star_zero_p0": [
+    "SMP-4914",
+    "SMP-5669",
+    "SMP-6018"
+   ],
+   "p2_5star_null_exempt": {
+    "samples": 89,
+    "slots": 125,
+    "exempt": "STAR_LE_5"
+   },
+   "p3_assist_included_p0": {
+    "SMP-4834": [
+     "소더비"
+    ]
+   },
+   "assist_recorded_non": {
+    "SMP-1713": [
+     "6"
+    ],
+    "SMP-2474": [
+     "소더비"
+    ],
+    "SMP-5625": [
+     "안안 리"
+    ],
+    "SMP-5626": [
+     "6",
+     "안안 리"
+    ],
+    "SMP-5627": [
+     "6",
+     "안안 리",
+     "메디슨 포켓"
+    ]
+   },
+   "six_star_slots_portray_0": 1427
+  },
+  "isolation_duplicates": {
+   "SMP-4584": "SMP-1590",
+   "SMP-3414": "SMP-2063",
+   "SMP-1692": "SMP-3196",
+   "SMP-4794": "SMP-1768"
+  },
+  "transfers": {
+   "SMP-1590<-SMP-4584": [
+    "clear_time",
+    "rank",
+    "raid_name",
+    "score_status",
+    "score_capped",
+    "reset_boundary_flag",
+    "server_basis",
+    "version_evidence.clear_time"
+   ],
+   "SMP-2063<-SMP-3414": 8,
+   "SMP-3196<-SMP-1692": [
+    "card_p0_status",
+    "card_status",
+    "card_p0_basis",
+    "card_evidence",
+    "card_judged_by",
+    "portray_source",
+    "damage_share(remap)",
+    "captures(2)",
+    "video_scan.battle_stat"
+   ]
+  },
+  "orphan_parties_deleted": [
+   "C9-SMP-4794",
+   "NEW-S2-243",
+   "C5-SMP-4584"
+  ],
+  "parties_renamed_n": 34,
+  "renames_targets": 35,
+  "extra_renames": [
+   {
+    "sample_id": "SMP-3258",
+    "pairs": [
+     [
+      "아르고스",
+      "아브구스트"
+     ]
+    ]
+   }
+  ],
+  "member_corrections": {
+   "renamed_samples": "SUPP 24 + SUPP3 11(대상 35) + SMP-3258(EXTRA) = 36표본 · damage_share 동반 11 · 단독 파티 34 개명",
+   "party_rename_skipped": "SMP-2658(q043 공식98 파티 불변, R1 Q9-A) · SMP-3198(NEW-S2-027 공유 파티, R1 Q10-A)",
+   "excluded": "SMP-4583(미승격·보류) · SMP-4584(members 이름 미변경·메모만)"
+  },
+  "clear_time_corrections": {
+   "SMP-4441": "2024-10-11 23:15:38 -> 2024-10-11 23:13:38"
+  },
+  "ui": {
+   "own_search_font": "@media (max-width:760px){#q-own{font-size:16px !important}} — iOS 자동 확대 방지(01 전용)",
+   "own_region_width": "#own-region button{min-width:44px;padding-left:10px;padding-right:10px} — 4.2/4.1/4.0 문구·순서 불변"
+  },
+  "mmr_impact_note": {
+   "core_unchanged": "v14_mmr.js·mmr_v4.js·r26_ref.js·raid_parties.json·data/inline/data.js md5 불변(R1 Q12-A)",
+   "v4_s2_supply": "official98 +14표본(9개 TIER1 파티 q011·q013·q031·q033·q035·q061·q072·q080·q082) · 제거 0 (재계산은 별도 라운드)",
+   "v14_supply_sensitivity": "재계산 가정 시 official98 셀 648개 중 29개 변동 가능(NON_P0_FOUND 834 제외 효과) — 정적 파일 무수정"
+  },
+  "validator_check": "v1.17 --ledger-check: PASS · FAIL 0 · WARN 28 (C14 15 = 기존 12 + 고아 파티 3 · C44 12 신규 · C18 1 기존) · 단위 304/304 OK",
+  "ledger_after": "표본 5823 · 유효 4866 · rollup_excluded 957 · 삭제 92 · 파티 3683(활성 3544 · deleted 139)",
+  "unchanged": "표본 5,823 · 삭제 92 · tab08·ssot_chars·raid_parties·v14_mmr.js·mmr_v4.js·r26_ref.js·data.js 무수정 · 07 정식 98팀·MMR v4 표시값 불변"
  }
 }
