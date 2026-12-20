@@ -3271,10 +3271,18 @@ body[data-view="graphinline"] #v85-list,body[data-view="graphinline"] .v85auto,b
 #v4mmr .v4warn{margin:6px 0 8px;padding:6px 8px;border:1px solid rgba(213,118,74,.45);border-radius:6px;background:rgba(213,118,74,.08);font-size:9.5px;line-height:1.65;color:var(--tx-dim);word-break:keep-all;overflow-wrap:anywhere}
 #v4mmr .v4warn b{color:var(--amber);font-weight:700}
 #v4mmr .v4common{color:var(--tx-dim)}
+#v4mmr .v4tabs{display:flex;flex-wrap:wrap;gap:6px;padding:7px 12px 2px}
+#v4mmr .v4tabs button{font-family:var(--f-mono);font-size:9.5px;padding:4px 9px;border:1px solid var(--line-hard);border-radius:6px;background:rgba(0,0,0,.10);color:var(--tx-dim);cursor:pointer}
+#v4mmr .v4tabs button[aria-pressed="true"]{color:var(--tx);border-color:var(--mint);font-weight:700}
   </style>
-  <details id="v4mmr" aria-label="07 MMR v4 검증 구간 안내">
-    <summary><span class="v4b">v4 검증</span><b>07 MMR v4 — TIER1 이론값 검증 구간 · TIER2 이론값 없음 · 참고 구간</b><span class="v4sum" id="v4mmr-sum">TIER1 이론값 검증 구간 51 · TIER2 이론값 없음 · 참고 구간 47 · MAE 46.7 · 적중률 80.4% · ρ +0.8933 · 표본(n) 우열 아님 · 게이트 ALL PASS</span></summary>
-    <div class="v4body" id="v4mmr-body"></div>
+  <details id="v4mmr" aria-label="07 MMR v5 하이브리드 · v4 검증 구간 안내">
+    <summary><span class="v4b" id="v4mmr-badge">v5 검증</span><b id="v4mmr-title">07 MMR v5 (Prior–Empirical Hybrid) — TIER1 이론 앵커 검증 구간 · TIER2 실측 참고 구간</b><span class="v4sum" id="v4mmr-sum">TIER1 이론 앵커 51 · TIER2 실측 참고 47 · MAE 46.735 · 적중 41/51(80.39%) · ρ +0.8933 · 유지 PASS</span></summary>
+    <div id="v4tabs" class="v4tabs" role="tablist" aria-label="07 MMR 보기 전환">
+      <button type="button" id="v5tab" role="tab" aria-pressed="true" aria-selected="true">v5 하이브리드 보기</button>
+      <button type="button" id="v4tab" role="tab" aria-pressed="false" aria-selected="false">기존 v4 보기</button>
+    </div>
+    <div class="v4body" id="v4mmr-body-v5"></div>
+    <div class="v4body" id="v4mmr-body" hidden></div>
   </details>
   <script>/* 07 MMR v4 렌더러 — window.MMRV4(인라인 데이터)만 읽어 표시. 정식 98 순위(v14)는 건드리지 않는다. */
 (function(){
@@ -3329,6 +3337,77 @@ body[data-view="graphinline"] #v85-list,body[data-view="graphinline"] .v85auto,b
     if(sm) sm.textContent = 'TIER1 이론값 검증 구간 '+V.tier1.length+' · TIER2 이론값 없음 · 참고 구간 '+V.tier2.length+' · MAE '+fmt(g.mae)+' · 적중률 '+fmt(g.coverage_pct)+'% · ρ +'+g.spearman_rho.toFixed(4)+' · 표본(n) 우열 아님 · 게이트 '+(g.all_gates_pass?'ALL PASS':'FAIL');
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', render); else render();
+})();</script>
+  <script>/* 07 MMR v5 렌더러 — window.MMRV5(스테이징) + window.MMRV4 를 읽어 [v5 하이브리드 보기]/[기존 v4 보기] 토글 표시. 정식 98 순위(v14)는 건드리지 않는다. */
+(function(){
+  function fmt(x){ return (x==null||isNaN(x))? '—' : (Math.round(x*10)/10).toFixed(1); }
+  function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  var LBL={VERIFIED_C1_CONFORMAL:'검증 C1 80%',UNEST_NO_THEORY:'이론 없음',UNKNOWN_NULL:'광상 미확인',FALLBACK_T1_SAME_TAG:'같은 계열 대체',FALLBACK_T2_SAME_VER:'같은 판 대체',LOW_N_ANCHOR:'앵커 부족',PRIOR_ANCHOR:'이론 앵커',PRIOR_ANCHOR_PENDING_EMPIRICAL:'이론 앵커 / 실측 표본 대기',PRIOR_LED:'Prior 주도',W_FIXED_1_00:'w=1.00',TIER2_REFERENCE:'TIER2 참고',EMPIRICAL_ONLY:'실측 단독',HOLD_NO_SAMPLE:'HOLD / 실측 표본 부족',EMP_SMALL_SAMPLE:'표본 극소 참고'};
+  function badge(s){
+    return String(s||'').split(';').filter(Boolean).map(function(b){
+      var lbl = LBL[b] || b;
+      return '<span class="v4tag" title="'+esc(b)+'">'+esc(lbl)+'</span>';
+    }).join('');
+  }
+  function renderV5(){
+    var V = window.MMRV5; var host = document.getElementById('v4mmr-body-v5'); if(!V||!host) return;
+    var m = V.final_metrics_tier1, g = V.maintain_gate, t2 = V.final_metrics_tier2;
+    var h = '';
+    h += '<p class="v4note"><b>07 MMR v5 (Prior–Empirical Hybrid)</b>는 <b>TIER1 51</b>에 이론 앵커(μ_theory_cal = C1 mmr2 actual-masked 이론-only LOO)를, 실측 보정은 v2e 앙상블 LOO(μ_emp)로 두는 제미나이 총괄 R1·R1b 확정 설계의 스테이징 결과입니다. R1b-FIX 실측 신뢰도 게이트에서 TIER1은 실측 혼합이 LOO MAE를 악화시켜 <b>w=1.00(μ_post = μ_theory_cal)</b>으로 고정되어 기존 v4 기준선을 100% 보존합니다. <b>TIER2 47</b>은 이론이 없어 w=0(μ_post = μ_emp · 실측 참고 구간)이며, <b>n_eff&lt;1</b> 팀은 HOLD(비노출)입니다. <b>정식 98팀 순위(v14)는 그대로</b>이며 이 블록은 검증·참고 구역입니다. 상태: 스테이징 — 제미나이 총괄 R2 승인 대기.</p>';
+    h += '<div class="v4gate">'
+      + '<span>MAE <b>'+fmt(m.mae)+'</b> ≤ 46.735 <i>'+(g.mae_le_46_735?'✓':'✗')+'</i></span>'
+      + '<span>적중률 <b>'+fmt(m.coverage_pct)+'%</b> ('+m.covered+'/'+m.n+') ≥ 41/51 <i>'+(g.covered_ge_41_51?'✓':'✗')+'</i></span>'
+      + '<span>ρ <b>+'+m.spearman_rho.toFixed(4)+'</b> ≥ 0.8933 <i>'+(g.spearman_ge_0_8933?'✓':'✗')+'</i></span>'
+      + '<span>min n_anchor <b>'+m.min_n_anchor+'</b> ≥ 3 <i>'+(g.min_anchor_ge_3?'✓':'✗')+'</i></span>'
+      + '<span class="wide">평균 구간 폭 <b>'+fmt(m.mean_width)+'</b> ('+fmt(m.mean_width_pct)+'%) ≤ 125.621 <i>'+(g.mean_width_le_125_621?'✓':'✗')+'</i> · 유지 게이트 <b>'+(g.all_pass?'ALL PASS':'FAIL')+'</b> · 개선 PASS 미충족(참고, R1b 허용) · (n0,λ)=('+V.method.selected_n0+', '+fmt(V.method.selected_lambda)+') · ICC '+V.method.ICC+'</span>'
+      + '</div>';
+    h += '<p class="v4sub v4common">※ <b>표본(n) 우열 아님</b> — 표본 수 n이 많다고 더 우월하다는 뜻이 아닙니다. TIER1 = 이론 앵커 구간 · TIER2 = 이론 없음 · 실측 참고 구간(정식 순위와 혼합 금지). w=이론 앵커 가중치, n_eff=셀 반복 할인(ICC 0.5)과 버전 감쇠(Δv=max(0,4.2−v)×10, λ) 반영 유효 표본수.</p>';
+    h += '<p class="v4warn"><b>n_eff&lt;1 정책</b> — TIER1 '+V.tier1.filter(function(r){return String(r.badge||'').indexOf('PRIOR_ANCHOR_PENDING_EMPIRICAL')>=0;}).length+'팀은 <b>[이론 앵커 / 실측 표본 대기]</b> 배지로 계속 표시(숨김 없음 · w=1.00) · TIER2 '+V.tiert2_hold_ids.length+'팀('+esc(V.tiert2_hold_ids.join(', '))+')은 <b>HOLD(비노출)</b>입니다. 버전 감쇠 및 표본 수 부족으로 유효 표본(n_eff)이 1.0 미만인 팀은 신뢰성 확보를 위해 구간 산출이 보류(HOLD)되었습니다. 광상 미확인은 「광상 미확인」 배지로 유지합니다(null≠BASE).</p>';
+    h += '<h3 class="v4h">TIER1 — 이론 앵커 검증 구간 · 이론 보유 '+V.tier1.length+'파티 <span>L 하한 · M 추정 · U 상한 · Conformal 80% · L 내림차순 · w=1.00 · 표본(n) 우열 아님</span></h3>';
+    h += '<div class="v4wrap"><table class="v4tbl" id="v5-t1"><thead><tr><th>#</th><th>파티</th><th>판</th><th>배지</th><th>L</th><th>M</th><th>U</th><th>앵커</th><th>w</th><th>n_eff</th></tr></thead><tbody>';
+    V.tier1.forEach(function(r){
+      h += '<tr><td>'+r.i+'</td><td>'+esc(r.name)+' <span class="v4tag">'+esc(r.tag||'')+'</span></td><td>'+esc(r.ver)+'</td><td class="v4bg">'+badge(r.badge)+'</td><td class="v4m">'+fmt(r.L)+'</td><td>'+fmt(r.M)+'</td><td>'+fmt(r.U)+'</td><td>'+r.n+'</td><td>'+Number(r.w).toFixed(2)+'</td><td>'+fmt(r.neff)+'</td></tr>';
+    });
+    h += '</tbody></table></div>';
+    h += '<h3 class="v4h">TIER2 — 이론 없음 · 실측 참고 구간 · 이론 미보유 '+V.tier2.length+'파티 <span>w=0 · μ_post=μ_emp · HOLD '+V.tiert2_hold_ids.length+'팀 비노출 · 정식 순위와 혼합 금지</span></h3>';
+    h += '<div class="v4wrap"><table class="v4tbl" id="v5-t2"><thead><tr><th>#</th><th>파티</th><th>판</th><th>배지</th><th>L</th><th>M</th><th>U</th><th>앵커</th><th>w</th><th>n_eff</th></tr></thead><tbody>';
+    V.tier2.forEach(function(r){
+      h += '<tr class="t2"><td>'+r.i+'</td><td>'+esc(r.name)+' <span class="v4tag">'+esc(r.tag||'')+'</span></td><td>'+esc(r.ver)+'</td><td class="v4bg">'+badge(r.badge)+'</td><td>'+fmt(r.L)+'</td><td>'+fmt(r.M)+'</td><td>'+fmt(r.U)+'</td><td>'+r.n+'</td><td>'+Number(r.w).toFixed(2)+'</td><td>'+fmt(r.neff)+'</td></tr>';
+    });
+    h += '</tbody></table></div>';
+    h += '<p class="v4foot">※ TIER1 '+V.tier1.length+'파티 · TIER2 '+V.tier2.length+'파티(그중 HOLD '+V.tiert2_hold_ids.length+') = 정식 98팀입니다. TIER2 비-HOLD '+t2.n+'팀: MAE '+fmt(t2.mae)+' · 적중률 '+fmt(t2.coverage_pct)+'% · 평균 폭 '+fmt(t2.mean_width)+' · ρ '+(t2.spearman_rho>0?'+':'')+t2.spearman_rho.toFixed(4)+'. v4 기준선(유지 PASS): MAE 46.735 · 적중률 80.39%(41/51) · ρ +0.8933 · 평균 폭 125.621. 빌드 '+esc(V.built)+' · '+esc(V.rev)+' · 산식 prior_empirical_hybrid_R1b_FIX.</p>';
+    host.innerHTML = h;
+  }
+  var v4sum = null;
+  function setMode(mode){
+    var b5=document.getElementById('v4mmr-body-v5'), b4=document.getElementById('v4mmr-body');
+    var t5=document.getElementById('v5tab'), t4=document.getElementById('v4tab');
+    if(!b5||!b4) return;
+    var onV4 = (mode === 'v4');
+    b4.hidden = !onV4; b5.hidden = onV4;
+    if(t5&&t4){ t5.setAttribute('aria-pressed', String(!onV4)); t5.setAttribute('aria-selected', String(!onV4)); t4.setAttribute('aria-pressed', String(onV4)); t4.setAttribute('aria-selected', String(onV4)); }
+    var sm=document.getElementById('v4mmr-sum'), bd=document.getElementById('v4mmr-badge'), tt=document.getElementById('v4mmr-title');
+    if(onV4){
+      if(bd) bd.textContent='v4 검증';
+      if(tt) tt.textContent='07 MMR v4 — TIER1 이론값 검증 구간 · TIER2 이론값 없음 · 참고 구간';
+      if(sm&&v4sum!=null) sm.textContent=v4sum;
+    } else {
+      var V=window.MMRV5;
+      if(bd) bd.textContent='v5 검증';
+      if(tt) tt.textContent='07 MMR v5 (Prior–Empirical Hybrid) — TIER1 이론 앵커 검증 구간 · TIER2 실측 참고 구간';
+      if(sm&&V){ var mm=V.final_metrics_tier1; sm.textContent='TIER1 이론 앵커 '+V.tier1.length+' · TIER2 실측 참고 '+V.tier2.length+' (HOLD '+V.tiert2_hold_ids.length+') · MAE '+fmt(mm.mae)+' · 적중 '+mm.covered+'/'+mm.n+'('+fmt(mm.coverage_pct)+'%) · ρ +'+mm.spearman_rho.toFixed(4)+' · 유지 PASS'; }
+    }
+  }
+  function init(){
+    renderV5();
+    var sm=document.getElementById('v4mmr-sum');
+    if(sm) v4sum = sm.textContent; // v4 렌더러가 먼저 설정한 v4 요약 문구 보존
+    var t5=document.getElementById('v5tab'), t4=document.getElementById('v4tab');
+    if(t5) t5.addEventListener('click', function(){ setMode('v5'); });
+    if(t4) t4.addEventListener('click', function(){ setMode('v4'); });
+    setMode('v5');
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();</script>
   <details class="foot"><summary>출처 · 판본</summary><ul id="foot-x"></ul></details>
 </section>
@@ -3813,6 +3892,7 @@ body[data-view="graphinline"] #v85-list,body[data-view="graphinline"] .v85auto,b
 <script src="data/inline/sample.js"></script>
 <script src="data/inline/r26_ref.js"></script>
 <script src="data/inline/mmr_v4.js"></script>
+<script src="data/inline/mmr_v5.js"></script>
 <script>
 (function(){
 'use strict';

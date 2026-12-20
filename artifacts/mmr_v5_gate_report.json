@@ -1,0 +1,779 @@
+{
+ "schema": "mmr_v5_gate_report_r38_v1",
+ "generated_at_kst": "2026-12-21T04:10:58+09:00",
+ "rev": "v10.6-r38",
+ "status": "STAGING_PENDING_GEMINI_R2",
+ "verdict": {
+  "maintain_gate_all_pass": true,
+  "improve_gate_any_condition": false,
+  "improve_pass": false,
+  "bootstrap_stability_pass": true,
+  "stress_all_pass": true,
+  "all_checks_pass": true,
+  "summary": "MAINTAIN PASS (baseline preserved 100%) · IMPROVE not achieved (R1b: allowed)"
+ },
+ "tier1_metrics": {
+  "mae": 46.735,
+  "coverage_covered": 41,
+  "coverage_pct": 80.39,
+  "spearman_rho": 0.8933,
+  "min_n_anchor": 3,
+  "mean_width": 125.621,
+  "mean_width_pct": 13.99
+ },
+ "maintain_checks": {
+  "mae_le_46_735": true,
+  "covered_ge_41_51": true,
+  "spearman_ge_0_8933": true,
+  "min_anchor_ge_3": true,
+  "mean_width_le_125_621": true
+ },
+ "improve_conditions": {
+  "mae_le_44_398": false,
+  "spearman_ge_0_9033": false,
+  "covered_ge_42_and_width_kept": false
+ },
+ "bootstrap_tier1": {
+  "B": 2000,
+  "delta_mae_mean": -0.0014,
+  "ci95": [
+   -0.0022,
+   -0.0006
+  ],
+  "p_delta_neg": 1.0,
+  "stability_pass": true
+ },
+ "bootstrap_tier2": {
+  "mae_mean": 67.327,
+  "mae_ci95": [
+   52.404,
+   84.054
+  ],
+  "coverage_pct_mean": 91.55,
+  "coverage_pct_ci95": [
+   82.98,
+   97.87
+  ]
+ },
+ "stress_test": {
+  "definition": "Leave-One-Group-Out 제외 잔여 성능: 특정 버전/보스(primary boss) 그룹 파티를 통째로 제외한 나머지 TIER1에서 MAE≤51.8·ρ≥0.80·커버리지≥75%",
+  "version_groups": {
+   "3.1": {
+    "group_n": 3,
+    "remaining": {
+     "n": 48,
+     "mae": 49.656,
+     "rho": 0.8772,
+     "coverage_pct": 79.17
+    },
+    "pass": true
+   },
+   "3.2": {
+    "group_n": 3,
+    "remaining": {
+     "n": 48,
+     "mae": 49.656,
+     "rho": 0.872,
+     "coverage_pct": 79.17
+    },
+    "pass": true
+   },
+   "3.3": {
+    "group_n": 3,
+    "remaining": {
+     "n": 48,
+     "mae": 49.592,
+     "rho": 0.872,
+     "coverage_pct": 79.17
+    },
+    "pass": true
+   },
+   "3.4": {
+    "group_n": 3,
+    "remaining": {
+     "n": 48,
+     "mae": 49.656,
+     "rho": 0.8848,
+     "coverage_pct": 79.17
+    },
+    "pass": true
+   },
+   "3.5": {
+    "group_n": 2,
+    "remaining": {
+     "n": 49,
+     "mae": 47.774,
+     "rho": 0.8855,
+     "coverage_pct": 79.59
+    },
+    "pass": true
+   },
+   "3.6": {
+    "group_n": 5,
+    "remaining": {
+     "n": 46,
+     "mae": 49.976,
+     "rho": 0.89,
+     "coverage_pct": 80.43
+    },
+    "pass": true
+   },
+   "3.7": {
+    "group_n": 7,
+    "remaining": {
+     "n": 44,
+     "mae": 49.493,
+     "rho": 0.8984,
+     "coverage_pct": 79.55
+    },
+    "pass": true
+   },
+   "3.8": {
+    "group_n": 3,
+    "remaining": {
+     "n": 48,
+     "mae": 47.17,
+     "rho": 0.8894,
+     "coverage_pct": 79.17
+    },
+    "pass": true
+   },
+   "3.8.5": {
+    "group_n": 1,
+    "remaining": {
+     "n": 50,
+     "mae": 47.638,
+     "rho": 0.8925,
+     "coverage_pct": 80.0
+    },
+    "pass": true
+   },
+   "3.85": {
+    "group_n": 3,
+    "remaining": {
+     "n": 48,
+     "mae": 49.04,
+     "rho": 0.8865,
+     "coverage_pct": 79.17
+    },
+    "pass": true
+   },
+   "3.9": {
+    "group_n": 8,
+    "remaining": {
+     "n": 43,
+     "mae": 43.414,
+     "rho": 0.8978,
+     "coverage_pct": 83.72
+    },
+    "pass": true
+   },
+   "4.0": {
+    "group_n": 4,
+    "remaining": {
+     "n": 47,
+     "mae": 47.234,
+     "rho": 0.8908,
+     "coverage_pct": 80.85
+    },
+    "pass": true
+   },
+   "4.1": {
+    "group_n": 6,
+    "remaining": {
+     "n": 45,
+     "mae": 25.923,
+     "rho": 0.9627,
+     "coverage_pct": 86.67
+    },
+    "pass": true
+   }
+  },
+  "boss_groups": {
+   "지난날의 영광": {
+    "group_n": 8,
+    "remaining": {
+     "n": 43,
+     "mae": 50.1,
+     "rho": 0.8911,
+     "coverage_pct": 79.07
+    },
+    "pass": true
+   },
+   "태양의 충신": {
+    "group_n": 7,
+    "remaining": {
+     "n": 44,
+     "mae": 44.801,
+     "rho": 0.882,
+     "coverage_pct": 81.82
+    },
+    "pass": true
+   },
+   "신앙의 이동·Ⅱ형": {
+    "group_n": 5,
+    "remaining": {
+     "n": 46,
+     "mae": 48.947,
+     "rho": 0.89,
+     "coverage_pct": 80.43
+    },
+    "pass": true
+   },
+   "급성 선홍증·Ⅱ형": {
+    "group_n": 4,
+    "remaining": {
+     "n": 47,
+     "mae": 46.24,
+     "rho": 0.8995,
+     "coverage_pct": 80.85
+    },
+    "pass": true
+   },
+   "신화의 유문": {
+    "group_n": 3,
+    "remaining": {
+     "n": 48,
+     "mae": 30.972,
+     "rho": 0.9671,
+     "coverage_pct": 85.42
+    },
+    "pass": true
+   },
+   "괴멸의 궤도": {
+    "group_n": 2,
+    "remaining": {
+     "n": 49,
+     "mae": 48.642,
+     "rho": 0.8871,
+     "coverage_pct": 79.59
+    },
+    "pass": true
+   },
+   "사유의 표상": {
+    "group_n": 2,
+    "remaining": {
+     "n": 49,
+     "mae": 40.902,
+     "rho": 0.892,
+     "coverage_pct": 81.63
+    },
+    "pass": true
+   },
+   "탄환의 겨울": {
+    "group_n": 2,
+    "remaining": {
+     "n": 49,
+     "mae": 47.904,
+     "rho": 0.8905,
+     "coverage_pct": 79.59
+    },
+    "pass": true
+   },
+   "탈피의 잔향": {
+    "group_n": 2,
+    "remaining": {
+     "n": 49,
+     "mae": 48.642,
+     "rho": 0.8876,
+     "coverage_pct": 79.59
+    },
+    "pass": true
+   },
+   "급성 선홍증": {
+    "group_n": 1,
+    "remaining": {
+     "n": 50,
+     "mae": 47.668,
+     "rho": 0.892,
+     "coverage_pct": 80.0
+    },
+    "pass": true
+   },
+   "시대의 유물": {
+    "group_n": 1,
+    "remaining": {
+     "n": 50,
+     "mae": 45.978,
+     "rho": 0.8925,
+     "coverage_pct": 82.0
+    },
+    "pass": true
+   },
+   "신앙의 이동": {
+    "group_n": 1,
+    "remaining": {
+     "n": 50,
+     "mae": 47.608,
+     "rho": 0.8868,
+     "coverage_pct": 80.0
+    },
+    "pass": true
+   },
+   "한계 초월의 죄수·Ⅱ형": {
+    "group_n": 1,
+    "remaining": {
+     "n": 50,
+     "mae": 47.669,
+     "rho": 0.8911,
+     "coverage_pct": 80.0
+    },
+    "pass": true
+   }
+  },
+  "worst_ver_mae": 49.976,
+  "worst_boss_mae": 50.1,
+  "min_rho": 0.872,
+  "min_coverage_pct": 79.07,
+  "all_pass": true
+ },
+ "tier2": {
+  "live": {
+   "n": 38,
+   "mae": 70.77,
+   "coverage_pct": 89.47,
+   "mean_width": 322.391,
+   "rho": 0.5378
+  },
+  "hold_ids": [
+   "q110",
+   "q112",
+   "q113",
+   "q123",
+   "q121",
+   "q048",
+   "q069",
+   "q068",
+   "q117"
+  ],
+  "hold_n": 9,
+  "live_n": 38,
+  "badge_policy": {
+   "tier1_pending_empirical_n": 22,
+   "tier1_pending_ids": [
+    "q024",
+    "q077",
+    "q057",
+    "q013",
+    "q016",
+    "q025",
+    "q034",
+    "q056",
+    "q026",
+    "q089",
+    "q058",
+    "q032",
+    "q081",
+    "q030",
+    "q080",
+    "q033",
+    "q084",
+    "q087",
+    "q086",
+    "q085",
+    "q088",
+    "q072"
+   ]
+  }
+ },
+ "nested_cv": {
+  "per_fold_selected": {
+   "6|0.3": 51
+  },
+  "global_best": {
+   "n0": 6,
+   "lambda": 0.3,
+   "inner_mae": 48.123,
+   "folds": 5
+  },
+  "outer_formula_only_mae": 47.881
+ },
+ "formula_only_grid": [
+  {
+   "n": 51,
+   "mae": 65.254,
+   "rmse": 106.359,
+   "spearman_rho": 0.8146,
+   "covered": 41,
+   "coverage_pct": 80.39,
+   "mean_width": 274.569,
+   "mean_width_pct": 30.13,
+   "n0": 2,
+   "lambda": 0.0,
+   "maintain_pass": false
+  },
+  {
+   "n": 51,
+   "mae": 59.685,
+   "rmse": 99.543,
+   "spearman_rho": 0.8482,
+   "covered": 41,
+   "coverage_pct": 80.39,
+   "mean_width": 268.046,
+   "mean_width_pct": 29.52,
+   "n0": 2,
+   "lambda": 0.15,
+   "maintain_pass": false
+  },
+  {
+   "n": 51,
+   "mae": 54.877,
+   "rmse": 94.085,
+   "spearman_rho": 0.8719,
+   "covered": 41,
+   "coverage_pct": 80.39,
+   "mean_width": 218.651,
+   "mean_width_pct": 24.12,
+   "n0": 2,
+   "lambda": 0.3,
+   "maintain_pass": false
+  },
+  {
+   "n": 51,
+   "mae": 61.948,
+   "rmse": 102.721,
+   "spearman_rho": 0.844,
+   "covered": 41,
+   "coverage_pct": 80.39,
+   "mean_width": 262.53,
+   "mean_width_pct": 28.84,
+   "n0": 3,
+   "lambda": 0.0,
+   "maintain_pass": false
+  },
+  {
+   "n": 51,
+   "mae": 56.033,
+   "rmse": 95.955,
+   "spearman_rho": 0.8673,
+   "covered": 41,
+   "coverage_pct": 80.39,
+   "mean_width": 229.837,
+   "mean_width_pct": 25.31,
+   "n0": 3,
+   "lambda": 0.15,
+   "maintain_pass": false
+  },
+  {
+   "n": 51,
+   "mae": 51.327,
+   "rmse": 91.28,
+   "spearman_rho": 0.8738,
+   "covered": 41,
+   "coverage_pct": 80.39,
+   "mean_width": 206.144,
+   "mean_width_pct": 22.85,
+   "n0": 3,
+   "lambda": 0.3,
+   "maintain_pass": false
+  },
+  {
+   "n": 51,
+   "mae": 59.239,
+   "rmse": 100.212,
+   "spearman_rho": 0.8512,
+   "covered": 41,
+   "coverage_pct": 80.39,
+   "mean_width": 252.169,
+   "mean_width_pct": 27.73,
+   "n0": 4,
+   "lambda": 0.0,
+   "maintain_pass": false
+  },
+  {
+   "n": 51,
+   "mae": 53.338,
+   "rmse": 93.875,
+   "spearman_rho": 0.8617,
+   "covered": 41,
+   "coverage_pct": 80.39,
+   "mean_width": 207.253,
+   "mean_width_pct": 22.9,
+   "n0": 4,
+   "lambda": 0.15,
+   "maintain_pass": false
+  },
+  {
+   "n": 51,
+   "mae": 49.492,
+   "rmse": 89.955,
+   "spearman_rho": 0.8644,
+   "covered": 41,
+   "coverage_pct": 80.39,
+   "mean_width": 191.074,
+   "mean_width_pct": 21.2,
+   "n0": 4,
+   "lambda": 0.3,
+   "maintain_pass": false
+  },
+  {
+   "n": 51,
+   "mae": 56.069,
+   "rmse": 97.23,
+   "spearman_rho": 0.8576,
+   "covered": 41,
+   "coverage_pct": 80.39,
+   "mean_width": 209.724,
+   "mean_width_pct": 23.07,
+   "n0": 6,
+   "lambda": 0.0,
+   "maintain_pass": false
+  },
+  {
+   "n": 51,
+   "mae": 51.114,
+   "rmse": 91.86,
+   "spearman_rho": 0.8636,
+   "covered": 41,
+   "coverage_pct": 80.39,
+   "mean_width": 194.467,
+   "mean_width_pct": 21.57,
+   "n0": 6,
+   "lambda": 0.15,
+   "maintain_pass": false
+  },
+  {
+   "n": 51,
+   "mae": 47.881,
+   "rmse": 89.163,
+   "spearman_rho": 0.8715,
+   "covered": 41,
+   "coverage_pct": 80.39,
+   "mean_width": 153.485,
+   "mean_width_pct": 17.02,
+   "n0": 6,
+   "lambda": 0.3,
+   "maintain_pass": false
+  }
+ ],
+ "reliability_gate": {
+  "selected_formula_n0": 6,
+  "selected_formula_lambda": 0.3,
+  "mae_theory_cal_only": 46.735,
+  "mae_formula_blend": 47.881,
+  "blend_worsens_mae": true,
+  "teams_worse_under_blend": 26,
+  "n_teams": 51,
+  "action": "TIER1 w=1.00 fixed (R1b-FIX) — μ_post=μ_theory_cal"
+ },
+ "checks": [
+  {
+   "check": "mmr_v5.js ↔ build JSON 정합 · TIER1 51(w=1.0·M=C1·L/U=v4) · TIER2 47(w=0·M=μ_emp·HOLD 정합)",
+   "pass": true,
+   "detail": {
+    "ids": true,
+    "bad": [],
+    "n1": 51,
+    "n2": 47
+   }
+  },
+  {
+   "check": "유지 PASS 5항목 (TIER1 51): MAE≤46.735 · 적중≥41/51 · ρ≥0.8933 · min anchor≥3 · 평균폭≤125.621",
+   "pass": true,
+   "detail": {
+    "metrics": {
+     "mae": 46.735,
+     "coverage_covered": 41,
+     "coverage_pct": 80.39,
+     "spearman_rho": 0.8933,
+     "min_n_anchor": 3,
+     "mean_width": 125.621,
+     "mean_width_pct": 13.99
+    },
+    "checks": {
+     "mae_le_46_735": true,
+     "covered_ge_41_51": true,
+     "spearman_ge_0_8933": true,
+     "min_anchor_ge_3": true,
+     "mean_width_le_125_621": true
+    }
+   }
+  },
+  {
+   "check": "v4 기준선과 동일(무퇴행): MAE 46.735 · 41/51 · ρ 0.8933 · 폭 125.621",
+   "pass": true,
+   "detail": {
+    "v5": {
+     "mae": 46.735,
+     "coverage_covered": 41,
+     "coverage_pct": 80.39,
+     "spearman_rho": 0.8933,
+     "min_n_anchor": 3,
+     "mean_width": 125.621,
+     "mean_width_pct": 13.99
+    },
+    "v4": {
+     "n": 51,
+     "mae": 46.735,
+     "mae_limit": 51.8,
+     "coverage_pct": 80.39,
+     "covered_count": 41,
+     "width_abs": 125.621,
+     "width_pct": 13.99,
+     "spearman_rho": 0.8933,
+     "min_n_anchor": 3,
+     "all_gates_pass": true
+    }
+   }
+  },
+  {
+   "check": "개선 PASS 조건(MAE≤44.398 또는 ρ≥0.9033 또는 적중≥42+폭유지) — 참고 보고",
+   "pass": true,
+   "detail": {
+    "conditions": {
+     "mae_le_44_398": false,
+     "spearman_ge_0_9033": false,
+     "covered_ge_42_and_width_kept": false
+    },
+    "any_condition": false,
+    "note": "R1b: 개선 PASS 없어도 유지 PASS 완전 충족 시 승인 대상"
+   }
+  },
+  {
+   "check": "Paired Bootstrap (B=2,000 · TIER1 51): ΔMAE=v5−v4 안정성 (P(Δ<0)≥95% 또는 95%CI 상한≤+1.0)",
+   "pass": true,
+   "detail": {
+    "delta_mae_mean": -0.0014,
+    "ci95": [
+     -0.0022,
+     -0.0006
+    ],
+    "p_delta_neg": 1.0
+   }
+  },
+  {
+   "check": "TIER2 47 참고 구간 안정성(Bootstrap B=2,000): MAE·커버리지 신뢰구간 산출",
+   "pass": true,
+   "detail": {
+    "tier2_47": {
+     "mae_mean": 67.327,
+     "mae_ci95": [
+      52.404,
+      84.054
+     ],
+     "coverage_pct_mean": 91.55,
+     "coverage_pct_ci95": [
+      82.98,
+      97.87
+     ]
+    },
+    "tier2_47_point": {
+     "mae": 67.39,
+     "coverage_pct": 91.49
+    }
+   }
+  },
+  {
+   "check": "Leave-One-Version 스트레스(제외 잔여): MAE≤51.8·ρ≥0.80·커버리지≥75% (13개 버전 그룹)",
+   "pass": true,
+   "detail": {
+    "worst_mae": 49.976,
+    "groups": 13
+   }
+  },
+  {
+   "check": "Leave-One-Boss 스트레스(제외 잔여): MAE≤51.8·ρ≥0.80·커버리지≥75% (보스 14그룹 · boss null 그룹 제외)",
+   "pass": true,
+   "detail": {
+    "worst_mae": 50.1,
+    "groups": 13
+   }
+  },
+  {
+   "check": "스트레스 전체 최악값: max MAE≤51.8 · min ρ≥0.80 · min 커버리지≥75%",
+   "pass": true,
+   "detail": {
+    "worst_ver_mae": 49.976,
+    "worst_boss_mae": 50.1,
+    "min_rho": 0.872,
+    "min_coverage_pct": 79.07
+   }
+  },
+  {
+   "check": "TIER2 47: w=0 μ_post=μ_emp · HOLD(n_eff<1) 9팀 비노출(수치 null) · 비-HOLD 38팀 지표 보고",
+   "pass": true,
+   "detail": {
+    "hold_ids": [
+     "q110",
+     "q112",
+     "q113",
+     "q123",
+     "q121",
+     "q048",
+     "q069",
+     "q068",
+     "q117"
+    ],
+    "live_metrics": {
+     "n": 38,
+     "mae": 70.77,
+     "coverage_pct": 89.47,
+     "mean_width": 322.391,
+     "rho": 0.5378
+    },
+    "tier2_47_v4_baseline": {
+     "mae": 67.391,
+     "coverage_pct": 91.49,
+     "width": 330.813
+    }
+   }
+  },
+  {
+   "check": "n_eff(<1) 정책: TIER1 22팀 [이론 앵커 / 실측 표본 대기] 표시(숨김 0) · TIER2 9팀 HOLD",
+   "pass": true,
+   "detail": {
+    "tier1_pending": [
+     "q024",
+     "q077",
+     "q057",
+     "q013",
+     "q016",
+     "q025",
+     "q034",
+     "q056",
+     "q026",
+     "q089",
+     "q058",
+     "q032",
+     "q081",
+     "q030",
+     "q080",
+     "q033",
+     "q084",
+     "q087",
+     "q086",
+     "q085",
+     "q088",
+     "q072"
+    ],
+    "tier2_hold": [
+     "q110",
+     "q112",
+     "q113",
+     "q123",
+     "q121",
+     "q048",
+     "q069",
+     "q068",
+     "q117"
+    ]
+   }
+  },
+  {
+   "check": "Nested CV(Outer LOO 51 · Inner Grouped 5-fold version|primary_boss): (n0*,λ*)=(6,0.30) 전 outer fold 동일 · formula-only MAE 47.881 (참고)",
+   "pass": true,
+   "detail": {
+    "per_fold_selected": {
+     "6|0.3": 51
+    },
+    "global_best": {
+     "n0": 6,
+     "lambda": 0.3,
+     "inner_mae": 48.123,
+     "folds": 5
+    },
+    "formula_only_grid_fail_all": true
+   }
+  }
+ ]
+}

@@ -1,5 +1,14 @@
 # v10.6-r10 (2026-12-14) — 4회차: 사용자 승인 11건 정정 (제미나이 R1 승인)
 
+## 07 MMR v5 스테이징 (2026-12-20) — Prior–Empirical Hybrid (제미나이 총괄 R1·R1b 확정 · R2 승인 대기 · 데이터 개정 아님)
+
+- 스테이징 전용(`work/mmr_redesign_r38_20261220/repo/`). **정본·라이브·공용 마스터 폴더 무수정**. 원장 데이터·`manifest.json`·`v14_mmr.js`·`mmr_v4.js`·`r26_ref.js` md5 불변.
+- 신규: `data/inline/mmr_v5.js` · `scripts/build_mmr_v5.py` · `scripts/verify_mmr_v5.py` · `scripts/v5_reference/` · `artifacts/mmr_v5_build.json` · `artifacts/mmr_v5_gate_report.json` · `index.html` 07 블록 `[v5 하이브리드 보기]/[기존 v4 보기]` 토글.
+- 산식(R1b-FIX): `μ_post=w·μ_theory_cal+(1−w)·μ_emp` · `w=clip(n0/(n0+n_eff),0.10,1.00)` · `n_eff=Σ n_c/(1+(n_c−1)·0.5)·exp(−λ·Δv_c)` · `Δv_c=max(0,4.2−v_c)×10` · `(n0,λ)=(6,0.30)`.
+- TIER1 51: 실측 혼합 LOO MAE 악화(46.735→47.881) → w=1.00 고정 → **유지 PASS** (MAE 46.735 · 적중 41/51 · ρ 0.8933 · min anchor 3 · 평균폭 125.621) · 개선 PASS 미충족(참고) · n_eff<1 22팀 `[이론 앵커 / 실측 표본 대기]`.
+- TIER2 47: w=0 μ_post=μ_emp(참고 구간·정식 편입 금지) · n_eff<1 9팀 HOLD · 비-HOLD 38팀 MAE 70.77 · 적중률 89.47% · 평균폭 322.391 · ρ 0.5378.
+- 검증: Paired Bootstrap B=2,000 · Leave-One-Version 13그룹/Leave-One-Boss 13그룹 스트레스 최악 MAE 49.976/50.1 · ρ ≥0.872 · 커버리지 ≥79.07% — PASS.
+
 ## v10.6-r38 (2026-12-20) — 원장 승격·교정 1,222표본(정책 ①②③) · SCHEMA 1.5.2 · 01 탭 모바일 UI 2건 · GitHub Pages 전용 — 스테이징
 
 - 근거: 제미나이 총괄 R1(`work/r38_staging_20261220/gemini_r1_response.md`, Q1~Q14 전건 승인) · 감사 보고서 7종(`work/r38_handoff_audit_20261220/` — SUPP3·S2·S1·PART1/2·SUPP·MID·A23) · 사용자 확정 정책 3건. 작업장 `work/r38_staging_20261220/`(스테이징 전용 — 정본·라이브·공용 마스터 무수정). **GitHub Pages 전용**(앱 내 미니앱 30MB 제한으로 미니앱 동기화 중단).
