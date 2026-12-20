@@ -959,6 +959,18 @@ body[data-vt="1"] .vsortbar{display:inline-flex}
 .roomblock .rn{font-family:var(--f-mono);font-size:9px;color:var(--clr-raid);white-space:nowrap}
 .roomblock .rh b{font-size:11.5px;font-weight:600;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .roomblock .rv2{font-family:var(--f-mono);font-size:10px;color:var(--clr-raid);white-space:nowrap}
+/* 02 자세히 보기 — 명함(CONFIRMED_P0) 영상 표본 최고점 링크 배지 (2026-12-21, 제미나이 총괄 R1 승인) */
+a.p0vid{display:inline-flex;flex-wrap:wrap;align-items:center;gap:3px 5px;margin:5px 0 0;padding:3px 7px;border:1px solid var(--line);border-radius:5px;background:var(--panel3);max-width:100%;font-size:10px;line-height:1.45;color:var(--tx-dim);text-decoration:none;word-break:keep-all}
+a.p0vid:hover,a.p0vid:focus-visible{border-color:var(--gold);background:var(--panel2)}
+a.p0vid .p0vt{font-style:normal;font-family:var(--f-mono);font-size:9px;letter-spacing:.02em;color:var(--gold-hi)}
+a.p0vid b{font-family:var(--f-mono);font-size:10.5px;font-weight:600;color:var(--clr-raid)}
+a.p0vid .p0vp{font-family:var(--f-mono);font-size:9.5px}
+a.p0vid.yt .p0vp{color:#ff9a9a}a.p0vid.bili .p0vp{color:#8fd0ff}
+a.p0vid .p0vv{font-family:var(--f-mono);font-size:9px;color:var(--tx-faint)}
+.p0vids{display:flex;flex-wrap:wrap;gap:4px 8px;margin:5px 0 0}
+.p0vr{display:inline-flex;align-items:center;gap:4px;min-width:0;max-width:100%}
+.p0vr>i{font-style:normal;font-family:var(--f-mono);font-size:9px;color:var(--clr-raid);white-space:nowrap}
+.p0vr>a.p0vid{margin:0}
 .bosstrio{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 0 10px}
 .btrio{border:1px solid var(--line-soft);background:var(--panel3);padding:6px;min-width:0;text-align:center}
 .btrio img{width:100%;height:78px;object-fit:contain;display:block;margin:0 0 4px}
@@ -3893,6 +3905,7 @@ body[data-view="graphinline"] #v85-list,body[data-view="graphinline"] .v85auto,b
 <script src="data/inline/r26_ref.js"></script>
 <script src="data/inline/mmr_v4.js"></script>
 <script src="data/inline/mmr_v5.js"></script>
+<script src="data/inline/raid_p0_video.js"></script>
 <script>
 (function(){
 'use strict';
@@ -8099,6 +8112,7 @@ function bossRankView(v, k, opt) {
       + teamFaces(tm, ((r.e.rooms_meta||{})[r.k]||{}).tags? ((r.e.rooms_meta||{})[r.k].tags[0]) : '', r.v)
       + posHint(tm, ((r.e.rooms_meta||{})[r.k]||{}).tags||[])
       + ownMissHTML((function () { var rr = ownMissOf(tm); return (oOn('r') && rr.miss.length) ? rr.miss : []; })())
+      + p0VideoBadge(tm, nm, RV.mode)
       + (partyNameOfEntry(r.e, r.k)? '<p class="pname">'+esc(partyNameOfEntry(r.e, r.k))+'</p>' : '')
       + (function(){
           if(tm.indexOf('울리히')<0 || !(vnum(r.v)>=401)) return '';
@@ -8243,6 +8257,32 @@ function facesRow(names) {
   if (!names.length) return '';
   return '<span class="faces' + (names.length > 1 ? ' multi' : '') + '">' + names.map(miniFace).join('') + '</span>';
 }
+/* 02 자세히 보기 — 명함(CONFIRMED_P0) 표본 중 최고점 플레이 영상 링크 배지 (R1 승인 2026-12-21).
+   데이터: data/inline/raid_p0_video.js (window.raidP0VideoOf · 팀·보스·모드별 최고점 1건).
+   영상 표본 점수는 02 행 점수와 별개(집계·회차 차이)이므로 "영상 표본 최고점"으로 따로 적고 행 점수를 대체하지 않는다. */
+function p0VideoBadge(team, boss, mode) {
+  var v = (window.raidP0VideoOf && window.raidP0VideoOf(team, boss, mode)) || null;
+  if (!v) return '';
+  var sc = Number(v.score_10k).toFixed(1);
+  var tip = '명함(CONFIRMED_P0) 표본 중 최고점 플레이 영상 · ' + v.sample_id
+    + ' · 표본 버전 ' + v.specimen_version
+    + ' · 영상 표본 최고점 ' + sc + '만 (' + v.platform_label + ')'
+    + ' · 02 행 점수와 다른 집계·회차일 수 있습니다 · 새 창에서 열기';
+  return '<a class="p0vid ' + (v.platform === 'youtube' ? 'yt' : 'bili') + '" href="' + esc(v.url)
+    + '" target="_blank" rel="noopener" title="' + esc(tip) + '" aria-label="' + esc(tip) + '">'
+    + '<i class="p0vt">▶ 영상 표본 최고점</i>'
+    + '<b>' + sc + '만</b>'
+    + '<span class="p0vp">' + esc(v.platform_label) + '</span>'
+    + '<span class="p0vv">' + esc(v.specimen_version) + ' 표본</span></a>';
+}
+function p0VideoRooms(team, ver, rooms, mode) {
+  var out = '';
+  (rooms || []).forEach(function (ri) {
+    var bd = p0VideoBadge(team, bossName(bossAt(ver, ri)), mode);
+    if (bd) out += '<span class="p0vr"><i>' + roomLabel(ri) + '</i>' + bd + '</span>';
+  });
+  return out ? ('<div class="p0vids">' + out + '</div>') : '';
+}
 function roomsDetail(e) {
   var h = '';
   var _cb = raidCellBook();
@@ -8259,6 +8299,7 @@ function roomsDetail(e) {
       + '<span class="rn">' + roomLabel(i) + '</span><b>' + esc(bossName(b)) + '</b>'
       + '<span class="rv2">' + _show + '만</span></div>' + teamFaces(tm, ((e.rooms_meta||{})[k]||{}).tags? ((e.rooms_meta||{})[k].tags[0]) : '', RV.ver)
       + ownMissHTML((function () { var rr = ownMissOf(tm); return (oOn('r') && rr.miss.length) ? rr.miss : []; })())
+      + p0VideoBadge(tm, bossName(b), RV.mode)
       + '</div>';
   });
   if (e.note) h += '<p class="note"><b>비고</b>' + esc(e.note) + '</p>';
@@ -8492,7 +8533,8 @@ function charResults() {
         + teamFaces(g.tm, '', v)
         + posHint(g.tm, ((g.e.rooms_meta||{})[g.rooms[0]]||{}).tags||[])
         + ownMissHTML((function () { var rr = ownMissOf(g.tm); return (oOn('r') && rr.miss.length) ? rr.miss : []; })())
-        + (one ? '' : roomStrip(e.scores))
+        + (one ? p0VideoBadge(g.tm, bossName(bossAt(v, ri)), RV.mode)
+               : (roomStrip(e.scores) + p0VideoRooms(g.tm, v, g.rooms, RV.mode)))
         + '</article>';
     });
     h += '</div>';
