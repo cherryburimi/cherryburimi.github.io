@@ -142,7 +142,7 @@
    "party_euphoria2/gemini-r1-response.md (Q7 승인 · 표본 상태 원칙) · gemini-r2-response.md (Q10 안 B 상속 4건)",
    "party_euphoria2/gemini-r4-response.md (Q7 표본 무변경 · 109항 체계 유지)"
   ],
-  "revision": "v10.6-r35",
+  "revision": "v10.6-r37",
   "changes_current": [
    "센츄리온 1광상 계열 정정(변위→술식) — 표본 센츄리온 구성원 22명 전부 2광상(변위)이라 euphoria_archetype·match 값 변화 0",
    "다른 표본 필드 무변경(재계산 결과 동일)"
@@ -3329,6 +3329,68 @@
    "name_fix": {
     "character": "레비스 → 레이비스 (CHR-124 Rabies) — SMP-5883 members/damage_share character_name",
     "scope": "specimens 2 · parties(ag4_p383) 2 · tab08 1 · ssot_chars/ssot.js · sample.js·dataset 재빌드"
+   }
+  },
+  "r37_apply": {
+   "date": "2026-12-20",
+   "revision": "v10.6-r37",
+   "workspace": "work/r37_staging_20261220/",
+   "basis": "제미나이 총괄 R1(2026-12-20, Q1~Q9) — 5★ 이하 형상 검증 면제 A안 · 수집팀 r35 통합 회신(2026-12-20) · R37_HANDOFF_AUDIT_REPORT §5·§7",
+   "policy": "5★ 이하(마틸다·은빛 이글)는 형상 검증 면제 — 6★ 슬롯 portray=0, 5★ 슬롯 portray=null + portray_exempt=\"STAR_LE_5\"",
+   "promoted": 32,
+   "promoted_effective": 29,
+   "promoted_rollup_excluded": 3,
+   "six_star_slots_portray_0": 96,
+   "five_star_slots_portray_null_exempt": 32,
+   "by_bv": {
+    "BV1WiNK66ETZ": 3,
+    "BV1bkJz61E1L": 8,
+    "BV13SH56QE7B": 8,
+    "BV16nk6zuEao": 9,
+    "BV1xa1jzsEx2": 4
+   },
+   "rule_conflict_resolution": "BV13SH56QE7B·BV1xa1jzsEx2 — 영상 규칙 카드(全6星角色均为0塑)를 정본 근거로 채택(UP주 작품 내 자막 우선). 제목/댓글 全0塑는 5★ 0의 근거로 쓰지 않음 · 수집팀 공식 확인(2026-12-20): 공식 규칙 카드(全6星角色均为0塑)가 기준이며 제목·댓글 약칭(全0塑造/全都是0塑)이 섞인 것 — A안(5★ 이하 형상 검증 제외, 6★ 0塑 충족 시 CONFIRMED_P0 승격) 확정",
+   "unchanged": "점수·4인·파티·RP·card_status·rollup_excluded·duplicate_of·damage_share · MMR v4·공식 98팀·06 명함 카운트 불변(A안)",
+   "validator": "v1.17 — C53_P0_PORTAY_SCOPE · C54_PORTRAY_SOURCE_ENUM 신설",
+   "schema": "1.5.1 — members[].portray_exempt(STAR_LE_5) 신설 · portray_source 정의 확장 · card_p0_status 의미 명문화",
+   "evidence_addendum": {
+    "date": "2026-12-20",
+    "source": "수집팀장 최종 마감 회신 — r37 후속 전 항목 완료",
+    "comments_98_full_audit": {
+     "bv": "BV1WiNK66ETZ",
+     "url": "https://www.bilibili.com/video/BV1WiNK66ETZ",
+     "title": "【鬃毛邮报3.8】0塑共10 自动作战分数榜",
+     "up_owner": "射线质态",
+     "date": "2026-12-20",
+     "captured_at_kst": "2026-12-20T11:06:44+09:00",
+     "source_folder_drive_id": "1n6vRRnulhd6RBxrwmNB_eXREu_8Saf-_",
+     "source_file": "comments_98_full.json",
+     "source_file_drive_id": "1QketXHKqOjZ-ORTXmK8T-s57y4Dn1jgW",
+     "local_path": "work/r37_comments_verify_20261220/comments_98_full.json",
+     "verify_path": "work/r37_comments_verify_20261220/verify_comments_98.json",
+     "total": 98,
+     "top_level": 43,
+     "reply": 55,
+     "login_state": "LOGGED_IN",
+     "capture_status": "COMPLETE_98_OF_98",
+     "pinned": 0,
+     "up_owner_comments_and_replies": 0,
+     "eagle_and_low_rarity_portray_mentions": 0,
+     "broader_portray_or_resonance_mentions": 9,
+     "conclusion": "댓글 98/98 전수(로그인) — 고정 댓글 0 · UP주 射线质态 댓글·답글 0 · 은빛 이글(小春雀儿/Eagle)·5★ 이하 형상 언급 0 → 5★ 이하 형상에 대한 추가 근거·반증 없음. 규칙 카드(1.所有角色均为共鸣10，且6星角色均为0塑造) 기준 A안 승격 유지.",
+     "md5": "a00d72e6f1f452d1e8439997107cd229",
+     "sha256": "3549c388ca053a19f10d89ddb9303664a358994a601f1f071f4ef808b7b5fb42"
+    },
+    "rule_scope_confirmation": {
+     "bvs": [
+      "BV13SH56QE7B",
+      "BV1xa1jzsEx2"
+     ],
+     "official_rule_card": "1.全6星角色均为0塑。",
+     "confirmed_by": "수집팀장 최종 마감 회신(2026-12-20)",
+     "confirmation": "공식 규칙 카드(全6星角色均为0塑)가 기준이며, 제목·댓글의 약칭(全0塑造/全都是0塑)이 섞인 것임을 수집팀이 공식 확인. A안(5★ 이하 형상 검증 제외, 6★ 0塑 충족 시 파티 CONFIRMED_P0 승격) 처리로 확정.",
+     "applied": "r37 — 영상 규칙 카드 quote/t(43/44) 를 card_evidence 정본 근거로 유지, 제목·댓글 약칭은 5★ 근거로 사용하지 않음."
+    }
    }
   }
  },
@@ -32717,9 +32779,9 @@
    "extra_scores": {},
    "has_card_party": "yes",
    "card_evidence_source": "06 실측 표본 — 레이드 점수 원천 집계 · 사이트 계산 기준 '전원 0형상(0돌파) · 공명 10(조율) · 심상 최적' · 행 플래그에 '전원0 공란' 없음",
-   "card_judged_by": "tab_source_rule",
-   "card_judged_at": "2026-12-12T23:45:00+09:00",
-   "card_notes": "",
+   "card_judged_by": "r37_lowstar_exemption_gemini_r1",
+   "card_judged_at": "2026-12-20",
+   "card_notes": "r37 승격 근거 보강(2026-12-20 수집팀장 회신·체리 독립 검증): BV1WiNK66ETZ 댓글 98/98 전수(로그인) — 고정 댓글 0 · UP주 射线质态 댓글·답글 0 · 은빛 이글(小春雀儿/Eagle)·5★ 이하 형상 언급 0 → 규칙 카드 외 추가 근거 없음, A안 승격 유지 (work/r37_comments_verify_20261220/).",
    "card_status": "VERIFIED",
    "members": [
     {
@@ -32728,7 +32790,9 @@
      "position": "딜러",
      "euphoria_state": null,
      "euphoria_status": "MISSING",
-     "euphoria_evidence": "원문·파티·탭08 어디에도 근거 없음"
+     "euphoria_evidence": "원문·파티·탭08 어디에도 근거 없음",
+     "portray": null,
+     "portray_exempt": "STAR_LE_5"
     },
     {
      "slot_no": 2,
@@ -32736,7 +32800,8 @@
      "position": "서폿",
      "euphoria_state": "BASE",
      "euphoria_status": "VERIFIED",
-     "euphoria_evidence": "탭08: 카론 1광상 미구현(CN·KR·GL·JP 모두) → 미광상"
+     "euphoria_evidence": "탭08: 카론 1광상 미구현(CN·KR·GL·JP 모두) → 미광상",
+     "portray": 0
     },
     {
      "slot_no": 3,
@@ -32744,7 +32809,8 @@
      "position": "서폿",
      "euphoria_state": "BASE",
      "euphoria_status": "VERIFIED",
-     "euphoria_evidence": "탭08: 리아논 1광상 미구현(CN·KR·GL·JP 모두) → 미광상"
+     "euphoria_evidence": "탭08: 리아논 1광상 미구현(CN·KR·GL·JP 모두) → 미광상",
+     "portray": 0
     },
     {
      "slot_no": 4,
@@ -32752,7 +32818,8 @@
      "position": "탱커",
      "euphoria_state": "BASE",
      "euphoria_status": "VERIFIED",
-     "euphoria_evidence": "탭08: 이니그마 1광상 미구현(CN·KR·GL·JP 모두) → 미광상"
+     "euphoria_evidence": "탭08: 이니그마 1광상 미구현(CN·KR·GL·JP 모두) → 미광상",
+     "portray": 0
     }
    ],
    "composition_basis": "party_row",
@@ -32792,7 +32859,46 @@
     }
    ],
    "version_evidence": "Bilibili https://www.bilibili.com/video/BV1WiNK66ETZ 게시일 2026-07-12 12:30:00 KST · 영상 내 v3.8 표기 확인",
-   "version_verification": "POST_DATE"
+   "version_verification": "POST_DATE",
+   "card_p0_status": "CONFIRMED_P0",
+   "portray_source": "text_meta_ranking_rule",
+   "card_p0_basis": [
+    "rule_notice"
+   ],
+   "card_evidence": [
+    {
+     "field": "rule_notice",
+     "quote": "1.所有角色均为共鸣10，且6星角色均为0塑造",
+     "url": "https://www.bilibili.com/video/BV1WiNK66ETZ",
+     "t": 6,
+     "path": "work/base_1676_batch12/captures_bili/BV1WiNK66ETZ/rule_notice_01.webp"
+    }
+   ],
+   "card_comments_audit": {
+    "bv": "BV1WiNK66ETZ",
+    "url": "https://www.bilibili.com/video/BV1WiNK66ETZ",
+    "title": "【鬃毛邮报3.8】0塑共10 自动作战分数榜",
+    "up_owner": "射线质态",
+    "date": "2026-12-20",
+    "captured_at_kst": "2026-12-20T11:06:44+09:00",
+    "source_folder_drive_id": "1n6vRRnulhd6RBxrwmNB_eXREu_8Saf-_",
+    "source_file": "comments_98_full.json",
+    "source_file_drive_id": "1QketXHKqOjZ-ORTXmK8T-s57y4Dn1jgW",
+    "local_path": "work/r37_comments_verify_20261220/comments_98_full.json",
+    "verify_path": "work/r37_comments_verify_20261220/verify_comments_98.json",
+    "total": 98,
+    "top_level": 43,
+    "reply": 55,
+    "login_state": "LOGGED_IN",
+    "capture_status": "COMPLETE_98_OF_98",
+    "pinned": 0,
+    "up_owner_comments_and_replies": 0,
+    "eagle_and_low_rarity_portray_mentions": 0,
+    "broader_portray_or_resonance_mentions": 9,
+    "conclusion": "댓글 98/98 전수(로그인) — 고정 댓글 0 · UP주 射线质态 댓글·답글 0 · 은빛 이글(小春雀儿/Eagle)·5★ 이하 형상 언급 0 → 5★ 이하 형상에 대한 추가 근거·반증 없음. 규칙 카드(1.所有角色均为共鸣10，且6星角色均为0塑造) 기준 A안 승격 유지.",
+    "md5": "a00d72e6f1f452d1e8439997107cd229",
+    "sha256": "3549c388ca053a19f10d89ddb9303664a358994a601f1f071f4ef808b7b5fb42"
+   }
   },
   {
    "sample_id": "SMP-0283",
@@ -32817,9 +32923,9 @@
    "extra_scores": {},
    "has_card_party": "yes",
    "card_evidence_source": "06 실측 표본 — 레이드 점수 원천 집계 · 사이트 계산 기준 '전원 0형상(0돌파) · 공명 10(조율) · 심상 최적' · 행 플래그에 '전원0 공란' 없음",
-   "card_judged_by": "tab_source_rule",
-   "card_judged_at": "2026-12-12T23:45:00+09:00",
-   "card_notes": "",
+   "card_judged_by": "r37_lowstar_exemption_gemini_r1",
+   "card_judged_at": "2026-12-20",
+   "card_notes": "r37 승격 근거 보강(2026-12-20 수집팀장 회신·체리 독립 검증): BV1WiNK66ETZ 댓글 98/98 전수(로그인) — 고정 댓글 0 · UP주 射线质态 댓글·답글 0 · 은빛 이글(小春雀儿/Eagle)·5★ 이하 형상 언급 0 → 규칙 카드 외 추가 근거 없음, A안 승격 유지 (work/r37_comments_verify_20261220/).",
    "card_status": "VERIFIED",
    "members": [
     {
@@ -32828,7 +32934,9 @@
      "position": "딜러",
      "euphoria_state": null,
      "euphoria_status": "MISSING",
-     "euphoria_evidence": "원문·파티·탭08 어디에도 근거 없음"
+     "euphoria_evidence": "원문·파티·탭08 어디에도 근거 없음",
+     "portray": null,
+     "portray_exempt": "STAR_LE_5"
     },
     {
      "slot_no": 2,
@@ -32836,7 +32944,8 @@
      "position": "서폿",
      "euphoria_state": "BASE",
      "euphoria_status": "VERIFIED",
-     "euphoria_evidence": "탭08: 카론 1광상 미구현(CN·KR·GL·JP 모두) → 미광상"
+     "euphoria_evidence": "탭08: 카론 1광상 미구현(CN·KR·GL·JP 모두) → 미광상",
+     "portray": 0
     },
     {
      "slot_no": 3,
@@ -32844,7 +32953,8 @@
      "position": "서폿",
      "euphoria_state": "BASE",
      "euphoria_status": "VERIFIED",
-     "euphoria_evidence": "탭08: 리아논 1광상 미구현(CN·KR·GL·JP 모두) → 미광상"
+     "euphoria_evidence": "탭08: 리아논 1광상 미구현(CN·KR·GL·JP 모두) → 미광상",
+     "portray": 0
     },
     {
      "slot_no": 4,
@@ -32852,7 +32962,8 @@
      "position": "탱커",
      "euphoria_state": "BASE",
      "euphoria_status": "VERIFIED",
-     "euphoria_evidence": "탭08: 이니그마 1광상 미구현(CN·KR·GL·JP 모두) → 미광상"
+     "euphoria_evidence": "탭08: 이니그마 1광상 미구현(CN·KR·GL·JP 모두) → 미광상",
+     "portray": 0
     }
    ],
    "composition_basis": "party_row",
@@ -32879,7 +32990,46 @@
    "damage_share_status": "video_no_tab",
    "needs_damage_share": false,
    "version_evidence": "Bilibili https://www.bilibili.com/video/BV1WiNK66ETZ 게시일 2026-07-12 12:30:00 KST · 영상 내 v3.8 표기 확인",
-   "version_verification": "POST_DATE"
+   "version_verification": "POST_DATE",
+   "card_p0_status": "CONFIRMED_P0",
+   "portray_source": "text_meta_ranking_rule",
+   "card_p0_basis": [
+    "rule_notice"
+   ],
+   "card_evidence": [
+    {
+     "field": "rule_notice",
+     "quote": "1.所有角色均为共鸣10，且6星角色均为0塑造",
+     "url": "https://www.bilibili.com/video/BV1WiNK66ETZ",
+     "t": 6,
+     "path": "work/base_1676_batch12/captures_bili/BV1WiNK66ETZ/rule_notice_01.webp"
+    }
+   ],
+   "card_comments_audit": {
+    "bv": "BV1WiNK66ETZ",
+    "url": "https://www.bilibili.com/video/BV1WiNK66ETZ",
+    "title": "【鬃毛邮报3.8】0塑共10 自动作战分数榜",
+    "up_owner": "射线质态",
+    "date": "2026-12-20",
+    "captured_at_kst": "2026-12-20T11:06:44+09:00",
+    "source_folder_drive_id": "1n6vRRnulhd6RBxrwmNB_eXREu_8Saf-_",
+    "source_file": "comments_98_full.json",
+    "source_file_drive_id": "1QketXHKqOjZ-ORTXmK8T-s57y4Dn1jgW",
+    "local_path": "work/r37_comments_verify_20261220/comments_98_full.json",
+    "verify_path": "work/r37_comments_verify_20261220/verify_comments_98.json",
+    "total": 98,
+    "top_level": 43,
+    "reply": 55,
+    "login_state": "LOGGED_IN",
+    "capture_status": "COMPLETE_98_OF_98",
+    "pinned": 0,
+    "up_owner_comments_and_replies": 0,
+    "eagle_and_low_rarity_portray_mentions": 0,
+    "broader_portray_or_resonance_mentions": 9,
+    "conclusion": "댓글 98/98 전수(로그인) — 고정 댓글 0 · UP주 射线质态 댓글·답글 0 · 은빛 이글(小春雀儿/Eagle)·5★ 이하 형상 언급 0 → 5★ 이하 형상에 대한 추가 근거·반증 없음. 규칙 카드(1.所有角色均为共鸣10，且6星角色均为0塑造) 기준 A안 승격 유지.",
+    "md5": "a00d72e6f1f452d1e8439997107cd229",
+    "sha256": "3549c388ca053a19f10d89ddb9303664a358994a601f1f071f4ef808b7b5fb42"
+   }
   },
   {
    "sample_id": "SMP-0284",
@@ -32904,9 +33054,9 @@
    "extra_scores": {},
    "has_card_party": "yes",
    "card_evidence_source": "06 실측 표본 — 레이드 점수 원천 집계 · 사이트 계산 기준 '전원 0형상(0돌파) · 공명 10(조율) · 심상 최적' · 행 플래그에 '전원0 공란' 없음",
-   "card_judged_by": "tab_source_rule",
-   "card_judged_at": "2026-12-12T23:45:00+09:00",
-   "card_notes": "",
+   "card_judged_by": "r37_lowstar_exemption_gemini_r1",
+   "card_judged_at": "2026-12-20",
+   "card_notes": "r37 승격 근거 보강(2026-12-20 수집팀장 회신·체리 독립 검증): BV1WiNK66ETZ 댓글 98/98 전수(로그인) — 고정 댓글 0 · UP주 射线质态 댓글·답글 0 · 은빛 이글(小春雀儿/Eagle)·5★ 이하 형상 언급 0 → 규칙 카드 외 추가 근거 없음, A안 승격 유지 (work/r37_comments_verify_20261220/).",
    "card_status": "VERIFIED",
    "members": [
     {
@@ -32915,7 +33065,9 @@
      "position": "딜러",
      "euphoria_state": null,
      "euphoria_status": "MISSING",
-     "euphoria_evidence": "원문·파티·탭08 어디에도 근거 없음"
+     "euphoria_evidence": "원문·파티·탭08 어디에도 근거 없음",
+     "portray": null,
+     "portray_exempt": "STAR_LE_5"
     },
     {
      "slot_no": 2,
@@ -32923,7 +33075,8 @@
      "position": "서폿",
      "euphoria_state": "BASE",
      "euphoria_status": "VERIFIED",
-     "euphoria_evidence": "탭08: 카론 1광상 미구현(CN·KR·GL·JP 모두) → 미광상"
+     "euphoria_evidence": "탭08: 카론 1광상 미구현(CN·KR·GL·JP 모두) → 미광상",
+     "portray": 0
     },
     {
      "slot_no": 3,
@@ -32931,7 +33084,8 @@
      "position": "서폿",
      "euphoria_state": "BASE",
      "euphoria_status": "VERIFIED",
-     "euphoria_evidence": "탭08: 리아논 1광상 미구현(CN·KR·GL·JP 모두) → 미광상"
+     "euphoria_evidence": "탭08: 리아논 1광상 미구현(CN·KR·GL·JP 모두) → 미광상",
+     "portray": 0
     },
     {
      "slot_no": 4,
@@ -32939,7 +33093,8 @@
      "position": "탱커",
      "euphoria_state": "BASE",
      "euphoria_status": "VERIFIED",
-     "euphoria_evidence": "탭08: 이니그마 1광상 미구현(CN·KR·GL·JP 모두) → 미광상"
+     "euphoria_evidence": "탭08: 이니그마 1광상 미구현(CN·KR·GL·JP 모두) → 미광상",
+     "portray": 0
     }
    ],
    "composition_basis": "party_row",
@@ -32966,7 +33121,46 @@
    "damage_share_status": "video_no_tab",
    "needs_damage_share": false,
    "version_evidence": "Bilibili https://www.bilibili.com/video/BV1WiNK66ETZ 게시일 2026-07-12 12:30:00 KST · 영상 내 v3.8 표기 확인",
-   "version_verification": "POST_DATE"
+   "version_verification": "POST_DATE",
+   "card_p0_status": "CONFIRMED_P0",
+   "portray_source": "text_meta_ranking_rule",
+   "card_p0_basis": [
+    "rule_notice"
+   ],
+   "card_evidence": [
+    {
+     "field": "rule_notice",
+     "quote": "1.所有角色均为共鸣10，且6星角色均为0塑造",
+     "url": "https://www.bilibili.com/video/BV1WiNK66ETZ",
+     "t": 6,
+     "path": "work/base_1676_batch12/captures_bili/BV1WiNK66ETZ/rule_notice_01.webp"
+    }
+   ],
+   "card_comments_audit": {
+    "bv": "BV1WiNK66ETZ",
+    "url": "https://www.bilibili.com/video/BV1WiNK66ETZ",
+    "title": "【鬃毛邮报3.8】0塑共10 自动作战分数榜",
+    "up_owner": "射线质态",
+    "date": "2026-12-20",
+    "captured_at_kst": "2026-12-20T11:06:44+09:00",
+    "source_folder_drive_id": "1n6vRRnulhd6RBxrwmNB_eXREu_8Saf-_",
+    "source_file": "comments_98_full.json",
+    "source_file_drive_id": "1QketXHKqOjZ-ORTXmK8T-s57y4Dn1jgW",
+    "local_path": "work/r37_comments_verify_20261220/comments_98_full.json",
+    "verify_path": "work/r37_comments_verify_20261220/verify_comments_98.json",
+    "total": 98,
+    "top_level": 43,
+    "reply": 55,
+    "login_state": "LOGGED_IN",
+    "capture_status": "COMPLETE_98_OF_98",
+    "pinned": 0,
+    "up_owner_comments_and_replies": 0,
+    "eagle_and_low_rarity_portray_mentions": 0,
+    "broader_portray_or_resonance_mentions": 9,
+    "conclusion": "댓글 98/98 전수(로그인) — 고정 댓글 0 · UP주 射线质态 댓글·답글 0 · 은빛 이글(小春雀儿/Eagle)·5★ 이하 형상 언급 0 → 5★ 이하 형상에 대한 추가 근거·반증 없음. 규칙 카드(1.所有角色均为共鸣10，且6星角色均为0塑造) 기준 A안 승격 유지.",
+    "md5": "a00d72e6f1f452d1e8439997107cd229",
+    "sha256": "3549c388ca053a19f10d89ddb9303664a358994a601f1f071f4ef808b7b5fb42"
+   }
   },
   {
    "sample_id": "SMP-0285",
@@ -112021,8 +112215,8 @@
    "extra_scores": {},
    "has_card_party": "yes",
    "card_evidence_source": "06 실측 표본 — 레이드 점수 원천 집계 · 사이트 계산 기준 '전원 0형상(0돌파) · 공명 10(조율) · 심상 최적' · 행 플래그에 '전원0 공란' 없음",
-   "card_judged_by": "tab_source_rule",
-   "card_judged_at": "2026-12-12T23:45:00+09:00",
+   "card_judged_by": "r37_lowstar_exemption_gemini_r1",
+   "card_judged_at": "2026-12-20",
    "card_notes": "",
    "card_status": "VERIFIED",
    "members": [
@@ -112032,7 +112226,8 @@
      "position": "딜러",
      "euphoria_state": "1광상",
      "euphoria_status": "USER_CONFIRMED",
-     "euphoria_evidence": "사용자 규칙(2026-12-14): 베릴 1광상 기본값 · 표본 판 4.0 ≥ 광상 출시 4.0"
+     "euphoria_evidence": "사용자 규칙(2026-12-14): 베릴 1광상 기본값 · 표본 판 4.0 ≥ 광상 출시 4.0",
+     "portray": 0
     },
     {
      "slot_no": 2,
@@ -112044,7 +112239,9 @@
      "euphoria_archetype": null,
      "euphoria_archetype_match": null,
      "euphoria_candidate": "2광상",
-     "euphoria_candidate_evidence": "소속 파티 슬롯 후보 승계 — 계열 정황(R10) — 파티 계열 '여광' = 2광상 계열 전용(1광상 계시 · 2광상 여광) · 원문·표본 표기 없음 → 상태 미확정 · 표본 원문 표기 없음(상태 미확정)"
+     "euphoria_candidate_evidence": "소속 파티 슬롯 후보 승계 — 계열 정황(R10) — 파티 계열 '여광' = 2광상 계열 전용(1광상 계시 · 2광상 여광) · 원문·표본 표기 없음 → 상태 미확정 · 표본 원문 표기 없음(상태 미확정)",
+     "portray": null,
+     "portray_exempt": "STAR_LE_5"
     },
     {
      "slot_no": 3,
@@ -112052,7 +112249,8 @@
      "position": "서폿",
      "euphoria_state": "BASE",
      "euphoria_status": "VERIFIED",
-     "euphoria_evidence": "탭08: 플러터 페이지 1광상 미구현(CN·KR·GL·JP 모두) → 미광상"
+     "euphoria_evidence": "탭08: 플러터 페이지 1광상 미구현(CN·KR·GL·JP 모두) → 미광상",
+     "portray": 0
     },
     {
      "slot_no": 4,
@@ -112060,7 +112258,8 @@
      "position": "탱커",
      "euphoria_state": "BASE",
      "euphoria_status": "VERIFIED",
-     "euphoria_evidence": "탭08: 에버에코 1광상 미구현(CN·KR·GL·JP 모두) → 미광상"
+     "euphoria_evidence": "탭08: 에버에코 1광상 미구현(CN·KR·GL·JP 모두) → 미광상",
+     "portray": 0
     }
    ],
    "composition_basis": "party_row",
@@ -112107,7 +112306,21 @@
      "reason": "브라우저 대표 랭킹 카드/엔딩 확인(최종 15초 0.2~0.5초 정밀 스캔 미실행)"
     },
     "verdict": "video_no_tab"
-   }
+   },
+   "card_p0_status": "CONFIRMED_P0",
+   "portray_source": "text_meta_ranking_rule",
+   "card_p0_basis": [
+    "rule_notice"
+   ],
+   "card_evidence": [
+    {
+     "field": "rule_notice",
+     "quote": "1.所有角色均为共鸣10，且6星角色均为0塑造",
+     "url": "https://www.bilibili.com/video/BV1bkJz61E1L",
+     "t": 4,
+     "path": "work/base_1676_batch12/captures_bili/BV1bkJz61E1L/rule_notice_01.webp"
+    }
+   ]
   },
   {
    "sample_id": "SMP-1018",
@@ -114843,8 +115056,8 @@
    "extra_scores": {},
    "has_card_party": "yes",
    "card_evidence_source": "06 실측 표본 — 레이드 점수 원천 집계 · 사이트 계산 기준 '전원 0형상(0돌파) · 공명 10(조율) · 심상 최적' · 행 플래그에 '전원0 공란' 없음",
-   "card_judged_by": "tab_source_rule",
-   "card_judged_at": "2026-12-12T23:45:00+09:00",
+   "card_judged_by": "r37_lowstar_exemption_gemini_r1",
+   "card_judged_at": "2026-12-20",
    "card_notes": "",
    "card_status": "VERIFIED",
    "members": [
@@ -114854,7 +115067,8 @@
      "position": "딜러",
      "euphoria_state": "1광상",
      "euphoria_status": "VERIFIED",
-     "euphoria_evidence": "소속 파티 슬롯 값 상속(q015 슬롯 1 1광상) — 표본 원문 광상 표기 없음"
+     "euphoria_evidence": "소속 파티 슬롯 값 상속(q015 슬롯 1 1광상) — 표본 원문 광상 표기 없음",
+     "portray": 0
     },
     {
      "slot_no": 2,
@@ -114862,7 +115076,8 @@
      "position": "서폿",
      "euphoria_state": "BASE",
      "euphoria_status": "VERIFIED",
-     "euphoria_evidence": "탭08: 플러터 페이지 1광상 미구현(CN·KR·GL·JP 모두) → 미광상"
+     "euphoria_evidence": "탭08: 플러터 페이지 1광상 미구현(CN·KR·GL·JP 모두) → 미광상",
+     "portray": 0
     },
     {
      "slot_no": 3,
@@ -114874,7 +115089,9 @@
      "euphoria_archetype": [
       "여광"
      ],
-     "euphoria_archetype_match": "MATCH"
+     "euphoria_archetype_match": "MATCH",
+     "portray": null,
+     "portray_exempt": "STAR_LE_5"
     },
     {
      "slot_no": 4,
@@ -114882,7 +115099,8 @@
      "position": "탱커",
      "euphoria_state": "BASE",
      "euphoria_status": "VERIFIED",
-     "euphoria_evidence": "탭08: 마샤 1광상 미구현(CN·KR·GL·JP 모두) → 미광상"
+     "euphoria_evidence": "탭08: 마샤 1광상 미구현(CN·KR·GL·JP 모두) → 미광상",
+     "portray": 0
     }
    ],
    "composition_basis": "party_row",
@@ -114909,7 +115127,21 @@
    "damage_share_status": "video_no_tab",
    "needs_damage_share": false,
    "version_evidence": "Bilibili https://www.bilibili.com/video/BV1bkJz61E1L 게시일 2026-10-18 11:00:00 KST · 영상 내 v4.0 표기 확인",
-   "version_verification": "POST_DATE"
+   "version_verification": "POST_DATE",
+   "card_p0_status": "CONFIRMED_P0",
+   "portray_source": "text_meta_ranking_rule",
+   "card_p0_basis": [
+    "rule_notice"
+   ],
+   "card_evidence": [
+    {
+     "field": "rule_notice",
+     "quote": "1.所有角色均为共鸣10，且6星角色均为0塑造",
+     "url": "https://www.bilibili.com/video/BV1bkJz61E1L",
+     "t": 4,
+     "path": "work/base_1676_batch12/captures_bili/BV1bkJz61E1L/rule_notice_01.webp"
+    }
+   ]
   },
   {
    "sample_id": "SMP-1044",
@@ -114934,8 +115166,8 @@
    "extra_scores": {},
    "has_card_party": "yes",
    "card_evidence_source": "06 실측 표본 — 레이드 점수 원천 집계 · 사이트 계산 기준 '전원 0형상(0돌파) · 공명 10(조율) · 심상 최적' · 행 플래그에 '전원0 공란' 없음",
-   "card_judged_by": "tab_source_rule",
-   "card_judged_at": "2026-12-12T23:45:00+09:00",
+   "card_judged_by": "r37_lowstar_exemption_gemini_r1",
+   "card_judged_at": "2026-12-20",
    "card_notes": "",
    "card_status": "VERIFIED",
    "members": [
@@ -114945,7 +115177,8 @@
      "position": "딜러",
      "euphoria_state": "1광상",
      "euphoria_status": "VERIFIED",
-     "euphoria_evidence": "소속 파티 슬롯 값 상속(q015 슬롯 1 1광상) — 표본 원문 광상 표기 없음"
+     "euphoria_evidence": "소속 파티 슬롯 값 상속(q015 슬롯 1 1광상) — 표본 원문 광상 표기 없음",
+     "portray": 0
     },
     {
      "slot_no": 2,
@@ -114953,7 +115186,8 @@
      "position": "서폿",
      "euphoria_state": "BASE",
      "euphoria_status": "VERIFIED",
-     "euphoria_evidence": "탭08: 플러터 페이지 1광상 미구현(CN·KR·GL·JP 모두) → 미광상"
+     "euphoria_evidence": "탭08: 플러터 페이지 1광상 미구현(CN·KR·GL·JP 모두) → 미광상",
+     "portray": 0
     },
     {
      "slot_no": 3,
@@ -114965,7 +115199,9 @@
      "euphoria_archetype": [
       "여광"
      ],
-     "euphoria_archetype_match": "MATCH"
+     "euphoria_archetype_match": "MATCH",
+     "portray": null,
+     "portray_exempt": "STAR_LE_5"
     },
     {
      "slot_no": 4,
@@ -114973,7 +115209,8 @@
      "position": "탱커",
      "euphoria_state": "BASE",
      "euphoria_status": "VERIFIED",
-     "euphoria_evidence": "탭08: 마샤 1광상 미구현(CN·KR·GL·JP 모두) → 미광상"
+     "euphoria_evidence": "탭08: 마샤 1광상 미구현(CN·KR·GL·JP 모두) → 미광상",
+     "portray": 0
     }
    ],
    "composition_basis": "direct",
@@ -115004,7 +115241,21 @@
    "damage_share_status": "video_no_tab",
    "needs_damage_share": false,
    "version_evidence": "Bilibili https://www.bilibili.com/video/BV1bkJz61E1L 게시일 2026-10-18 11:00:00 KST · 영상 내 v4.0 표기 확인",
-   "version_verification": "POST_DATE"
+   "version_verification": "POST_DATE",
+   "card_p0_status": "CONFIRMED_P0",
+   "portray_source": "text_meta_ranking_rule",
+   "card_p0_basis": [
+    "rule_notice"
+   ],
+   "card_evidence": [
+    {
+     "field": "rule_notice",
+     "quote": "1.所有角色均为共鸣10，且6星角色均为0塑造",
+     "url": "https://www.bilibili.com/video/BV1bkJz61E1L",
+     "t": 4,
+     "path": "work/base_1676_batch12/captures_bili/BV1bkJz61E1L/rule_notice_01.webp"
+    }
+   ]
   },
   {
    "sample_id": "SMP-1045",
@@ -121145,8 +121396,8 @@
    "extra_scores": {},
    "has_card_party": "yes",
    "card_evidence_source": "06 실측 표본 — 레이드 점수 원천 집계 · 사이트 계산 기준 '전원 0형상(0돌파) · 공명 10(조율) · 심상 최적' · 행 플래그에 '전원0 공란' 없음",
-   "card_judged_by": "tab_source_rule",
-   "card_judged_at": "2026-12-12T23:45:00+09:00",
+   "card_judged_by": "r37_lowstar_exemption_gemini_r1",
+   "card_judged_at": "2026-12-20",
    "card_notes": "",
    "card_status": "VERIFIED",
    "members": [
@@ -121156,7 +121407,9 @@
      "position": "딜러",
      "euphoria_state": "BASE",
      "euphoria_status": "VERIFIED",
-     "euphoria_evidence": "소속 파티 슬롯 값 상속(q098 슬롯 1 미광상) — 표본 원문 광상 표기 없음"
+     "euphoria_evidence": "소속 파티 슬롯 값 상속(q098 슬롯 1 미광상) — 표본 원문 광상 표기 없음",
+     "portray": null,
+     "portray_exempt": "STAR_LE_5"
     },
     {
      "slot_no": 2,
@@ -121164,7 +121417,8 @@
      "position": "서폿",
      "euphoria_state": "BASE",
      "euphoria_status": "VERIFIED",
-     "euphoria_evidence": "탭08: 리아논 1광상 미구현(CN·KR·GL·JP 모두) → 미광상"
+     "euphoria_evidence": "탭08: 리아논 1광상 미구현(CN·KR·GL·JP 모두) → 미광상",
+     "portray": 0
     },
     {
      "slot_no": 3,
@@ -121172,7 +121426,8 @@
      "position": "서폿",
      "euphoria_state": "1광상",
      "euphoria_status": "VERIFIED",
-     "euphoria_evidence": "소속 파티 슬롯 값 상속(q098 슬롯 3 1광상) — 표본 원문 광상 표기 없음"
+     "euphoria_evidence": "소속 파티 슬롯 값 상속(q098 슬롯 3 1광상) — 표본 원문 광상 표기 없음",
+     "portray": 0
     },
     {
      "slot_no": 4,
@@ -121180,7 +121435,8 @@
      "position": "탱커",
      "euphoria_state": "BASE",
      "euphoria_status": "VERIFIED",
-     "euphoria_evidence": "탭08: 나르키소스 1광상 미구현(CN·KR·GL·JP 모두) → 미광상"
+     "euphoria_evidence": "탭08: 나르키소스 1광상 미구현(CN·KR·GL·JP 모두) → 미광상",
+     "portray": 0
     }
    ],
    "composition_basis": "party_row",
@@ -121207,7 +121463,21 @@
    "damage_share_status": "video_no_tab",
    "needs_damage_share": false,
    "version_evidence": "Bilibili https://www.bilibili.com/video/BV1bkJz61E1L 게시일 2026-10-18 11:00:00 KST · 영상 내 v4.0 표기 확인",
-   "version_verification": "POST_DATE"
+   "version_verification": "POST_DATE",
+   "card_p0_status": "CONFIRMED_P0",
+   "portray_source": "text_meta_ranking_rule",
+   "card_p0_basis": [
+    "rule_notice"
+   ],
+   "card_evidence": [
+    {
+     "field": "rule_notice",
+     "quote": "1.所有角色均为共鸣10，且6星角色均为0塑造",
+     "url": "https://www.bilibili.com/video/BV1bkJz61E1L",
+     "t": 4,
+     "path": "work/base_1676_batch12/captures_bili/BV1bkJz61E1L/rule_notice_01.webp"
+    }
+   ]
   },
   {
    "sample_id": "SMP-1103",
@@ -121232,8 +121502,8 @@
    "extra_scores": {},
    "has_card_party": "yes",
    "card_evidence_source": "06 실측 표본 — 레이드 점수 원천 집계 · 사이트 계산 기준 '전원 0형상(0돌파) · 공명 10(조율) · 심상 최적' · 행 플래그에 '전원0 공란' 없음",
-   "card_judged_by": "tab_source_rule",
-   "card_judged_at": "2026-12-12T23:45:00+09:00",
+   "card_judged_by": "r37_lowstar_exemption_gemini_r1",
+   "card_judged_at": "2026-12-20",
    "card_notes": "",
    "card_status": "VERIFIED",
    "members": [
@@ -121243,7 +121513,9 @@
      "position": "딜러",
      "euphoria_state": "BASE",
      "euphoria_status": "VERIFIED",
-     "euphoria_evidence": "소속 파티 슬롯 값 상속(q098 슬롯 1 미광상) — 표본 원문 광상 표기 없음"
+     "euphoria_evidence": "소속 파티 슬롯 값 상속(q098 슬롯 1 미광상) — 표본 원문 광상 표기 없음",
+     "portray": null,
+     "portray_exempt": "STAR_LE_5"
     },
     {
      "slot_no": 2,
@@ -121251,7 +121523,8 @@
      "position": "서폿",
      "euphoria_state": "BASE",
      "euphoria_status": "VERIFIED",
-     "euphoria_evidence": "탭08: 리아논 1광상 미구현(CN·KR·GL·JP 모두) → 미광상"
+     "euphoria_evidence": "탭08: 리아논 1광상 미구현(CN·KR·GL·JP 모두) → 미광상",
+     "portray": 0
     },
     {
      "slot_no": 3,
@@ -121259,7 +121532,8 @@
      "position": "서폿",
      "euphoria_state": "1광상",
      "euphoria_status": "VERIFIED",
-     "euphoria_evidence": "소속 파티 슬롯 값 상속(q098 슬롯 3 1광상) — 표본 원문 광상 표기 없음"
+     "euphoria_evidence": "소속 파티 슬롯 값 상속(q098 슬롯 3 1광상) — 표본 원문 광상 표기 없음",
+     "portray": 0
     },
     {
      "slot_no": 4,
@@ -121267,7 +121541,8 @@
      "position": "탱커",
      "euphoria_state": "BASE",
      "euphoria_status": "VERIFIED",
-     "euphoria_evidence": "탭08: 나르키소스 1광상 미구현(CN·KR·GL·JP 모두) → 미광상"
+     "euphoria_evidence": "탭08: 나르키소스 1광상 미구현(CN·KR·GL·JP 모두) → 미광상",
+     "portray": 0
     }
    ],
    "composition_basis": "party_row",
@@ -121294,7 +121569,21 @@
    "damage_share_status": "video_no_tab",
    "needs_damage_share": false,
    "version_evidence": "Bilibili https://www.bilibili.com/video/BV1bkJz61E1L 게시일 2026-10-18 11:00:00 KST · 영상 내 v4.0 표기 확인",
-   "version_verification": "POST_DATE"
+   "version_verification": "POST_DATE",
+   "card_p0_status": "CONFIRMED_P0",
+   "portray_source": "text_meta_ranking_rule",
+   "card_p0_basis": [
+    "rule_notice"
+   ],
+   "card_evidence": [
+    {
+     "field": "rule_notice",
+     "quote": "1.所有角色均为共鸣10，且6星角色均为0塑造",
+     "url": "https://www.bilibili.com/video/BV1bkJz61E1L",
+     "t": 4,
+     "path": "work/base_1676_batch12/captures_bili/BV1bkJz61E1L/rule_notice_01.webp"
+    }
+   ]
   },
   {
    "sample_id": "SMP-1104",
@@ -121319,8 +121608,8 @@
    "extra_scores": {},
    "has_card_party": "yes",
    "card_evidence_source": "06 실측 표본 — 레이드 점수 원천 집계 · 사이트 계산 기준 '전원 0형상(0돌파) · 공명 10(조율) · 심상 최적' · 행 플래그에 '전원0 공란' 없음",
-   "card_judged_by": "tab_source_rule",
-   "card_judged_at": "2026-12-12T23:45:00+09:00",
+   "card_judged_by": "r37_lowstar_exemption_gemini_r1",
+   "card_judged_at": "2026-12-20",
    "card_notes": "",
    "card_status": "VERIFIED",
    "members": [
@@ -121330,7 +121619,9 @@
      "position": "딜러",
      "euphoria_state": "BASE",
      "euphoria_status": "VERIFIED",
-     "euphoria_evidence": "소속 파티 슬롯 값 상속(q098 슬롯 1 미광상) — 표본 원문 광상 표기 없음"
+     "euphoria_evidence": "소속 파티 슬롯 값 상속(q098 슬롯 1 미광상) — 표본 원문 광상 표기 없음",
+     "portray": null,
+     "portray_exempt": "STAR_LE_5"
     },
     {
      "slot_no": 2,
@@ -121338,7 +121629,8 @@
      "position": "서폿",
      "euphoria_state": "BASE",
      "euphoria_status": "VERIFIED",
-     "euphoria_evidence": "탭08: 리아논 1광상 미구현(CN·KR·GL·JP 모두) → 미광상"
+     "euphoria_evidence": "탭08: 리아논 1광상 미구현(CN·KR·GL·JP 모두) → 미광상",
+     "portray": 0
     },
     {
      "slot_no": 3,
@@ -121346,7 +121638,8 @@
      "position": "서폿",
      "euphoria_state": "1광상",
      "euphoria_status": "VERIFIED",
-     "euphoria_evidence": "소속 파티 슬롯 값 상속(q098 슬롯 3 1광상) — 표본 원문 광상 표기 없음"
+     "euphoria_evidence": "소속 파티 슬롯 값 상속(q098 슬롯 3 1광상) — 표본 원문 광상 표기 없음",
+     "portray": 0
     },
     {
      "slot_no": 4,
@@ -121354,7 +121647,8 @@
      "position": "탱커",
      "euphoria_state": "BASE",
      "euphoria_status": "VERIFIED",
-     "euphoria_evidence": "탭08: 나르키소스 1광상 미구현(CN·KR·GL·JP 모두) → 미광상"
+     "euphoria_evidence": "탭08: 나르키소스 1광상 미구현(CN·KR·GL·JP 모두) → 미광상",
+     "portray": 0
     }
    ],
    "composition_basis": "party_row",
@@ -121381,7 +121675,21 @@
    "damage_share_status": "video_no_tab",
    "needs_damage_share": false,
    "version_evidence": "Bilibili https://www.bilibili.com/video/BV1bkJz61E1L 게시일 2026-10-18 11:00:00 KST · 영상 내 v4.0 표기 확인",
-   "version_verification": "POST_DATE"
+   "version_verification": "POST_DATE",
+   "card_p0_status": "CONFIRMED_P0",
+   "portray_source": "text_meta_ranking_rule",
+   "card_p0_basis": [
+    "rule_notice"
+   ],
+   "card_evidence": [
+    {
+     "field": "rule_notice",
+     "quote": "1.所有角色均为共鸣10，且6星角色均为0塑造",
+     "url": "https://www.bilibili.com/video/BV1bkJz61E1L",
+     "t": 4,
+     "path": "work/base_1676_batch12/captures_bili/BV1bkJz61E1L/rule_notice_01.webp"
+    }
+   ]
   },
   {
    "sample_id": "SMP-1105",
@@ -123784,8 +124092,8 @@
    "extra_scores": {},
    "has_card_party": "yes",
    "card_evidence_source": "06 실측 표본 — 레이드 점수 원천 집계 · 사이트 계산 기준 '전원 0형상(0돌파) · 공명 10(조율) · 심상 최적' · 행 플래그에 '전원0 공란' 없음",
-   "card_judged_by": "tab_source_rule",
-   "card_judged_at": "2026-12-12T23:45:00+09:00",
+   "card_judged_by": "r37_lowstar_exemption_gemini_r1",
+   "card_judged_at": "2026-12-20",
    "card_notes": "",
    "card_status": "VERIFIED",
    "members": [
@@ -123795,7 +124103,9 @@
      "position": "딜러",
      "euphoria_state": null,
      "euphoria_status": "MISSING",
-     "euphoria_evidence": "원문·파티·탭08 어디에도 근거 없음"
+     "euphoria_evidence": "원문·파티·탭08 어디에도 근거 없음",
+     "portray": null,
+     "portray_exempt": "STAR_LE_5"
     },
     {
      "slot_no": 2,
@@ -123803,7 +124113,8 @@
      "position": "서폿",
      "euphoria_state": "BASE",
      "euphoria_status": "VERIFIED",
-     "euphoria_evidence": "탭08: 카론 1광상 미구현(CN·KR·GL·JP 모두) → 미광상"
+     "euphoria_evidence": "탭08: 카론 1광상 미구현(CN·KR·GL·JP 모두) → 미광상",
+     "portray": 0
     },
     {
      "slot_no": 3,
@@ -123811,7 +124122,8 @@
      "position": "서폿",
      "euphoria_state": "BASE",
      "euphoria_status": "VERIFIED",
-     "euphoria_evidence": "탭08: 리아논 1광상 미구현(CN·KR·GL·JP 모두) → 미광상"
+     "euphoria_evidence": "탭08: 리아논 1광상 미구현(CN·KR·GL·JP 모두) → 미광상",
+     "portray": 0
     },
     {
      "slot_no": 4,
@@ -123819,7 +124131,8 @@
      "position": "탱커",
      "euphoria_state": "BASE",
      "euphoria_status": "VERIFIED",
-     "euphoria_evidence": "탭08: 이니그마 1광상 미구현(CN·KR·GL·JP 모두) → 미광상"
+     "euphoria_evidence": "탭08: 이니그마 1광상 미구현(CN·KR·GL·JP 모두) → 미광상",
+     "portray": 0
     }
    ],
    "composition_basis": "party_row",
@@ -123846,7 +124159,21 @@
    "damage_share_status": "video_no_tab",
    "needs_damage_share": false,
    "version_evidence": "Bilibili https://www.bilibili.com/video/BV13SH56QE7B 게시일 2026-10-25 18:09:38 KST · 영상 내 v4.0 표기 확인",
-   "version_verification": "POST_DATE"
+   "version_verification": "POST_DATE",
+   "card_p0_status": "CONFIRMED_P0",
+   "portray_source": "text_meta_ranking_rule",
+   "card_p0_basis": [
+    "rule_notice"
+   ],
+   "card_evidence": [
+    {
+     "field": "rule_notice",
+     "quote": "1.全6星角色均为0塑。",
+     "url": "https://www.bilibili.com/video/BV13SH56QE7B",
+     "t": 43,
+     "path": "work/r35_part1_part2_verify_20261220/part2/part2a/captures/BV13SH56QE7B_rule_43s.jpg"
+    }
+   ]
   },
   {
    "sample_id": "SMP-1128",
@@ -123871,8 +124198,8 @@
    "extra_scores": {},
    "has_card_party": "yes",
    "card_evidence_source": "06 실측 표본 — 레이드 점수 원천 집계 · 사이트 계산 기준 '전원 0형상(0돌파) · 공명 10(조율) · 심상 최적' · 행 플래그에 '전원0 공란' 없음",
-   "card_judged_by": "tab_source_rule",
-   "card_judged_at": "2026-12-12T23:45:00+09:00",
+   "card_judged_by": "r37_lowstar_exemption_gemini_r1",
+   "card_judged_at": "2026-12-20",
    "card_notes": "",
    "card_status": "VERIFIED",
    "members": [
@@ -123882,7 +124209,9 @@
      "position": "딜러",
      "euphoria_state": null,
      "euphoria_status": "MISSING",
-     "euphoria_evidence": "원문·파티·탭08 어디에도 근거 없음"
+     "euphoria_evidence": "원문·파티·탭08 어디에도 근거 없음",
+     "portray": null,
+     "portray_exempt": "STAR_LE_5"
     },
     {
      "slot_no": 2,
@@ -123890,7 +124219,8 @@
      "position": "서폿",
      "euphoria_state": "BASE",
      "euphoria_status": "VERIFIED",
-     "euphoria_evidence": "탭08: 카론 1광상 미구현(CN·KR·GL·JP 모두) → 미광상"
+     "euphoria_evidence": "탭08: 카론 1광상 미구현(CN·KR·GL·JP 모두) → 미광상",
+     "portray": 0
     },
     {
      "slot_no": 3,
@@ -123898,7 +124228,8 @@
      "position": "서폿",
      "euphoria_state": "BASE",
      "euphoria_status": "VERIFIED",
-     "euphoria_evidence": "탭08: 리아논 1광상 미구현(CN·KR·GL·JP 모두) → 미광상"
+     "euphoria_evidence": "탭08: 리아논 1광상 미구현(CN·KR·GL·JP 모두) → 미광상",
+     "portray": 0
     },
     {
      "slot_no": 4,
@@ -123906,7 +124237,8 @@
      "position": "탱커",
      "euphoria_state": "BASE",
      "euphoria_status": "VERIFIED",
-     "euphoria_evidence": "탭08: 이니그마 1광상 미구현(CN·KR·GL·JP 모두) → 미광상"
+     "euphoria_evidence": "탭08: 이니그마 1광상 미구현(CN·KR·GL·JP 모두) → 미광상",
+     "portray": 0
     }
    ],
    "composition_basis": "party_row",
@@ -123933,7 +124265,21 @@
    "damage_share_status": "video_no_tab",
    "needs_damage_share": false,
    "version_evidence": "Bilibili https://www.bilibili.com/video/BV13SH56QE7B 게시일 2026-10-25 18:09:38 KST · 영상 내 v4.0 표기 확인",
-   "version_verification": "POST_DATE"
+   "version_verification": "POST_DATE",
+   "card_p0_status": "CONFIRMED_P0",
+   "portray_source": "text_meta_ranking_rule",
+   "card_p0_basis": [
+    "rule_notice"
+   ],
+   "card_evidence": [
+    {
+     "field": "rule_notice",
+     "quote": "1.全6星角色均为0塑。",
+     "url": "https://www.bilibili.com/video/BV13SH56QE7B",
+     "t": 43,
+     "path": "work/r35_part1_part2_verify_20261220/part2/part2a/captures/BV13SH56QE7B_rule_43s.jpg"
+    }
+   ]
   },
   {
    "sample_id": "SMP-1129",
@@ -124756,8 +125102,8 @@
    "extra_scores": {},
    "has_card_party": "yes",
    "card_evidence_source": "06 실측 표본 — 레이드 점수 원천 집계 · 사이트 계산 기준 '전원 0형상(0돌파) · 공명 10(조율) · 심상 최적' · 행 플래그에 '전원0 공란' 없음",
-   "card_judged_by": "tab_source_rule",
-   "card_judged_at": "2026-12-12T23:45:00+09:00",
+   "card_judged_by": "r37_lowstar_exemption_gemini_r1",
+   "card_judged_at": "2026-12-20",
    "card_notes": "",
    "card_status": "VERIFIED",
    "members": [
@@ -124767,7 +125113,8 @@
      "position": "딜러",
      "euphoria_state": "1광상",
      "euphoria_status": "USER_CONFIRMED",
-     "euphoria_evidence": "사용자 규칙(2026-12-14): 베릴 1광상 기본값 · 표본 판 4.0 ≥ 광상 출시 4.0"
+     "euphoria_evidence": "사용자 규칙(2026-12-14): 베릴 1광상 기본값 · 표본 판 4.0 ≥ 광상 출시 4.0",
+     "portray": 0
     },
     {
      "slot_no": 2,
@@ -124779,7 +125126,9 @@
      "euphoria_archetype": null,
      "euphoria_archetype_match": null,
      "euphoria_candidate": "2광상",
-     "euphoria_candidate_evidence": "소속 파티 슬롯 후보 승계 — 계열 정황(R10) — 파티 계열 '여광' = 2광상 계열 전용(1광상 계시 · 2광상 여광) · 원문·표본 표기 없음 → 상태 미확정 · 표본 원문 표기 없음(상태 미확정)"
+     "euphoria_candidate_evidence": "소속 파티 슬롯 후보 승계 — 계열 정황(R10) — 파티 계열 '여광' = 2광상 계열 전용(1광상 계시 · 2광상 여광) · 원문·표본 표기 없음 → 상태 미확정 · 표본 원문 표기 없음(상태 미확정)",
+     "portray": null,
+     "portray_exempt": "STAR_LE_5"
     },
     {
      "slot_no": 3,
@@ -124787,7 +125136,8 @@
      "position": "서폿",
      "euphoria_state": "BASE",
      "euphoria_status": "VERIFIED",
-     "euphoria_evidence": "탭08: 플러터 페이지 1광상 미구현(CN·KR·GL·JP 모두) → 미광상"
+     "euphoria_evidence": "탭08: 플러터 페이지 1광상 미구현(CN·KR·GL·JP 모두) → 미광상",
+     "portray": 0
     },
     {
      "slot_no": 4,
@@ -124795,7 +125145,8 @@
      "position": "탱커",
      "euphoria_state": "BASE",
      "euphoria_status": "VERIFIED",
-     "euphoria_evidence": "탭08: 나르키소스 1광상 미구현(CN·KR·GL·JP 모두) → 미광상"
+     "euphoria_evidence": "탭08: 나르키소스 1광상 미구현(CN·KR·GL·JP 모두) → 미광상",
+     "portray": 0
     }
    ],
    "composition_basis": "party_row",
@@ -124822,7 +125173,21 @@
    "damage_share_status": "video_no_tab",
    "needs_damage_share": false,
    "version_evidence": "Bilibili https://www.bilibili.com/video/BV13SH56QE7B 게시일 2026-10-25 18:09:38 KST · 영상 내 v4.0 표기 확인",
-   "version_verification": "POST_DATE"
+   "version_verification": "POST_DATE",
+   "card_p0_status": "CONFIRMED_P0",
+   "portray_source": "text_meta_ranking_rule",
+   "card_p0_basis": [
+    "rule_notice"
+   ],
+   "card_evidence": [
+    {
+     "field": "rule_notice",
+     "quote": "1.全6星角色均为0塑。",
+     "url": "https://www.bilibili.com/video/BV13SH56QE7B",
+     "t": 43,
+     "path": "work/r35_part1_part2_verify_20261220/part2/part2a/captures/BV13SH56QE7B_rule_43s.jpg"
+    }
+   ]
   },
   {
    "sample_id": "SMP-1137",
@@ -130558,8 +130923,8 @@
    "extra_scores": {},
    "has_card_party": "yes",
    "card_evidence_source": "06 실측 표본 — 레이드 점수 원천 집계 · 사이트 계산 기준 '전원 0형상(0돌파) · 공명 10(조율) · 심상 최적' · 행 플래그에 '전원0 공란' 없음",
-   "card_judged_by": "tab_source_rule",
-   "card_judged_at": "2026-12-12T23:45:00+09:00",
+   "card_judged_by": "r37_lowstar_exemption_gemini_r1",
+   "card_judged_at": "2026-12-20",
    "card_notes": "",
    "card_status": "VERIFIED",
    "members": [
@@ -130576,7 +130941,9 @@
      "euphoria_candidate": "2광상",
      "euphoria_candidate_evidence": "계열 정황(R10) — 파티 계열 '여광' = 2광상 계열 전용(1광상 계시 · 2광상 여광) · 원문·표본 표기 없음 → 상태 미확정",
      "euphoria_evidence": "대장 R-DUPVSCORR — 카드 4인 = K-143 구성, SMP-1136과 같은 점수 2,416.0 (BV13SH56QE7B)",
-     "position_source": "party_slot"
+     "position_source": "party_slot",
+     "portray": null,
+     "portray_exempt": "STAR_LE_5"
     },
     {
      "slot_no": 2,
@@ -130586,7 +130953,8 @@
      "position_status": "UNVERIFIED",
      "euphoria_status": "VERIFIED",
      "euphoria_evidence": "대장 R-DUPVSCORR — 카드 4인 = K-143 구성, SMP-1136과 같은 점수 2,416.0 (BV13SH56QE7B)",
-     "position_source": "party_slot"
+     "position_source": "party_slot",
+     "portray": 0
     },
     {
      "slot_no": 3,
@@ -130597,7 +130965,8 @@
      "euphoria_status": "VERIFIED",
      "euphoria_evidence": "대장 R-DUPVSCORR — 카드 4인 = K-143 구성, SMP-1136과 같은 점수 2,416.0 (BV13SH56QE7B) → 광상 없음(BASE)",
      "position_source": "party_slot",
-     "euphoria_normalized_from": "미광상"
+     "euphoria_normalized_from": "미광상",
+     "portray": 0
     },
     {
      "slot_no": 4,
@@ -130608,7 +130977,8 @@
      "euphoria_status": "VERIFIED",
      "euphoria_evidence": "대장 R-DUPVSCORR — 카드 4인 = K-143 구성, SMP-1136과 같은 점수 2,416.0 (BV13SH56QE7B) → 광상 없음(BASE)",
      "position_source": "party_slot",
-     "euphoria_normalized_from": "미광상"
+     "euphoria_normalized_from": "미광상",
+     "portray": 0
     }
    ],
    "composition_basis": "direct",
@@ -130630,7 +131000,21 @@
     "multi_party_multi_clear"
    ],
    "video_label_confidence": "high",
-   "score_precision": "10k_1dp"
+   "score_precision": "10k_1dp",
+   "card_p0_status": "CONFIRMED_P0",
+   "portray_source": "text_meta_ranking_rule",
+   "card_p0_basis": [
+    "rule_notice"
+   ],
+   "card_evidence": [
+    {
+     "field": "rule_notice",
+     "quote": "1.全6星角色均为0塑。",
+     "url": "https://www.bilibili.com/video/BV13SH56QE7B",
+     "t": 43,
+     "path": "work/r35_part1_part2_verify_20261220/part2/part2a/captures/BV13SH56QE7B_rule_43s.jpg"
+    }
+   ]
   },
   {
    "sample_id": "SMP-1191",
@@ -131953,8 +132337,8 @@
    "extra_scores": {},
    "has_card_party": "yes",
    "card_evidence_source": "06 실측 표본 — 레이드 점수 원천 집계 · 사이트 계산 기준 '전원 0형상(0돌파) · 공명 10(조율) · 심상 최적' · 행 플래그에 '전원0 공란' 없음",
-   "card_judged_by": "tab_source_rule",
-   "card_judged_at": "2026-12-12T23:45:00+09:00",
+   "card_judged_by": "r37_lowstar_exemption_gemini_r1",
+   "card_judged_at": "2026-12-20",
    "card_notes": "",
    "card_status": "VERIFIED",
    "members": [
@@ -131971,7 +132355,9 @@
      "euphoria_archetype_match": "MATCH",
      "euphoria_archetype_note": "1광상 계열 계시 · 2광상 계열 여광 — 파티 계열 '여광' = 2광상 계열 전용(서로소)",
      "position_source": "party_slot",
-     "euphoria_evidence": "대장 R-DUPVSCORR — 카드 4인 = q015 구성, SMP-1214와 같은 점수 3,022.4"
+     "euphoria_evidence": "대장 R-DUPVSCORR — 카드 4인 = q015 구성, SMP-1214와 같은 점수 3,022.4",
+     "portray": null,
+     "portray_exempt": "STAR_LE_5"
     },
     {
      "slot_no": 2,
@@ -131981,7 +132367,8 @@
      "position_status": "UNVERIFIED",
      "euphoria_status": "VERIFIED",
      "position_source": "party_slot",
-     "euphoria_evidence": "대장 R-DUPVSCORR — 카드 4인 = q015 구성, SMP-1214와 같은 점수 3,022.4"
+     "euphoria_evidence": "대장 R-DUPVSCORR — 카드 4인 = q015 구성, SMP-1214와 같은 점수 3,022.4",
+     "portray": 0
     },
     {
      "slot_no": 3,
@@ -131992,7 +132379,8 @@
      "euphoria_status": "VERIFIED",
      "position_source": "party_slot",
      "euphoria_evidence": "대장 R-DUPVSCORR — 카드 4인 = q015 구성, SMP-1214와 같은 점수 3,022.4 → 광상 없음(BASE)",
-     "euphoria_normalized_from": "미광상"
+     "euphoria_normalized_from": "미광상",
+     "portray": 0
     },
     {
      "slot_no": 4,
@@ -132003,7 +132391,8 @@
      "euphoria_status": "VERIFIED",
      "position_source": "party_slot",
      "euphoria_evidence": "대장 R-DUPVSCORR — 카드 4인 = q015 구성, SMP-1214와 같은 점수 3,022.4 → 광상 없음(BASE)",
-     "euphoria_normalized_from": "미광상"
+     "euphoria_normalized_from": "미광상",
+     "portray": 0
     }
    ],
    "composition_basis": "direct",
@@ -132025,7 +132414,21 @@
     "multi_party_multi_clear"
    ],
    "video_label_confidence": "high",
-   "score_precision": "10k_1dp"
+   "score_precision": "10k_1dp",
+   "card_p0_status": "CONFIRMED_P0",
+   "portray_source": "text_meta_ranking_rule",
+   "card_p0_basis": [
+    "rule_notice"
+   ],
+   "card_evidence": [
+    {
+     "field": "rule_notice",
+     "quote": "1.全6星角色均为0塑。",
+     "url": "https://www.bilibili.com/video/BV13SH56QE7B",
+     "t": 43,
+     "path": "work/r35_part1_part2_verify_20261220/part2/part2a/captures/BV13SH56QE7B_rule_43s.jpg"
+    }
+   ]
   },
   {
    "sample_id": "SMP-1203",
@@ -133098,8 +133501,8 @@
    "extra_scores": {},
    "has_card_party": "yes",
    "card_evidence_source": "06 실측 표본 — 레이드 점수 원천 집계 · 사이트 계산 기준 '전원 0형상(0돌파) · 공명 10(조율) · 심상 최적' · 행 플래그에 '전원0 공란' 없음",
-   "card_judged_by": "tab_source_rule",
-   "card_judged_at": "2026-12-12T23:45:00+09:00",
+   "card_judged_by": "r37_lowstar_exemption_gemini_r1",
+   "card_judged_at": "2026-12-20",
    "card_notes": "",
    "card_status": "VERIFIED",
    "members": [
@@ -133109,7 +133512,8 @@
      "position": "딜러",
      "euphoria_state": "1광상",
      "euphoria_status": "VERIFIED",
-     "euphoria_evidence": "소속 파티 슬롯 값 상속(q015 슬롯 1 1광상) — 표본 원문 광상 표기 없음"
+     "euphoria_evidence": "소속 파티 슬롯 값 상속(q015 슬롯 1 1광상) — 표본 원문 광상 표기 없음",
+     "portray": 0
     },
     {
      "slot_no": 2,
@@ -133117,7 +133521,8 @@
      "position": "서폿",
      "euphoria_state": "BASE",
      "euphoria_status": "VERIFIED",
-     "euphoria_evidence": "탭08: 플러터 페이지 1광상 미구현(CN·KR·GL·JP 모두) → 미광상"
+     "euphoria_evidence": "탭08: 플러터 페이지 1광상 미구현(CN·KR·GL·JP 모두) → 미광상",
+     "portray": 0
     },
     {
      "slot_no": 3,
@@ -133129,7 +133534,9 @@
      "euphoria_archetype": [
       "여광"
      ],
-     "euphoria_archetype_match": "MATCH"
+     "euphoria_archetype_match": "MATCH",
+     "portray": null,
+     "portray_exempt": "STAR_LE_5"
     },
     {
      "slot_no": 4,
@@ -133137,7 +133544,8 @@
      "position": "탱커",
      "euphoria_state": "BASE",
      "euphoria_status": "VERIFIED",
-     "euphoria_evidence": "탭08: 마샤 1광상 미구현(CN·KR·GL·JP 모두) → 미광상"
+     "euphoria_evidence": "탭08: 마샤 1광상 미구현(CN·KR·GL·JP 모두) → 미광상",
+     "portray": 0
     }
    ],
    "composition_basis": "party_row",
@@ -133164,7 +133572,21 @@
    "damage_share_status": "video_no_tab",
    "needs_damage_share": false,
    "version_evidence": "Bilibili https://www.bilibili.com/video/BV13SH56QE7B 게시일 2026-10-25 18:09:38 KST · 영상 내 v4.0 표기 확인",
-   "version_verification": "POST_DATE"
+   "version_verification": "POST_DATE",
+   "card_p0_status": "CONFIRMED_P0",
+   "portray_source": "text_meta_ranking_rule",
+   "card_p0_basis": [
+    "rule_notice"
+   ],
+   "card_evidence": [
+    {
+     "field": "rule_notice",
+     "quote": "1.全6星角色均为0塑。",
+     "url": "https://www.bilibili.com/video/BV13SH56QE7B",
+     "t": 43,
+     "path": "work/r35_part1_part2_verify_20261220/part2/part2a/captures/BV13SH56QE7B_rule_43s.jpg"
+    }
+   ]
   },
   {
    "sample_id": "SMP-1215",
@@ -133189,8 +133611,8 @@
    "extra_scores": {},
    "has_card_party": "yes",
    "card_evidence_source": "06 실측 표본 — 레이드 점수 원천 집계 · 사이트 계산 기준 '전원 0형상(0돌파) · 공명 10(조율) · 심상 최적' · 행 플래그에 '전원0 공란' 없음",
-   "card_judged_by": "tab_source_rule",
-   "card_judged_at": "2026-12-12T23:45:00+09:00",
+   "card_judged_by": "r37_lowstar_exemption_gemini_r1",
+   "card_judged_at": "2026-12-20",
    "card_notes": "",
    "card_status": "VERIFIED",
    "members": [
@@ -133200,7 +133622,8 @@
      "position": "딜러",
      "euphoria_state": "1광상",
      "euphoria_status": "VERIFIED",
-     "euphoria_evidence": "소속 파티 슬롯 값 상속(q015 슬롯 1 1광상) — 표본 원문 광상 표기 없음"
+     "euphoria_evidence": "소속 파티 슬롯 값 상속(q015 슬롯 1 1광상) — 표본 원문 광상 표기 없음",
+     "portray": 0
     },
     {
      "slot_no": 2,
@@ -133208,7 +133631,8 @@
      "position": "서폿",
      "euphoria_state": "BASE",
      "euphoria_status": "VERIFIED",
-     "euphoria_evidence": "탭08: 플러터 페이지 1광상 미구현(CN·KR·GL·JP 모두) → 미광상"
+     "euphoria_evidence": "탭08: 플러터 페이지 1광상 미구현(CN·KR·GL·JP 모두) → 미광상",
+     "portray": 0
     },
     {
      "slot_no": 3,
@@ -133220,7 +133644,9 @@
      "euphoria_archetype": [
       "여광"
      ],
-     "euphoria_archetype_match": "MATCH"
+     "euphoria_archetype_match": "MATCH",
+     "portray": null,
+     "portray_exempt": "STAR_LE_5"
     },
     {
      "slot_no": 4,
@@ -133228,7 +133654,8 @@
      "position": "탱커",
      "euphoria_state": "BASE",
      "euphoria_status": "VERIFIED",
-     "euphoria_evidence": "탭08: 마샤 1광상 미구현(CN·KR·GL·JP 모두) → 미광상"
+     "euphoria_evidence": "탭08: 마샤 1광상 미구현(CN·KR·GL·JP 모두) → 미광상",
+     "portray": 0
     }
    ],
    "composition_basis": "party_row",
@@ -133255,7 +133682,21 @@
    "damage_share_status": "video_no_tab",
    "needs_damage_share": false,
    "version_evidence": "Bilibili https://www.bilibili.com/video/BV13SH56QE7B 게시일 2026-10-25 18:09:38 KST · 영상 내 v4.0 표기 확인",
-   "version_verification": "POST_DATE"
+   "version_verification": "POST_DATE",
+   "card_p0_status": "CONFIRMED_P0",
+   "portray_source": "text_meta_ranking_rule",
+   "card_p0_basis": [
+    "rule_notice"
+   ],
+   "card_evidence": [
+    {
+     "field": "rule_notice",
+     "quote": "1.全6星角色均为0塑。",
+     "url": "https://www.bilibili.com/video/BV13SH56QE7B",
+     "t": 43,
+     "path": "work/r35_part1_part2_verify_20261220/part2/part2a/captures/BV13SH56QE7B_rule_43s.jpg"
+    }
+   ]
   },
   {
    "sample_id": "SMP-1216",
@@ -137120,8 +137561,8 @@
    "extra_scores": {},
    "has_card_party": "yes",
    "card_evidence_source": "06 실측 표본 — 레이드 점수 원천 집계 · 사이트 계산 기준 '전원 0형상(0돌파) · 공명 10(조율) · 심상 최적' · 행 플래그에 '전원0 공란' 없음",
-   "card_judged_by": "tab_source_rule",
-   "card_judged_at": "2026-12-12T23:45:00+09:00",
+   "card_judged_by": "r37_lowstar_exemption_gemini_r1",
+   "card_judged_at": "2026-12-20",
    "card_notes": "",
    "card_status": "VERIFIED",
    "members": [
@@ -137131,7 +137572,9 @@
      "position": "딜러",
      "euphoria_state": "BASE",
      "euphoria_status": "VERIFIED",
-     "euphoria_evidence": "소속 파티 슬롯 값 상속(q098 슬롯 1 미광상) — 표본 원문 광상 표기 없음"
+     "euphoria_evidence": "소속 파티 슬롯 값 상속(q098 슬롯 1 미광상) — 표본 원문 광상 표기 없음",
+     "portray": null,
+     "portray_exempt": "STAR_LE_5"
     },
     {
      "slot_no": 2,
@@ -137139,7 +137582,8 @@
      "position": "서폿",
      "euphoria_state": "BASE",
      "euphoria_status": "VERIFIED",
-     "euphoria_evidence": "탭08: 리아논 1광상 미구현(CN·KR·GL·JP 모두) → 미광상"
+     "euphoria_evidence": "탭08: 리아논 1광상 미구현(CN·KR·GL·JP 모두) → 미광상",
+     "portray": 0
     },
     {
      "slot_no": 3,
@@ -137147,7 +137591,8 @@
      "position": "서폿",
      "euphoria_state": "1광상",
      "euphoria_status": "VERIFIED",
-     "euphoria_evidence": "소속 파티 슬롯 값 상속(q098 슬롯 3 1광상) — 표본 원문 광상 표기 없음"
+     "euphoria_evidence": "소속 파티 슬롯 값 상속(q098 슬롯 3 1광상) — 표본 원문 광상 표기 없음",
+     "portray": 0
     },
     {
      "slot_no": 4,
@@ -137155,7 +137600,8 @@
      "position": "탱커",
      "euphoria_state": "BASE",
      "euphoria_status": "VERIFIED",
-     "euphoria_evidence": "탭08: 나르키소스 1광상 미구현(CN·KR·GL·JP 모두) → 미광상"
+     "euphoria_evidence": "탭08: 나르키소스 1광상 미구현(CN·KR·GL·JP 모두) → 미광상",
+     "portray": 0
     }
    ],
    "composition_basis": "party_row",
@@ -137182,7 +137628,21 @@
    "damage_share_status": "video_no_tab",
    "needs_damage_share": false,
    "version_evidence": "Bilibili https://www.bilibili.com/video/BV13SH56QE7B 게시일 2026-10-25 18:09:38 KST · 영상 내 v4.0 표기 확인",
-   "version_verification": "POST_DATE"
+   "version_verification": "POST_DATE",
+   "card_p0_status": "CONFIRMED_P0",
+   "portray_source": "text_meta_ranking_rule",
+   "card_p0_basis": [
+    "rule_notice"
+   ],
+   "card_evidence": [
+    {
+     "field": "rule_notice",
+     "quote": "1.全6星角色均为0塑。",
+     "url": "https://www.bilibili.com/video/BV13SH56QE7B",
+     "t": 43,
+     "path": "work/r35_part1_part2_verify_20261220/part2/part2a/captures/BV13SH56QE7B_rule_43s.jpg"
+    }
+   ]
   },
   {
    "sample_id": "SMP-1255",
@@ -144703,8 +145163,8 @@
    "extra_scores": {},
    "has_card_party": "yes",
    "card_evidence_source": "06 실측 표본 — 레이드 점수 원천 집계 · 사이트 계산 기준 '전원 0형상(0돌파) · 공명 10(조율) · 심상 최적' · 행 플래그에 '전원0 공란' 없음",
-   "card_judged_by": "tab_source_rule",
-   "card_judged_at": "2026-12-12T23:45:00+09:00",
+   "card_judged_by": "r37_lowstar_exemption_gemini_r1",
+   "card_judged_at": "2026-12-20",
    "card_notes": "",
    "card_status": "VERIFIED",
    "members": [
@@ -144714,7 +145174,8 @@
      "position": "딜러",
      "euphoria_state": "1광상",
      "euphoria_status": "VERIFIED",
-     "euphoria_evidence": "소속 파티 슬롯 값 상속(q015 슬롯 1 1광상) — 표본 원문 광상 표기 없음"
+     "euphoria_evidence": "소속 파티 슬롯 값 상속(q015 슬롯 1 1광상) — 표본 원문 광상 표기 없음",
+     "portray": 0
     },
     {
      "slot_no": 2,
@@ -144722,7 +145183,8 @@
      "position": "서폿",
      "euphoria_state": "BASE",
      "euphoria_status": "VERIFIED",
-     "euphoria_evidence": "탭08: 플러터 페이지 1광상 미구현(CN·KR·GL·JP 모두) → 미광상"
+     "euphoria_evidence": "탭08: 플러터 페이지 1광상 미구현(CN·KR·GL·JP 모두) → 미광상",
+     "portray": 0
     },
     {
      "slot_no": 3,
@@ -144734,7 +145196,9 @@
      "euphoria_archetype": [
       "여광"
      ],
-     "euphoria_archetype_match": "MATCH"
+     "euphoria_archetype_match": "MATCH",
+     "portray": null,
+     "portray_exempt": "STAR_LE_5"
     },
     {
      "slot_no": 4,
@@ -144742,7 +145206,8 @@
      "position": "탱커",
      "euphoria_state": "BASE",
      "euphoria_status": "VERIFIED",
-     "euphoria_evidence": "탭08: 마샤 1광상 미구현(CN·KR·GL·JP 모두) → 미광상"
+     "euphoria_evidence": "탭08: 마샤 1광상 미구현(CN·KR·GL·JP 모두) → 미광상",
+     "portray": 0
     }
    ],
    "composition_basis": "party_row",
@@ -144769,7 +145234,21 @@
    "damage_share_status": "video_no_tab",
    "needs_damage_share": false,
    "version_evidence": "Bilibili https://www.bilibili.com/video/BV16nk6zuEao 게시일 2026-12-03 11:38:53 KST · 영상 내 v4.1 표기 확인",
-   "version_verification": "POST_DATE"
+   "version_verification": "POST_DATE",
+   "card_p0_status": "CONFIRMED_P0",
+   "portray_source": "text_meta_ranking_rule",
+   "card_p0_basis": [
+    "rule_notice"
+   ],
+   "card_evidence": [
+    {
+     "field": "rule_notice",
+     "quote": "1.所有角色均为共鸣10；6星角色为0塑造，其余星级不限塑造",
+     "url": "https://www.bilibili.com/video/BV16nk6zuEao",
+     "t": 5,
+     "path": "work/base_1676_batch12/captures_bili/BV16nk6zuEao/rule_notice_01.webp"
+    }
+   ]
   },
   {
    "sample_id": "SMP-1322",
@@ -144794,8 +145273,8 @@
    "extra_scores": {},
    "has_card_party": "yes",
    "card_evidence_source": "06 실측 표본 — 레이드 점수 원천 집계 · 사이트 계산 기준 '전원 0형상(0돌파) · 공명 10(조율) · 심상 최적' · 행 플래그에 '전원0 공란' 없음",
-   "card_judged_by": "tab_source_rule",
-   "card_judged_at": "2026-12-12T23:45:00+09:00",
+   "card_judged_by": "r37_lowstar_exemption_gemini_r1",
+   "card_judged_at": "2026-12-20",
    "card_notes": "",
    "card_status": "VERIFIED",
    "members": [
@@ -144805,7 +145284,8 @@
      "position": "딜러",
      "euphoria_state": "1광상",
      "euphoria_status": "VERIFIED",
-     "euphoria_evidence": "소속 파티 슬롯 값 상속(q015 슬롯 1 1광상) — 표본 원문 광상 표기 없음"
+     "euphoria_evidence": "소속 파티 슬롯 값 상속(q015 슬롯 1 1광상) — 표본 원문 광상 표기 없음",
+     "portray": 0
     },
     {
      "slot_no": 2,
@@ -144813,7 +145293,8 @@
      "position": "서폿",
      "euphoria_state": "BASE",
      "euphoria_status": "VERIFIED",
-     "euphoria_evidence": "탭08: 플러터 페이지 1광상 미구현(CN·KR·GL·JP 모두) → 미광상"
+     "euphoria_evidence": "탭08: 플러터 페이지 1광상 미구현(CN·KR·GL·JP 모두) → 미광상",
+     "portray": 0
     },
     {
      "slot_no": 3,
@@ -144825,7 +145306,9 @@
      "euphoria_archetype": [
       "여광"
      ],
-     "euphoria_archetype_match": "MATCH"
+     "euphoria_archetype_match": "MATCH",
+     "portray": null,
+     "portray_exempt": "STAR_LE_5"
     },
     {
      "slot_no": 4,
@@ -144833,7 +145316,8 @@
      "position": "탱커",
      "euphoria_state": "BASE",
      "euphoria_status": "VERIFIED",
-     "euphoria_evidence": "탭08: 마샤 1광상 미구현(CN·KR·GL·JP 모두) → 미광상"
+     "euphoria_evidence": "탭08: 마샤 1광상 미구현(CN·KR·GL·JP 모두) → 미광상",
+     "portray": 0
     }
    ],
    "composition_basis": "party_row",
@@ -144860,7 +145344,21 @@
    "damage_share_status": "video_no_tab",
    "needs_damage_share": false,
    "version_evidence": "Bilibili https://www.bilibili.com/video/BV16nk6zuEao 게시일 2026-12-03 11:38:53 KST · 영상 내 v4.1 표기 확인",
-   "version_verification": "POST_DATE"
+   "version_verification": "POST_DATE",
+   "card_p0_status": "CONFIRMED_P0",
+   "portray_source": "text_meta_ranking_rule",
+   "card_p0_basis": [
+    "rule_notice"
+   ],
+   "card_evidence": [
+    {
+     "field": "rule_notice",
+     "quote": "1.所有角色均为共鸣10；6星角色为0塑造，其余星级不限塑造",
+     "url": "https://www.bilibili.com/video/BV16nk6zuEao",
+     "t": 5,
+     "path": "work/base_1676_batch12/captures_bili/BV16nk6zuEao/rule_notice_01.webp"
+    }
+   ]
   },
   {
    "sample_id": "SMP-1323",
@@ -144885,8 +145383,8 @@
    "extra_scores": {},
    "has_card_party": "yes",
    "card_evidence_source": "06 실측 표본 — 레이드 점수 원천 집계 · 사이트 계산 기준 '전원 0형상(0돌파) · 공명 10(조율) · 심상 최적' · 행 플래그에 '전원0 공란' 없음",
-   "card_judged_by": "tab_source_rule",
-   "card_judged_at": "2026-12-12T23:45:00+09:00",
+   "card_judged_by": "r37_lowstar_exemption_gemini_r1",
+   "card_judged_at": "2026-12-20",
    "card_notes": "",
    "card_status": "VERIFIED",
    "members": [
@@ -144896,7 +145394,8 @@
      "position": "딜러",
      "euphoria_state": "1광상",
      "euphoria_status": "VERIFIED",
-     "euphoria_evidence": "소속 파티 슬롯 값 상속(q015 슬롯 1 1광상) — 표본 원문 광상 표기 없음"
+     "euphoria_evidence": "소속 파티 슬롯 값 상속(q015 슬롯 1 1광상) — 표본 원문 광상 표기 없음",
+     "portray": 0
     },
     {
      "slot_no": 2,
@@ -144904,7 +145403,8 @@
      "position": "서폿",
      "euphoria_state": "BASE",
      "euphoria_status": "VERIFIED",
-     "euphoria_evidence": "탭08: 플러터 페이지 1광상 미구현(CN·KR·GL·JP 모두) → 미광상"
+     "euphoria_evidence": "탭08: 플러터 페이지 1광상 미구현(CN·KR·GL·JP 모두) → 미광상",
+     "portray": 0
     },
     {
      "slot_no": 3,
@@ -144916,7 +145416,9 @@
      "euphoria_archetype": [
       "여광"
      ],
-     "euphoria_archetype_match": "MATCH"
+     "euphoria_archetype_match": "MATCH",
+     "portray": null,
+     "portray_exempt": "STAR_LE_5"
     },
     {
      "slot_no": 4,
@@ -144924,7 +145426,8 @@
      "position": "탱커",
      "euphoria_state": "BASE",
      "euphoria_status": "VERIFIED",
-     "euphoria_evidence": "탭08: 마샤 1광상 미구현(CN·KR·GL·JP 모두) → 미광상"
+     "euphoria_evidence": "탭08: 마샤 1광상 미구현(CN·KR·GL·JP 모두) → 미광상",
+     "portray": 0
     }
    ],
    "composition_basis": "party_row",
@@ -144951,7 +145454,21 @@
    "damage_share_status": "video_no_tab",
    "needs_damage_share": false,
    "version_evidence": "Bilibili https://www.bilibili.com/video/BV16nk6zuEao 게시일 2026-12-03 11:38:53 KST · 영상 내 v4.1 표기 확인",
-   "version_verification": "POST_DATE"
+   "version_verification": "POST_DATE",
+   "card_p0_status": "CONFIRMED_P0",
+   "portray_source": "text_meta_ranking_rule",
+   "card_p0_basis": [
+    "rule_notice"
+   ],
+   "card_evidence": [
+    {
+     "field": "rule_notice",
+     "quote": "1.所有角色均为共鸣10；6星角色为0塑造，其余星级不限塑造",
+     "url": "https://www.bilibili.com/video/BV16nk6zuEao",
+     "t": 5,
+     "path": "work/base_1676_batch12/captures_bili/BV16nk6zuEao/rule_notice_01.webp"
+    }
+   ]
   },
   {
    "sample_id": "SMP-1324",
@@ -150608,8 +151125,8 @@
    "extra_scores": {},
    "has_card_party": "yes",
    "card_evidence_source": "06 실측 표본 — 레이드 점수 원천 집계 · 사이트 계산 기준 '전원 0형상(0돌파) · 공명 10(조율) · 심상 최적' · 행 플래그에 '전원0 공란' 없음",
-   "card_judged_by": "tab_source_rule",
-   "card_judged_at": "2026-12-12T23:45:00+09:00",
+   "card_judged_by": "r37_lowstar_exemption_gemini_r1",
+   "card_judged_at": "2026-12-20",
    "card_notes": "",
    "card_status": "VERIFIED",
    "members": [
@@ -150619,7 +151136,8 @@
      "position": "딜러",
      "euphoria_state": "1광상",
      "euphoria_status": "VERIFIED",
-     "euphoria_evidence": "소속 파티 슬롯 값 상속(q093 슬롯 1 1광상) — 표본 원문 광상 표기 없음"
+     "euphoria_evidence": "소속 파티 슬롯 값 상속(q093 슬롯 1 1광상) — 표본 원문 광상 표기 없음",
+     "portray": 0
     },
     {
      "slot_no": 2,
@@ -150627,7 +151145,9 @@
      "position": "딜러",
      "euphoria_state": "BASE",
      "euphoria_status": "VERIFIED",
-     "euphoria_evidence": "소속 파티 슬롯 값 상속(q093 슬롯 2 미광상) — 표본 원문 광상 표기 없음"
+     "euphoria_evidence": "소속 파티 슬롯 값 상속(q093 슬롯 2 미광상) — 표본 원문 광상 표기 없음",
+     "portray": null,
+     "portray_exempt": "STAR_LE_5"
     },
     {
      "slot_no": 3,
@@ -150635,7 +151155,8 @@
      "position": "서폿",
      "euphoria_state": "BASE",
      "euphoria_status": "VERIFIED",
-     "euphoria_evidence": "탭08: 리아논 1광상 미구현(CN·KR·GL·JP 모두) → 미광상"
+     "euphoria_evidence": "탭08: 리아논 1광상 미구현(CN·KR·GL·JP 모두) → 미광상",
+     "portray": 0
     },
     {
      "slot_no": 4,
@@ -150643,7 +151164,8 @@
      "position": "탱커",
      "euphoria_state": "BASE",
      "euphoria_status": "VERIFIED",
-     "euphoria_evidence": "탭08: 나르키소스 1광상 미구현(CN·KR·GL·JP 모두) → 미광상"
+     "euphoria_evidence": "탭08: 나르키소스 1광상 미구현(CN·KR·GL·JP 모두) → 미광상",
+     "portray": 0
     }
    ],
    "composition_basis": "party_row",
@@ -150670,7 +151192,21 @@
    "damage_share_status": "video_no_tab",
    "needs_damage_share": false,
    "version_evidence": "Bilibili https://www.bilibili.com/video/BV16nk6zuEao 게시일 2026-12-03 11:38:53 KST · 영상 내 v4.1 표기 확인",
-   "version_verification": "POST_DATE"
+   "version_verification": "POST_DATE",
+   "card_p0_status": "CONFIRMED_P0",
+   "portray_source": "text_meta_ranking_rule",
+   "card_p0_basis": [
+    "rule_notice"
+   ],
+   "card_evidence": [
+    {
+     "field": "rule_notice",
+     "quote": "1.所有角色均为共鸣10；6星角色为0塑造，其余星级不限塑造",
+     "url": "https://www.bilibili.com/video/BV16nk6zuEao",
+     "t": 5,
+     "path": "work/base_1676_batch12/captures_bili/BV16nk6zuEao/rule_notice_01.webp"
+    }
+   ]
   },
   {
    "sample_id": "SMP-1377",
@@ -150695,8 +151231,8 @@
    "extra_scores": {},
    "has_card_party": "yes",
    "card_evidence_source": "06 실측 표본 — 레이드 점수 원천 집계 · 사이트 계산 기준 '전원 0형상(0돌파) · 공명 10(조율) · 심상 최적' · 행 플래그에 '전원0 공란' 없음",
-   "card_judged_by": "tab_source_rule",
-   "card_judged_at": "2026-12-12T23:45:00+09:00",
+   "card_judged_by": "r37_lowstar_exemption_gemini_r1",
+   "card_judged_at": "2026-12-20",
    "card_notes": "",
    "card_status": "VERIFIED",
    "members": [
@@ -150706,7 +151242,8 @@
      "position": "딜러",
      "euphoria_state": "1광상",
      "euphoria_status": "VERIFIED",
-     "euphoria_evidence": "소속 파티 슬롯 값 상속(q093 슬롯 1 1광상) — 표본 원문 광상 표기 없음"
+     "euphoria_evidence": "소속 파티 슬롯 값 상속(q093 슬롯 1 1광상) — 표본 원문 광상 표기 없음",
+     "portray": 0
     },
     {
      "slot_no": 2,
@@ -150714,7 +151251,9 @@
      "position": "딜러",
      "euphoria_state": "BASE",
      "euphoria_status": "VERIFIED",
-     "euphoria_evidence": "소속 파티 슬롯 값 상속(q093 슬롯 2 미광상) — 표본 원문 광상 표기 없음"
+     "euphoria_evidence": "소속 파티 슬롯 값 상속(q093 슬롯 2 미광상) — 표본 원문 광상 표기 없음",
+     "portray": null,
+     "portray_exempt": "STAR_LE_5"
     },
     {
      "slot_no": 3,
@@ -150722,7 +151261,8 @@
      "position": "서폿",
      "euphoria_state": "BASE",
      "euphoria_status": "VERIFIED",
-     "euphoria_evidence": "탭08: 리아논 1광상 미구현(CN·KR·GL·JP 모두) → 미광상"
+     "euphoria_evidence": "탭08: 리아논 1광상 미구현(CN·KR·GL·JP 모두) → 미광상",
+     "portray": 0
     },
     {
      "slot_no": 4,
@@ -150730,7 +151270,8 @@
      "position": "탱커",
      "euphoria_state": "BASE",
      "euphoria_status": "VERIFIED",
-     "euphoria_evidence": "탭08: 나르키소스 1광상 미구현(CN·KR·GL·JP 모두) → 미광상"
+     "euphoria_evidence": "탭08: 나르키소스 1광상 미구현(CN·KR·GL·JP 모두) → 미광상",
+     "portray": 0
     }
    ],
    "composition_basis": "party_row",
@@ -150757,7 +151298,21 @@
    "damage_share_status": "video_no_tab",
    "needs_damage_share": false,
    "version_evidence": "Bilibili https://www.bilibili.com/video/BV16nk6zuEao 게시일 2026-12-03 11:38:53 KST · 영상 내 v4.1 표기 확인",
-   "version_verification": "POST_DATE"
+   "version_verification": "POST_DATE",
+   "card_p0_status": "CONFIRMED_P0",
+   "portray_source": "text_meta_ranking_rule",
+   "card_p0_basis": [
+    "rule_notice"
+   ],
+   "card_evidence": [
+    {
+     "field": "rule_notice",
+     "quote": "1.所有角色均为共鸣10；6星角色为0塑造，其余星级不限塑造",
+     "url": "https://www.bilibili.com/video/BV16nk6zuEao",
+     "t": 5,
+     "path": "work/base_1676_batch12/captures_bili/BV16nk6zuEao/rule_notice_01.webp"
+    }
+   ]
   },
   {
    "sample_id": "SMP-1378",
@@ -150782,8 +151337,8 @@
    "extra_scores": {},
    "has_card_party": "yes",
    "card_evidence_source": "06 실측 표본 — 레이드 점수 원천 집계 · 사이트 계산 기준 '전원 0형상(0돌파) · 공명 10(조율) · 심상 최적' · 행 플래그에 '전원0 공란' 없음",
-   "card_judged_by": "tab_source_rule",
-   "card_judged_at": "2026-12-12T23:45:00+09:00",
+   "card_judged_by": "r37_lowstar_exemption_gemini_r1",
+   "card_judged_at": "2026-12-20",
    "card_notes": "",
    "card_status": "VERIFIED",
    "members": [
@@ -150793,7 +151348,8 @@
      "position": "딜러",
      "euphoria_state": "1광상",
      "euphoria_status": "VERIFIED",
-     "euphoria_evidence": "소속 파티 슬롯 값 상속(q093 슬롯 1 1광상) — 표본 원문 광상 표기 없음"
+     "euphoria_evidence": "소속 파티 슬롯 값 상속(q093 슬롯 1 1광상) — 표본 원문 광상 표기 없음",
+     "portray": 0
     },
     {
      "slot_no": 2,
@@ -150801,7 +151357,9 @@
      "position": "딜러",
      "euphoria_state": "BASE",
      "euphoria_status": "VERIFIED",
-     "euphoria_evidence": "소속 파티 슬롯 값 상속(q093 슬롯 2 미광상) — 표본 원문 광상 표기 없음"
+     "euphoria_evidence": "소속 파티 슬롯 값 상속(q093 슬롯 2 미광상) — 표본 원문 광상 표기 없음",
+     "portray": null,
+     "portray_exempt": "STAR_LE_5"
     },
     {
      "slot_no": 3,
@@ -150809,7 +151367,8 @@
      "position": "서폿",
      "euphoria_state": "BASE",
      "euphoria_status": "VERIFIED",
-     "euphoria_evidence": "탭08: 리아논 1광상 미구현(CN·KR·GL·JP 모두) → 미광상"
+     "euphoria_evidence": "탭08: 리아논 1광상 미구현(CN·KR·GL·JP 모두) → 미광상",
+     "portray": 0
     },
     {
      "slot_no": 4,
@@ -150817,7 +151376,8 @@
      "position": "탱커",
      "euphoria_state": "BASE",
      "euphoria_status": "VERIFIED",
-     "euphoria_evidence": "탭08: 나르키소스 1광상 미구현(CN·KR·GL·JP 모두) → 미광상"
+     "euphoria_evidence": "탭08: 나르키소스 1광상 미구현(CN·KR·GL·JP 모두) → 미광상",
+     "portray": 0
     }
    ],
    "composition_basis": "party_row",
@@ -150844,7 +151404,21 @@
    "damage_share_status": "video_no_tab",
    "needs_damage_share": false,
    "version_evidence": "Bilibili https://www.bilibili.com/video/BV16nk6zuEao 게시일 2026-12-03 11:38:53 KST · 영상 내 v4.1 표기 확인",
-   "version_verification": "POST_DATE"
+   "version_verification": "POST_DATE",
+   "card_p0_status": "CONFIRMED_P0",
+   "portray_source": "text_meta_ranking_rule",
+   "card_p0_basis": [
+    "rule_notice"
+   ],
+   "card_evidence": [
+    {
+     "field": "rule_notice",
+     "quote": "1.所有角色均为共鸣10；6星角色为0塑造，其余星级不限塑造",
+     "url": "https://www.bilibili.com/video/BV16nk6zuEao",
+     "t": 5,
+     "path": "work/base_1676_batch12/captures_bili/BV16nk6zuEao/rule_notice_01.webp"
+    }
+   ]
   },
   {
    "sample_id": "SMP-1379",
@@ -152091,8 +152665,8 @@
    "extra_scores": {},
    "has_card_party": "yes",
    "card_evidence_source": "06 실측 표본 — 레이드 점수 원천 집계 · 사이트 계산 기준 '전원 0형상(0돌파) · 공명 10(조율) · 심상 최적' · 행 플래그에 '전원0 공란' 없음",
-   "card_judged_by": "tab_source_rule",
-   "card_judged_at": "2026-12-12T23:45:00+09:00",
+   "card_judged_by": "r37_lowstar_exemption_gemini_r1",
+   "card_judged_at": "2026-12-20",
    "card_notes": "",
    "card_status": "VERIFIED",
    "members": [
@@ -152102,7 +152676,9 @@
      "position": "딜러",
      "euphoria_state": "BASE",
      "euphoria_status": "VERIFIED",
-     "euphoria_evidence": "소속 파티 슬롯 값 상속(q098 슬롯 1 미광상) — 표본 원문 광상 표기 없음"
+     "euphoria_evidence": "소속 파티 슬롯 값 상속(q098 슬롯 1 미광상) — 표본 원문 광상 표기 없음",
+     "portray": null,
+     "portray_exempt": "STAR_LE_5"
     },
     {
      "slot_no": 2,
@@ -152110,7 +152686,8 @@
      "position": "서폿",
      "euphoria_state": "BASE",
      "euphoria_status": "VERIFIED",
-     "euphoria_evidence": "탭08: 리아논 1광상 미구현(CN·KR·GL·JP 모두) → 미광상"
+     "euphoria_evidence": "탭08: 리아논 1광상 미구현(CN·KR·GL·JP 모두) → 미광상",
+     "portray": 0
     },
     {
      "slot_no": 3,
@@ -152118,7 +152695,8 @@
      "position": "서폿",
      "euphoria_state": "1광상",
      "euphoria_status": "VERIFIED",
-     "euphoria_evidence": "소속 파티 슬롯 값 상속(q098 슬롯 3 1광상) — 표본 원문 광상 표기 없음"
+     "euphoria_evidence": "소속 파티 슬롯 값 상속(q098 슬롯 3 1광상) — 표본 원문 광상 표기 없음",
+     "portray": 0
     },
     {
      "slot_no": 4,
@@ -152126,7 +152704,8 @@
      "position": "탱커",
      "euphoria_state": "BASE",
      "euphoria_status": "VERIFIED",
-     "euphoria_evidence": "탭08: 나르키소스 1광상 미구현(CN·KR·GL·JP 모두) → 미광상"
+     "euphoria_evidence": "탭08: 나르키소스 1광상 미구현(CN·KR·GL·JP 모두) → 미광상",
+     "portray": 0
     }
    ],
    "composition_basis": "party_row",
@@ -152153,7 +152732,21 @@
    "damage_share_status": "video_no_tab",
    "needs_damage_share": false,
    "version_evidence": "Bilibili https://www.bilibili.com/video/BV16nk6zuEao 게시일 2026-12-03 11:38:53 KST · 영상 내 v4.1 표기 확인",
-   "version_verification": "POST_DATE"
+   "version_verification": "POST_DATE",
+   "card_p0_status": "CONFIRMED_P0",
+   "portray_source": "text_meta_ranking_rule",
+   "card_p0_basis": [
+    "rule_notice"
+   ],
+   "card_evidence": [
+    {
+     "field": "rule_notice",
+     "quote": "1.所有角色均为共鸣10；6星角色为0塑造，其余星级不限塑造",
+     "url": "https://www.bilibili.com/video/BV16nk6zuEao",
+     "t": 5,
+     "path": "work/base_1676_batch12/captures_bili/BV16nk6zuEao/rule_notice_01.webp"
+    }
+   ]
   },
   {
    "sample_id": "SMP-1391",
@@ -152178,8 +152771,8 @@
    "extra_scores": {},
    "has_card_party": "yes",
    "card_evidence_source": "06 실측 표본 — 레이드 점수 원천 집계 · 사이트 계산 기준 '전원 0형상(0돌파) · 공명 10(조율) · 심상 최적' · 행 플래그에 '전원0 공란' 없음",
-   "card_judged_by": "tab_source_rule",
-   "card_judged_at": "2026-12-12T23:45:00+09:00",
+   "card_judged_by": "r37_lowstar_exemption_gemini_r1",
+   "card_judged_at": "2026-12-20",
    "card_notes": "",
    "card_status": "VERIFIED",
    "members": [
@@ -152189,7 +152782,9 @@
      "position": "딜러",
      "euphoria_state": "BASE",
      "euphoria_status": "VERIFIED",
-     "euphoria_evidence": "소속 파티 슬롯 값 상속(q098 슬롯 1 미광상) — 표본 원문 광상 표기 없음"
+     "euphoria_evidence": "소속 파티 슬롯 값 상속(q098 슬롯 1 미광상) — 표본 원문 광상 표기 없음",
+     "portray": null,
+     "portray_exempt": "STAR_LE_5"
     },
     {
      "slot_no": 2,
@@ -152197,7 +152792,8 @@
      "position": "서폿",
      "euphoria_state": "BASE",
      "euphoria_status": "VERIFIED",
-     "euphoria_evidence": "탭08: 리아논 1광상 미구현(CN·KR·GL·JP 모두) → 미광상"
+     "euphoria_evidence": "탭08: 리아논 1광상 미구현(CN·KR·GL·JP 모두) → 미광상",
+     "portray": 0
     },
     {
      "slot_no": 3,
@@ -152205,7 +152801,8 @@
      "position": "서폿",
      "euphoria_state": "1광상",
      "euphoria_status": "VERIFIED",
-     "euphoria_evidence": "소속 파티 슬롯 값 상속(q098 슬롯 3 1광상) — 표본 원문 광상 표기 없음"
+     "euphoria_evidence": "소속 파티 슬롯 값 상속(q098 슬롯 3 1광상) — 표본 원문 광상 표기 없음",
+     "portray": 0
     },
     {
      "slot_no": 4,
@@ -152213,7 +152810,8 @@
      "position": "탱커",
      "euphoria_state": "BASE",
      "euphoria_status": "VERIFIED",
-     "euphoria_evidence": "탭08: 나르키소스 1광상 미구현(CN·KR·GL·JP 모두) → 미광상"
+     "euphoria_evidence": "탭08: 나르키소스 1광상 미구현(CN·KR·GL·JP 모두) → 미광상",
+     "portray": 0
     }
    ],
    "composition_basis": "party_row",
@@ -152240,7 +152838,21 @@
    "damage_share_status": "video_no_tab",
    "needs_damage_share": false,
    "version_evidence": "Bilibili https://www.bilibili.com/video/BV16nk6zuEao 게시일 2026-12-03 11:38:53 KST · 영상 내 v4.1 표기 확인",
-   "version_verification": "POST_DATE"
+   "version_verification": "POST_DATE",
+   "card_p0_status": "CONFIRMED_P0",
+   "portray_source": "text_meta_ranking_rule",
+   "card_p0_basis": [
+    "rule_notice"
+   ],
+   "card_evidence": [
+    {
+     "field": "rule_notice",
+     "quote": "1.所有角色均为共鸣10；6星角色为0塑造，其余星级不限塑造",
+     "url": "https://www.bilibili.com/video/BV16nk6zuEao",
+     "t": 5,
+     "path": "work/base_1676_batch12/captures_bili/BV16nk6zuEao/rule_notice_01.webp"
+    }
+   ]
   },
   {
    "sample_id": "SMP-1392",
@@ -152265,8 +152877,8 @@
    "extra_scores": {},
    "has_card_party": "yes",
    "card_evidence_source": "06 실측 표본 — 레이드 점수 원천 집계 · 사이트 계산 기준 '전원 0형상(0돌파) · 공명 10(조율) · 심상 최적' · 행 플래그에 '전원0 공란' 없음",
-   "card_judged_by": "tab_source_rule",
-   "card_judged_at": "2026-12-12T23:45:00+09:00",
+   "card_judged_by": "r37_lowstar_exemption_gemini_r1",
+   "card_judged_at": "2026-12-20",
    "card_notes": "",
    "card_status": "VERIFIED",
    "members": [
@@ -152276,7 +152888,9 @@
      "position": "딜러",
      "euphoria_state": "BASE",
      "euphoria_status": "VERIFIED",
-     "euphoria_evidence": "소속 파티 슬롯 값 상속(q098 슬롯 1 미광상) — 표본 원문 광상 표기 없음"
+     "euphoria_evidence": "소속 파티 슬롯 값 상속(q098 슬롯 1 미광상) — 표본 원문 광상 표기 없음",
+     "portray": null,
+     "portray_exempt": "STAR_LE_5"
     },
     {
      "slot_no": 2,
@@ -152284,7 +152898,8 @@
      "position": "서폿",
      "euphoria_state": "BASE",
      "euphoria_status": "VERIFIED",
-     "euphoria_evidence": "탭08: 리아논 1광상 미구현(CN·KR·GL·JP 모두) → 미광상"
+     "euphoria_evidence": "탭08: 리아논 1광상 미구현(CN·KR·GL·JP 모두) → 미광상",
+     "portray": 0
     },
     {
      "slot_no": 3,
@@ -152292,7 +152907,8 @@
      "position": "서폿",
      "euphoria_state": "1광상",
      "euphoria_status": "VERIFIED",
-     "euphoria_evidence": "소속 파티 슬롯 값 상속(q098 슬롯 3 1광상) — 표본 원문 광상 표기 없음"
+     "euphoria_evidence": "소속 파티 슬롯 값 상속(q098 슬롯 3 1광상) — 표본 원문 광상 표기 없음",
+     "portray": 0
     },
     {
      "slot_no": 4,
@@ -152300,7 +152916,8 @@
      "position": "탱커",
      "euphoria_state": "BASE",
      "euphoria_status": "VERIFIED",
-     "euphoria_evidence": "탭08: 나르키소스 1광상 미구현(CN·KR·GL·JP 모두) → 미광상"
+     "euphoria_evidence": "탭08: 나르키소스 1광상 미구현(CN·KR·GL·JP 모두) → 미광상",
+     "portray": 0
     }
    ],
    "composition_basis": "party_row",
@@ -152327,7 +152944,21 @@
    "damage_share_status": "video_no_tab",
    "needs_damage_share": false,
    "version_evidence": "Bilibili https://www.bilibili.com/video/BV16nk6zuEao 게시일 2026-12-03 11:38:53 KST · 영상 내 v4.1 표기 확인",
-   "version_verification": "POST_DATE"
+   "version_verification": "POST_DATE",
+   "card_p0_status": "CONFIRMED_P0",
+   "portray_source": "text_meta_ranking_rule",
+   "card_p0_basis": [
+    "rule_notice"
+   ],
+   "card_evidence": [
+    {
+     "field": "rule_notice",
+     "quote": "1.所有角色均为共鸣10；6星角色为0塑造，其余星级不限塑造",
+     "url": "https://www.bilibili.com/video/BV16nk6zuEao",
+     "t": 5,
+     "path": "work/base_1676_batch12/captures_bili/BV16nk6zuEao/rule_notice_01.webp"
+    }
+   ]
   },
   {
    "sample_id": "SMP-1393",
@@ -160239,8 +160870,8 @@
    "extra_scores": {},
    "has_card_party": "yes",
    "card_evidence_source": "06 실측 표본 — 레이드 점수 원천 집계 · 사이트 계산 기준 '전원 0형상(0돌파) · 공명 10(조율) · 심상 최적' · 행 플래그에 '전원0 공란' 없음",
-   "card_judged_by": "tab_source_rule",
-   "card_judged_at": "2026-12-12T23:45:00+09:00",
+   "card_judged_by": "r37_lowstar_exemption_gemini_r1",
+   "card_judged_at": "2026-12-20",
    "card_notes": "",
    "card_status": "VERIFIED",
    "members": [
@@ -160257,7 +160888,9 @@
      "euphoria_archetype_match": "MATCH",
      "euphoria_archetype_note": "1광상 계열 계시 · 2광상 계열 여광 — 파티 계열 '여광' = 2광상 계열 전용(서로소)",
      "position_source": "party_slot",
-     "euphoria_evidence": "대장 R-DUPVSCORR — 카드 4인 = q015 구성, SMP-1478과 같은 점수 2,066.8"
+     "euphoria_evidence": "대장 R-DUPVSCORR — 카드 4인 = q015 구성, SMP-1478과 같은 점수 2,066.8",
+     "portray": null,
+     "portray_exempt": "STAR_LE_5"
     },
     {
      "slot_no": 2,
@@ -160267,7 +160900,8 @@
      "position_status": "UNVERIFIED",
      "euphoria_status": "VERIFIED",
      "position_source": "party_slot",
-     "euphoria_evidence": "대장 R-DUPVSCORR — 카드 4인 = q015 구성, SMP-1478과 같은 점수 2,066.8"
+     "euphoria_evidence": "대장 R-DUPVSCORR — 카드 4인 = q015 구성, SMP-1478과 같은 점수 2,066.8",
+     "portray": 0
     },
     {
      "slot_no": 3,
@@ -160278,7 +160912,8 @@
      "euphoria_status": "VERIFIED",
      "position_source": "party_slot",
      "euphoria_evidence": "대장 R-DUPVSCORR — 카드 4인 = q015 구성, SMP-1478과 같은 점수 2,066.8 → 광상 없음(BASE)",
-     "euphoria_normalized_from": "미광상"
+     "euphoria_normalized_from": "미광상",
+     "portray": 0
     },
     {
      "slot_no": 4,
@@ -160289,7 +160924,8 @@
      "euphoria_status": "VERIFIED",
      "position_source": "party_slot",
      "euphoria_evidence": "대장 R-DUPVSCORR — 카드 4인 = q015 구성, SMP-1478과 같은 점수 2,066.8 → 광상 없음(BASE)",
-     "euphoria_normalized_from": "미광상"
+     "euphoria_normalized_from": "미광상",
+     "portray": 0
     }
    ],
    "composition_basis": "direct",
@@ -160311,7 +160947,21 @@
     "multi_party_multi_clear"
    ],
    "video_label_confidence": "high",
-   "score_precision": "10k_1dp"
+   "score_precision": "10k_1dp",
+   "card_p0_status": "CONFIRMED_P0",
+   "portray_source": "text_meta_ranking_rule",
+   "card_p0_basis": [
+    "rule_notice"
+   ],
+   "card_evidence": [
+    {
+     "field": "rule_notice",
+     "quote": "1.全6星角色均为0塑。",
+     "url": "https://www.bilibili.com/video/BV1xa1jzsEx2",
+     "t": 44,
+     "path": "work/r37_handoff_verify_20261220/meta_muse_36/extracted/workC/evidence/BV1xa1jzsEx2_rule_notice.jpg"
+    }
+   ]
   },
   {
    "sample_id": "SMP-1464",
@@ -161944,8 +162594,8 @@
    "extra_scores": {},
    "has_card_party": "yes",
    "card_evidence_source": "06 실측 표본 — 레이드 점수 원천 집계 · 사이트 계산 기준 '전원 0형상(0돌파) · 공명 10(조율) · 심상 최적' · 행 플래그에 '전원0 공란' 없음",
-   "card_judged_by": "tab_source_rule",
-   "card_judged_at": "2026-12-12T23:45:00+09:00",
+   "card_judged_by": "r37_lowstar_exemption_gemini_r1",
+   "card_judged_at": "2026-12-20",
    "card_notes": "",
    "card_status": "VERIFIED",
    "members": [
@@ -161955,7 +162605,8 @@
      "position": "딜러",
      "euphoria_state": "1광상",
      "euphoria_status": "VERIFIED",
-     "euphoria_evidence": "소속 파티 슬롯 값 상속(q015 슬롯 1 1광상) — 표본 원문 광상 표기 없음"
+     "euphoria_evidence": "소속 파티 슬롯 값 상속(q015 슬롯 1 1광상) — 표본 원문 광상 표기 없음",
+     "portray": 0
     },
     {
      "slot_no": 2,
@@ -161963,7 +162614,8 @@
      "position": "서폿",
      "euphoria_state": "BASE",
      "euphoria_status": "VERIFIED",
-     "euphoria_evidence": "탭08: 플러터 페이지 1광상 미구현(CN·KR·GL·JP 모두) → 미광상"
+     "euphoria_evidence": "탭08: 플러터 페이지 1광상 미구현(CN·KR·GL·JP 모두) → 미광상",
+     "portray": 0
     },
     {
      "slot_no": 3,
@@ -161975,7 +162627,9 @@
      "euphoria_archetype": [
       "여광"
      ],
-     "euphoria_archetype_match": "MATCH"
+     "euphoria_archetype_match": "MATCH",
+     "portray": null,
+     "portray_exempt": "STAR_LE_5"
     },
     {
      "slot_no": 4,
@@ -161983,7 +162637,8 @@
      "position": "탱커",
      "euphoria_state": "BASE",
      "euphoria_status": "VERIFIED",
-     "euphoria_evidence": "탭08: 마샤 1광상 미구현(CN·KR·GL·JP 모두) → 미광상"
+     "euphoria_evidence": "탭08: 마샤 1광상 미구현(CN·KR·GL·JP 모두) → 미광상",
+     "portray": 0
     }
    ],
    "composition_basis": "direct",
@@ -162042,7 +162697,21 @@
      "reason": "브라우저 대표 랭킹 카드/엔딩 확인(최종 15초 0.2~0.5초 정밀 스캔 미실행)"
     },
     "verdict": "video_no_tab"
-   }
+   },
+   "card_p0_status": "CONFIRMED_P0",
+   "portray_source": "text_meta_ranking_rule",
+   "card_p0_basis": [
+    "rule_notice"
+   ],
+   "card_evidence": [
+    {
+     "field": "rule_notice",
+     "quote": "1.全6星角色均为0塑。",
+     "url": "https://www.bilibili.com/video/BV1xa1jzsEx2",
+     "t": 44,
+     "path": "work/r37_handoff_verify_20261220/meta_muse_36/extracted/workC/evidence/BV1xa1jzsEx2_rule_notice.jpg"
+    }
+   ]
   },
   {
    "sample_id": "SMP-1479",
@@ -168289,8 +168958,8 @@
    "extra_scores": {},
    "has_card_party": "yes",
    "card_evidence_source": "06 실측 표본 — 레이드 점수 원천 집계 · 사이트 계산 기준 '전원 0형상(0돌파) · 공명 10(조율) · 심상 최적' · 행 플래그에 '전원0 공란' 없음",
-   "card_judged_by": "tab_source_rule",
-   "card_judged_at": "2026-12-12T23:45:00+09:00",
+   "card_judged_by": "r37_lowstar_exemption_gemini_r1",
+   "card_judged_at": "2026-12-20",
    "card_notes": "",
    "card_status": "VERIFIED",
    "members": [
@@ -168300,7 +168969,8 @@
      "position": "딜러",
      "euphoria_state": "1광상",
      "euphoria_status": "VERIFIED",
-     "euphoria_evidence": "소속 파티 슬롯 값 상속(q122 슬롯 1 1광상) — 표본 원문 광상 표기 없음"
+     "euphoria_evidence": "소속 파티 슬롯 값 상속(q122 슬롯 1 1광상) — 표본 원문 광상 표기 없음",
+     "portray": 0
     },
     {
      "slot_no": 2,
@@ -168308,7 +168978,9 @@
      "position": "딜러",
      "euphoria_state": "BASE",
      "euphoria_status": "VERIFIED",
-     "euphoria_evidence": "소속 파티 슬롯 값 상속(q122 슬롯 2 미광상) — 표본 원문 광상 표기 없음"
+     "euphoria_evidence": "소속 파티 슬롯 값 상속(q122 슬롯 2 미광상) — 표본 원문 광상 표기 없음",
+     "portray": null,
+     "portray_exempt": "STAR_LE_5"
     },
     {
      "slot_no": 3,
@@ -168316,7 +168988,8 @@
      "position": "서폿",
      "euphoria_state": "1광상",
      "euphoria_status": "VERIFIED",
-     "euphoria_evidence": "소속 파티 슬롯 값 상속(q122 슬롯 3 1광상) — 표본 원문 광상 표기 없음"
+     "euphoria_evidence": "소속 파티 슬롯 값 상속(q122 슬롯 3 1광상) — 표본 원문 광상 표기 없음",
+     "portray": 0
     },
     {
      "slot_no": 4,
@@ -168324,7 +168997,8 @@
      "position": "탱커",
      "euphoria_state": "BASE",
      "euphoria_status": "VERIFIED",
-     "euphoria_evidence": "탭08: 나르키소스 1광상 미구현(CN·KR·GL·JP 모두) → 미광상"
+     "euphoria_evidence": "탭08: 나르키소스 1광상 미구현(CN·KR·GL·JP 모두) → 미광상",
+     "portray": 0
     }
    ],
    "composition_basis": "direct",
@@ -168383,7 +169057,21 @@
      "reason": "브라우저 대표 랭킹 카드/엔딩 확인(최종 15초 0.2~0.5초 정밀 스캔 미실행)"
     },
     "verdict": "video_no_tab"
-   }
+   },
+   "card_p0_status": "CONFIRMED_P0",
+   "portray_source": "text_meta_ranking_rule",
+   "card_p0_basis": [
+    "rule_notice"
+   ],
+   "card_evidence": [
+    {
+     "field": "rule_notice",
+     "quote": "1.全6星角色均为0塑。",
+     "url": "https://www.bilibili.com/video/BV1xa1jzsEx2",
+     "t": 44,
+     "path": "work/r37_handoff_verify_20261220/meta_muse_36/extracted/workC/evidence/BV1xa1jzsEx2_rule_notice.jpg"
+    }
+   ]
   },
   {
    "sample_id": "SMP-1537",
@@ -168408,8 +169096,8 @@
    "extra_scores": {},
    "has_card_party": "yes",
    "card_evidence_source": "06 실측 표본 — 레이드 점수 원천 집계 · 사이트 계산 기준 '전원 0형상(0돌파) · 공명 10(조율) · 심상 최적' · 행 플래그에 '전원0 공란' 없음",
-   "card_judged_by": "tab_source_rule",
-   "card_judged_at": "2026-12-12T23:45:00+09:00",
+   "card_judged_by": "r37_lowstar_exemption_gemini_r1",
+   "card_judged_at": "2026-12-20",
    "card_notes": "",
    "card_status": "VERIFIED",
    "members": [
@@ -168419,7 +169107,8 @@
      "position": "딜러",
      "euphoria_state": "1광상",
      "euphoria_status": "VERIFIED",
-     "euphoria_evidence": "소속 파티 슬롯 값 상속(q122 슬롯 1 1광상) — 표본 원문 광상 표기 없음"
+     "euphoria_evidence": "소속 파티 슬롯 값 상속(q122 슬롯 1 1광상) — 표본 원문 광상 표기 없음",
+     "portray": 0
     },
     {
      "slot_no": 2,
@@ -168427,7 +169116,9 @@
      "position": "딜러",
      "euphoria_state": "BASE",
      "euphoria_status": "VERIFIED",
-     "euphoria_evidence": "소속 파티 슬롯 값 상속(q122 슬롯 2 미광상) — 표본 원문 광상 표기 없음"
+     "euphoria_evidence": "소속 파티 슬롯 값 상속(q122 슬롯 2 미광상) — 표본 원문 광상 표기 없음",
+     "portray": null,
+     "portray_exempt": "STAR_LE_5"
     },
     {
      "slot_no": 3,
@@ -168435,7 +169126,8 @@
      "position": "서폿",
      "euphoria_state": "1광상",
      "euphoria_status": "VERIFIED",
-     "euphoria_evidence": "소속 파티 슬롯 값 상속(q122 슬롯 3 1광상) — 표본 원문 광상 표기 없음"
+     "euphoria_evidence": "소속 파티 슬롯 값 상속(q122 슬롯 3 1광상) — 표본 원문 광상 표기 없음",
+     "portray": 0
     },
     {
      "slot_no": 4,
@@ -168443,7 +169135,8 @@
      "position": "탱커",
      "euphoria_state": "BASE",
      "euphoria_status": "VERIFIED",
-     "euphoria_evidence": "탭08: 나르키소스 1광상 미구현(CN·KR·GL·JP 모두) → 미광상"
+     "euphoria_evidence": "탭08: 나르키소스 1광상 미구현(CN·KR·GL·JP 모두) → 미광상",
+     "portray": 0
     }
    ],
    "composition_basis": "direct",
@@ -168502,7 +169195,21 @@
      "reason": "브라우저 대표 랭킹 카드/엔딩 확인(최종 15초 0.2~0.5초 정밀 스캔 미실행)"
     },
     "verdict": "video_no_tab"
-   }
+   },
+   "card_p0_status": "CONFIRMED_P0",
+   "portray_source": "text_meta_ranking_rule",
+   "card_p0_basis": [
+    "rule_notice"
+   ],
+   "card_evidence": [
+    {
+     "field": "rule_notice",
+     "quote": "1.全6星角色均为0塑。",
+     "url": "https://www.bilibili.com/video/BV1xa1jzsEx2",
+     "t": 44,
+     "path": "work/r37_handoff_verify_20261220/meta_muse_36/extracted/workC/evidence/BV1xa1jzsEx2_rule_notice.jpg"
+    }
+   ]
   },
   {
    "sample_id": "SMP-1538",
@@ -181853,8 +182560,8 @@
    },
    "has_card_party": "yes",
    "card_evidence_source": "랭킹 카드 원문 인쇄(TOP.N·점수·队伍组成) — card_093.webp",
-   "card_judged_by": "r23-135",
-   "card_judged_at": "2026-12-15",
+   "card_judged_by": "r37_lowstar_exemption_gemini_r1",
+   "card_judged_at": "2026-12-20",
    "card_status": "VERIFIED",
    "members": [
     {
@@ -181865,7 +182572,8 @@
      "position_evidence": "파티 정의 슬롯(카드 4인 집합 일치)",
      "euphoria_state": "1광상",
      "euphoria_status": "UNVERIFIED",
-     "euphoria_evidence": "R23 카드 0塑 표기(전원 0형상) — 광상 화면 판독 아님"
+     "euphoria_evidence": "R23 카드 0塑 표기(전원 0형상) — 광상 화면 판독 아님",
+     "portray": 0
     },
     {
      "slot_no": 2,
@@ -181875,7 +182583,9 @@
      "position_evidence": "파티 정의 슬롯(카드 4인 집합 일치)",
      "euphoria_state": "1광상",
      "euphoria_status": "UNVERIFIED",
-     "euphoria_evidence": "R23 카드 0塑 표기(전원 0형상) — 광상 화면 판독 아님"
+     "euphoria_evidence": "R23 카드 0塑 표기(전원 0형상) — 광상 화면 판독 아님",
+     "portray": null,
+     "portray_exempt": "STAR_LE_5"
     },
     {
      "slot_no": 3,
@@ -181886,7 +182596,8 @@
      "euphoria_state": "BASE",
      "euphoria_status": "UNVERIFIED",
      "euphoria_evidence": "R23 카드 0塑 표기(전원 0형상) — 광상 화면 판독 아님 → 광상 없음(BASE)",
-     "euphoria_normalized_from": "미광상"
+     "euphoria_normalized_from": "미광상",
+     "portray": 0
     },
     {
      "slot_no": 4,
@@ -181897,7 +182608,8 @@
      "euphoria_state": "BASE",
      "euphoria_status": "UNVERIFIED",
      "euphoria_evidence": "R23 카드 0塑 표기(전원 0형상) — 광상 화면 판독 아님 → 광상 없음(BASE)",
-     "euphoria_normalized_from": "미광상"
+     "euphoria_normalized_from": "미광상",
+     "portray": 0
     }
    ],
    "composition_basis": "direct",
@@ -181942,6 +182654,20 @@
      "restored_from": "v10.6-r23",
      "note": "v10.6-r23 정본 캡처 복원(입력1 병합본이 captures 를 비움)"
     }
+   ],
+   "card_p0_status": "CONFIRMED_P0",
+   "portray_source": "text_meta_ranking_rule",
+   "card_p0_basis": [
+    "rule_notice"
+   ],
+   "card_evidence": [
+    {
+     "field": "rule_notice",
+     "quote": "1.所有角色均为共鸣10，且6星角色均为0塑造",
+     "url": "https://www.bilibili.com/video/BV1bkJz61E1L",
+     "t": 4,
+     "path": "work/base_1676_batch12/captures_bili/BV1bkJz61E1L/rule_notice_01.webp"
+    }
    ]
   },
   {
@@ -181970,8 +182696,8 @@
    },
    "has_card_party": "yes",
    "card_evidence_source": "랭킹 카드 원문 인쇄(TOP.N·점수·队伍组成) — card_094.webp",
-   "card_judged_by": "r23-135",
-   "card_judged_at": "2026-12-15",
+   "card_judged_by": "r37_lowstar_exemption_gemini_r1",
+   "card_judged_at": "2026-12-20",
    "card_status": "VERIFIED",
    "members": [
     {
@@ -181982,7 +182708,8 @@
      "position_evidence": "파티 정의 슬롯(카드 4인 집합 일치)",
      "euphoria_state": "1광상",
      "euphoria_status": "UNVERIFIED",
-     "euphoria_evidence": "R23 카드 0塑 표기(전원 0형상) — 광상 화면 판독 아님"
+     "euphoria_evidence": "R23 카드 0塑 표기(전원 0형상) — 광상 화면 판독 아님",
+     "portray": 0
     },
     {
      "slot_no": 2,
@@ -181993,7 +182720,8 @@
      "euphoria_state": "BASE",
      "euphoria_status": "UNVERIFIED",
      "euphoria_evidence": "R23 카드 0塑 표기(전원 0형상) — 광상 화면 판독 아님 → 광상 없음(BASE)",
-     "euphoria_normalized_from": "미광상"
+     "euphoria_normalized_from": "미광상",
+     "portray": 0
     },
     {
      "slot_no": 3,
@@ -182003,7 +182731,9 @@
      "position_evidence": "파티 정의 슬롯(카드 4인 집합 일치)",
      "euphoria_state": "2광상",
      "euphoria_status": "UNVERIFIED",
-     "euphoria_evidence": "R23 카드 0塑 표기(전원 0형상) — 광상 화면 판독 아님"
+     "euphoria_evidence": "R23 카드 0塑 표기(전원 0형상) — 광상 화면 판독 아님",
+     "portray": null,
+     "portray_exempt": "STAR_LE_5"
     },
     {
      "slot_no": 4,
@@ -182014,7 +182744,8 @@
      "euphoria_state": "BASE",
      "euphoria_status": "UNVERIFIED",
      "euphoria_evidence": "R23 카드 0塑 표기(전원 0형상) — 광상 화면 판독 아님 → 광상 없음(BASE)",
-     "euphoria_normalized_from": "미광상"
+     "euphoria_normalized_from": "미광상",
+     "portray": 0
     }
    ],
    "composition_basis": "direct",
@@ -182058,6 +182789,20 @@
      "shared_ref": false,
      "restored_from": "v10.6-r23",
      "note": "v10.6-r23 정본 캡처 복원(입력1 병합본이 captures 를 비움)"
+    }
+   ],
+   "card_p0_status": "CONFIRMED_P0",
+   "portray_source": "text_meta_ranking_rule",
+   "card_p0_basis": [
+    "rule_notice"
+   ],
+   "card_evidence": [
+    {
+     "field": "rule_notice",
+     "quote": "1.所有角色均为共鸣10，且6星角色均为0塑造",
+     "url": "https://www.bilibili.com/video/BV1bkJz61E1L",
+     "t": 4,
+     "path": "work/base_1676_batch12/captures_bili/BV1bkJz61E1L/rule_notice_01.webp"
     }
    ]
   },

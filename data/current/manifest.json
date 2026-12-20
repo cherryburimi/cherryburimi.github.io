@@ -1,10 +1,10 @@
 {
- "dataset_version": "v10.6-r36",
- "schema_version": "1.5.0",
+ "dataset_version": "v10.6-r37",
+ "schema_version": "1.5.1",
  "base_dataset_version": "v10.6",
  "base_revision": "v10.6-r29",
- "revision": "v10.6-r36",
- "created_at": "2026-12-20T08:47:52+09:00",
+ "revision": "v10.6-r37",
+ "created_at": "2026-12-20T11:19:46+09:00",
  "source_generated_at": "2026-12-20",
  "source_collection": "downloads/cherryburimi_specimens_v10_6.json (1,612행)",
  "user_confirmed_batch": {
@@ -109,7 +109,7 @@
  },
  "snapshot": {
   "immutable": true,
-  "snapshot_id": "edbc09f3f90c8f8f27846435b2dff2d9",
+  "snapshot_id": "3c06ea58e25e1ff66e738551e788cef6",
   "files": [
    {
     "path": "data/current/parties.json",
@@ -119,9 +119,9 @@
    },
    {
     "path": "data/current/specimens.json",
-    "bytes": 25864865,
-    "md5": "2d9c85cd664edb872cee38af49f299a5",
-    "sha256": "a8cfba227bbc6aaeff85840ccf52701593604f2b471a5ac0fc65d59307520a41"
+    "bytes": 25891562,
+    "md5": "64becb899a5b32459292fc8a51e81d5a",
+    "sha256": "4088f1f1c9f5b88777f92f9bf9a08b8a50616c54dcf736ca4a9729f324291ed6"
    },
    {
     "path": "data/current/tab08.json",
@@ -400,9 +400,9 @@
   },
   {
    "path": "data/current/specimens.json",
-   "bytes": 25864865,
-   "md5": "2d9c85cd664edb872cee38af49f299a5",
-   "sha256": "a8cfba227bbc6aaeff85840ccf52701593604f2b471a5ac0fc65d59307520a41"
+   "bytes": 25891562,
+   "md5": "64becb899a5b32459292fc8a51e81d5a",
+   "sha256": "4088f1f1c9f5b88777f92f9bf9a08b8a50616c54dcf736ca4a9729f324291ed6"
   },
   {
    "path": "data/current/tab08.json",
@@ -3271,6 +3271,81 @@
    "loading": "dataset_p1~p7 첫 로드 제거→#snew 펼침 시 동적 로드 · ownPhotoPreload boot 제거→requestIdleCallback 지연(사진 저장 시 즉시) · ai 시트 중복 요청 차단 (R1 Q5 A+C)"
   },
   "unchanged": "표본 5,823 · 유효 4,870 · 격리 953 · 파티 3,683(활성 3,547·deleted 136) · 삭제 92 · SCHEMA 1.5.0 · v14_mmr.js·mmr_v4.js·data.js·r26_ref.js·raid_parties.json 무수정 · 07 정식 98팀·MMR v4 수치 불변",
+  "ledger_after": "표본 5823 · 유효 4870 · rollup_excluded 953 · 파티 3683(활성 3547 · deleted 136)"
+ },
+ "snapshot_pre_r37": {
+  "immutable": true,
+  "snapshot_id": "edbc09f3f90c8f8f27846435b2dff2d9",
+  "files": [
+   {
+    "path": "data/current/parties.json",
+    "bytes": 5062616,
+    "md5": "6b68969042ca963b9e88232f3fe28139",
+    "sha256": "890a92dfd50a974822f98c313329d684bed828a7e3ae64b1fbad20ae788985ad"
+   },
+   {
+    "path": "data/current/specimens.json",
+    "bytes": 25864865,
+    "md5": "2d9c85cd664edb872cee38af49f299a5",
+    "sha256": "a8cfba227bbc6aaeff85840ccf52701593604f2b471a5ac0fc65d59307520a41"
+   },
+   {
+    "path": "data/current/tab08.json",
+    "bytes": 404193,
+    "md5": "53fe058fa2ff956dc3478e20e6a00d58",
+    "sha256": "08949b8f85d66ed81b3a80bde25eb413c909c4195b16c480bf1b4cc0e3356ee2"
+   }
+  ]
+ },
+ "r37_apply": {
+  "date": "2026-12-20",
+  "revision": "v10.6-r37",
+  "schema": "1.5.1",
+  "validator": "v1.17",
+  "basis": "제미나이 총괄 R1(2026-12-20) Q1~Q17 확정 · 사용자 승인(A안 + 오늘 UI 4건) · R37_HANDOFF_AUDIT_REPORT.md §5·§7 · 수집팀 r35 통합 회신(45장·메타 정리) · 수집팀 JP6 최종 추가본(6장) · 수집팀장 최종 마감 회신(BV1WiNK66ETZ 댓글 98/98 · BV13·BV1xa 규칙 범위 확정)",
+  "lowstar_exemption": {
+   "policy": "5★ 이하(마틸다·은빛 이글) 형상 검증 면제 A안 — 6★ 슬롯 portray=0 · 5★ 슬롯 portray=null + portray_exempt=\"STAR_LE_5\"",
+   "promoted": 32,
+   "effective": 29,
+   "rollup_excluded": 3,
+   "six_star_slots_portray_0": 96,
+   "five_star_slots_exempt": 32,
+   "by_bv": {
+    "BV16nk6zuEao": 9,
+    "BV1bkJz61E1L": 8,
+    "BV13SH56QE7B": 8,
+    "BV1WiNK66ETZ": 3,
+    "BV1xa1jzsEx2": 4
+   },
+   "rule_conflict": "BV13·BV1xa — 공식 규칙 카드(1.全6星角色均为0塑。) 기준(수집팀 공식 확인 2026-12-20) · 제목·댓글 약칭(全0塑造/全都是0塑) 혼재 · A안(5★ 이하 형상 검증 제외·6★ 0塑 충족 시 CONFIRMED_P0) 확정 · 제목/댓글 全0塑는 5★ 근거로 미채택",
+   "evidence_addendum": {
+    "bv": "BV1WiNK66ETZ",
+    "comments_total": 98,
+    "top_level": 43,
+    "reply": 55,
+    "pinned": 0,
+    "up_owner_comments": 0,
+    "low_rarity_portray_mentions": 0,
+    "broader_portray_hits": 9,
+    "comments_file_md5": "a00d72e6f1f452d1e8439997107cd229",
+    "comments_file_drive_id": "1QketXHKqOjZ-ORTXmK8T-s57y4Dn1jgW",
+    "targets": [
+     "SMP-0282",
+     "SMP-0283",
+     "SMP-0284"
+    ],
+    "verify_path": "work/r37_comments_verify_20261220/verify_comments_98.json"
+   },
+   "unchanged": "공급·MMR v4·공식 98팀·06 명함 카운트 불변(mmr_v4.js 무수정)"
+  },
+  "sample_pack_06": "51장(36+9+6) 통합 스테이징 — 표준 88→139 · regular 78 · joint 61 · 매트릭스 60칸(0장 0칸·1장 5칸·충분 55칸) · JP6 최종 추가본 6장(regular 2 JP 3·joint 7 JP 2·joint 6 JP 1) · quality low_res_verified 5건 제거 · SCREEN_TYPE_STANDARD v1.3(EN 7단계 Arcane Skill 단수·8-2 JP 앵커 확정)",
+  "ui": {
+   "joint_contrast": "06 레이드 인덱스 .nper.joint b·.sidx .ib.joint 라이트 테마 #1c5a84 (배경 #efe5d2 대비 5.91:1) · 다크 #4f9dd0 유지",
+   "joint_spacing": "\"공동보도\" → \"공동 보도\" 화면 노출 11곳 치환 + 08 ex-samples(catLab)·06 레이드 인덱스(verDisp) 표시 레이어 매핑 · 데이터 값·키·클래스 불변",
+   "star_cleanup": "01 탭 * — 애슐링·드레이크·사냥 서약의 마녀 릴리아·나르키소스 kr:true(제거) · 에블린·페르히타 유지 · 보스 탄환의 겨울 * 제거(한섭 4.0) · 4.1 보스 3종 유지",
+   "keyboard": "01 탭 .owncard Enter/Space 위임 핸들러(Space 스크롤 방지) + 파티 자동 모드 재렌더 후 data-own-id 초점 복원"
+  },
+  "unchanged": "표본 5,823 · 유효 4,870 · 격리 953 · 파티 3,683(활성 3,547·deleted 136) · 삭제 92 · v14_mmr.js·mmr_v4.js·r26_ref.js·raid_parties.json 무수정 · 07 정식 98팀·MMR v4 수치 불변 · 06 인라인 3,931행 불변",
   "ledger_after": "표본 5823 · 유효 4870 · rollup_excluded 953 · 파티 3683(활성 3547 · deleted 136)"
  }
 }

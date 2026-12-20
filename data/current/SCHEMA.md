@@ -1,15 +1,26 @@
-# v10.6-r35 데이터셋 스키마 초안 (schema 1.5.0) — r35 드라이런용
+# v10.6-r37 데이터셋 스키마 (schema 1.5.1) — 표준 적용본
 
-- **상태**: **초안 · 드라이런 전용 · 원장 미반영** (2026-12-20, `work/r35_dryrun_20261220/` 전용)
-  - 이 문서는 `work/gh-pages-reverse1999-dpr/data/current/SCHEMA.md`(schema **1.4.1**)를 기준으로, 사용자가 승인한 제미나이 추천안 A~O(선택지 J: 사각지대 10건 원문 확인 후 처리, 선택지 L: `discard_reasons`는 캡처 파기 사유로 확정)를 반영한 **1.5.0 초안**이다.
-  - 원본 원장·`work/tools/validate_new_sample.py`(v1.15)·`tab08.json`·공용 마스터 폴더·라이브 사이트·미니앱은 **무수정**. 모든 검증은 `work/r35_dryrun_20261220/ledger_copy/` 임시 사본에서만 했다.
-  - 1.4.1 문서의 나머지 절(파일 목록·로더 계약·탭08·레이드 파티·ID 규칙·표본 등록 규칙·검증)은 그대로 유효하며, 이 문서는 **1.5.0 에서 바뀌는 필드·enum·규칙**을 정의한다.
-- **기준선**: v10.6-r34 · SCHEMA 1.4.1 · 검증기 v1.15 (`--ledger-check` PASS · FAIL 0 · WARN 13)
-- **참조 설계**: `work/r35_design_20261219/R35_GEMINI_DESIGN_PROPOSAL.md`(R1·R2·R3-Q1~Q3 합성안. R3-Q4·R4 표는 모델 드리프트로 폐기)
+- **상태**: **적용본 — r35(1.5.0) · r37(1.5.1) 원장 반영 완료** (2026-12-20 · r35 `v10.6-r35` · r37 `v10.6-r37`)
+  - 1.5.0 은 r35 드라이런(`work/r35_dryrun_20261220/`)에서 검증 후 `v10.6-r35` 원장에 반영됐고(325건 주입 → 395건), **1.5.1 은 r37(`v10.6-r37` · `work/r37_staging_20261220/`)** 에서 5★ 이하 형상 검증 면제(A안 · 제미나이 총괄 R1 Q1~Q9)를 반영해 `members[].portray_exempt` 신설 · `portray_source` 정의 확장 · `card_p0_status` 의미 명문화를 추가한다.
+  - 1.4.1 문서의 나머지 절(파일 목록·로더 계약·탭08·레이드 파티·ID 규칙·표본 등록 규칙·검증)은 그대로 유효하며, 이 문서는 **1.5.0·1.5.1 에서 바뀌는 필드·enum·규칙**을 정의한다.
+- **기준선**: v10.6-r36 · SCHEMA 1.5.0 · 검증기 v1.16 (`--ledger-check` PASS · FAIL 0 · WARN 13) → **r37: SCHEMA 1.5.1 · 검증기 v1.17 (`--ledger-check` PASS · FAIL 0 · WARN 13 · 단위 304/304)**
+- **참조 설계**: `work/r35_design_20261219/R35_GEMINI_DESIGN_PROPOSAL.md`(R1·R2·R3-Q1~Q3 합성안. R3-Q4·R4 표는 모델 드리프트로 폐기) · r37 `work/r37_staging_20261220/gemini_r1_response.md`(Q1~Q17 확정) · `work/r37_handoff_verify_20261220/R37_HANDOFF_AUDIT_REPORT.md` §7
 
 ---
 
-## 1. 1.5.0 변경 요약
+## 1. 1.5.0 · 1.5.1 변경 요약
+
+### 1-1. 1.5.1 변경 (r37 · 5★ 이하 형상 검증 면제 A안)
+
+| 구분 | 항목 | 내용 |
+|---|---|---|
+| 필드 신설(선택·nullable) | `members[].portray_exempt` | 5★ 이하 슬롯 형상 검증 면제 표식. enum **`STAR_LE_5`** 1종(확장 여지). 면제 슬롯은 `portray: null` 유지 (`members[].portray` 와 짝) |
+| 정의 확장 | `portray_source: "text_meta_ranking_rule"` | 원문이 6★ 한정 규칙(`全6星角色均为0塑` 등)이면 **6★ 슬롯만 `portray: 0`**, 비(非)6★(5★ 이하) 슬롯은 `portray: null` + `portray_exempt: "STAR_LE_5"` 면제. `全0塑` 규칙이면 전 슬롯 0 |
+| 의미 명문화 | `card_p0_status: "CONFIRMED_P0"` | **파티 단위 0塑(명함) 조건 충족** — 형상 근거가 있는 슬롯은 `portray: 0`, 면제 슬롯(5★ 이하)은 `portray: null` + `portray_exempt` 허용 |
+| 검증기 | v1.16 → **v1.17** | `C53_P0_PORTAY_SCOPE` · `C54_PORTRAY_SOURCE_ENUM` 신설(§6) |
+| 원칙 | 5★ 이하 형상 검증 면제 | 5★ 이하(마틸다·은빛 이글)는 형상 검증 대상에서 제외 — 5★ 슬롯은 어떤 경우에도 0으로 추정하지 않는다(추정 금지). r37 승격 32건(유효 29 + 중복 3)은 공급·MMR 불변(A안) |
+
+### 1-2. 1.5.0 변경 (r35)
 
 | 구분 | 항목 | 내용 |
 |---|---|---|
@@ -97,7 +108,7 @@
 |---|---|
 | `gauge_screen` | `2_detail_party` 상세 편성창의 노란 5칸 게이지 프레임 직접 실측 |
 | `text_meta_strict` | 영상 제목·설명·고정댓글 등에 4인(또는 파티 전원) 형상을 직접 명시 |
-| `text_meta_ranking_rule` | 랭킹 영상의 규칙 카드/제목(`全0塑`, `6星角色为0塑造`) 기반 |
+| `text_meta_ranking_rule` | 랭킹 영상의 규칙 카드/제목(`全0塑`, `6星角色为0塑造`, `全6星角色均为0塑`) 기반. 원문이 **6★ 한정**이면 6★ 슬롯만 0, 비6★(5★ 이하)은 `portray: null` + `portray_exempt: "STAR_LE_5"` 면제(r37 1.5.1) |
 | `thumbnail_meta` | 썸네일 이미지 텍스트 판독 — **스키마 규격만 정의**(`portray_source: thumbnail_meta`, `thumbnail_url`, `read_at`), 현재 판독 0건 |
 
 - `portray_source` 는 초상화 식별 축 `recognition_source`(`portrait_image`/`unverified_no_image`)와 **별개 축**이다.
@@ -108,6 +119,7 @@
 | 필드 | 형식 | 설명 |
 |---|---|---|
 | `portray` | 정수 `0~5` 또는 `null` | 부분 관측은 확인된 슬롯만 정수, 미확인은 `null`. 추론 금지 |
+| `portray_exempt` | `"STAR_LE_5"` 또는 생략(**r37 1.5.1 신설**) | 5★ 이하 슬롯 형상 검증 면제 표식. 이 표식이 있으면 `portray` 는 `null` 이어야 한다. 6★ 슬롯에는 붙이지 않는다 |
 | `is_assist` | **Boolean `true`/`false`/`null`** | `协助`/협력 대여 배지. 화면 미확인은 `null` (**문자열 `unknown` 금지**). `portray` 와 독립 |
 
 ### 3-3. `eidolon` 정규화·제거
@@ -137,6 +149,7 @@
 | `UNVERIFIED` 477 · `UNKNOWN` 282 | 759 / 740 | `NO_EVIDENCE` |
 
 - 표준 enum 은 `CONFIRMED_P0` / `NON_P0_FOUND` / `NO_EVIDENCE` (+ null) 세 값뿐이며 `UNVERIFIED`·`UNKNOWN`·`P0_*`·`ALL_P0`·`NON_P0_*` 는 스키마 밖이다.
+- **의미(r37 1.5.1 명문화)**: `CONFIRMED_P0` 는 **파티 단위 0塑(명함) 조건 충족**을 뜻한다 — 형상 근거가 있는 슬롯(보통 6★)은 `portray: 0`, 5★ 이하 면제 슬롯은 `portray: null` + `portray_exempt: "STAR_LE_5"` 허용(4슬롯 전원 `portray: 0` 확인을 뜻하지 않는다).
 - `card_p0_basis`·`card_evidence[].field` 표준 어휘(신규 기입분): `title` · `description` · `rule_notice` (기존 자유 문자열은 r35 드라이런 범위에서 전수 개명하지 않음 — 차기 정리 대상).
 
 ---
@@ -169,9 +182,19 @@
 
 - **보류 99건**(5★ 포함 23 + `BV13SH56QE7B` 75 + `SMP-1853` 1)과 **`SMP-4826 ↔ SMP-1769`** 는 원장 무변경.
 
+### 5-2. r37 5★ 이하 형상 검증 면제 A안 — 32건 승격 (2026-12-20 · 제미나이 R1 Q1~Q9)
+
+- 대상 **32건**(유효 29 + `rollup_excluded` 중복 3: `SMP-1190→1136` · `SMP-1202→1214` · `SMP-1463→1478`): BV별 `BV16nk6zuEao` 9 · `BV1bkJz61E1L` 8 · `BV13SH56QE7B` 8(유효 6) · `BV1WiNK66ETZ` 3 · `BV1xa1jzsEx2` 4(유효 3).
+- 패치 내용: `card_p0_status: "CONFIRMED_P0"` · `portray_source: "text_meta_ranking_rule"` · `card_p0_basis: ["rule_notice"]` · `card_evidence`(BV별 규칙 카드 quote·t·url·path) · `card_judged_by: "r37_lowstar_exemption_gemini_r1"` · `card_judged_at: "2026-12-20"` · 6★ 96슬롯 `portray: 0` · 5★ 32슬롯 `portray: null` + `portray_exempt: "STAR_LE_5"`.
+- 규칙 문구 상충(Q3): `BV13SH56QE7B`(t=43)·`BV1xa1jzsEx2`(t=44)의 영상 규칙 카드 `1.全6星角色均为0塑。`(UP주 작품 내 자막)를 정본 근거로 채택 — 제목/집계자 댓글(`全0塑`)은 5★ 0의 근거로 쓰지 않는다. 기존 `BV1xa` 6★ 18건(`card_p0_basis:["title"]`)은 6★=0 결론이 두 문구 모두에서 참이므로 유지.
+- 무영향 실증: S2 공급 집합·셀·MMR v4 지표·공식 98팀 재현·06 명함 카운트 불변(A안) · `mmr_v4.js` 무수정.
+- **승격 근거 보강 — `BV1WiNK66ETZ` 댓글 98/98 전수(2026-12-20 · 수집팀장 최종 마감 회신 · 로그인 협업)**: Drive `1n6vRRnulhd6RBxrwmNB_eXREu_8Saf-_` → `comments_98_full.json`(`1QketXHKqOjZ-ORTXmK8T-s57y4Dn1jgW`, md5 `a00d72e6…`, sha256 `3549c388…`) · 독립 검증(`work/r37_comments_verify_20261220/verify_comments_98.json`): 총 **98**(최상위 43 · 답글 55) · 고정 댓글 **0/98** · UP주 `射线质态` 댓글·답글 **0/98** · 은빛 이글(`小春雀儿`/Eagle)·5★ 이하 형상(`五星`·`四星`·`三星`·`满塑`·`塑造`·`塑性`) 언급 **0/98** · 수정/삭제 흔적 키워드 0 · 일반 형상 언급 9건(모두 6★ 팀 맥락). → 해당 3건(`SMP-0282`·`SMP-0283`·`SMP-0284` — 은빛 이글 포함 파티)의 `card_comments_audit` 필드·`card_notes` 에 기록(추가 5★ 근거·반증 없음, A안 승격 유지).
+- **규칙 범위 확정 — `BV13SH56QE7B`·`BV1xa1jzsEx2`(수집팀 공식 확인 2026-12-20)**: 공식 규칙 카드(`1.全6星角色均为0塑。`)가 기준이며 제목·댓글 약칭(`全0塑造`/`全都是0塑`)이 섞인 것 · A안(5★ 이하 형상 검증 제외 · 6★ 0塑 충족 시 파티 `CONFIRMED_P0` 승격) 처리로 확정 — `meta.r37_apply.evidence_addendum.rule_scope_confirmation` 기록.
+- `card_comments_audit`(r37 선택 기록 필드 — 검증기 규칙 대상 아님 · 댓글 전수 감사 증빙 구조체) · `meta.r37_apply.evidence_addendum`.
+
 ---
 
-## 6. 검증기 v1.16 규칙 표 (C40~C52) — 최종 합성안
+## 6. 검증기 v1.16~v1.17 규칙 표 (C40~C54)
 
 원칙: **필드 존재 기반 트리거(Field-Presence Trigger)**. 신규 규칙은 해당 신규 필드(`screen_type`·`track`·`ui_lang`·`portray_source`·`is_assist`·`discard_reasons`·`adopted_fields`·`is_auto`·`euphoria_status` PRE_RELEASE)가 있을 때만 발동한다.
 `--ledger-check`(원장 자체 검사)는 레거시 유예, `--handoff`(1단계 인계)는 엄격(FAIL)이다.
@@ -192,6 +215,8 @@
 | **C51A_JOINT_TRACK_FAIL** | `C6_JOINT_MODE` 해당 표본 (ledger·sample 은 `track` 존재 시에만) | `track == joint` 누락/불일치 금지 | FAIL | FAIL |
 | **C51B_JOINT_J0_WARN** | `track == joint` 표본 | `screen_type == J0_joint_summary` 캡처 부재 → 경고 | WARN | FAIL |
 | **C52_UI_LANG_ENUM** | `ui_lang` 기재 | `KR`/`CN`/`EN`/`JP`/`TW` 중 하나 | FAIL | FAIL |
+| **C53_P0_PORTAY_SCOPE** (v1.17) | `card_p0_status == CONFIRMED_P0` ∧ `portray_source == text_meta_ranking_rule`(루트/멤버) | ⓐ 6★ 슬롯은 `portray == 0` 필수 ⓑ `portray_exempt == STAR_LE_5` 슬롯은 `portray == null` 필수 ⓒ `portray_exempt` ∈ `STAR_LE_5` ⓓ 6★ 슬롯에 `portray_exempt` 부착 금지 (별 등급은 `ssot_chars.json` `star`) | FAIL | FAIL |
+| **C54_PORTRAY_SOURCE_ENUM** (v1.17) | 루트·멤버 `portray_source` 기재 | `PORTRAY_SOURCES` 4종(`gauge_screen`·`text_meta_strict`·`text_meta_ranking_rule`·`thumbnail_meta`) 중 하나 | FAIL | FAIL |
 
 **합성 메모(검수 확인 요청)**
 1. C40 은 `screen_type`+`track` enum, C52 는 `ui_lang` enum 을 맡아 이중 보고를 피했다(원 표의 "C40 에서 track/ui_lang 도" 문구에서 `ui_lang` 몫을 C52 로 분리).
@@ -207,3 +232,5 @@
 - **`[r35 즉시 원장 정규화]`**: `card_p0_status` 3값 매핑 · `eidolon` 제거 → `portray`/`is_assist` · `RULE_INFERRED` null 원복 · 미기재 PRE_RELEASE 62슬롯 부여 · r35 325건 주입. 임시 사본 드라이런에서 `--ledger-check` **PASS · FAIL 0 · WARN 13** 확인.
 - **`[차기 라운드 점진 적용]`**: 기존 4,838캡처의 `screen_type`·`track`·`ui_lang` 개별 태깅(수집팀/재태깅 배치). `thumbnail_meta` 판독분은 현재 0건.
 - 불변: `tab08.json`, `raid_parties.json`, `v14_mmr.js`, `mmr_v4.js`, `r26_ref.js`, 원본 `validate_new_sample.py`(v1.15).
+- **`[v1.17 검증기]` (r37)**: C53~C54 를 `validate_new_sample.py` v1.17 에 구현 · 단위 테스트 `test_validator_v17.py`(v1.16 회귀 289 + 신규 15 = **304/304**). r36 원장 → v1.17 `--ledger-check` **PASS · FAIL 0 · WARN 13** · r37 패치 원장 → **PASS · FAIL 0 · WARN 13**.
+- **`[r37 원장 반영]`**: 5★ 이하 면제 32건 승격(§5-2). `mmr_v4.js`·`v14_mmr.js` 무수정 · 표본 5,823 · 유효 4,870 · 격리 953 불변.
