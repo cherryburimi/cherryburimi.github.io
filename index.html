@@ -1508,21 +1508,21 @@ body[data-vt="1"] .vsortbar{display:inline-flex}
 
 .hgraph{margin:8px 0 2px;padding:8px 10px;border:1px solid var(--line-soft);border-radius:6px;background:rgba(0,0,0,.10)}
 .gtitle{display:flex;justify-content:space-between;gap:8px;font-size:9px;color:var(--tx-faint);margin-bottom:5px}
-.grow{display:grid;grid-template-columns:34px 1fr 62px;align-items:center;gap:6px;margin-top:3px}
+.grow{display:grid;grid-template-columns:34px 1fr minmax(62px,max-content);align-items:center;gap:6px;margin-top:3px}
 .grow .gl{font-family:var(--f-mono);font-size:8.5px;color:var(--tx-dim);white-space:nowrap}
 .gtrack{position:relative;height:10px;border-radius:5px;background:rgba(255,255,255,.05);overflow:hidden}
 .gtrack i{position:absolute;left:0;top:0;bottom:0;border-radius:5px}
-.grow .gv{font-family:var(--f-mono);font-size:8.5px;color:var(--tx-dim);text-align:right}
+.grow .gv{font-family:var(--f-mono);font-size:8.5px;color:var(--tx-dim);text-align:right;white-space:nowrap}
 .g5 .gtrack{background:rgba(201,168,108,.08)}
 
 .sumgraph{margin:8px 0 2px;padding:9px 11px;border:1px solid var(--line-soft);border-radius:6px}
 .sumgraph .stot{display:flex;align-items:baseline;gap:7px;margin-bottom:6px}
 .sumgraph .stot b{font-family:var(--f-mono);font-size:19px;color:var(--clr-raid)}
 .sumgraph .stot span{font-size:9px;color:var(--tx-faint)}
-.sumgraph .sroom{display:grid;grid-template-columns:56px 1fr 60px;gap:6px;align-items:center;margin-top:2px}
+.sumgraph .sroom{display:grid;grid-template-columns:56px 1fr minmax(60px,max-content);gap:6px;align-items:center;margin-top:2px}
 .sumgraph .sroom i.n{font-family:var(--f-mono);font-size:8.5px;color:var(--tx-dim)}
 .sumgraph .sroom .gtrack{height:7px}
-.sumgraph .sroom .gv{font-family:var(--f-mono);font-size:8.5px;text-align:right;color:var(--tx-dim)}
+.sumgraph .sroom .gv{font-family:var(--f-mono);font-size:8.5px;text-align:right;color:var(--tx-dim);white-space:nowrap}
 
 .bossinfo{border:1px solid var(--line-soft);border-radius:6px;margin:4px 0 8px;background:rgba(0,0,0,.08)}
 .bossinfo>summary{list-style:none;cursor:pointer;padding:7px 10px;font-size:10px;color:var(--tx-dim);display:flex;gap:6px;align-items:center}
@@ -1634,7 +1634,9 @@ body[data-view="graph"] #graph-view{display:block}
 .gnote{margin:4px 0 0;font-size:9.5px;line-height:1.55;color:var(--tx-faint);word-break:keep-all}
 .glegend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px;vertical-align:-1px}
 
-/* 2026-12-16 (샤드2 A3) — 순위 라벨("31위 · 일반")이 잘리지 않도록 점수 열을 내용 폭까지 늘린다(최소 46px, 넘치면 그만큼만 커지고 막대가 줄어든다) */
+/* 2026-12-16 (샤드2 A3) — 순위 라벨("31위 · 일반")이 잘리지 않도록 점수 열을 내용 폭까지 늘린다(최소 46px, 넘치면 그만큼만 커지고 막대가 줄어든다)
+   2026-12-20 — 소수점 포함 만 단위(15,322.4)가 고정 폭(42~80px)에 잘리지 않도록 모든 그래프 변형의 점수 열을 max-content 하한으로 통일.
+   아래 축(.gax.gbot)은 .gmain의 3번째 열(막대 열) 안에 두어 점수 열이 넓어져도 축 정렬이 자동으로 맞는다. */
 .gmain{display:grid;grid-template-columns:101px minmax(46px,max-content) 1fr;column-gap:5px;align-items:start}
 .glabels{min-width:0}
 .growlab{display:flex;align-items:center;gap:1px;height:42px;min-width:0}
@@ -1671,7 +1673,6 @@ body[data-view="graph"] #graph-view{display:block}
 .gwrap.compact.g01 .gtot b[data-kind="virt"]{font-size:calc(9.5px * var(--nw-k,1))}
 
 .gwrap.compact .gmain{grid-template-columns:87px minmax(42px,max-content) 1fr}
-.gwrap.compact .gaxis{grid-template-columns:134px 1fr}
 .gwrap.compact .growlab,.gwrap.compact .growb,.gwrap.compact .gtot{height:32px}
 .gwrap.compact .gface{width:20px;height:20px;--fs:20px}
 .gface .geuph,.gface .gcmb{
@@ -1692,10 +1693,8 @@ body[data-view="graph"] #graph-view{display:block}
   font-family:var(--f-mono);font-size:8.5px;color:var(--tx-dim);background:var(--panel2)}
 .gzoom:active{color:var(--gold-hi);border-color:var(--gold)}
 
-.grange .gmain{grid-template-columns:101px 80px 1fr;column-gap:5px}
-.grange .gaxis{grid-template-columns:186px 1fr;column-gap:5px}
-.gwrap.compact .grange .gmain{grid-template-columns:87px 72px 1fr}
-.gwrap.compact .grange .gaxis{grid-template-columns:164px 1fr}
+.grange .gmain{grid-template-columns:101px minmax(80px,max-content) 1fr;column-gap:5px}
+.gwrap.compact .grange .gmain{grid-template-columns:87px minmax(72px,max-content) 1fr}
 .grng-row{position:relative}
 
 .grng-guide{position:absolute;top:50%;height:1px;margin-top:-.5px;border-radius:1px;opacity:.42;pointer-events:none}
@@ -1710,8 +1709,8 @@ body[data-view="graph"] #graph-view{display:block}
 .gwrap.compact .gtot em{font-size:7px}
 .glegend .glg-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px;vertical-align:-1px;
   background:var(--gold-hi);box-shadow:0 0 0 2px rgba(201,168,108,.18)}
-.gaxis{display:grid;grid-template-columns:152px 1fr;column-gap:5px;margin-top:6px}
 .gax{grid-column:2;position:relative;height:16px;border-top:1px solid var(--line-soft)}
+.gax.gbot{grid-column:3;margin-top:6px}
 .gax span{position:absolute;top:3px;transform:translateX(-50%);font-family:var(--f-mono);font-size:7.5px;color:var(--tx-faint)}
 .gax span:first-child{transform:none}
 .gax span:last-child{transform:translateX(-100%)}
@@ -2275,8 +2274,8 @@ details.scand>div{padding:0 9px 10px}
 .ssort button{min-height:30px;padding:0 9px;border:1px solid var(--line-soft);border-radius:7px;background:transparent;color:var(--tx-dim);font-size:11.5px}
 .ssort button[aria-pressed="true"]{border-color:var(--gold);color:var(--gold-hi);background:rgba(201,168,108,.14);font-weight:600}
 
-.gwrap.g-ev .gmain{grid-template-columns:126px 46px 1fr}
-.gwrap.compact.g-ev .gmain{grid-template-columns:108px 42px 1fr}
+.gwrap.g-ev .gmain{grid-template-columns:126px minmax(46px,max-content) 1fr}
+.gwrap.compact.g-ev .gmain{grid-template-columns:108px minmax(42px,max-content) 1fr}
 .gwrap.g-ev .growlab,.gwrap.g-ev .growb,.gwrap.g-ev .gtot{height:58px}
 .gwrap.compact.g-ev .growlab,.gwrap.compact.g-ev .growb,.gwrap.compact.g-ev .gtot{height:48px}
 .growlab{flex-wrap:wrap;align-content:center}
@@ -2428,7 +2427,7 @@ body[data-view="graphinline"] #v85-list,body[data-view="graphinline"] .v85auto,b
 .pmain .psets{top:6px;right:calc(50% - 26px);left:auto;bottom:auto}
 .pslot .palts .psets{top:19px;left:50%;transform:translateX(-50%)}
 /* ② 02 구간 DPR 14행 그래프: 초상화 4개 1줄 + 파티명 + 3색 누적 + 결손 빈칸 */
-.gwrap.gb2 .gmain{grid-template-columns:126px 56px minmax(0,1fr);column-gap:6px}
+.gwrap.gb2 .gmain{grid-template-columns:126px minmax(56px,max-content) minmax(0,1fr);column-gap:6px}
 .gwrap.gb2 .glabels .growlab{height:52px;flex-wrap:wrap;align-content:center;gap:1px 2px}
 .gwrap.gb2 .gface{width:24px;height:24px;--fs:24px;border-radius:3px}
 .gwrap.gb2 .gface .geuph{font-size:7px;padding:0 1.5px;right:-2px;top:-6px;border-radius:4px}
@@ -2452,14 +2451,14 @@ body[data-view="graphinline"] #v85-list,body[data-view="graphinline"] .v85auto,b
 .gwrap.gb2 .glegend i{display:inline-flex;align-items:center;gap:3px;font-style:normal;white-space:nowrap}
 .gwrap.gb2 .glegend s{display:inline-block;width:9px;height:9px;border-radius:2px;text-decoration:none}
 @media (min-width:760px){
-  .gwrap.gb2 .gmain{grid-template-columns:170px 66px minmax(0,1fr)}
+  .gwrap.gb2 .gmain{grid-template-columns:170px minmax(66px,max-content) minmax(0,1fr)}
   .gwrap.gb2 .gface{width:28px;height:28px;--fs:28px}
   .gwrap.gb2 .gname{font-size:10.5px}
   .gwrap.gb2 .gver{display:inline}
 }
 @media (max-width:430px){
   .gwrap.gb2 .gface{width:23px;height:23px;--fs:23px}
-  .gwrap.gb2 .gmain{grid-template-columns:122px 54px minmax(0,1fr);column-gap:5px}
+  .gwrap.gb2 .gmain{grid-template-columns:122px minmax(54px,max-content) minmax(0,1fr);column-gap:5px}
 }
 /* v9.9c — 라벨: 이름은 1줄 유지, `결손` 칩은 자리가 없으면 둘째 줄로 (412 라벨 열 122px 넘침 제거) */
 .gwrap.gb2 .gname{display:flex;flex-wrap:wrap;align-items:center;column-gap:3px;row-gap:1px;white-space:normal;line-height:1.25}
@@ -3754,7 +3753,7 @@ body[data-view="graphinline"] #v85-list,body[data-view="graphinline"] .v85auto,b
 
 <footer class="pfoot">
   <p class="sig">Reverse : 1999 · DPR Archive</p>
-  <p class="sigmeta" id="deploy-meta">데이터 v10.6-r38 · 콘텐츠 커밋 7f51643 · 화면 갱신 2026-12-20</p>
+  <p class="sigmeta" id="deploy-meta">데이터 v10.6-r38 · 콘텐츠 커밋 PENDING · 화면 갱신 2026-12-20</p>
 </footer>
 
 </div>
@@ -4787,8 +4786,8 @@ function gChartHTML(spec){
   h+='<div class="gbars"><div class="glines">'+_grid
     +'</div>'+rows.map(function(r){ return '<div class="growb">'+gBarHTML(r,max)+'</div>'; }).join('')
     +(_k1? '<div class="g1kax">'+_k1+'</div>':'')+'</div>';
+  h+='<div class="gax gbot" aria-hidden="true">'+axTicks()+'</div>';
   h+='</div>';
-  h+='<div class="gaxis"><div class="gax">'+axTicks()+'</div></div>';
   /* P1-11 — 턴 구간 막대에는 1턴~10턴 눈금과 범례를 붙인다(색 = 턴, 밝을수록 초반)
      2026-12-16 (P1-8) — lt(턴 구간 표시)를 단 막대도 범례에 넣는다(03 수동레이드의 '후반 11~15턴' 누락 수정).
      구간(단선·중선·장선) 그래프는 아래 names 범례가 따로 있으므로 턴 범례를 그리지 않는다. */
@@ -4903,10 +4902,10 @@ function gRangeHTML(spec){
         +'<span class="grng-dot" style="left:'+mp.toFixed(3)+'%;background:'+c+'"></span>'
         +'</div>';
     }).join('')+'</div>';
-  h+='</div>';
-  h+='<div class="gaxis"><div class="gax">'
+  h+='<div class="gax gbot" aria-hidden="true">'
     +[0,1000,2000,3000].map(function(v){ return '<span style="left:'+pct(v).toFixed(3)+'%">'+fmt(v)+(v===3000? '만':'')+'</span>'; }).join('')
-    +'</div></div>';
+    +'</div>';
+  h+='</div>';
   h+='<p class="gnote">환산 기준: 100점 = 1,500만 점 / 표준편차 = √(분산) 만 점. 가운데 점 = 대표값, 좌우 선분 = ±1σ.</p>';
   return h+'</div>';
 }
@@ -17034,7 +17033,7 @@ button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible,
     var _gchart = window.gChartHTML;
     window.gChartHTML = function () {
       var out = _gchart.apply(this, arguments);
-      if (out && (out.indexOf('g1kax') >= 0 || out.indexOf('gaxis') >= 0)) scheduleFit();
+      if (out && (out.indexOf('g1kax') >= 0 || out.indexOf('gbot') >= 0 || out.indexOf('gaxis') >= 0)) scheduleFit();
       return out;
     };
   }
