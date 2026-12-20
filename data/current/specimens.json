@@ -3320,6 +3320,16 @@
      "SMP-4826 물리 삭제(누적 92) · 고아 파티 C10-SMP-4826 논리 삭제"
     ]
    }
+  },
+  "r36_apply": {
+   "date": "2026-12-20",
+   "revision": "v10.6-r36",
+   "workspace": "work/r36_staging_20261220/",
+   "basis": "제미나이 총괄 R1(2026-12-20) Q1 승인 · 사용자 \"레이비르 정정은 하고\"",
+   "name_fix": {
+    "character": "레비스 → 레이비스 (CHR-124 Rabies) — SMP-5883 members/damage_share character_name",
+    "scope": "specimens 2 · parties(ag4_p383) 2 · tab08 1 · ssot_chars/ssot.js · sample.js·dataset 재빌드"
+   }
   }
  },
  "specimens": [
@@ -638803,7 +638813,7 @@
    "members": [
     {
      "slot_no": 1,
-     "character_name": "레비스",
+     "character_name": "레이비스",
      "position": "딜러",
      "euphoria_state": "BASE",
      "recognition_source": "unverified_no_image",
@@ -638840,7 +638850,7 @@
      {
       "slot_no": 1,
       "screen_row": 1,
-      "character_name": "레비스",
+      "character_name": "레이비스",
       "damage": 1128618,
       "share_pct": 98.22
      },

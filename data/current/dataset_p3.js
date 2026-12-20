@@ -1,5 +1,5 @@
-/*! data/current/dataset.js — 자동 생성(R30, work/r30_final_v2_20261219/build_dataset_r30_v2.py · JSON 공백 최소화 동치, r33 재생성). 직접 수정 금지. */
-/*! v10.6-r35 데이터셋 7분할 3/7 — p1 뒤에 로드되어야 한다. */
+/*! data/current/dataset.js — 자동 생성(R30, work/r30_final_v2_20261219/build_dataset_r30_v2.py · JSON 공백 최소화 동치, r33 재생성 · r36 이름 정정). 직접 수정 금지. */
+/*! v10.6-r36 데이터셋 7분할 3/7 — p1 뒤에 로드되어야 한다. */
 (function(){
 var G=window.__PICKLE_DS_R26_STAGE;
 if(!G||!G.SA){window.PICKLE_DS_R26_PARTIAL=1;return;}

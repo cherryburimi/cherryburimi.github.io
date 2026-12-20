@@ -1,5 +1,13 @@
 # v10.6-r10 (2026-12-14) — 4회차: 사용자 승인 11건 정정 (제미나이 R1 승인)
 
+## v10.6-r36 (2026-12-20) — 이름 정본 정정(레비스→레이비스) · 02 탭 접근성·칩·한자 정리 · 첫 방문 로딩 경량화 — 스테이징
+
+- 근거: 제미나이 총괄 R1(`work/r36_staging_20261220/gemini_r1_response.md`, Q1~Q5) · 사용자 지시 `"레이비르 정정은 하고 / 보류 후보는 제미나이 총괄 협업"` · 2026-12-20부터 GitHub Pages 전용(앱 내 미니앱 동기화 중단). 작업장 `work/r36_staging_20261220/`(스테이징 전용 — 정본·라이브·마스터 무수정).
+- **이름 정본 `레비스 → 레이비스`(CHR-124 Rabies)**: `ssot_chars.json` ko/ko_t08=`레이비스`·ko_old=`레비스`(거꾸로 기록 정정) · `tab08.json` name_ko · `ssot.js` CH 임베드(alias 맵 레비스/레이비스 유지) · `specimens.json` SMP-5883 2곳 · `parties.json` ag4_p383 2곳 · `sample.js`·dataset 7분할 재빌드 · 검증기 `NAME_ALIASES += 레비스→레이비스` + 단위 테스트 1건(289/289 OK).
+- **02 탭 접근성·칩·한자(R1 Q2~Q4)**: ① `renderRaidBody()` 재렌더 시 `#raid-body` 내부 활성 컨트롤 초점 복원(태그 칩·보스 타일·버전 칩·문자 선택) ② `#chips-raid` 맨 앞 `전체` 칩 신설 — 필터 없음=`전체`만 pressed, 태그 칩 off, 필터 초기화→`전체` ③ `creditKo()` = `射线质态→서셴즈타이` · `幻化凌风→환화링펑`(한자 괄호 제거, `bilibili` 라틴 유지) · 공유 이미지 `images/og-cover-r18.png` 하단 `데이터 출처 · 샤오홍슈 폭우과산일기`(같은 파일명 덮어쓰기).
+- **첫 방문 로딩 경량화(R1 Q5 A+C)**: `dataset_p1~p7`(약 26MB) 첫 로드 defer 7개 제거 → 06 하단 `#snew` 첫 펼침 시 순차 동적 로드 · `ownPhotoPreload` boot 즉시 실행 → load 뒤 `requestIdleCallback`(미지원 2500ms) 지연, 사진 저장 시 즉시 트리거 · 01 첫 화면용 `ai1~ai4` 외 시트·중복 요청 제거. `sample.js`는 현행 유지(B 보류).
+- **불변**: 표본 5,823 · 유효 4,870 · 격리 953 · 파티 3,683(활성 3,547·deleted 136) · 삭제 92 · SCHEMA 1.5.0 · snapshot `edbc09f3f90c8f8f27846435b2dff2d9` · `v14_mmr.js`·`mmr_v4.js`·`data.js`·`r26_ref.js`·`raid_parties.json` 무수정 · 07 정식 98팀·MMR v4 수치 불변.
+
 ## v10.6-r35 (2026-12-20) — SCHEMA 1.5.0 · 검증기 v1.16(C40~C52) · 7단계 화면 기준 · r35 형상 395건(325+70) · SMP-3099↔6312·SMP-1769↔4826 병합 · 이름 정본 통일(태양의 충신·사냥 서약의 마녀 릴리아) · 글린두르 4성 — 스테이징
 
 - 근거: 제미나이 총괄 R5(`work/r35_dryrun_20261220/gemini_r5_response.md`, 드라이런 APPROVED) · R1(`work/r35_staging_20261220/gemini_r1_response.md`, Q1 SMP-4826 물리삭제 A · Q2 글린두르 4성 · Q3 r26_ref 표시 문자열 치환 · Q4 홈 정적 요약 축약). 작업장 `work/r35_staging_20261220/`(스테이징 전용 — 정본·라이브·미니앱·Drive 무수정).

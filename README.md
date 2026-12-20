@@ -4,8 +4,8 @@
 
 - 사이트: <https://cherryburimi.github.io/>
 - 정적 페이지: [/dpr/](https://cherryburimi.github.io/dpr/) · [/raid/](https://cherryburimi.github.io/raid/) · [/mmr/](https://cherryburimi.github.io/mmr/)
-- 본 미니앱: `af31d5a7-625f-4eda-8859-afb4681327ea` (같은 `index.html`·같은 데이터)
-- 데이터 판본: **v10.6-r35** (스키마 1.5.0 · 정본은 `data/current/manifest.json`)
+- 배포: GitHub Pages(`cherryburimi.github.io`) 전용 — 2026-12-20부터 앱 내 미니앱 동기화는 중단
+- 데이터 판본: **v10.6-r36** (스키마 1.5.0 · 정본은 `data/current/manifest.json`)
 - 화면 갱신: 2026-12-20
 
 ## 화면 구성 (8탭)
@@ -40,7 +40,7 @@ sitemap.xml robots.txt
 ## 배포
 
 1. `main`에 커밋 → GitHub Pages가 자동 반영됩니다.
-2. 본 미니앱은 같은 폴더를 `mini-app update`로 올립니다(저장값은 그대로).
+2. (2026-12-20 중단) 앱 내 미니앱 동기화는 하지 않습니다 — GitHub Pages만 배포합니다.
 3. 배포 후 확인: 콘솔 오류 0 · `/dpr/`·`/raid/`·`/mmr/` 200 · 정적 상위 8행 ↔ 메인 03 상위 8 일치 · 사용자 저장값 유지.
 
 ## 이전 기록

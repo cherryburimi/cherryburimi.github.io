@@ -1,10 +1,10 @@
 {
- "dataset_version": "v10.6-r35",
+ "dataset_version": "v10.6-r36",
  "schema_version": "1.5.0",
  "base_dataset_version": "v10.6",
  "base_revision": "v10.6-r29",
- "revision": "v10.6-r35",
- "created_at": "2026-12-20T01:49:53+09:00",
+ "revision": "v10.6-r36",
+ "created_at": "2026-12-20T08:47:52+09:00",
  "source_generated_at": "2026-12-20",
  "source_collection": "downloads/cherryburimi_specimens_v10_6.json (1,612행)",
  "user_confirmed_batch": {
@@ -109,25 +109,25 @@
  },
  "snapshot": {
   "immutable": true,
-  "snapshot_id": "a83e63d941d42770a296a2ae5f305d75",
+  "snapshot_id": "edbc09f3f90c8f8f27846435b2dff2d9",
   "files": [
    {
     "path": "data/current/parties.json",
-    "bytes": 5062419,
-    "md5": "d6afed074735748bf2cb6040c20a3fe6",
-    "sha256": "026d3ad316c33d9ae268cd43779635d5e57bc2323e3bff86acb62d288185d585"
+    "bytes": 5062616,
+    "md5": "6b68969042ca963b9e88232f3fe28139",
+    "sha256": "890a92dfd50a974822f98c313329d684bed828a7e3ae64b1fbad20ae788985ad"
    },
    {
     "path": "data/current/specimens.json",
-    "bytes": 25864381,
-    "md5": "b940b2f62119808c1f44a6ce0643c26a",
-    "sha256": "92f0b27ae9e6b0a96800b7d62c72e73deb3aa027c9cb01d27cb152e48cea6238"
+    "bytes": 25864865,
+    "md5": "2d9c85cd664edb872cee38af49f299a5",
+    "sha256": "a8cfba227bbc6aaeff85840ccf52701593604f2b471a5ac0fc65d59307520a41"
    },
    {
     "path": "data/current/tab08.json",
-    "bytes": 404190,
-    "md5": "3b06c99004fac1aee1065ba662a29fee",
-    "sha256": "e4c6a66c99514db91d204aac08c72a69cf237ec5169fe821c29b1f7783ed2606"
+    "bytes": 404193,
+    "md5": "53fe058fa2ff956dc3478e20e6a00d58",
+    "sha256": "08949b8f85d66ed81b3a80bde25eb413c909c4195b16c480bf1b4cc0e3356ee2"
    }
   ]
  },
@@ -394,21 +394,21 @@
  "files": [
   {
    "path": "data/current/parties.json",
-   "bytes": 5062419,
-   "md5": "d6afed074735748bf2cb6040c20a3fe6",
-   "sha256": "026d3ad316c33d9ae268cd43779635d5e57bc2323e3bff86acb62d288185d585"
+   "bytes": 5062616,
+   "md5": "6b68969042ca963b9e88232f3fe28139",
+   "sha256": "890a92dfd50a974822f98c313329d684bed828a7e3ae64b1fbad20ae788985ad"
   },
   {
    "path": "data/current/specimens.json",
-   "bytes": 25864381,
-   "md5": "b940b2f62119808c1f44a6ce0643c26a",
-   "sha256": "92f0b27ae9e6b0a96800b7d62c72e73deb3aa027c9cb01d27cb152e48cea6238"
+   "bytes": 25864865,
+   "md5": "2d9c85cd664edb872cee38af49f299a5",
+   "sha256": "a8cfba227bbc6aaeff85840ccf52701593604f2b471a5ac0fc65d59307520a41"
   },
   {
    "path": "data/current/tab08.json",
-   "bytes": 404190,
-   "md5": "3b06c99004fac1aee1065ba662a29fee",
-   "sha256": "e4c6a66c99514db91d204aac08c72a69cf237ec5169fe821c29b1f7783ed2606"
+   "bytes": 404193,
+   "md5": "53fe058fa2ff956dc3478e20e6a00d58",
+   "sha256": "08949b8f85d66ed81b3a80bde25eb413c909c4195b16c480bf1b4cc0e3356ee2"
   }
  ],
  "dealer_conflicts_r7": {
@@ -3229,5 +3229,48 @@
     "sha256": "c97505a19f1cf7161af8dfeff66faa933852da181cd9d0eddb7a9142be637178"
    }
   ]
+ },
+ "snapshot_pre_r36": {
+  "immutable": true,
+  "snapshot_id": "a83e63d941d42770a296a2ae5f305d75",
+  "files": [
+   {
+    "path": "data/current/parties.json",
+    "bytes": 5062419,
+    "md5": "d6afed074735748bf2cb6040c20a3fe6",
+    "sha256": "026d3ad316c33d9ae268cd43779635d5e57bc2323e3bff86acb62d288185d585"
+   },
+   {
+    "path": "data/current/specimens.json",
+    "bytes": 25864381,
+    "md5": "b940b2f62119808c1f44a6ce0643c26a",
+    "sha256": "92f0b27ae9e6b0a96800b7d62c72e73deb3aa027c9cb01d27cb152e48cea6238"
+   },
+   {
+    "path": "data/current/tab08.json",
+    "bytes": 404190,
+    "md5": "3b06c99004fac1aee1065ba662a29fee",
+    "sha256": "e4c6a66c99514db91d204aac08c72a69cf237ec5169fe821c29b1f7783ed2606"
+   }
+  ]
+ },
+ "r36_apply": {
+  "date": "2026-12-20",
+  "revision": "v10.6-r36",
+  "schema": "1.5.0",
+  "basis": "제미나이 총괄 R1(2026-12-20) Q1~Q5 판정 · 사용자 \"레이비르 정정은 하고 / 보류 후보는 제미나이 총괄 협업\" · GitHub Pages 전용(앱 내 미니앱 동기화 중단)",
+  "name_fix": {
+   "character": "레비스 → 레이비스 (CHR-124 Rabies)",
+   "scope": "ssot_chars ko/ko_t08=레이비스·ko_old=레비스 · tab08 name_ko · ssot.js CH 임베드(alias 레비스/레이비스 유지) · specimens SMP-5883 2곳 · parties ag4_p383 2곳 · sample.js·dataset 재빌드 · validator NAME_ALIASES += 레비스→레이비스",
+   "evidence": "yuanaruru KO 위키 · namu.moe · gagether · uttu 클라이언트 데이터(전부 레이비스) · 게임학습팀 12차수 1회차"
+  },
+  "ui": {
+   "focus_restore": "02 탭 renderRaidBody 재렌더 시 #raid-body 내부 활성 컨트롤 초점 복원 (R1 Q2 A)",
+   "raid_chips_all": "02 탭 #chips-raid 맨 앞 전체 칩 신설 · 필터 없음=전체만 pressed · 초기화→전체 (R1 Q3 A)",
+   "chinese_remove": "02 탭 자료 기준 줄 creditKo: 射线质态→서셴즈타이 · 幻化凌风→환화링펑 (bilibili 라틴 유지) · og-cover-r18.png 하단 \"데이터 출처 · 샤오홍슈 폭우과산일기\" 덮어쓰기 (R1 Q4)",
+   "loading": "dataset_p1~p7 첫 로드 제거→#snew 펼침 시 동적 로드 · ownPhotoPreload boot 제거→requestIdleCallback 지연(사진 저장 시 즉시) · ai 시트 중복 요청 차단 (R1 Q5 A+C)"
+  },
+  "unchanged": "표본 5,823 · 유효 4,870 · 격리 953 · 파티 3,683(활성 3,547·deleted 136) · 삭제 92 · SCHEMA 1.5.0 · v14_mmr.js·mmr_v4.js·data.js·r26_ref.js·raid_parties.json 무수정 · 07 정식 98팀·MMR v4 수치 불변",
+  "ledger_after": "표본 5823 · 유효 4870 · rollup_excluded 953 · 파티 3683(활성 3547 · deleted 136)"
  }
 }

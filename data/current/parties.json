@@ -217,6 +217,11 @@
     "ag4_p813",
     "C10-SMP-4826"
    ]
+  },
+  "r36_apply": {
+   "date": "2026-12-20",
+   "revision": "v10.6-r36",
+   "note": "r36 — 이름 정본 정정 레비스→레이비스 (ag4_p383 party_name · slots[0].character_name)"
   }
  },
  "parties": [
@@ -138858,12 +138863,12 @@
   },
   {
    "party_id": "ag4_p383",
-   "party_name": "레비스·다그닥 달리·베티·빌라 파티",
+   "party_name": "레이비스·다그닥 달리·베티·빌라 파티",
    "party_archetype": null,
    "slots": [
     {
      "slot_no": 1,
-     "character_name": "레비스",
+     "character_name": "레이비스",
      "position": "딜러",
      "euphoria_state": "미광상",
      "position_status": "VERIFIED",
