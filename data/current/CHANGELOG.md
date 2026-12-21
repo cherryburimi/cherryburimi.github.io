@@ -1,5 +1,19 @@
 # v10.6-r10 (2026-12-14) — 4회차: 사용자 승인 11건 정정 (제미나이 R1 승인)
 
+## v10.6-r39 (2026-12-21) — Wave02 선별 병합 300(SMP-7548~7847) · HIGH 2건 · r38 원장 정정 4건 · HOLD(10k_unit 42 · 멤버미완 35 · 반올림/서술형 56) · 07 MMR v4 토글 제거 — 스테이징
+
+- 근거: 제미나이 총괄 R1(`work/r39_staging_20261221/gemini_r1_response.md`, 결정 1~6) · R1b(`gemini_r1b_response.md`, Q11~Q16) · 수집팀 2차 대각 검증 4/4 · 뮤즈 작업2(+보완)·작업3·작업1(에3·에4 교차검사) · 에1/에2 교차검사 · 사용자 확정(10k_unit HOLD · 반올림/서술형 score_raw 전 에이전트 HOLD · 뮤즈 작업1 확정 3건 r40 이월, v1.17 + SCHEMA 1.5.2 유지). 작업장 `work/r39_staging_20261221/`(스테이징 전용 — 정본·라이브·앱 내 미니앱·공용 마스터 무수정).
+- **병합 300**: 에1 162(161 + action5 정정 레코드 sND1ALYfTDQ 917,611·gauge [0,0,3,0]) · 에2 34 · 에3 76 · 에4 28 → `SMP-7548~7847` · `r39_p001~300` · 전건 `rollup_excluded:false`(활성). `r39_source`에 출처·R4 이력 보존.
+- **후속 사용자 확정(2026-12-21)**: 반올림/서술형 `score_raw`(만/萬/억/億/W/M/K 등, `total_damage` null·raw_integer 제외) 전 에이전트 일괄 **HOLD 56건**(에1 19·에2 21·에3 13·에4 3) → 병합 356→**300**. 뮤즈 작업1 확정 3건(`SMP-W2B09-004`·`SMP-W2B09-007`·`W2B12-024`)은 HOLD 기록만 남기고 **r40 이월** — 19표본 `hold/r39_muse_task1_r40.json`(확정 3 r40 이월 · 반올림 4 · 멤버미완 4 · `SMP-W2B09-059` HOLD 되돌림 · HOLD 8).
+- **기존 원장 HIGH 2건**: `SMP-5648` source_urls `toGt0D48cDw→IiZtoNsVtZQ`·version_evidence.source_url 치환·captures 실캡처(result t=505) 교체·pre_entry t=520 추가 · `SMP-2778` `card_p0_status NO_EVIDENCE→NON_P0_FOUND`·`portray_source:gauge_screen`·members[3] 루부스카 `portray:1`(원장 슬롯 순서 유지)·detail 캡처(t=2219)·card_evidence.
+- **r38 원장 정정 4건**(뮤즈 작업2 보완 4쌍 중복 확정 · 기존 SMP 유지 · AG3 W2B10-042/043/044/045 제외): `SMP-0406` members[0] 코르부스→울리히(CHR-037)·레콜레타 딜러 position·dealer_afflatus_hit true·direct·portray 0×4·portray_source text_meta_ranking_rule·party `K-270b` 분리 · `SMP-0409`·`SMP-0410` members[2] 몰디르→카론(CHR-032)·direct·portray 0×4·K-274 slots 동반 갱신 · `SMP-0712` members[1] 플러터 페이지→브룸(CHR-023)·position 서폿 유지·direct·party `K-186b` 분리(J 1광상·안조 날라 1광상 USER_CONFIRMED 보호, is_assist 미기재 유지). score_precision은 10k_1dp 유지(R1b Q13, 화면 표기 메모만). `SMP-1625`·`1626`은 중복 아님(4인 상이) 판정 + 점수 신뢰성 메모(R1b Q15).
+- **원장 미편입(HOLD·중복)**: HOLD 10k_unit 42(에1 19·에3 14·에4 9) · 에2 멤버미완 35 · 반올림/서술형 56 · 뮤즈 작업1 19 · action5 신규 HOLD 4(mrEzh0Hice8·NEW-YT-056 3행) · action5 대조 메모 3 · 중복 8 = 4쌍(042/043/044/045) + W2B10-047(→SMP-0703) + W2B11-001(→SMP-0830) + AG4-R38-100(→SMP-1473, 뮤즈 작업3 DUP_CONFIRMED) + action5 원 후보 CN_YT_sND1ALYfTDQ_01(→정정 레코드 대체). `work/r39_staging_20261221/hold/` 보관.
+- **yt38**: 정리본(87행·38편·67캡처 detail) 감사 기록만 — 판정 68/68 현행 원장과 일치(원장 무변경, R1 Q6-A).
+- **UI**: 07 MMR `#v4mmr`의 `[기존 v4 보기]` 토글 제거(`#v4tabs`·`#v4tab`·`#v5tab`·`#v4mmr-body`·v4 렌더러 스크립트 삭제) → v5 단일 보기. `mmr_v4.js`·`mmr_v5.js` 데이터·스크립트 태그 무수정.
+- **검증**: `v1.17 --ledger-check` PASS · FAIL 0 · WARN 28(C14 15·C44 12·C18 1 — 기준선과 동일) · 단위 304/304 · 06 인라인 3,928행(명함 1,328/비명함 905/미확인 1,695 — SMP-2778 승격 반영) · 02 영상 배지 불변 · 불변 md5 유지 · Playwright 검증 PASS.
+- **파생·문서**: manifest `v10.6-r39`·schema 1.5.2 · snapshot `5f29c2b2d3c40c1c1a590670e2653cc5` · dataset 7분할 재생성 · `specimen_numbering.last SMP-7847 / next SMP-7848` · README·CHANGELOG 갱신(SCHEMA.md 무수정).
+- **원장 후**: 표본 **6,123**(+300) · 유효 **5,166**(+300) · `rollup_excluded` 957 · 파티 **3,985**(활성 3,846 · deleted 139) · 삭제 92 · `card_p0_status` CONFIRMED_P0 **1,663** / NON_P0_FOUND **1,160** / NO_EVIDENCE 699 / null 2,601 · `portray_source` text_meta_strict 541 / text_meta_ranking_rule 406 / thumbnail_meta 1 / gauge_screen 82.
+
 ## 07 MMR v5 실배포 (2026-12-21) — Prior–Empirical Hybrid (제미나이 총괄 R1·R1b 확정 · R2 FINAL APPROVED · 데이터 개정 아님)
 
 - 실배포 완료(2026-12-21 · GitHub Pages · 제미나이 총괄 R2 FINAL APPROVED). 정본·라이브·공용 마스터 폴더 v5 반영 완료. 원장 데이터·`manifest.json`·`v14_mmr.js`·`mmr_v4.js`·`r26_ref.js` md5 불변.

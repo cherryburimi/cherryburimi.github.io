@@ -5,8 +5,8 @@
 - 사이트: <https://cherryburimi.github.io/>
 - 정적 페이지: [/dpr/](https://cherryburimi.github.io/dpr/) · [/raid/](https://cherryburimi.github.io/raid/) · [/mmr/](https://cherryburimi.github.io/mmr/)
 - 배포: GitHub Pages(`cherryburimi.github.io`) 전용 — 2026-12-20부터 앱 내 미니앱 동기화는 중단
-- 데이터 판본: **v10.6-r38** (스키마 1.5.2 · 정본은 `data/current/manifest.json`)
-- 화면 갱신: 2026-12-20
+- 데이터 판본: **v10.6-r39** (스키마 1.5.2 · 정본은 `data/current/manifest.json`)
+- 화면 갱신: 2026-12-21
 
 ## 화면 구성 (8탭)
 
@@ -17,8 +17,8 @@
 | 03 명함 DPR | 폭우과산일기 평가표 — 수동일반 10턴 / 수동레이드 15턴 / 자동 / 구간 DPR(3.3·3.2) |
 | 04 명함 수동 DPR | 아이스후드 판본 — 일반·레이드 4.1~ / ~4.0, 판본 합본 |
 | 05 풀형상 수동 DPR | 기린Kt 판본 — 상성/비상성 총피해 |
-| 06 실측 표본 | 레이드 실측 표본 3,931행, 버전·보스·전투방식·상태·중복 필터 |
-| 07 MMR 부록 | 4인 고정 파티 MMR(v14) · 등급 · 수동/자동 비율 · MMR v5 하이브리드(실배포, v4 보기 토글 병존) |
+| 06 실측 표본 | 레이드 실측 표본 3,928행, 버전·보스·전투방식·상태·중복 필터 |
+| 07 MMR 부록 | 4인 고정 파티 MMR(v14) · 등급 · 수동/자동 비율 · MMR v5 하이브리드(실배포 · v5 단일 보기) |
 | 08 비고 | 캐릭터 한·중·영·일 명칭, 레이드 버전·방 대조, 용어 대조표 |
 
 ## 07 MMR v5 (Prior–Empirical Hybrid) — 실배포 완료 (제미나이 총괄 R2 FINAL APPROVED)
@@ -29,7 +29,7 @@
 - **TIER1 51**: R1b-FIX 실측 신뢰도 게이트(실측 v2e LOO 혼합이 LOO MAE 악화: 46.735→47.881)로 `w=1.00` 고정 → `μ_post = μ_theory_cal`(C1 mmr2 actual-masked 이론-only LOO). **유지 PASS 5항목 그대로 충족**: MAE 46.735 · 적중 41/51(80.39%) · ρ +0.8933 · min anchor 3 · 평균폭 125.621. 개선 PASS 조건은 미충족(참고, R1b: 유지 PASS 완전 충족 시 승인 대상). `n_eff<1` TIER1 22팀은 숨김 없이 `[이론 앵커 / 실측 표본 대기]` 배지.
 - **TIER2 47**: 이론 null → `w=0` → `μ_post = μ_emp`(v2e 앙상블 LOO) · 참고 구간 · 정식 순위 편입 금지. `n_eff<1` 9팀(`q110·q112·q113·q123·q121·q048·q069·q068·q117`)은 HOLD(비노출 — "버전 감쇠 및 표본 수 부족으로 유효 표본(n_eff)이 1.0 미만인 팀은 신뢰성 확보를 위해 구간 산출이 보류(HOLD)되었습니다.") · 비-HOLD 38팀 MAE 70.77 · 적중률 89.47% · 평균폭 322.391 · ρ 0.5378.
 - 검증: Paired Bootstrap B=2,000(ΔMAE 안정) · Leave-One-Version 13그룹/Leave-One-Boss 13그룹 제외 잔여 스트레스 최악 MAE 49.976/50.1 · ρ ≥0.872 · 커버리지 ≥79.07% — 전건 PASS (`artifacts/mmr_v5_gate_report.json`).
-- 파일: `data/inline/mmr_v5.js`(인라인 데이터) · `scripts/build_mmr_v5.py` · `scripts/verify_mmr_v5.py` · `scripts/v5_reference/` · `artifacts/mmr_v5_build.json` · `artifacts/mmr_v5_gate_report.json` · `index.html` `#v4mmr` 블록 내 **[v5 하이브리드 보기]/[기존 v4 보기]** 토글.
+- 파일: `data/inline/mmr_v5.js`(인라인 데이터) · `scripts/build_mmr_v5.py` · `scripts/verify_mmr_v5.py` · `scripts/v5_reference/` · `artifacts/mmr_v5_build.json` · `artifacts/mmr_v5_gate_report.json` · `index.html` `#v4mmr` 블록 — r39에서 `[기존 v4 보기]` 토글을 제거하고 **v5 단일 보기**로 정리.
 - `data/current/manifest.json`(원장 정본)은 v5 작업으로 수정하지 않았습니다 — 원장 데이터·검증기 불변 유지, v5 산식 메타는 `mmr_v5.js`·`artifacts/`에 기록.
 
 ## 구조

@@ -1,11 +1,11 @@
 {
- "dataset_version": "v10.6-r38",
+ "dataset_version": "v10.6-r39",
  "schema_version": "1.5.2",
  "base_dataset_version": "v10.6",
  "base_revision": "v10.6-r29",
- "revision": "v10.6-r38",
- "created_at": "2026-12-20T18:57:01+09:00",
- "source_generated_at": "2026-12-20",
+ "revision": "v10.6-r39",
+ "created_at": "2026-12-21T11:02:18+09:00",
+ "source_generated_at": "2026-12-21",
  "source_collection": "downloads/cherryburimi_specimens_v10_6.json (1,612행)",
  "user_confirmed_batch": {
   "date": "2026-12-14",
@@ -109,19 +109,19 @@
  },
  "snapshot": {
   "immutable": true,
-  "snapshot_id": "0e1362f1574e9ea68bf7fff6385b39cc",
+  "snapshot_id": "5f29c2b2d3c40c1c1a590670e2653cc5",
   "files": [
    {
     "path": "data/current/parties.json",
-    "bytes": 5063263,
-    "md5": "896fb46b62a4cf0960dc78f638b18380",
-    "sha256": "77e003d067acdddebd279de54e4c8b6131f43bb63f661dacc945f3de419eddcd"
+    "bytes": 5400470,
+    "md5": "d7141a63f31bde03f17ef2e8764f08cc",
+    "sha256": "a894930fc2c91d312a81884e548fdb8d4883108378b7f169b3e96eccb5942a84"
    },
    {
     "path": "data/current/specimens.json",
-    "bytes": 26233333,
-    "md5": "9af780168991ee573bc1ff37bf312d29",
-    "sha256": "42782290cf8baf8f9c9c00ae8663b1c3e0986e5ff28c0257d9aff8b6edb5eb20"
+    "bytes": 27123540,
+    "md5": "b1eabdb9c726697bf1bbd761c56d1720",
+    "sha256": "f0ffe99b504a210df9633399f5a9408481b25a24d53cf9d5f034d7f5b9635362"
    },
    {
     "path": "data/current/tab08.json",
@@ -133,23 +133,23 @@
  },
  "loader": "data/current/dataset.js",
  "counts": {
-  "parties": 3683,
-  "parties_in_file": 3683,
-  "specimens": 5823,
+  "parties": 3985,
+  "parties_in_file": 3985,
+  "specimens": 6123,
   "characters": 142,
   "bosses": 29,
   "unregistered_characters": 4,
-  "parties_active": 3544,
+  "parties_active": 3846,
   "parties_deleted": 139,
   "raid_parties": 328,
   "raid_ranking_specimens": 175,
   "rollup_excluded": 957,
   "specimens_with_rooms": 21,
   "specimens_with_row_capture": 70,
-  "composition_direct": 4091,
-  "composition_party_row": 808,
+  "composition_direct": 4172,
+  "composition_party_row": 804,
   "composition_derived": 269,
-  "specimens_effective": 4866,
+  "specimens_effective": 5166,
   "specimens_with_card_capture": 3651,
   "server_cn": 2308,
   "server_unknown": 303,
@@ -200,24 +200,24 @@
    "CAPTURES_MISSING": 655
   },
   "card_p0_status": {
-   "None": 2489,
-   "CONFIRMED_P0": 1582,
-   "NON_P0_FOUND": 1055,
-   "NO_EVIDENCE": 697
+   "None": 2601,
+   "CONFIRMED_P0": 1663,
+   "NON_P0_FOUND": 1160,
+   "NO_EVIDENCE": 699
   },
   "portray_source": {
-   "text_meta_strict": 329,
-   "text_meta_ranking_rule": 403,
+   "text_meta_strict": 541,
+   "text_meta_ranking_rule": 406,
    "thumbnail_meta": 1,
-   "gauge_screen": 80
+   "gauge_screen": 82
   },
   "deleted_count": 92
  },
  "specimen_numbering": {
   "pattern": "SMP-####",
   "first": "SMP-0001",
-  "last": "SMP-7547",
-  "next": "SMP-7548",
+  "last": "SMP-7847",
+  "next": "SMP-7848",
   "reuse_forbidden": true,
   "renumber_forbidden": true,
   "removal_policy": "physical_delete",
@@ -407,15 +407,15 @@
  "files": [
   {
    "path": "data/current/parties.json",
-   "bytes": 5063263,
-   "md5": "896fb46b62a4cf0960dc78f638b18380",
-   "sha256": "77e003d067acdddebd279de54e4c8b6131f43bb63f661dacc945f3de419eddcd"
+   "bytes": 5400470,
+   "md5": "d7141a63f31bde03f17ef2e8764f08cc",
+   "sha256": "a894930fc2c91d312a81884e548fdb8d4883108378b7f169b3e96eccb5942a84"
   },
   {
    "path": "data/current/specimens.json",
-   "bytes": 26233333,
-   "md5": "9af780168991ee573bc1ff37bf312d29",
-   "sha256": "42782290cf8baf8f9c9c00ae8663b1c3e0986e5ff28c0257d9aff8b6edb5eb20"
+   "bytes": 27123540,
+   "md5": "b1eabdb9c726697bf1bbd761c56d1720",
+   "sha256": "f0ffe99b504a210df9633399f5a9408481b25a24d53cf9d5f034d7f5b9635362"
   },
   {
    "path": "data/current/tab08.json",
@@ -3515,5 +3515,89 @@
   "validator_check": "v1.17 --ledger-check: PASS · FAIL 0 · WARN 28 (C14 15 = 기존 12 + 고아 파티 3 · C44 12 신규 · C18 1 기존) · 단위 304/304 OK",
   "ledger_after": "표본 5823 · 유효 4866 · rollup_excluded 957 · 삭제 92 · 파티 3683(활성 3544 · deleted 139)",
   "unchanged": "표본 5,823 · 삭제 92 · tab08·ssot_chars·raid_parties·v14_mmr.js·mmr_v4.js·r26_ref.js·data.js 무수정 · 07 정식 98팀·MMR v4 표시값 불변"
+ },
+ "snapshot_pre_r39": {
+  "immutable": true,
+  "snapshot_id": "0e1362f1574e9ea68bf7fff6385b39cc",
+  "files": [
+   {
+    "path": "data/current/parties.json",
+    "bytes": 5063263,
+    "md5": "896fb46b62a4cf0960dc78f638b18380",
+    "sha256": "77e003d067acdddebd279de54e4c8b6131f43bb63f661dacc945f3de419eddcd"
+   },
+   {
+    "path": "data/current/specimens.json",
+    "bytes": 26233333,
+    "md5": "9af780168991ee573bc1ff37bf312d29",
+    "sha256": "42782290cf8baf8f9c9c00ae8663b1c3e0986e5ff28c0257d9aff8b6edb5eb20"
+   },
+   {
+    "path": "data/current/tab08.json",
+    "bytes": 404193,
+    "md5": "53fe058fa2ff956dc3478e20e6a00d58",
+    "sha256": "08949b8f85d66ed81b3a80bde25eb413c909c4195b16c480bf1b4cc0e3356ee2"
+   }
+  ]
+ },
+ "r39_apply": {
+  "date": "2026-12-21",
+  "revision": "v10.6-r39",
+  "schema": "1.5.2",
+  "validator": "v1.17",
+  "basis": "제미나이 총괄 R1(2026-12-21, 결정 1~6) · R1b(2026-12-21, Q11~Q16) · 수집팀 2차 대각 검증 4/4 · 뮤즈 작업2(+보완)·작업3 · 에1/에2 교차검사 · 사용자 확정",
+  "scope": {
+   "merged": 300,
+   "new_smp": [
+    "SMP-7548",
+    "SMP-7847"
+   ],
+   "new_party": [
+    "r39_p001",
+    "r39_p300"
+   ],
+   "merge_by_source": {
+    "에1": 162,
+    "에2": 34,
+    "에3": 76,
+    "에4": 28
+   },
+   "high_patches": [
+    "SMP-5648 (source_urls·captures)",
+    "SMP-2778 (NON_P0_FOUND·gauge_screen [0,0,0,1])"
+   ],
+   "r38_ledger_corrections": [
+    "SMP-0406 (울리히·레콜레타 딜러·direct·portray0×4·K-270b)",
+    "SMP-0409 (카론·direct·portray0×4)",
+    "SMP-0410 (카론·direct·portray0×4)",
+    "SMP-0712 (브룸·direct·K-186b)"
+   ],
+   "hold_not_entered": {
+    "10k_unit": 42,
+    "member_incomplete": 35,
+    "rounded_score_raw": 56,
+    "muse_task1_r40": 19
+   },
+   "duplicate_excluded": 8,
+   "action5_new_hold": 4,
+   "action5_notes": 3,
+   "yt38": "감사 기록만 (원장 무변경, 68/68 일치)",
+   "ui": "07 MMR #v4mmr [기존 v4 보기] 토글 제거 — v5 단일 보기",
+   "post_steering": "사용자 확정 2026-12-21 — 반올림/서술형 score_raw 전 에이전트 일괄 HOLD(56건, 병합 356→300) · 뮤즈 작업1 확정 3건 r40 이월(19표본 hold/r39_muse_task1_r40.json)"
+  },
+  "new_split_parties": [
+   "K-270b",
+   "K-186b"
+  ],
+  "holds": {
+   "hold_10k_unit": 42,
+   "hold_member_incomplete": 35,
+   "hold_rounded_score_raw": 56,
+   "duplicate": 8,
+   "action5_new_hold": 4,
+   "action5_notes": 3
+  },
+  "ledger_after": "표본 6123 · 유효 5166 · rollup_excluded 957 · 삭제 92 · 파티 3985(활성 3846 · deleted 139)",
+  "unchanged": "tab08·ssot_chars·raid_parties·v14_mmr.js·mmr_v4.js·mmr_v5.js·r26_ref.js·data.js·raid_p0_video.js 무수정 · 06 인라인 3,928행 불변 · 02 영상 배지 불변"
  }
 }
