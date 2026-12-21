@@ -2,7 +2,7 @@
  "meta": {
   "stage": "production",
   "generated_at": "2026-12-14",
-  "party_count": 3985,
+  "party_count": 3989,
   "source": "v10.6-r18 + 2026-12-15 대장 사용자 확정 24건(R19)",
   "schema": "party-sample-schema-spec.md + party_sim 확정 스키마",
   "approvals": [
@@ -54173,17 +54173,19 @@
      "slot_no": 2,
      "character_name": "이졸데",
      "position": "서폿",
-     "euphoria_state": null,
+     "euphoria_state": "1광상",
      "position_status": "VERIFIED",
-     "euphoria_status": "UNVERIFIED"
+     "euphoria_status": "VERIFIED",
+     "euphoria_evidence": "상세 화면 Euphoria \"IV\" 아이콘(t216·t219) — SMP-2127 r40 정정"
     },
     {
      "slot_no": 3,
      "character_name": "안조 날라",
      "position": "서폿",
-     "euphoria_state": null,
+     "euphoria_state": "1광상",
      "position_status": "VERIFIED",
-     "euphoria_status": "UNVERIFIED"
+     "euphoria_status": "VERIFIED",
+     "euphoria_evidence": "상세 화면 Euphoria \"IV\" 아이콘(t216·t219) — SMP-2127 r40 정정"
     },
     {
      "slot_no": 4,
@@ -54200,7 +54202,11 @@
    "verification_status": "UNVERIFIED",
    "split_from": null,
    "status": "active",
-   "note": "r26 원장 병합(2026-12-17) — r25 표본 SMP-2101~3119에서 자동 생성. 계열(party_archetype) 미지정·파티명 자동 조합."
+   "note": "r26 원장 병합(2026-12-17) — r25 표본 SMP-2101~3119에서 자동 생성. 계열(party_archetype) 미지정·파티명 자동 조합.",
+   "r40_patch": {
+    "date": "2026-12-21",
+    "slots_change": "이졸데·안조 날라 euphoria 1광상 동기화"
+   }
   },
   {
    "party_id": "NEW-115",
@@ -135101,7 +135107,7 @@
   },
   {
    "party_id": "ag4_p301",
-   "party_name": "윈드송·6·네크롤로지스트·빌라 파티",
+   "party_name": "윈드송·네크롤로지스트·6·빌라 파티",
    "party_archetype": null,
    "slots": [
     {
@@ -135114,7 +135120,7 @@
     },
     {
      "slot_no": 2,
-     "character_name": "6",
+     "character_name": "네크롤로지스트",
      "position": "서폿",
      "euphoria_state": "미광상",
      "position_status": "VERIFIED",
@@ -135122,7 +135128,7 @@
     },
     {
      "slot_no": 3,
-     "character_name": "네크롤로지스트",
+     "character_name": "6",
      "position": "서폿",
      "euphoria_state": "미광상",
      "position_status": "VERIFIED",
@@ -135143,7 +135149,11 @@
    "sample_ids": [
     "SMP-5801"
    ],
-   "r29_note": "r29 에이전트 4 v2/신규 5건 편입 — 표본별 파티(ag4_pN)"
+   "r29_note": "r29 에이전트 4 v2/신규 5건 편입 — 표본별 파티(ag4_pN)",
+   "r40_patch": {
+    "date": "2026-12-21",
+    "slots_change": "slot_no 2↔3 (네크롤로지스트·6) — SMP-5801 1_pre_entry t5 좌→우"
+   }
   },
   {
    "party_id": "ag4_p302",
@@ -156123,7 +156133,7 @@
   },
   {
    "party_id": "ag4_p759",
-   "party_name": "37·찰리·6·투스 페어리 파티",
+   "party_name": "37·찰리·투스 페어리·6 파티",
    "party_archetype": null,
    "slots": [
     {
@@ -156144,7 +156154,7 @@
     },
     {
      "slot_no": 3,
-     "character_name": "6",
+     "character_name": "투스 페어리",
      "position": "서폿",
      "euphoria_state": "미광상",
      "position_status": "VERIFIED",
@@ -156152,7 +156162,7 @@
     },
     {
      "slot_no": 4,
-     "character_name": "투스 페어리",
+     "character_name": "6",
      "position": "서폿",
      "euphoria_state": "미광상",
      "position_status": "VERIFIED",
@@ -156165,7 +156175,11 @@
    "sample_ids": [
     "SMP-6258"
    ],
-   "r29_note": "r29 에이전트 4 v2/신규 5건 편입 — 표본별 파티(ag4_pN)"
+   "r29_note": "r29 에이전트 4 v2/신규 5건 편입 — 표본별 파티(ag4_pN)",
+   "r40_patch": {
+    "date": "2026-12-21",
+    "slots_change": "slot_no 3↔4 (투스 페어리·6) — SMP-6258 2_detail_party t5.5"
+   }
   },
   {
    "party_id": "ag4_p760",
@@ -205252,6 +205266,194 @@
     "SMP-7847"
    ],
    "r39_note": "r39 병합 — 에4 AG4-W02-214"
+  },
+  {
+   "party_id": "K-532-e1",
+   "party_name": "로페라·레콜레타·피클즈·멜라니아 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "로페라",
+     "position": "서폿",
+     "euphoria_state": "미광상",
+     "position_status": "VERIFIED",
+     "euphoria_status": "VERIFIED",
+     "euphoria_evidence": "결과창 t=1093.0s 및 tab08 출시일 대조"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "레콜레타",
+     "position": "딜러",
+     "euphoria_state": "미광상",
+     "position_status": "VERIFIED",
+     "euphoria_status": "VERIFIED",
+     "euphoria_evidence": "결과창 t=1093.0s 및 tab08 출시일 대조"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "피클즈",
+     "position": "서폿",
+     "euphoria_state": "1광상",
+     "position_status": "VERIFIED",
+     "euphoria_status": "VERIFIED",
+     "euphoria_evidence": "영상 설명란·r39 card_evidence 원문 \"Pickles (Euphoria 1, P0), Melania (Euphoria 1, P0)\" + tab08 GL 1광상 출시(피클즈 2025-04-24·멜라니아 2025-05-29) ≤ 클리어 2025-06-10"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "멜라니아",
+     "position": "서폿",
+     "euphoria_state": "1광상",
+     "position_status": "VERIFIED",
+     "euphoria_status": "VERIFIED",
+     "euphoria_evidence": "영상 설명란·r39 card_evidence 원문 \"Pickles (Euphoria 1, P0), Melania (Euphoria 1, P0)\" + tab08 GL 1광상 출시(피클즈 2025-04-24·멜라니아 2025-05-29) ≤ 클리어 2025-06-10"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-2957"
+   ],
+   "r40_note": "r40 정정 — SMP-2957을 K-532에서 분리(피클즈·멜라니아 1광상 확인, members 슬롯 순서 로페라/레콜레타/피클즈/멜라니아 · C3 G-EUPH-CONFLICT 해소)"
+  },
+  {
+   "party_id": "r40_p001",
+   "party_name": "J·뉴바벨·이졸데·갈천 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "J",
+     "position": null,
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "뉴바벨",
+     "position": null,
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "이졸데",
+     "position": null,
+     "euphoria_state": "1광상",
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "VERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "갈천",
+     "position": null,
+     "euphoria_state": "1광상",
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "VERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7848"
+   ],
+   "r40_note": "r40 병합 — 뮤즈 작업1 SMP-W2B09-004"
+  },
+  {
+   "party_id": "r40_p002",
+   "party_name": "카카니아·J·뉴바벨·이졸데 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "카카니아",
+     "position": null,
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "J",
+     "position": null,
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "뉴바벨",
+     "position": null,
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "이졸데",
+     "position": null,
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7849"
+   ],
+   "r40_note": "r40 병합 — 뮤즈 작업1 SMP-W2B09-007"
+  },
+  {
+   "party_id": "r40_p003",
+   "party_name": "루시·37·J·아르고스 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "루시",
+     "position": null,
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "37",
+     "position": null,
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "J",
+     "position": null,
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "아르고스",
+     "position": null,
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7850"
+   ],
+   "r40_note": "r40 병합 — 뮤즈 작업1 W2B12-024"
   }
  ]
 }
