@@ -1226,6 +1226,11 @@ a.p0vid .p0vv{font-family:var(--f-mono);font-size:9px;color:var(--tx-faint)}
 .pcard[data-done="1"]{border-color:rgba(201,168,108,.5)}
 .pcard-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 8px;margin:0 0 7px;min-width:0}
 .pcard-h .pname{font-family:var(--f-disp);font-size:12.5px;font-weight:700;color:var(--tx);letter-spacing:.01em;flex:0 1 auto;min-width:0;line-height:1.32;white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
+/* r39 우주 확장 — 01 확장 파티 배지 (실측참고·태그추정·구버전·광상미확인) */
+.pextb{flex:none;display:inline-block;padding:0 4px;border:1px solid var(--line-hard);border-radius:3px;font-family:var(--f-mono);font-size:7.5px;line-height:1.7;font-weight:700;letter-spacing:.02em;color:var(--gold-hi);background:rgba(201,168,108,.10);white-space:nowrap}
+.pextb.est{color:var(--mint);border-color:rgba(95,208,192,.55);background:rgba(95,208,192,.08)}
+.pextb.old{color:var(--amber);border-color:rgba(213,118,74,.55);background:rgba(213,118,74,.08)}
+.pextb.unk{color:var(--tx-dim);border-color:var(--line-hard);background:rgba(0,0,0,.10)}
 .pcard-h .pstat{font-family:var(--f-mono);font-size:9px;padding:0 5px;line-height:1.7;
   border:1px solid var(--line-soft);color:var(--tx-dim)}
 .pcard-h .pcyc{flex:none;font-family:var(--f-mono);font-size:8.5px;line-height:1.7;padding:0 5px;border-radius:3px;
@@ -2725,6 +2730,7 @@ body[data-view="graphinline"] #v85-list,body[data-view="graphinline"] .v85auto,b
         <button type="button" data-region="4.0" aria-pressed="false">4.0</button>
       </div>
       <label class="pcheck" id="own-loan-lab" data-on="1" title="끄면 보유 4명으로 완성되는 파티만 추천합니다"><input type="checkbox" id="own-loan" checked><span>친구 대여 포함</span></label>
+      <label class="pcheck" id="own-ext-lab" data-on="1" title="실측 확장 83조합(고유 셀≥2 ∧ 표본≥2)을 자동완성 풀에 포함합니다 — 정식 108팀 뒤에 표시되며 카드 상한이 36개로 늘어납니다(끄면 현행 12개)"><input type="checkbox" id="own-ext" checked><span>실측 확장 포함 (83)</span></label>
     </div>
   </div>
   <details class="data-mgmt" id="data-mgmt">
@@ -3283,21 +3289,31 @@ body[data-view="graphinline"] #v85-list,body[data-view="graphinline"] .v85auto,b
 #v4mmr .v4warn{margin:6px 0 8px;padding:6px 8px;border:1px solid rgba(213,118,74,.45);border-radius:6px;background:rgba(213,118,74,.08);font-size:9.5px;line-height:1.65;color:var(--tx-dim);word-break:keep-all;overflow-wrap:anywhere}
 #v4mmr .v4warn b{color:var(--amber);font-weight:700}
 #v4mmr .v4common{color:var(--tx-dim)}
+#v4mmr table.v4tbl.v4t3{min-width:660px}
+#v4mmr table.v4tbl.v4t3 td.v4smp{display:block;margin-top:2px;font-family:var(--f-mono);font-size:7.5px;color:var(--tx-faint);white-space:normal}
+#v4mmr table.v4tbl tr.t3 td{color:var(--tx-dim)}
+#v4mmr table.v4tbl tr.t3 td.v4m{color:var(--gold-hi)}
   </style>
   <details id="v4mmr" aria-label="07 MMR v5 하이브리드">
-    <summary><span class="v4b" id="v4mmr-badge">v5 검증</span><b id="v4mmr-title">07 MMR v5 (Prior–Empirical Hybrid) — TIER1 이론 앵커 검증 구간 · TIER2 실측 참고 구간</b><span class="v4sum" id="v4mmr-sum">TIER1 이론 앵커 51 · TIER2 실측 참고 47 · MAE 46.735 · 적중 41/51(80.39%) · ρ +0.8933 · 유지 PASS</span></summary>
+    <summary><span class="v4b" id="v4mmr-badge">v5 검증</span><b id="v4mmr-title">07 MMR v5 (Prior–Empirical Hybrid) — TIER1 이론 앵커 검증 구간 · TIER2 실측 참고 구간 · TIER3 실측 확장 참고 43</b><span class="v4sum" id="v4mmr-sum">TIER1 이론 앵커 51 · TIER2 실측 참고 47 · TIER3 실측 확장 43 · MAE 46.735 · 적중 41/51(80.39%) · ρ +0.8933 · 유지 PASS</span></summary>
     <div class="v4body" id="v4mmr-body-v5"></div>
   </details>
   <script>/* 07 MMR v5 렌더러 — window.MMRV5 만 읽어 v5 단일 보기 표시 (r39: v4 전환 토글 제거). 정식 98 순위(v14)는 건드리지 않는다. */
 (function(){
   function fmt(x){ return (x==null||isNaN(x))? '—' : (Math.round(x*10)/10).toFixed(1); }
   function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
-  var LBL={VERIFIED_C1_CONFORMAL:'검증 C1 80%',UNEST_NO_THEORY:'이론 없음',UNKNOWN_NULL:'광상 미확인',FALLBACK_T1_SAME_TAG:'같은 계열 대체',FALLBACK_T2_SAME_VER:'같은 판 대체',LOW_N_ANCHOR:'앵커 부족',PRIOR_ANCHOR:'이론 앵커',PRIOR_ANCHOR_PENDING_EMPIRICAL:'이론 앵커 / 실측 표본 대기',PRIOR_LED:'Prior 주도',W_FIXED_1_00:'w=1.00',TIER2_REFERENCE:'TIER2 참고',EMPIRICAL_ONLY:'실측 단독',HOLD_NO_SAMPLE:'HOLD / 실측 표본 부족',EMP_SMALL_SAMPLE:'표본 극소 참고'};
+  var LBL={VERIFIED_C1_CONFORMAL:'검증 C1 80%',UNEST_NO_THEORY:'이론 없음',UNKNOWN_NULL:'광상 미확인',FALLBACK_T1_SAME_TAG:'같은 계열 대체',FALLBACK_T2_SAME_VER:'같은 판 대체',LOW_N_ANCHOR:'앵커 부족',PRIOR_ANCHOR:'이론 앵커',PRIOR_ANCHOR_PENDING_EMPIRICAL:'이론 앵커 / 실측 표본 대기',PRIOR_LED:'Prior 주도',W_FIXED_1_00:'w=1.00',TIER2_REFERENCE:'TIER2 참고',EMPIRICAL_ONLY:'실측 단독',HOLD_NO_SAMPLE:'HOLD / 실측 표본 부족',EMP_SMALL_SAMPLE:'표본 극소 참고',EXT_EMPIRICAL:'실측확장',NO_THEORY:'이론치미보유',SMALL_SAMPLE:'표본극소참고',STALE_OLD:'구버전',EUPH_UNKNOWN:'광상미확인',TAG_IMPUTED:'태그추정'};
+  var LBL_TIP={EXT_EMPIRICAL:'실측 확장 참고 — 정식 98팀 순위·등급과 분리된 TIER3 구간',NO_THEORY:'이론 DPR 앵커 미보유 — w=0 순수 실측 추론',SMALL_SAMPLE:'유효 표본 n_eff 1.0 이상 3.0 미만 — 표본이 적어 참고 수준',STALE_OLD:'n_eff < 0.5 — 구버전 편중 조합(λ=0.30 버전 감쇠)',EUPH_UNKNOWN:'검증된 광상 서명이 없는 조합',TAG_IMPUTED:'파티명에 태그가 없어 딜러·구성원 태그를 상속한 추정 태그'};
   function badge(s){
     return String(s||'').split(';').filter(Boolean).map(function(b){
       var lbl = LBL[b] || b;
-      return '<span class="v4tag" title="'+esc(b)+'">'+esc(lbl)+'</span>';
+      return '<span class="v4tag" title="'+esc(LBL_TIP[b] || b)+'">'+esc(lbl)+'</span>';
     }).join('');
+  }
+  function neffTxt(r){
+    var v=(r.neff_raw!=null? Number(r.neff_raw) : Number(r.neff));
+    if(isNaN(v)) return '—';
+    return (v>0 && v<0.01) ? v.toFixed(4) : v.toFixed(2);
   }
   function renderV5(){
     var V = window.MMRV5; var host = document.getElementById('v4mmr-body-v5'); if(!V||!host) return;
@@ -3326,6 +3342,20 @@ body[data-view="graphinline"] #v85-list,body[data-view="graphinline"] .v85auto,b
     });
     h += '</tbody></table></div>';
     h += '<p class="v4foot">※ TIER1 '+V.tier1.length+'파티 · TIER2 '+V.tier2.length+'파티(그중 HOLD '+V.tiert2_hold_ids.length+') = 정식 98팀입니다. TIER2 비-HOLD '+t2.n+'팀: MAE '+fmt(t2.mae)+' · 적중률 '+fmt(t2.coverage_pct)+'% · 평균 폭 '+fmt(t2.mean_width)+' · ρ '+(t2.spearman_rho>0?'+':'')+t2.spearman_rho.toFixed(4)+'. v4 기준선(유지 PASS): MAE 46.735 · 적중률 80.39%(41/51) · ρ +0.8933 · 평균 폭 125.621. 빌드 '+esc(V.built)+' · '+esc(V.rev)+' · 산식 prior_empirical_hybrid_R1b_FIX.</p>';
+    var T3 = window.MMRV5_T3;
+    if(T3 && T3.tier3 && T3.tier3.length){
+      var nStale=0, nSmall=0, nImp=0, nEu=0, nHc=0;
+      T3.tier3.forEach(function(r){ if(r.stale) nStale++; if(1.0<=r.neff && r.neff<3.0) nSmall++; if(r.tag_imputed) nImp++; if(r.euph_unknown) nEu++; if(r.high_conf) nHc++; });
+      h += '<h3 class="v4h">TIER3 — 실측 확장 참고 구간 · 신규 '+T3.tier3.length+'조합 <span>정식 98팀 순위·등급과 무관 · v2e 동결 추론 · M 내림차순 · 상위 % = 43조합 내 순위</span></h3>';
+      h += '<p class="v4sub v4common">※ 실측 명함(P0) 표본 중 기존 108종에 없는 신규 4인 조합 — <b>Gate-A(고유 셀≥3 ∧ 표본≥3) '+T3.tier3.length+'조합</b>입니다. μ_emp = v2e 동결 앙상블(0.20 ridge + 0.30 KRR + 0.50 hier kNN)을 <b>정식 98팀에만 피팅</b>하고 신규는 Inference만 수행(w=0) · SE = '+T3.method.sigma_pool+' / √max(n_eff, 1.0) · L/U = M ± 1.96·SE. 정식 98 순위·등급과 섞지 않으며 등급을 부여하지 않습니다. 고신뢰('+nHc+') = 셀≥5 ∧ n≥5 ∧ n_eff≥3.</p>';
+      h += '<div class="v4wrap"><table class="v4tbl v4t3" id="v5-t3"><thead><tr><th>#</th><th>파티</th><th>판</th><th>배지</th><th>L</th><th>M</th><th>U</th><th>앵커</th><th>w</th><th>n_eff</th><th>상위 %</th></tr></thead><tbody>';
+      T3.tier3.forEach(function(r){
+        h += '<tr class="t3"><td>'+r.i+'</td><td>'+esc(r.name)+' <span class="v4tag">'+esc(r.tag||'')+'</span><span class="v4smp">표본 '+r.n_raw+' · '+r.c_raw+'셀</span></td><td>'+esc(r.ver)+'</td><td class="v4bg">'+badge(r.badge)+'</td><td class="v4m">'+fmt(r.L)+'</td><td>'+fmt(r.M)+'</td><td>'+fmt(r.U)+'</td><td title="v2e kNN 앵커 '+r.n+'개 · 표본 '+r.n_raw+'건 · 고유 셀 '+r.c_raw+'">'+r.n+'</td><td>0.00</td><td>'+neffTxt(r)+'</td><td>'+r.top_pct+'%</td></tr>';
+      });
+      h += '</tbody></table></div>';
+      h += '<p class="v4warn"><b>TIER3 배지</b> — [실측확장]·[이론치미보유] 전원 · [표본극소참고] 1≤n_eff&lt;3 '+nSmall+' · [구버전] n_eff&lt;0.5 '+nStale+'(중복 표기) · [태그추정] '+nImp+' · [광상미확인] '+nEu+'. HOLD(229조합: n=1 213 + 단일셀 16)는 07·01 모두 미편입입니다. TIER3 43조합은 01 자동완성 확장 83조합(Gate-B)에 포함됩니다.</p>';
+      h += '<p class="v4foot">※ TIER3 '+T3.tier3.length+'조합 · 정식 98팀(v14) 순위·등급 절대 불변 · v2e LOO 재현 max|ΔM| '+esc(String(T3.validation? T3.validation.v2e_loo_max_abs_diff : ''))+' · 빌드 '+esc(T3.built||'')+' · '+esc(T3.rev||'')+' · 산식 v5.1_empirical_tier3_inference. 07 참고 324행(C안) 참고 풀은 별도 유지.</p>';
+    }
     host.innerHTML = h;
   }
   function init(){
@@ -3333,8 +3363,8 @@ body[data-view="graphinline"] #v85-list,body[data-view="graphinline"] .v85auto,b
     var sm=document.getElementById('v4mmr-sum'), bd=document.getElementById('v4mmr-badge'), tt=document.getElementById('v4mmr-title');
     var V=window.MMRV5;
     if(bd) bd.textContent='v5 검증';
-    if(tt) tt.textContent='07 MMR v5 (Prior–Empirical Hybrid) — TIER1 이론 앵커 검증 구간 · TIER2 실측 참고 구간';
-    if(sm&&V){ var mm=V.final_metrics_tier1; sm.textContent='TIER1 이론 앵커 '+V.tier1.length+' · TIER2 실측 참고 '+V.tier2.length+' (HOLD '+V.tiert2_hold_ids.length+') · MAE '+fmt(mm.mae)+' · 적중 '+mm.covered+'/'+mm.n+'('+fmt(mm.coverage_pct)+'%) · ρ +'+mm.spearman_rho.toFixed(4)+' · 유지 PASS'; }
+    if(tt) tt.textContent='07 MMR v5 (Prior–Empirical Hybrid) — TIER1 이론 앵커 검증 구간 · TIER2 실측 참고 구간 · TIER3 실측 확장 참고 43';
+    if(sm&&V){ var mm=V.final_metrics_tier1; var _T3=window.MMRV5_T3; sm.textContent='TIER1 이론 앵커 '+V.tier1.length+' · TIER2 실측 참고 '+V.tier2.length+' (HOLD '+V.tiert2_hold_ids.length+') · TIER3 실측 확장 '+(_T3&&_T3.tier3?_T3.tier3.length:0)+' · MAE '+fmt(mm.mae)+' · 적중 '+mm.covered+'/'+mm.n+'('+fmt(mm.coverage_pct)+'%) · ρ +'+mm.spearman_rho.toFixed(4)+' · 유지 PASS'; }
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();</script>
@@ -3761,7 +3791,7 @@ body[data-view="graphinline"] #v85-list,body[data-view="graphinline"] .v85auto,b
 
 <footer class="pfoot">
   <p class="sig">Reverse : 1999 · DPR Archive</p>
-  <p class="sigmeta" id="deploy-meta">데이터 v10.6-r39 · 콘텐츠 커밋 9f6fa56 · 화면 갱신 2026-12-21</p>
+  <p class="sigmeta" id="deploy-meta">데이터 v10.6-r39 · 콘텐츠 커밋 PENDING · 화면 갱신 2026-12-21</p>
 </footer>
 
 </div>
@@ -3822,6 +3852,7 @@ body[data-view="graphinline"] #v85-list,body[data-view="graphinline"] .v85auto,b
 <script src="data/inline/r26_ref.js"></script>
 <script src="data/inline/mmr_v4.js"></script>
 <script src="data/inline/mmr_v5.js"></script>
+<script src="data/inline/mmr_v5_1.js"></script>
 <script src="data/inline/raid_p0_video.js"></script>
 <script>
 (function(){
@@ -8717,6 +8748,7 @@ var PT_TIMER = 0;
 var PT = {
   on: (function(){ try{ var _ga=gget('auto'); if(_ga==='0'||_ga==='1') return _ga==='1'; }catch(e){} return sget('own_party','0')==='1'; })(),
   loan: gget('loan')!=='0',
+  ext: (function(){ try{ return gget('auto_ext')!=='0'; }catch(e){ return true; } })(),
   undo: null,
   pick: {},                       
   
@@ -9257,7 +9289,7 @@ function affIcon(a){
 function partyDefs(){
   
   
-  var arr=(D.parties||[]).filter(function(p){ return p && p.core && p.slots; });
+  var arr=(D.parties||[]).filter(function(p){ return p && p.core && p.slots && (!p.is_extended || (typeof PT!=='undefined' && PT.ext)); });
   var out=arr.map(function(p){
     var r=apScoreOf(p), q={}, k;
     for(k in p){ if(p.hasOwnProperty(k)) q[k]=p[k]; }
@@ -9365,7 +9397,7 @@ function partyBuild(p){
     var rl=Array.isArray(c)? c[1] : ((c&&c.role)||'');
     var id=ownIdOf(n);
     var csets=((p.coreSets||[])[i]||[1]).slice();
-    return {name:n, disp:partyName(n), role:pRole(n, rl), defRole:rl||'', owned:!!(id && ownOn(id)), id:id||'', sets:csets};
+    return {name:n, disp:partyName(n), role:(p.is_extended && rl) ? rl : pRole(n, rl), defRole:rl||'', owned:!!(id && ownOn(id)), id:id||'', sets:csets};
   });
   var tag0=(p.tags||[])[0]||'';
   
@@ -9424,7 +9456,7 @@ function partyBuild(p){
   var seq=[];
   core.forEach(function(c){ seq.push({name:c.name, role:c.role, who:c}); });
   slots.forEach(function(sl){ seq.push({name:(sl.opts[sl.pick]||{}).name||'', role:sl.role, who:sl}); });
-  var order=posOrder(seq.map(function(x){ return {name:x.name, role:x.role}; }), p.tags||[]);
+  var order=(p.is_extended)? seq.map(function(x){ return x.name; }) : posOrder(seq.map(function(x){ return {name:x.name, role:x.role}; }), p.tags||[]);
   var done=[];
   order.forEach(function(n,i){
     for(var j=0;j<seq.length;j++){ if(!done[j] && seq[j].name===n){ seq[j].who.no=i+1; done[j]=1; break; } }
@@ -9496,7 +9528,11 @@ function partyCandidates(){
   });
 }
 
+function partyIsExt(p){ return !!(p && p.is_extended); }
+function partyGroupIsExt(g){ return !!(g && g.base && g.base.src && g.base.src.is_extended); }
 var PARTY_CYCLE_MAX = 12;
+var PARTY_CYCLE_MAX_EXT = 36;
+function partyCycleCap(){ return (typeof PT!=='undefined' && PT.ext)? PARTY_CYCLE_MAX_EXT : PARTY_CYCLE_MAX; }
 
 var PARTY_ALL_IDX = null;
 function partyBaseKey(n){ return String(n == null ? '' : n).replace(/^\*+|\*+$/g, '').trim(); }
@@ -9590,7 +9626,11 @@ function partyPool(){
   
   try{ partyLockRefresh(); }catch(e){}
   var out = [];
-  (D.parties || []).slice().sort(function (a, b) { return apScoreOf(b).score - apScoreOf(a).score; }).forEach(function (p) {
+  (D.parties || []).filter(function(p){ return p && (!p.is_extended || (typeof PT!=='undefined' && PT.ext)); }).slice().sort(function (a, b) {
+    /* r39 우주 확장 — 정식 108(정식 98 + 기존 참고 10) 우선 가중치 10000 + 점수, 확장 83은 그 뒤 */
+    var aw=(a.is_extended?0:10000)+apScoreOf(a).score, bw=(b.is_extended?0:10000)+apScoreOf(b).score;
+    return bw - aw;
+  }).forEach(function (p) {
     
     var mem = (p.members || []).slice(0, 4);
     if (mem.length < 4 || !(p.tags || []).length) return;
@@ -9676,6 +9716,8 @@ function partyDealerOf(mem, roles){
   return (i>=0 && mem && mem[i])? mem[i] : '';
 }
 function partyGroupMerge(g, q){
+  if(partyGroupIsExt(g) || partyIsExt(q && q.src)) return false;   /* r39 확장 조합은 조합별 단일 카드(역할·이름 정합) */
+  if(partyGroupIsExt(g) !== partyIsExt(q && q.src)) return false;
   if(q && q.src && q.src.mmrExcl){
     var _dq=partyDealerOf(q.src.members, q.src.roles), _dg=partyDealerOf(g.members, g.roles);
     if(_dq && _dg && partyBaseKey(_dq)!==partyBaseKey(_dg)) return false;
@@ -9822,8 +9864,12 @@ function partyGroupToDef(g){
     if (partyMemberKey(_q.members) === _bk) { _bp = _q; break; }
   }
   return {
-    id: 'g' + partyMemberKey(g.members), name: name, tags: g.tags.slice(0, 2), members: g.members.slice(),
+    id: 'g' + partyMemberKey(g.members), name: (_bp && _bp.is_extended && _bp.name) ? _bp.name : name, tags: g.tags.slice(0, 2), members: g.members.slice(),
     ver: (_bp && _bp.ver) || '', partyVer: (_bp && _bp.partyVer) || '', marks: (_bp && _bp.marks) || {},
+    is_extended: (_bp && _bp.is_extended) || undefined,
+    tag_imputed: (_bp && _bp.tag_imputed) || undefined, stale: (_bp && _bp.stale) || undefined,
+    euph_unknown: (_bp && _bp.euph_unknown) || undefined, mmrEst: (_bp && _bp.mmrEst) || undefined,
+    mmrExcl: (_bp && _bp.mmrExcl) || undefined,
     roles: g.roles.slice(), core: core, coreSets: coreSets, slots: slots,
     lineups: lineups, totalSets: LU.totalSets,
     pcts: src.pcts || {}, score: src.score,
@@ -9862,6 +9908,8 @@ function partyGroupMergeAny(g, q){
   return false;
 }
 function partyGroupAddSet(g, q){
+  if(partyGroupIsExt(g) || partyIsExt(q && q.src)) return false;
+  if(partyGroupIsExt(g) !== partyIsExt(q && q.src)) return false;
   if(q && q.src && q.src.mmrExcl){
     var _dq2=partyDealerOf(q.src.members, q.src.roles), _dg2=partyDealerOf(g.members, g.roles);
     if(_dq2 && _dg2 && partyBaseKey(_dq2)!==partyBaseKey(_dg2)) return false;
@@ -9882,9 +9930,11 @@ function partyGroupAddSet(g, q){
 }
 
 function partyVariantsFor(g, maxSets){
+  if(partyGroupIsExt(g)) return [];   /* r39 확장 조합은 변형 세트를 묶지 않는다(각 조합을 별도 카드로) */
   var out=[], seen={}, baseK=partyMemberKey(g.members||[]), tag=(g.tags||[])[0]||'';
   (D.parties||[]).forEach(function(p){
     
+    if(partyIsExt(p) !== partyGroupIsExt(g)) return;
     var mem=(p.members||[]).slice(0,4);
     if(mem.length<4) return;
     var tg=partySeriesTags(mem, p.tags)||[];
@@ -10037,12 +10087,15 @@ function partyCycle(){
   
   var byTag = partyGroupsByTag();
   byTag.sort(function (a, b) {
+    var ae=partyGroupIsExt(a.groups[0])?0:1, be=partyGroupIsExt(b.groups[0])?0:1;
+    if(ae!==be) return be-ae;
     return ((b.groups[0] && b.groups[0].score) || 0) - ((a.groups[0] && a.groups[0].score) || 0);
   });
+  var capN = partyCycleCap();
   var round = 0;
-  while (out.length < PARTY_CYCLE_MAX && round < 30) {
+  while (round < 60) {
     var added = 0;
-    for (var t = 0; t < byTag.length && out.length < PARTY_CYCLE_MAX; t++) {
+    for (var t = 0; t < byTag.length; t++) {
       var g = byTag[t].groups[round];
       if (!g) continue;
       var def = g.isFixedDef ? g.def : partyGroupToDef(g);
@@ -10058,7 +10111,13 @@ function partyCycle(){
     if (!added) break;
     round++;
   }
-  var base = out.slice(0, PARTY_CYCLE_MAX);
+  if(typeof PT!=='undefined' && PT.ext){
+    /* r39 우주 확장 — 정식 108카드를 먼저 채우고 확장 83은 그 뒤에만 (R1b Q5) */
+    var _o=[], _x=[];
+    out.forEach(function(b){ (partyIsExt(b && b.p)? _x : _o).push(b); });
+    out=_o.concat(_x);
+  }
+  var base = out.slice(0, capN);
   try{
     var seenK={}, refAdd=0;
     base.forEach(function(b){ if(b) seenK[partyBuiltKey(b)]=1; });
@@ -10107,6 +10166,7 @@ function partyInitDone(b){
 function partyOrderKey(b, idx){
   var cyc=Number(b&&b.cycle)||0;
   return {
+    ext: (b&&b.p&&b.p.is_extended)? 1 : 0,
     cyc: (b&&b.refExtra)? 9999 : cyc,
     done: partyInitDone(b)? 0 : 1,
     rank: (b&&b.p&&b.p.rank!=null)? Number(b.p.rank) : 9999,
@@ -10119,7 +10179,7 @@ function partySortList(list){
   list.forEach(function(b,i){ if(b) seq[partyBuiltKey(b)]=i; });
   return list.slice().sort(function(a,b){
     var ka=partyOrderKey(a,seq[partyBuiltKey(a)]||0), kb=partyOrderKey(b,seq[partyBuiltKey(b)]||0);
-    return (ka.cyc-kb.cyc)||(ka.done-kb.done)||(ka.rank-kb.rank)||(kb.score-ka.score)||(ka.idx-kb.idx);
+    return (ka.ext-kb.ext)||(ka.cyc-kb.cyc)||(ka.done-kb.done)||(ka.rank-kb.rank)||(kb.score-ka.score)||(ka.idx-kb.idx);
   });
 }
 function buildFinalPartyList(){
@@ -10165,7 +10225,7 @@ function buildFinalPartyList(){
   grp2 = partySortList(grp2);
   var out = grp1.concat(grp2);
   var _exN=0; out.forEach(function(b){ if(b && b.refExtra) _exN++; });
-  return out.slice(0, Math.max(PARTY_CYCLE_MAX, grp1.length) + _exN);
+  return out.slice(0, Math.max(partyCycleCap(), grp1.length) + _exN);
 }
 function partyUsedIds(){
   
@@ -10630,6 +10690,15 @@ function partyUnrevBarHTML(p, b){
   if(!ex) return '';
   var est=(ex.mmrEst && ex.mmrEst.total!=null)? Number(ex.mmrEst.total) : null;
   var _r42=!!ex.mmrEstRef;
+  var _ext=!!ex.is_extended;
+  if(_ext){
+    var _ne=Number((ex.mmrEst||{}).n_eff_raw!=null? (ex.mmrEst||{}).n_eff_raw : (ex.mmrEst||{}).n_eff);
+    var _neTxt=(!isNaN(_ne) && _ne>0 && _ne<0.01)? _ne.toFixed(4) : (isNaN(_ne)? '—' : _ne.toFixed(2));
+    var lab='실측 확장 참고 '+(est!=null? apNum(est)+' MMR' : '점수 없음');
+    var where='실측 확장 83조합 · v2e 추론(M) · n_eff '+_neTxt+' · 표본 '+((ex.mmrEst||{}).n_raw||'—')+'건';
+    return '<div class="p-card-unrev-bar"><span class="badge-unrev">실측참고</span>'
+      +'<b>'+esc(lab)+'</b><i>'+esc(where)+' · TIER3 참고 — 정식 98 순위·등급과 02·06 통계에는 미포함, 01 확장 정렬에만 사용</i></div>';
+  }
   var lab=(est!=null)? ('참고 '+apNum(est)+' MMR') : '참고 점수 없음';
   var where=_r42? ('4.2 · 02 수동일반 실측 '+Number((ex.mmrEst&&ex.mmrEst.basisGen)||552)+'만 기준') : (base? '실측 미등장 추정치' : ('변형 '+sets.join('·')+'세트'));
   return '<div class="p-card-unrev-bar"><span class="badge-unrev">'+(_r42? '4.2 참고' : '검토불가')+'</span>'
@@ -10644,6 +10713,7 @@ function partyNearRows(){
   var seen={};
   (D.parties||[]).forEach(function(p){
     if(!p) return;
+    if(p.is_extended && !(typeof PT!=='undefined' && PT.ext)) return;
     var mem=(p.members||[]).slice(0,4);
     if(mem.length<4 || !(p.tags||[]).length) return;
     try{ if(!partyRegionOk(mem)) return; }catch(e){}
@@ -10733,6 +10803,7 @@ function partyRegHasChar(id){
   var info = { has: false, fillable: false };
   var cap = partyMissCap();
   (D.parties || []).forEach(function(p){
+    if (p.is_extended && !(typeof PT!=='undefined' && PT.ext)) return;
     var mem = (p.members || []).slice(0, 4);
     if (mem.length < 4) return;
     if (tags.length && tags.indexOf((p.tags || [])[0]) < 0) return;
@@ -10916,7 +10987,7 @@ function partyHTML(){
   PARTY_SHOWN_N=list.length;   /* R1-5 — 부수 문구·상한 안내가 같은 수를 본다 */
   var cycN=0; list.forEach(function(b){ if(b.cycle>cycN) cycN=b.cycle; });
   var h='<div class="pphead"><b>파티 자동완성</b>'
-    + '<span>'+list.length+'개 파티 · 파티 사용 '+usedN+'명</span>'
+    + '<span>'+list.length+'개 파티 · 파티 사용 '+usedN+'명'+(PT.ext? ' · 실측 확장 83 포함(상한 '+PARTY_CYCLE_MAX_EXT+')' : '')+'</span>'
     + '<span class="ptip">추천 편성은 1번 → 2번 → 3번 → 4번 자리 순</span>'
     + '</div>';
   try{ h+=partyNoticeHTML(allList); }catch(e){}
@@ -10952,6 +11023,10 @@ function partyHTML(){
     
     h+='<div class="pcard-h">'
       +'<b class="pname" title="'+esc(b.dispName||p.name)+'">'+esc(b.dispName||p.name)+'</b>'
+      +(p.is_extended? '<span class="pextb" title="실측 확장 83조합(Gate-B) — 정식 98·참고 10과 구분되는 실측 참고 파티">실측참고</span>'
+        +(p.tag_imputed? '<span class="pextb est" title="파티명에 태그가 없어 딜러·구성원 태그를 상속한 추정 태그">태그추정</span>':'')
+        +(p.stale? '<span class="pextb old" title="n_eff < 0.5 — 구버전 편중 조합(λ=0.30 버전 감쇠)">구버전</span>':'')
+        +(p.euph_unknown? '<span class="pextb unk" title="검증된 광상 서명이 없어 광상 상태를 확인하지 못했습니다">광상미확인</span>':''): '')
       + (setNums.length>1? '<span class="psetbtns">'+setNums.map(function(n){
           var conf=partySetConflict(p, n, isLineup? pid : null), on=(n===activeSet);
           return '<button type="button" class="psbtn'+(on?' on':'')+(exSetNums.indexOf(n)>=0?' unrev':'')+'" data-set-btn="'+n+'" data-pid="'+esc(pid)+'" aria-pressed="'+(on?'true':'false')+'"'
@@ -11076,6 +11151,7 @@ function ownPartyTag(ko){
   if(!OWN_PTAGS){
     OWN_PTAGS={};
     (D.parties||[]).forEach(function(p){
+      if(p && p.is_extended) return;
       var tg=(p.tags||[])[0];
       if(!tg) return;
       (p.members||[]).forEach(function(m){
@@ -12352,6 +12428,9 @@ function partyApply(){
   if(cb) cb.checked=!!PT.on;
   if(lab) lab.setAttribute('data-on', PT.on?'1':'0');
   if(cb) cb.setAttribute('aria-checked', PT.on?'true':'false');
+  var ecb=$('#own-ext'), elab=$('#own-ext-lab');
+  if(ecb) ecb.checked=(PT.ext!==false);
+  if(elab) elab.setAttribute('data-on', (PT.ext!==false)?'1':'0');
   var note=$('#own-photo-note');
   if(note) note.textContent = PT.on
     ? '파티로 묶인 캐릭터를 상단에, 나머지 보유 캐릭터만 아래에 담습니다'
@@ -12383,6 +12462,15 @@ function bindParty(){
   var lcb=$('#own-loan'), llab=$('#own-loan-lab');
   function paintLoan(){ var on=(PT.loan!==false); if(lcb) lcb.checked=on; if(llab) llab.setAttribute('data-on', on?'1':'0'); }
   paintLoan();
+  var ecb=$('#own-ext'), elab=$('#own-ext-lab');
+  function paintExt(){ var on=(PT.ext!==false); if(ecb) ecb.checked=on; if(elab) elab.setAttribute('data-on', on?'1':'0'); }
+  paintExt();
+  if(ecb) ecb.onchange=function(){
+    PT.ext=!!ecb.checked; try{ gset('auto_ext', PT.ext?'1':'0'); }catch(e){}
+    paintExt(); try{ partyDefCacheBust(); }catch(e){}
+    try{ renderOwn(); }catch(e){}
+    try{ reapplyAll(); }catch(e){}
+  };
   if(lcb) lcb.onchange=function(){
     PT.loan=!!lcb.checked; sset('own_loan', PT.loan?'1':'0'); gset('loan', PT.loan?'1':'0'); paintLoan();
     try{ partyDefCacheBust(); }catch(e){}
@@ -12648,7 +12736,7 @@ function apGradeOf(v, cuts){
 }
 function apRows(){
   
-  var all=(D.parties||[]).filter(function(p){ return p.id !== 'q117'; }).map(function(p){
+  var all=(D.parties||[]).filter(function(p){ return p.id !== 'q117' && !p.is_extended; }).map(function(p){
     return {p:p, m:apValM(p), a:apValA(p), val:apCombined(p),
             infM:!!p.mmrMinf, infA:!!p.mmrAinf, na:!!p.mmrUnest || apCombined(p)==null};
   });
