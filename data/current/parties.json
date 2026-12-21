@@ -147590,7 +147590,7 @@
     },
     {
      "slot_no": 2,
-     "character_name": "울리히",
+     "character_name": "이니그마",
      "position": "서폿",
      "euphoria_state": "1광상",
      "position_status": "VERIFIED",
@@ -147598,7 +147598,7 @@
     },
     {
      "slot_no": 3,
-     "character_name": "이니그마",
+     "character_name": "울리히",
      "position": "서폿",
      "euphoria_state": "미광상",
      "position_status": "VERIFIED",
@@ -147728,7 +147728,7 @@
     },
     {
      "slot_no": 2,
-     "character_name": "몰디르",
+     "character_name": "로페라",
      "position": "서폿",
      "euphoria_state": "미광상",
      "position_status": "VERIFIED",
@@ -147736,7 +147736,7 @@
     },
     {
      "slot_no": 3,
-     "character_name": "로페라",
+     "character_name": "몰디르",
      "position": "서폿",
      "euphoria_state": "미광상",
      "position_status": "VERIFIED",
@@ -148004,7 +148004,7 @@
     },
     {
      "slot_no": 2,
-     "character_name": "이졸데",
+     "character_name": "로렌츠 버터플라이",
      "position": "서폿",
      "euphoria_state": "1광상",
      "position_status": "VERIFIED",
@@ -148012,7 +148012,7 @@
     },
     {
      "slot_no": 3,
-     "character_name": "로렌츠 버터플라이",
+     "character_name": "이졸데",
      "position": "서폿",
      "euphoria_state": "미광상",
      "position_status": "VERIFIED",
@@ -148464,7 +148464,7 @@
     },
     {
      "slot_no": 2,
-     "character_name": "카론",
+     "character_name": "울리히",
      "position": "서폿",
      "euphoria_state": "미광상",
      "position_status": "VERIFIED",
@@ -148480,7 +148480,7 @@
     },
     {
      "slot_no": 4,
-     "character_name": "울리히",
+     "character_name": "파투투",
      "position": "서폿",
      "euphoria_state": "미광상",
      "position_status": "VERIFIED",
@@ -148602,8 +148602,8 @@
     },
     {
      "slot_no": 2,
-     "character_name": "에버에코",
-     "position": "서폿",
+     "character_name": "키페리나",
+     "position": "탱커",
      "euphoria_state": "미광상",
      "position_status": "VERIFIED",
      "euphoria_status": "UNVERIFIED"
@@ -148640,7 +148640,7 @@
    "slots": [
     {
      "slot_no": 1,
-     "character_name": "파투투",
+     "character_name": "플러터 페이지",
      "position": "서폿",
      "euphoria_state": "미광상",
      "position_status": "VERIFIED",
@@ -148648,8 +148648,8 @@
     },
     {
      "slot_no": 2,
-     "character_name": "플러터 페이지",
-     "position": "서폿",
+     "character_name": "베릴",
+     "position": "딜러",
      "euphoria_state": "미광상",
      "position_status": "VERIFIED",
      "euphoria_status": "UNVERIFIED"
@@ -148664,8 +148664,8 @@
     },
     {
      "slot_no": 4,
-     "character_name": "베릴",
-     "position": "딜러",
+     "character_name": "파투투",
+     "position": "서폿",
      "euphoria_state": "미광상",
      "position_status": "VERIFIED",
      "euphoria_status": "UNVERIFIED"
@@ -148824,8 +148824,8 @@
    "slots": [
     {
      "slot_no": 1,
-     "character_name": "마샤",
-     "position": "서폿",
+     "character_name": "베릴",
+     "position": "딜러",
      "euphoria_state": "미광상",
      "position_status": "VERIFIED",
      "euphoria_status": "UNVERIFIED"
@@ -148840,7 +148840,7 @@
     },
     {
      "slot_no": 3,
-     "character_name": "로페라",
+     "character_name": "마샤",
      "position": "서폿",
      "euphoria_state": "1광상",
      "position_status": "VERIFIED",
@@ -148848,8 +148848,8 @@
     },
     {
      "slot_no": 4,
-     "character_name": "베릴",
-     "position": "딜러",
+     "character_name": "파투투",
+     "position": "서폿",
      "euphoria_state": "미광상",
      "position_status": "VERIFIED",
      "euphoria_status": "UNVERIFIED"
@@ -148916,7 +148916,7 @@
    "slots": [
     {
      "slot_no": 1,
-     "character_name": "파투투",
+     "character_name": "플러터 페이지",
      "position": "서폿",
      "euphoria_state": "미광상",
      "position_status": "VERIFIED",
@@ -148924,8 +148924,8 @@
     },
     {
      "slot_no": 2,
-     "character_name": "플러터 페이지",
-     "position": "서폿",
+     "character_name": "베릴",
+     "position": "딜러",
      "euphoria_state": "미광상",
      "position_status": "VERIFIED",
      "euphoria_status": "UNVERIFIED"
@@ -148940,8 +148940,8 @@
     },
     {
      "slot_no": 4,
-     "character_name": "베릴",
-     "position": "딜러",
+     "character_name": "파투투",
+     "position": "서폿",
      "euphoria_state": "미광상",
      "position_status": "VERIFIED",
      "euphoria_status": "UNVERIFIED"
@@ -149054,7 +149054,7 @@
    "slots": [
     {
      "slot_no": 1,
-     "character_name": "로페라",
+     "character_name": "마샤",
      "position": "서폿",
      "euphoria_state": "미광상",
      "position_status": "VERIFIED",
@@ -149062,8 +149062,8 @@
     },
     {
      "slot_no": 2,
-     "character_name": "마샤",
-     "position": "서폿",
+     "character_name": "베릴",
+     "position": "딜러",
      "euphoria_state": "미광상",
      "position_status": "VERIFIED",
      "euphoria_status": "UNVERIFIED"
@@ -149078,8 +149078,8 @@
     },
     {
      "slot_no": 4,
-     "character_name": "베릴",
-     "position": "딜러",
+     "character_name": "파투투",
+     "position": "서폿",
      "euphoria_state": "미광상",
      "position_status": "VERIFIED",
      "euphoria_status": "UNVERIFIED"
@@ -149330,7 +149330,7 @@
    "slots": [
     {
      "slot_no": 1,
-     "character_name": "로페라",
+     "character_name": "마샤",
      "position": "서폿",
      "euphoria_state": "미광상",
      "position_status": "VERIFIED",
@@ -149338,8 +149338,8 @@
     },
     {
      "slot_no": 2,
-     "character_name": "마샤",
-     "position": "서폿",
+     "character_name": "베릴",
+     "position": "딜러",
      "euphoria_state": "미광상",
      "position_status": "VERIFIED",
      "euphoria_status": "UNVERIFIED"
@@ -149354,8 +149354,8 @@
     },
     {
      "slot_no": 4,
-     "character_name": "베릴",
-     "position": "딜러",
+     "character_name": "파투투",
+     "position": "서폿",
      "euphoria_state": "미광상",
      "position_status": "VERIFIED",
      "euphoria_status": "UNVERIFIED"
@@ -205454,6 +205454,5112 @@
     "SMP-7850"
    ],
    "r40_note": "r40 병합 — 뮤즈 작업1 W2B12-024"
+  },
+  {
+   "party_id": "r41_p001",
+   "party_name": "사냥 서약의 마녀 릴리아·37·J·리아논 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "사냥 서약의 마녀 릴리아",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "37",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "J",
+     "position": "탱커",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7851"
+   ],
+   "r41_note": "r41 병합 — muse36 AG4-R40N-002"
+  },
+  {
+   "party_id": "r41_p002",
+   "party_name": "라모나·에지오 아디토레·튜즈데이·J 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "라모나",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "에지오 아디토레",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "튜즈데이",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "J",
+     "position": "탱커",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7852"
+   ],
+   "r41_note": "r41 병합 — muse36 AG4-R40N-003"
+  },
+  {
+   "party_id": "r41_p003",
+   "party_name": "이고르·나르키소스·몰디르·로페라 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "이고르",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "나르키소스",
+     "position": "탱커",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "몰디르",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "로페라",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7853"
+   ],
+   "r41_note": "r41 병합 — muse36 AG4-R40N-004"
+  },
+  {
+   "party_id": "r41_p004",
+   "party_name": "베릴·이졸데·플러터 페이지·마샤 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "베릴",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "이졸데",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "플러터 페이지",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "마샤",
+     "position": "탱커",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7854"
+   ],
+   "r41_note": "r41 병합 — muse36 AG4-R40N-006"
+  },
+  {
+   "party_id": "r41_p005",
+   "party_name": "곡랑·플러터 페이지·키페리나·파투투 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "곡랑",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "플러터 페이지",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "키페리나",
+     "position": "탱커",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "파투투",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7855"
+   ],
+   "r41_note": "r41 병합 — muse36 AG4-R40N-007"
+  },
+  {
+   "party_id": "r41_p006",
+   "party_name": "에지오 아디토레·파투투·플러터 페이지·튜즈데이 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "에지오 아디토레",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "파투투",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "플러터 페이지",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "튜즈데이",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7856"
+   ],
+   "r41_note": "r41 병합 — muse36 AG4-R40N-009"
+  },
+  {
+   "party_id": "r41_p007",
+   "party_name": "루시·카카니아·37·빌라 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "루시",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "카카니아",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "37",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "빌라",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7857"
+   ],
+   "r41_note": "r41 병합 — muse36 AG4-R40N-012"
+  },
+  {
+   "party_id": "r41_p008",
+   "party_name": "페르히타·사냥 서약의 마녀 릴리아·37·리아논 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "페르히타",
+     "position": "탱커",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "사냥 서약의 마녀 릴리아",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "37",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7858"
+   ],
+   "r41_note": "r41 병합 — muse36 AG4-R40N-013"
+  },
+  {
+   "party_id": "r41_p009",
+   "party_name": "로페라·이고르·몰디르·J 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "로페라",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "이고르",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "몰디르",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "J",
+     "position": "탱커",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7859"
+   ],
+   "r41_note": "r41 병합 — muse36 AG4-R40N-014"
+  },
+  {
+   "party_id": "r41_p010",
+   "party_name": "J·레콜레타·멜라니아·리아논 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "J",
+     "position": "탱커",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "레콜레타",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "멜라니아",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7860"
+   ],
+   "r41_note": "r41 병합 — muse36 AG4-R40N-016"
+  },
+  {
+   "party_id": "r41_p011",
+   "party_name": "베릴·이졸데·플러터 페이지·마샤 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "베릴",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "이졸데",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "플러터 페이지",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "마샤",
+     "position": "탱커",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7861"
+   ],
+   "r41_note": "r41 병합 — muse36 AG4-R40N-005-R1"
+  },
+  {
+   "party_id": "r41_p012",
+   "party_name": "윈드송·예니세이·소네트·로렐라이 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "윈드송",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "예니세이",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "소네트",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "로렐라이",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7862"
+   ],
+   "r41_note": "r41 병합 — muse44 SMP-W2B06-052"
+  },
+  {
+   "party_id": "r41_p013",
+   "party_name": "바니바니·무아상·마릴린·레굴루스 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "바니바니",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "무아상",
+     "position": null,
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "마릴린",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "레굴루스",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7863"
+   ],
+   "r41_note": "r41 병합 — muse44 SMP-W2B06-058"
+  },
+  {
+   "party_id": "r41_p014",
+   "party_name": "바니바니·무아상·마릴린·레굴루스 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "바니바니",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "무아상",
+     "position": null,
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "마릴린",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "레굴루스",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7864"
+   ],
+   "r41_note": "r41 병합 — muse44 SMP-W2B06-059"
+  },
+  {
+   "party_id": "r41_p015",
+   "party_name": "안조 날라·37·머큐리아·빌라 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "안조 날라",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "37",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "머큐리아",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "빌라",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7865"
+   ],
+   "r41_note": "r41 병합 — muse44 SMP-W2B06-068"
+  },
+  {
+   "party_id": "r41_p016",
+   "party_name": "키페리나·루시·카론·울리히 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "키페리나",
+     "position": "탱커",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "루시",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "카론",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "울리히",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7866"
+   ],
+   "r41_note": "r41 병합 — muse44 SMP-W2B07-003"
+  },
+  {
+   "party_id": "r41_p017",
+   "party_name": "플러터 페이지·바르카롤라·윈드송·에지오 아디토레 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "플러터 페이지",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "바르카롤라",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "윈드송",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "에지오 아디토레",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7867"
+   ],
+   "r41_note": "r41 병합 — muse44 W2-B05-023"
+  },
+  {
+   "party_id": "r41_p018",
+   "party_name": "테넌트·센티널·소네트·벌룬 파티 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "테넌트",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "센티널",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "소네트",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "벌룬 파티",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7868"
+   ],
+   "r41_note": "r41 병합 — muse47 AG4-R40N2-002"
+  },
+  {
+   "party_id": "r41_p019",
+   "party_name": "머큐리아·루시·이졸데·투스 페어리 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "머큐리아",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "루시",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "이졸데",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "투스 페어리",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7869"
+   ],
+   "r41_note": "r41 병합 — muse47 AG4-R40N2-003"
+  },
+  {
+   "party_id": "r41_p020",
+   "party_name": "플러터 페이지·바르카롤라·키페리나·에지오 아디토레 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "플러터 페이지",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "바르카롤라",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "키페리나",
+     "position": "탱커",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "에지오 아디토레",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7870"
+   ],
+   "r41_note": "r41 병합 — muse47 W2-B05-024"
+  },
+  {
+   "party_id": "r41_p021",
+   "party_name": "멜라니아·피클즈·소네트·벌룬 파티 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "멜라니아",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "피클즈",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "소네트",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "벌룬 파티",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7871"
+   ],
+   "r41_note": "r41 병합 — muse47 W2-B05-035"
+  },
+  {
+   "party_id": "r41_p022",
+   "party_name": "6·37·네크롤로지스트·투스 페어리 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "6",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "37",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "네크롤로지스트",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "투스 페어리",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7872"
+   ],
+   "r41_note": "r41 병합 — muse47 W2-B05-038"
+  },
+  {
+   "party_id": "r41_p023",
+   "party_name": "안조 날라·카카니아·빌라·6 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "안조 날라",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "카카니아",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "빌라",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "6",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7873"
+   ],
+   "r41_note": "r41 병합 — muse47 W2-B05-044"
+  },
+  {
+   "party_id": "r41_p024",
+   "party_name": "스파토데아·에즈라·투스 페어리·이졸데 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "스파토데아",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "에즈라",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "투스 페어리",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "이졸데",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7874"
+   ],
+   "r41_note": "r41 병합 — muse47 W2-B05-050"
+  },
+  {
+   "party_id": "r41_p025",
+   "party_name": "마커스·안안 리·6·투스 페어리 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "마커스",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "안안 리",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "6",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "투스 페어리",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7875"
+   ],
+   "r41_note": "r41 병합 — muse47 W2-B05-051"
+  },
+  {
+   "party_id": "r41_p026",
+   "party_name": "마커스·6·안안 리·투스 페어리 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "마커스",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "6",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "안안 리",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "투스 페어리",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7876"
+   ],
+   "r41_note": "r41 병합 — muse47 W2-B05-052"
+  },
+  {
+   "party_id": "r41_p027",
+   "party_name": "마커스·에즈라·빌라·이졸데 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "마커스",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "에즈라",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "빌라",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "이졸데",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7877"
+   ],
+   "r41_note": "r41 병합 — muse47 W2-B05-053"
+  },
+  {
+   "party_id": "r41_p028",
+   "party_name": "마커스·에즈라·빌라·이졸데 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "마커스",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "에즈라",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "빌라",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "이졸데",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7878"
+   ],
+   "r41_note": "r41 병합 — muse47 W2-B05-054"
+  },
+  {
+   "party_id": "r41_p029",
+   "party_name": "양월·37·플러터 페이지·키페리나 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "양월",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "37",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "플러터 페이지",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "키페리나",
+     "position": "탱커",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7879"
+   ],
+   "r41_note": "r41 병합 — muse47 W2-B05-063"
+  },
+  {
+   "party_id": "r41_p030",
+   "party_name": "루시·카카니아·머큐리아·빌라 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "루시",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "카카니아",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "머큐리아",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "빌라",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7880"
+   ],
+   "r41_note": "r41 병합 — muse47 W2-B10-041"
+  },
+  {
+   "party_id": "r41_p031",
+   "party_name": "루시·안조 날라·메디슨 포켓·안안 리 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "루시",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "안조 날라",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "메디슨 포켓",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "안안 리",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7881"
+   ],
+   "r41_note": "r41 병합 — muse47 W2-B11-028"
+  },
+  {
+   "party_id": "r41_p032",
+   "party_name": "스파토데아·레일라니·리사&루이스·다그닥 달리 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "스파토데아",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "레일라니",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "리사&루이스",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "다그닥 달리",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7882"
+   ],
+   "r41_note": "r41 병합 — muse47 W2-B11-029"
+  },
+  {
+   "party_id": "r41_p033",
+   "party_name": "베릴·이졸데·플러터 페이지·마샤 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "베릴",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "이졸데",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "플러터 페이지",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "마샤",
+     "position": "탱커",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7883"
+   ],
+   "r41_note": "r41 병합 — muse47 W2B12-004"
+  },
+  {
+   "party_id": "r41_p034",
+   "party_name": "노티카·제멜바이스·루시·키페리나 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "노티카",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "제멜바이스",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "루시",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "키페리나",
+     "position": "탱커",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7884"
+   ],
+   "r41_note": "r41 병합 — muse47 W2B12-005"
+  },
+  {
+   "party_id": "r41_p035",
+   "party_name": "37·벌룬 파티·6·멜라니아 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "37",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "벌룬 파티",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "6",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "멜라니아",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7885"
+   ],
+   "r41_note": "r41 병합 — muse47 W2B13-008"
+  },
+  {
+   "party_id": "r41_p036",
+   "party_name": "37·릴리아·투스 페어리·뉴바벨 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "37",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "릴리아",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "투스 페어리",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "뉴바벨",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7886"
+   ],
+   "r41_note": "r41 병합 — muse47 W2B14-017"
+  },
+  {
+   "party_id": "r41_p037",
+   "party_name": "릴리아·37·이터니티·소네트 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "릴리아",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "37",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "이터니티",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "소네트",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7887"
+   ],
+   "r41_note": "r41 병합 — muse47 W2B16-006"
+  },
+  {
+   "party_id": "r41_p038",
+   "party_name": "이터니티·곡랑·벌룬 파티·소네트 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "이터니티",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "곡랑",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "벌룬 파티",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "소네트",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7888"
+   ],
+   "r41_note": "r41 병합 — final2 SMP-W2B06-008"
+  },
+  {
+   "party_id": "r41_p039",
+   "party_name": "카카니아·루시·마커스·빌라 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "카카니아",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "루시",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "마커스",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "빌라",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7889"
+   ],
+   "r41_note": "r41 병합 — final2 SMP-W2B06-018"
+  },
+  {
+   "party_id": "r41_p040",
+   "party_name": "안조 날라·루시·카카니아·빌라 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "안조 날라",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "루시",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "카카니아",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "빌라",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7890"
+   ],
+   "r41_note": "r41 병합 — final2 SMP-W2B06-022"
+  },
+  {
+   "party_id": "r41_p041",
+   "party_name": "플러터 페이지·바르카롤라·히사베스·파투투 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "플러터 페이지",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "바르카롤라",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "히사베스",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "파투투",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7891"
+   ],
+   "r41_note": "r41 병합 — final2 SMP-W2B06-031"
+  },
+  {
+   "party_id": "r41_p042",
+   "party_name": "플러터 페이지·바르카롤라·파투투·곡랑 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "플러터 페이지",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "바르카롤라",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "파투투",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "곡랑",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7892"
+   ],
+   "r41_note": "r41 병합 — final2 SMP-W2B06-036"
+  },
+  {
+   "party_id": "r41_p043",
+   "party_name": "37·투스 페어리·이터니티·소네트 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "37",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "투스 페어리",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "이터니티",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "소네트",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7893"
+   ],
+   "r41_note": "r41 병합 — final2 SMP-W2B06-047"
+  },
+  {
+   "party_id": "r41_p044",
+   "party_name": "이졸데·스파토데아·투스 페어리·6 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "이졸데",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "스파토데아",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "투스 페어리",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "6",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7894"
+   ],
+   "r41_note": "r41 병합 — final2 SMP-W2B06-060"
+  },
+  {
+   "party_id": "r41_p045",
+   "party_name": "멜라니아·스파토데아·투스 페어리·레굴루스 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "멜라니아",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "스파토데아",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "투스 페어리",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "레굴루스",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7895"
+   ],
+   "r41_note": "r41 병합 — final2 SMP-W2B06-061"
+  },
+  {
+   "party_id": "r41_p046",
+   "party_name": "투스 페어리·곡랑·37·칸지라 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "투스 페어리",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "곡랑",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "37",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "칸지라",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7896"
+   ],
+   "r41_note": "r41 병합 — final2 SMP-W2B06-064"
+  },
+  {
+   "party_id": "r41_p047",
+   "party_name": "카카니아·루시·머큐리아·빌라 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "카카니아",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "루시",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "머큐리아",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "빌라",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7897"
+   ],
+   "r41_note": "r41 병합 — final2 SMP-W2B06-069"
+  },
+  {
+   "party_id": "r41_p048",
+   "party_name": "이터니티·벌룬 파티·스파토데아·찰리 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "이터니티",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "벌룬 파티",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "스파토데아",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "찰리",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7898"
+   ],
+   "r41_note": "r41 병합 — final2 SMP-W2B06-072"
+  },
+  {
+   "party_id": "r41_p049",
+   "party_name": "머큐리아·마틸다·보이저·6 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "머큐리아",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "마틸다",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "보이저",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "6",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7899"
+   ],
+   "r41_note": "r41 병합 — final2 SMP-W2B06-075"
+  },
+  {
+   "party_id": "r41_p050",
+   "party_name": "코너스톤·J·리아논·플러터 페이지 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "코너스톤",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "J",
+     "position": "탱커",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "플러터 페이지",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7900"
+   ],
+   "r41_note": "r41 병합 — final2 SMP-W2B07-002"
+  },
+  {
+   "party_id": "r41_p051",
+   "party_name": "레콜레타·리아논·루부스카·멜라니아 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "레콜레타",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "루부스카",
+     "position": "탱커",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "멜라니아",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7901"
+   ],
+   "r41_note": "r41 병합 — final2 SMP-W2B07-006"
+  },
+  {
+   "party_id": "r41_p052",
+   "party_name": "노티카·제멜바이스·리아논·루부스카 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "노티카",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "제멜바이스",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "루부스카",
+     "position": "탱커",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7902"
+   ],
+   "r41_note": "r41 병합 — final2 SMP-W2B07-011"
+  },
+  {
+   "party_id": "r41_p053",
+   "party_name": "쌍둥이·코펠리아·카론·이니그마 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "쌍둥이",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "코펠리아",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "카론",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "이니그마",
+     "position": "탱커",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7903"
+   ],
+   "r41_note": "r41 병합 — final2 SMP-W2B07-013"
+  },
+  {
+   "party_id": "r41_p054",
+   "party_name": "안조 날라·루시·곡랑·A 나이트 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "안조 날라",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "루시",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "곡랑",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "A 나이트",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7904"
+   ],
+   "r41_note": "r41 병합 — final2 SMP-W2B07-020"
+  },
+  {
+   "party_id": "r41_p055",
+   "party_name": "바르카롤라·보이저·머큐리아·플러터 페이지 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "바르카롤라",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "보이저",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "머큐리아",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "플러터 페이지",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7905"
+   ],
+   "r41_note": "r41 병합 — final2 SMP-W2B07-034"
+  },
+  {
+   "party_id": "r41_p056",
+   "party_name": "베릴·마샤·플러터 페이지·이졸데 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "베릴",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "마샤",
+     "position": "탱커",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "플러터 페이지",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "이졸데",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7906"
+   ],
+   "r41_note": "r41 병합 — final2 SMP-W2B08D-003"
+  },
+  {
+   "party_id": "r41_p057",
+   "party_name": "6·투스 페어리·안안 리·빌라 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "6",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "투스 페어리",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "안안 리",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "빌라",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7907"
+   ],
+   "r41_note": "r41 병합 — final2 SMP-W2B08D-024"
+  },
+  {
+   "party_id": "r41_p058",
+   "party_name": "곡랑·안안 리·6·예니세이 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "곡랑",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "안안 리",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "6",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "예니세이",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7908"
+   ],
+   "r41_note": "r41 병합 — final2 SMP-W2B08D-025"
+  },
+  {
+   "party_id": "r41_p059",
+   "party_name": "울리히·쌍둥이·카론·이니그마 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "울리히",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "쌍둥이",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "카론",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "이니그마",
+     "position": "탱커",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7909"
+   ],
+   "r41_note": "r41 병합 — final2 SMP-W2B08D-027"
+  },
+  {
+   "party_id": "r41_p060",
+   "party_name": "에지오 아디토레·카산드라·카카니아·히사베스 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "에지오 아디토레",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "카산드라",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "카카니아",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "히사베스",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7910"
+   ],
+   "r41_note": "r41 병합 — final2 SMP-W2B09-005"
+  },
+  {
+   "party_id": "r41_p061",
+   "party_name": "제시카·튜즈데이·윌로우·파투투 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "제시카",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "튜즈데이",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "윌로우",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "파투투",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7911"
+   ],
+   "r41_note": "r41 병합 — final2 SMP-W2B09-016"
+  },
+  {
+   "party_id": "r41_p062",
+   "party_name": "노티카·애슐링·리아논·루부스카 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "노티카",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "애슐링",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "루부스카",
+     "position": "탱커",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7912"
+   ],
+   "r41_note": "r41 병합 — bili54 AG1-R40B-003"
+  },
+  {
+   "party_id": "r41_p063",
+   "party_name": "노티카·제멜바이스·애슐링·루부스카 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "노티카",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "제멜바이스",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "애슐링",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "루부스카",
+     "position": "탱커",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7913"
+   ],
+   "r41_note": "r41 병합 — bili54 AG1-R40B-005"
+  },
+  {
+   "party_id": "r41_p064",
+   "party_name": "노티카·제멜바이스·애슐링·루부스카 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "노티카",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "제멜바이스",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "애슐링",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "루부스카",
+     "position": "탱커",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7914"
+   ],
+   "r41_note": "r41 병합 — bili54 AG1-R40B-009"
+  },
+  {
+   "party_id": "r41_p065",
+   "party_name": "사냥 서약의 마녀 릴리아·37·페르히타·리아논 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "사냥 서약의 마녀 릴리아",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "37",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "페르히타",
+     "position": "탱커",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7915"
+   ],
+   "r41_note": "r41 병합 — bili54 AG1-R40B-012"
+  },
+  {
+   "party_id": "r41_p066",
+   "party_name": "양월·정화광·리아논·루부스카 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "양월",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "정화광",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "루부스카",
+     "position": "탱커",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7916"
+   ],
+   "r41_note": "r41 병합 — bili54 AG1-R40B-013"
+  },
+  {
+   "party_id": "r41_p067",
+   "party_name": "라모나·윌로우·튜즈데이·페르히타 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "라모나",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "윌로우",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "튜즈데이",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "페르히타",
+     "position": "탱커",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7917"
+   ],
+   "r41_note": "r41 병합 — bili54 AG1-R40B-016"
+  },
+  {
+   "party_id": "r41_p068",
+   "party_name": "페르히타·사냥 서약의 마녀 릴리아·37·리아논 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "페르히타",
+     "position": "탱커",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "사냥 서약의 마녀 릴리아",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "37",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7918"
+   ],
+   "r41_note": "r41 병합 — bili54 AG1-R40B-017"
+  },
+  {
+   "party_id": "r41_p069",
+   "party_name": "사냥 서약의 마녀 릴리아·37·페르히타·리아논 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "사냥 서약의 마녀 릴리아",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "37",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "페르히타",
+     "position": "탱커",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7919"
+   ],
+   "r41_note": "r41 병합 — bili54 AG1-R40B-019"
+  },
+  {
+   "party_id": "r41_p070",
+   "party_name": "루부스카·양월·로렌츠 버터플라이·플러터 페이지 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "루부스카",
+     "position": "탱커",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "양월",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "로렌츠 버터플라이",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "플러터 페이지",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7920"
+   ],
+   "r41_note": "r41 병합 — bili54 AG1-R40B-020"
+  },
+  {
+   "party_id": "r41_p071",
+   "party_name": "노티카·센티널·루부스카·애슐링 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "노티카",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "센티널",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "루부스카",
+     "position": "탱커",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "애슐링",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7921"
+   ],
+   "r41_note": "r41 병합 — bili54 AG1-R40B-022"
+  },
+  {
+   "party_id": "r41_p072",
+   "party_name": "미스 스트레인저·레콜레타·리아논·루부스카 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "미스 스트레인저",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "레콜레타",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "루부스카",
+     "position": "탱커",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7922"
+   ],
+   "r41_note": "r41 병합 — bili54 AG1-R40B-025"
+  },
+  {
+   "party_id": "r41_p073",
+   "party_name": "노티카·제멜바이스·애슐링·루부스카 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "노티카",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "제멜바이스",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "애슐링",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "루부스카",
+     "position": "탱커",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7923"
+   ],
+   "r41_note": "r41 병합 — bili54 AG1-R40B-031"
+  },
+  {
+   "party_id": "r41_p074",
+   "party_name": "마샤·튜즈데이·라모나·에지오 아디토레 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "마샤",
+     "position": "탱커",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "튜즈데이",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "라모나",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "에지오 아디토레",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7924"
+   ],
+   "r41_note": "r41 병합 — bili54 AG1-R40B-036"
+  },
+  {
+   "party_id": "r41_p075",
+   "party_name": "마샤·튜즈데이·라모나·에지오 아디토레 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "마샤",
+     "position": "탱커",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "튜즈데이",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "라모나",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "에지오 아디토레",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7925"
+   ],
+   "r41_note": "r41 병합 — bili54 AG1-R40B-039"
+  },
+  {
+   "party_id": "r41_p076",
+   "party_name": "베릴·플러터 페이지·마틸다·리아논 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "베릴",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "플러터 페이지",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "마틸다",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7926"
+   ],
+   "r41_note": "r41 병합 — bili54 AG1-R40B-041"
+  },
+  {
+   "party_id": "r41_p077",
+   "party_name": "코르부스·울리히·리아논·이니그마 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "코르부스",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "울리히",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "이니그마",
+     "position": "탱커",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7927"
+   ],
+   "r41_note": "r41 병합 — bili54 AG1-R40B-047"
+  },
+  {
+   "party_id": "r41_p078",
+   "party_name": "히사베스·울리히·이니그마·리아논 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "히사베스",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "울리히",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "이니그마",
+     "position": "탱커",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7928"
+   ],
+   "r41_note": "r41 병합 — bili54 AG1-R40B-053"
+  },
+  {
+   "party_id": "r41_p079",
+   "party_name": "나르키소스·코르부스·리아논·이니그마 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "나르키소스",
+     "position": "탱커",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "코르부스",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "이니그마",
+     "position": "탱커",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7929"
+   ],
+   "r41_note": "r41 병합 — bili54 AG1-R40B-056"
+  },
+  {
+   "party_id": "r41_p080",
+   "party_name": "윌로우·라모나·페르히타·튜즈데이 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "윌로우",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "라모나",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "페르히타",
+     "position": "탱커",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "튜즈데이",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7930"
+   ],
+   "r41_note": "r41 병합 — bili54 AG1-R40B-058"
+  },
+  {
+   "party_id": "r41_p081",
+   "party_name": "나르키소스·에블린·갈기 모래·J 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "나르키소스",
+     "position": "탱커",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "에블린",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "갈기 모래",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "J",
+     "position": "탱커",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7931"
+   ],
+   "r41_note": "r41 병합 — bili54 AG1-R40B-059"
+  },
+  {
+   "party_id": "r41_p082",
+   "party_name": "페르히타·사냥 서약의 마녀 릴리아·37·리아논 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "페르히타",
+     "position": "탱커",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "사냥 서약의 마녀 릴리아",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "37",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7932"
+   ],
+   "r41_note": "r41 병합 — bili54 AG1-R40B-067"
+  },
+  {
+   "party_id": "r41_p083",
+   "party_name": "에버에코·헤도네·코펠리아·쌍둥이 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "에버에코",
+     "position": "탱커",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "헤도네",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "코펠리아",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "쌍둥이",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7933"
+   ],
+   "r41_note": "r41 병합 — bili54 AG1-R40B-070"
+  },
+  {
+   "party_id": "r41_p084",
+   "party_name": "사냥 서약의 마녀 릴리아·37·리아논·페르히타 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "사냥 서약의 마녀 릴리아",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "37",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "페르히타",
+     "position": "탱커",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7934"
+   ],
+   "r41_note": "r41 병합 — bili54 AG1-R40B-071"
+  },
+  {
+   "party_id": "r41_p085",
+   "party_name": "사냥 서약의 마녀 릴리아·37·리아논·페르히타 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "사냥 서약의 마녀 릴리아",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "37",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "페르히타",
+     "position": "탱커",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7935"
+   ],
+   "r41_note": "r41 병합 — bili64 AG1-R40B-076"
+  },
+  {
+   "party_id": "r41_p086",
+   "party_name": "코르부스·울리히·리아논·이니그마 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "코르부스",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "울리히",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "이니그마",
+     "position": "탱커",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7936"
+   ],
+   "r41_note": "r41 병합 — bili64 AG1-R40B-077"
+  },
+  {
+   "party_id": "r41_p087",
+   "party_name": "사냥 서약의 마녀 릴리아·37·리아논·페르히타 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "사냥 서약의 마녀 릴리아",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "37",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "페르히타",
+     "position": "탱커",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7937"
+   ],
+   "r41_note": "r41 병합 — bili64 AG1-R40B-078"
+  },
+  {
+   "party_id": "r41_p088",
+   "party_name": "사냥 서약의 마녀 릴리아·37·페르히타·리아논 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "사냥 서약의 마녀 릴리아",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "37",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "페르히타",
+     "position": "탱커",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7938"
+   ],
+   "r41_note": "r41 병합 — bili64 AG1-R40B-083"
+  },
+  {
+   "party_id": "r41_p089",
+   "party_name": "드레이크·마샤·베릴·로렌츠 버터플라이 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "드레이크",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "마샤",
+     "position": "탱커",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "베릴",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "로렌츠 버터플라이",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7939"
+   ],
+   "r41_note": "r41 병합 — bili64 AG1-R40B-098"
+  },
+  {
+   "party_id": "r41_p090",
+   "party_name": "양월·플러터 페이지·리아논·로페라 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "양월",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "플러터 페이지",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "로페라",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7940"
+   ],
+   "r41_note": "r41 병합 — bili64 AG1-R40B-099"
+  },
+  {
+   "party_id": "r41_p091",
+   "party_name": "에버에코·코펠리아·쌍둥이·헤도네 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "에버에코",
+     "position": "탱커",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "코펠리아",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "쌍둥이",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "헤도네",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7941"
+   ],
+   "r41_note": "r41 병합 — bili64 AG1-R40B-102"
+  },
+  {
+   "party_id": "r41_p092",
+   "party_name": "노티카·리아논·제멜바이스·파투투 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "노티카",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "제멜바이스",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "파투투",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7942"
+   ],
+   "r41_note": "r41 병합 — bili64 AG1-R40B-108"
+  },
+  {
+   "party_id": "r41_p093",
+   "party_name": "윌로우·튜즈데이·라모나·페르히타 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "윌로우",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "튜즈데이",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "라모나",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "페르히타",
+     "position": "탱커",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7943"
+   ],
+   "r41_note": "r41 병합 — bili64 AG1-R40B-109"
+  },
+  {
+   "party_id": "r41_p094",
+   "party_name": "양월·로렌츠 버터플라이·리아논·마샤 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "양월",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "로렌츠 버터플라이",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "마샤",
+     "position": "탱커",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7944"
+   ],
+   "r41_note": "r41 병합 — bili64 AG1-R40B-119"
+  },
+  {
+   "party_id": "r41_p095",
+   "party_name": "페르히타·사냥 서약의 마녀 릴리아·37·리아논 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "페르히타",
+     "position": "탱커",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "사냥 서약의 마녀 릴리아",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "37",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7945"
+   ],
+   "r41_note": "r41 병합 — bili64 AG1-R40B-121"
+  },
+  {
+   "party_id": "r41_p096",
+   "party_name": "사냥 서약의 마녀 릴리아·37·리아논·페르히타 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "사냥 서약의 마녀 릴리아",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "37",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "페르히타",
+     "position": "탱커",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7946"
+   ],
+   "r41_note": "r41 병합 — bili64 AG1-R40B-126"
+  },
+  {
+   "party_id": "r41_p097",
+   "party_name": "울리히·리아논·이니그마·코르부스 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "울리히",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "이니그마",
+     "position": "탱커",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "코르부스",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7947"
+   ],
+   "r41_note": "r41 병합 — bili64 AG1-R40B-127"
+  },
+  {
+   "party_id": "r41_p098",
+   "party_name": "사냥 서약의 마녀 릴리아·37·리아논·페르히타 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "사냥 서약의 마녀 릴리아",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "37",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "페르히타",
+     "position": "탱커",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7948"
+   ],
+   "r41_note": "r41 병합 — bili64 AG1-R40B-131"
+  },
+  {
+   "party_id": "r41_p099",
+   "party_name": "울리히·양월·정화광·리아논 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "울리히",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "양월",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "정화광",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7949"
+   ],
+   "r41_note": "r41 병합 — bili64 AG1-R40B-133"
+  },
+  {
+   "party_id": "r41_p100",
+   "party_name": "사냥 서약의 마녀 릴리아·37·페르히타·리아논 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "사냥 서약의 마녀 릴리아",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "37",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "페르히타",
+     "position": "탱커",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7950"
+   ],
+   "r41_note": "r41 병합 — bili64 AG1-R40B-137"
+  },
+  {
+   "party_id": "r41_p101",
+   "party_name": "베릴·드레이크·로렌츠 버터플라이·마샤 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "베릴",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "드레이크",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "로렌츠 버터플라이",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "마샤",
+     "position": "탱커",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7951"
+   ],
+   "r41_note": "r41 병합 — bili64 AG1-R40B-139"
+  },
+  {
+   "party_id": "r41_p102",
+   "party_name": "플러터 페이지·양월·울리히·리아논 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "플러터 페이지",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "양월",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "울리히",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7952"
+   ],
+   "r41_note": "r41 병합 — bili64 AG1-R40B-140"
+  },
+  {
+   "party_id": "r41_p103",
+   "party_name": "베릴·로렌츠 버터플라이·드레이크·마샤 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "베릴",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "로렌츠 버터플라이",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "드레이크",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "마샤",
+     "position": "탱커",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7953"
+   ],
+   "r41_note": "r41 병합 — bili64 AG1-R40B-142"
+  },
+  {
+   "party_id": "r41_p104",
+   "party_name": "리아논·갈기 모래·센츄리온·나르키소스 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "갈기 모래",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "센츄리온",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "나르키소스",
+     "position": "탱커",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7954"
+   ],
+   "r41_note": "r41 병합 — bili64 AG1-R40B-143"
+  },
+  {
+   "party_id": "r41_p105",
+   "party_name": "마샤·드레이크·로렌츠 버터플라이·베릴 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "마샤",
+     "position": "탱커",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "드레이크",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "로렌츠 버터플라이",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "베릴",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7955"
+   ],
+   "r41_note": "r41 병합 — bili64 AG1-R40B-146"
+  },
+  {
+   "party_id": "r41_p106",
+   "party_name": "드레이크·마샤·로렌츠 버터플라이·베릴 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "드레이크",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "마샤",
+     "position": "탱커",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "로렌츠 버터플라이",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "베릴",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7956"
+   ],
+   "r41_note": "r41 병합 — bili64 AG1-R40B-147"
+  },
+  {
+   "party_id": "r41_p107",
+   "party_name": "베릴·드레이크·로렌츠 버터플라이·마샤 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "베릴",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "드레이크",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "로렌츠 버터플라이",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "마샤",
+     "position": "탱커",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7957"
+   ],
+   "r41_note": "r41 병합 — bili64 AG1-R40B-149"
+  },
+  {
+   "party_id": "r41_p108",
+   "party_name": "양월·플러터 페이지·리아논·페르히타 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "양월",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "플러터 페이지",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "페르히타",
+     "position": "탱커",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7958"
+   ],
+   "r41_note": "r41 병합 — bili64 AG1-R40B-155"
+  },
+  {
+   "party_id": "r41_p109",
+   "party_name": "양월·플러터 페이지·리아논·페르히타 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "양월",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "플러터 페이지",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "페르히타",
+     "position": "탱커",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7959"
+   ],
+   "r41_note": "r41 병합 — bili64 AG1-R40B-159"
+  },
+  {
+   "party_id": "r41_p110",
+   "party_name": "사냥 서약의 마녀 릴리아·리아논·37·페르히타 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "사냥 서약의 마녀 릴리아",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "37",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "페르히타",
+     "position": "탱커",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7960"
+   ],
+   "r41_note": "r41 병합 — bili64 AG1-R40B-167"
+  },
+  {
+   "party_id": "r41_p111",
+   "party_name": "윈드송·37·페르히타·플러터 페이지 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "윈드송",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "37",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "페르히타",
+     "position": "탱커",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "플러터 페이지",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7961"
+   ],
+   "r41_note": "r41 병합 — bili64 AG1-R40B-168"
   }
  ]
 }

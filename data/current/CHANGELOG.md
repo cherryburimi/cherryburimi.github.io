@@ -1,5 +1,18 @@
 # v10.6-r10 (2026-12-14) — 4회차: 사용자 승인 11건 정정 (제미나이 R1 승인)
 
+## v10.6-r41 (2026-12-22) — r41 통합 병합: 뮤즈 1~4차·비리비리 54·64 실물 정정 + 신규 111표본(SMP-7851~7961) + CSS 피드백 3건 — 스테이징
+
+- 근거: 사용자 야간 일괄 위임 브리프 · 제미나이 총괄 R1·R2(`work/r41_staging_20261222/gemini_r1_request.md`·`gemini_r1_response.md`·`gemini_r2_response.md`) · 감사 보고서 8종(`r41_muse36`·`r41_batch2`/`fix`·`r41_batch3`/`fix`·`r41_batch4`·`r41_muse_fix2_check`·`r41_bili54`·`r41_bili64`·`r41_final_handoff_check`). 작업장 `work/r41_staging_20261222/`(격리 스테이징 전용 — 정본·라이브·앱 내 미니앱·공용 마스터 무수정).
+- **뮤즈 1차 36건**: p1_mode 20건(기존 `SMP-7553~7636`) total_damage·캡처 반영 · `SMP-7574` 바하무트 단독글 첨부 2장(1,232,790·2024-07-25 12:26:16) · 신규 `AG4-R40N-002·003·004·006·007·009·012·013·014·016` + 005 run1(`SMP-7851~7861`) · 중복 격리 `SMP-7593→5766`·`SMP-7615→7749`.
+- **뮤즈 2차 44건+fix**: 기존 `SMP-6070~6110` 14건 정정(6099 slot3 마샤 · 6075 clear_time 2026-03-26 12:18:16·version 3.3 GL · 6072/6081/6095/6101/6104/6110 멤버 순서 · 6070/6071 협력 배지 · JP 7건 version null 유지) · 신규 6건(`SMP-W2B06-052`·058·059·068·`W2B07-003`·`W2-B05-023`).
+- **뮤즈 3차 47건 fix**: 멤버 오동정 2건(044·14-017)·순서 3건(024·035·11-028)·`W2B12-005` slot4 키페리나·058 boss 속담 속의 기적 정정 · 035 `UTC+9` 정정 · `SMP-2439` server GL→JP · 046/048 중복 EXCLUDE · 신규 20건.
+- **뮤즈 4차 50건 fix3**: `SMP-W2B07-011` NON_P0 [0,1,0,1] · 013 [0,0,2,0] · 020 [0,0,3,0] · 034 9,039,991 · 225 1건 유지(t30 격하·원 4인·04:34:14) · 230 2025-03-02 10:20:08 GL 2.3 · 오동정 6건+null 2건 반영 · 신규 24건.
+- **비리비리 54건**: 멤버·슬롯 오류 5건(056·059·060·069·070) 정정 반영(4인 완성 23건 편입) · mode 수동 059 외 null.
+- **비리비리 1사이클 64건 fix3**: `AG1-R40B-076` 별개 KEEP(version null) · status/p0 5건 통일 · 137 s1·143 s3·108 s4 · 누락 10건 is_assist 동기화 · 신규 27건.
+- **원장 후**: 표본 **6,237**(+111) · 유효 **5,273**(+109) · `rollup_excluded` **964**(+2) · `duplicate_of` **276**(+2) · 파티 **4,100**(활성 3,961 · deleted 139 · 신규 `r41_p001~111`) · 삭제 92 · `card_p0_status` CONFIRMED_P0 1,663 / NON_P0_FOUND 1,170(+8) / NO_EVIDENCE 699 / null 2,705 · valid06 **3,949**(+13) · valid06∧CONFIRMED_P0 1,294 유지 · 01 확장 84(`x41_001~084`) · 07 TIER3 43 유지 · 02 영상 매핑 458키/545셀 · manifest `v10.6-r41`·schema 1.5.2 · snapshot `2ee107f6937bc7bebacd330ecd17f71a` · `specimen_numbering.last SMP-7961 / next SMP-7962`.
+- **CSS(사용자 피드백 3건, CSS만)**: 02·03·04 `.gzoom` 터치 높이 약 44px · 390px 표 값 11~12px·라벨 확대 · 04 `.score` 58px→확대·`white-space:nowrap`로 `만 · 10턴 환산` 한 글자 줄바꿈 해소.
+- **검증**: `v1.19 --ledger-check` PASS · FAIL 0 · WARN 439 · 단위 v1.19 · verify_r41 · 우주 84/43 · 고정 회귀 106 · verify_p0video · Playwright 1280/390/320 · 불변 md5(v14_mmr·mmr_v5·mmr_v4·r26_ref·tab08·ssot_chars·raid_parties·SCHEMA) 유지.
+
 ## v1.19 검증기 · tab08 보강 반영 (2026-12-21) — 데이터 개정 아님(v10.6-r40 유지 · 검증기 v1.19 · tab08 보스 name_en 11건·캐릭터 rarity 142명) — 실배포
 
 - 근거: 제미나이 총괄 R1 승인(`work/v119_design_20261221/gemini/gemini_r1_response.md`) → R2 `FINAL APPROVED`(`gemini_r2_response.md`) → 반영·재검증 후 R3 협업 종료. 작업장 `work/v119_design_20261221/`.
