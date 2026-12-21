@@ -1,5 +1,14 @@
 # v10.6-r10 (2026-12-14) — 4회차: 사용자 승인 11건 정정 (제미나이 R1 승인)
 
+## v1.19 검증기 · tab08 보강 반영 (2026-12-21) — 데이터 개정 아님(v10.6-r40 유지 · 검증기 v1.19 · tab08 보스 name_en 11건·캐릭터 rarity 142명) — 실배포
+
+- 근거: 제미나이 총괄 R1 승인(`work/v119_design_20261221/gemini/gemini_r1_response.md`) → R2 `FINAL APPROVED`(`gemini_r2_response.md`) → 반영·재검증 후 R3 협업 종료. 작업장 `work/v119_design_20261221/`.
+- **검증기 v1.19**(`work/tools/validate_new_sample_v1.19.py` · md5 `bd5db5ad75833825c64ef02de09207d1`): `--ref-dir` 무결성 강제(필수 4종 누락·해시 불일치 exit 2 · `--allow-custom-tab08` 해시 불일치만 우회 · `--allow-no-ref` 전면 우회) · `--dedup-check` 확장(`C63_CROSS_URL_CANDIDATE`·`C64_PARTIAL_PARTY_CANDIDATE`·`C65_VIDEO_LEDGER_MISMATCH`) · `C59` 분리(`C59_MODE_NULL`/`C59_MODE_NONCANON`) · `C1_SAMPLE_ID` 분리(`EXISTS`/`DELETED`/`RESERVED`) · `C58` 루트 금지 키 20종 확장 · `C66_SOURCE_URL_ARRAY` · `C67_CLEAR_TIME_AFTER_POST_DATE` · `C68_RARITY_STAR_MISMATCH` · `C56`/`C53` 유효 등급 `max(tab08 rarity, ssot star)` · 헤더 7키 추가 · 단위 테스트 `test_validator_v19.py` **356/356 OK**.
+- **`data/current/tab08.json` 보강**(404,193→410,117 B · md5 `53fe058f…`→`c981be40…`): 보스 `name_en` 11건 추가(BOSS-02·03·05~13 전수, 누락 0 · 근거 `source_urls`·확인일 `notes`) · `characters[].rarity` 정수 142명 전원(6★ 77 · 5★ 31 · 4★ 21 · 3★ 11 · 2★ 2 · ssot star 142/142 일치) · `Depths of Myth` 는 상시 모드 `Reveries in the Rain` 구역명이라 보스 `name_en` 미추가(제미나이 R1 Q8) · `meta.changes_v1_19` 기록.
+- **`data/current/manifest.json` 동반 갱신**: `files[]`·`snapshot.files[]` tab08 항목(bytes 410,117 · md5 `c981be40…` · sha256 `3ad49e88…`) · `snapshot.snapshot_id` `70833a8a…`→`d7c0b7cc…` — 그 외 필드 무수정(`v10.6-r40` · schema 1.5.2 유지).
+- **불변**: `specimens.json`(6,126) · `parties.json`(3,989) · `v14_mmr.js` · `mmr_v4.js` · `mmr_v5.js` · `r26_ref.js` · `ssot_chars.json` · `raid_parties.json` · `SCHEMA.md` · 정식 98팀 MMR · 앱 내 미니앱 미접촉(GitHub Pages 전용).
+- **검증**: `v1.19 --ledger-check --ref-dir data/current` **PASS · FAIL 0 · WARN 321**(C14 15 · C18 1 · C44 12 · `C59_MODE_NULL` 286 · C66 2 · C67 5) · `ref_integrity: OK` · `tab08_hash_match: true` · `tab08_rarity_chars: 142` · `rarity_star_mismatch_count: 0` · `verify_r40` 57/57 · 고정 회귀 106/106 · 라이브 md5 전수 일치 · 제미나이 총괄 R3 `# [v1.19 협업 종료]`.
+
 ## v10.6-r40 (2026-12-21) — 1~4순위 전수 감사 통합: 1순위 81표본·뮤즈 p1 31장 · 2순위 3cap/6cap/재제출3cap · 3순위 백로그 62·뮤즈 작업1 3건 병합 · 4순위 W01 847(STAR_LE_5 소급 330슬롯) — 스테이징
 
 - 근거: 제미나이 총괄 R1(`work/r40_staging_20261221/gemini_r1_request.md` / `gemini_r1_response.md`, 2026-12-21, Q1~Q12 전건 승인 — KEEP 3015·Isle Cryptid 정책 A·W01 STAR_LE_5 한정 등) · 감사 보고서 3종(`r40_pre`·`r40_p3`·`r40_w01`) · 사용자 브리프. 작업장 `work/r40_staging_20261221/`(스테이징 전용 — 정본·라이브·앱 내 미니앱·공용 마스터 무수정).

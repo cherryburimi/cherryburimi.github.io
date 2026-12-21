@@ -62,7 +62,15 @@
    "BOSS-25": "Insatiable Bloodsucker Type II",
    "BOSS-29": "Remains of the Era"
   },
-  "reference_split_r34": "CHR-003 name_ko → \"사냥 서약의 마녀 릴리아\" · characters.name_status 추가(ssot_chars 동기). unregistered_characters 4건은 감사 흔적 보존."
+  "reference_split_r34": "CHR-003 name_ko → \"사냥 서약의 마녀 릴리아\" · characters.name_status 추가(ssot_chars 동기). unregistered_characters 4건은 감사 흔적 보존.",
+  "changes_v1_19": [
+   "bosses[].name_en 누락 11건 보강(BOSS-02 Marsh Creation · BOSS-03 Gold in the Cave · BOSS-05 Projection of Nightmare · BOSS-06 Isle Cryptid · BOSS-07 Echoes of Opera · BOSS-08 Bellows of the Earth · BOSS-09 Fog of War · BOSS-10 Wind of the Ravages · BOSS-11 Avatar of Abhorrence · BOSS-12 A Miracle Revealed in Lore · BOSS-13 The Terror's Name) — 각 보스 source_urls 근거 URL + notes 확인일 병기",
+   "Depths of Myth 는 Reveries in the Rain 구역명(보스명 아님) — bosses name_en 미추가",
+   "characters[].rarity 정수 2~6 142명 추가(ssot_chars.json star 유도, 142/142 일치) — STAR_LE_5 6★ 오분류 차단"
+  ],
+  "approvals_v1_19": [
+   "work/v119_design_20261221/gemini/gemini_r1_response.md (Q1~Q18 승인 · C68 코드 정리)"
+  ]
  },
  "status_legend": {
   "VERIFIED": "출처로 확인된 값",
@@ -96,6 +104,7 @@
    "character_id": "CHR-001",
    "name_ko": "에블린",
    "name_en": "Evelyn",
+   "rarity": 6,
    "name_cn": "伊芙琳",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -170,6 +179,7 @@
    "character_id": "CHR-002",
    "name_ko": "페르히타",
    "name_en": "Perchta",
+   "rarity": 6,
    "name_cn": "佩施塔",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -245,6 +255,7 @@
    "character_id": "CHR-003",
    "name_ko": "사냥 서약의 마녀 릴리아",
    "name_en": "Huntsworn Lilya",
+   "rarity": 6,
    "name_cn": "狩勋女巫红弩箭",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -319,6 +330,7 @@
    "character_id": "CHR-004",
    "name_ko": "나르키소스",
    "name_en": "Narcissus",
+   "rarity": 6,
    "name_cn": "纳西索斯",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -394,6 +406,7 @@
    "character_id": "CHR-005",
    "name_ko": "헤도네",
    "name_en": "Hedone",
+   "rarity": 6,
    "name_cn": "赫多涅",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -468,6 +481,7 @@
    "character_id": "CHR-006",
    "name_ko": "노라",
    "name_en": "NORA",
+   "rarity": 4,
    "name_cn": "诺拉",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -542,6 +556,7 @@
    "character_id": "CHR-007",
    "name_ko": "쌍둥이",
    "name_en": "The Twins",
+   "rarity": 6,
    "name_cn": "双生舞伶",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -618,6 +633,7 @@
    "character_id": "CHR-008",
    "name_ko": "코너스톤",
    "name_en": "Cornerstone",
+   "rarity": 6,
    "name_cn": "奠基石",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -693,6 +709,7 @@
    "character_id": "CHR-009",
    "name_ko": "에버에코",
    "name_en": "Everecho",
+   "rarity": 6,
    "name_cn": "回声谣",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -768,6 +785,7 @@
    "character_id": "CHR-010",
    "name_ko": "미스 스트레인저",
    "name_en": "Ms. Stranger",
+   "rarity": 6,
    "name_cn": "无名者",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -842,6 +860,7 @@
    "character_id": "CHR-011",
    "name_ko": "코펠리아",
    "name_en": "Coppélia",
+   "rarity": 6,
    "name_cn": "珐琅眼",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -916,6 +935,7 @@
    "character_id": "CHR-012",
    "name_ko": "리아논",
    "name_en": "Rhiannon",
+   "rarity": 6,
    "name_cn": "小瑞安侬",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -990,6 +1010,7 @@
    "character_id": "CHR-013",
    "name_ko": "은빛 이글",
    "name_en": "Silverwing Eagle",
+   "rarity": 5,
    "name_cn": "银装小春雀儿",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -1066,6 +1087,7 @@
    "character_id": "CHR-014",
    "name_ko": "《호숫가의 여인》",
    "name_en": "Lady by the Lake",
+   "rarity": 4,
    "name_cn": "《湖边的女人》",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -1140,6 +1162,7 @@
    "character_id": "CHR-015",
    "name_ko": "이니그마",
    "name_en": "Enigma",
+   "rarity": 6,
    "name_cn": "哑谜",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -1214,6 +1237,7 @@
    "character_id": "CHR-016",
    "name_ko": "라모나",
    "name_en": "Ramona",
+   "rarity": 6,
    "name_cn": "拉莫纳",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -1289,6 +1313,7 @@
    "character_id": "CHR-017",
    "name_ko": "로렌츠 버터플라이",
    "name_en": "Lorentz Butterfly",
+   "rarity": 6,
    "name_cn": "洛伦兹蝴蝶",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -1363,6 +1388,7 @@
    "character_id": "CHR-018",
    "name_ko": "정화광",
    "name_en": "Cheng Heguang",
+   "rarity": 6,
    "name_cn": "程和光",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -1437,6 +1463,7 @@
    "character_id": "CHR-019",
    "name_ko": "노초결",
    "name_en": "Reed",
+   "rarity": 4,
    "name_cn": "芦草结",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -1511,6 +1538,7 @@
    "character_id": "CHR-020",
    "name_ko": "노사전",
    "name_en": "Paper Heron",
+   "rarity": 6,
    "name_cn": "鹭鸶剪",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -1586,6 +1614,7 @@
    "character_id": "CHR-021",
    "name_ko": "이고르",
    "name_en": "Igor",
+   "rarity": 6,
    "name_cn": "伊戈尔",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -1661,6 +1690,7 @@
    "character_id": "CHR-022",
    "name_ko": "마샤",
    "name_en": "Marsha",
+   "rarity": 6,
    "name_cn": "玛尔纱",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -1736,6 +1766,7 @@
    "character_id": "CHR-023",
    "name_ko": "브룸",
    "name_en": "Brume",
+   "rarity": 6,
    "name_cn": "灰调蓝",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -1811,6 +1842,7 @@
    "character_id": "CHR-024",
    "name_ko": "베릴",
    "name_en": "Beryl",
+   "rarity": 6,
    "name_cn": "贝丽尔",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -1885,6 +1917,7 @@
    "character_id": "CHR-025",
    "name_ko": "드레이크",
    "name_en": "Drake",
+   "rarity": 6,
    "name_cn": "德雷克",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -1959,6 +1992,7 @@
    "character_id": "CHR-026",
    "name_ko": "글린두르",
    "name_en": "Glyndŵr",
+   "rarity": 4,
    "name_cn": "格林杜尔",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -2033,6 +2067,7 @@
    "character_id": "CHR-027",
    "name_ko": "코르부스",
    "name_en": "Corvus",
+   "rarity": 6,
    "name_cn": "告死鸟",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -2107,6 +2142,7 @@
    "character_id": "CHR-028",
    "name_ko": "루부스카",
    "name_en": "Rubuska",
+   "rarity": 6,
    "name_cn": "野树莓",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -2181,6 +2217,7 @@
    "character_id": "CHR-029",
    "name_ko": "알렉시오스",
    "name_en": "Alexios",
+   "rarity": 5,
    "name_cn": "阿利克西欧斯",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -2255,6 +2292,7 @@
    "character_id": "CHR-030",
    "name_ko": "카산드라",
    "name_en": "Kassandra",
+   "rarity": 6,
    "name_cn": "卡珊德拉",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -2330,6 +2368,7 @@
    "character_id": "CHR-031",
    "name_ko": "에지오 아디토레",
    "name_en": "Ezio Auditore",
+   "rarity": 6,
    "name_cn": "艾吉奥·奥迪托雷",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -2404,6 +2443,7 @@
    "character_id": "CHR-032",
    "name_ko": "카론",
    "name_en": "Charon",
+   "rarity": 6,
    "name_cn": "卡戎",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -2479,6 +2519,7 @@
    "character_id": "CHR-033",
    "name_ko": "센티널",
    "name_en": "Sentinel",
+   "rarity": 6,
    "name_cn": "玛丽安娜",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -2553,6 +2594,7 @@
    "character_id": "CHR-034",
    "name_ko": "몰디르",
    "name_en": "Moldir",
+   "rarity": 6,
    "name_cn": "莫莉德尔",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -2627,6 +2669,7 @@
    "character_id": "CHR-035",
    "name_ko": "버디 페어차일드",
    "name_en": "Buddy Fairchild",
+   "rarity": 5,
    "name_cn": "嚼嚼松果",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -2701,6 +2744,7 @@
    "character_id": "CHR-036",
    "name_ko": "노티카",
    "name_en": "Nautika",
+   "rarity": 6,
    "name_cn": "诺谛卡",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -2775,6 +2819,7 @@
    "character_id": "CHR-037",
    "name_ko": "울리히",
    "name_en": "Ulrich",
+   "rarity": 6,
    "name_cn": "乌尔里希",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -2850,6 +2895,7 @@
    "character_id": "CHR-038",
    "name_ko": "키페리나",
    "name_en": "Kiperina",
+   "rarity": 6,
    "name_cn": "库珀花环",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -2924,6 +2970,7 @@
    "character_id": "CHR-039",
    "name_ko": "히사베스",
    "name_en": "Hissabeth",
+   "rarity": 6,
    "name_cn": "冷周六",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -2999,6 +3046,7 @@
    "character_id": "CHR-040",
    "name_ko": "네임데이",
    "name_en": "Name Day",
+   "rarity": 5,
    "name_cn": "命名日",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -3073,6 +3121,7 @@
    "character_id": "CHR-041",
    "name_ko": "알레프",
    "name_en": "Aleph",
+   "rarity": 6,
    "name_cn": "阿莱夫",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -3148,6 +3197,7 @@
    "character_id": "CHR-042",
    "name_ko": "레콜레타",
    "name_en": "Recoleta",
+   "rarity": 6,
    "name_cn": "虚构集",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -3222,6 +3272,7 @@
    "character_id": "CHR-043",
    "name_ko": "누아르",
    "name_en": "Noire",
+   "rarity": 6,
    "name_cn": "菲林士多",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -3296,6 +3347,7 @@
    "character_id": "CHR-044",
    "name_ko": "양월",
    "name_en": "Liang Yue",
+   "rarity": 6,
    "name_cn": "梁月",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -3370,6 +3422,7 @@
    "character_id": "CHR-045",
    "name_ko": "로거헤드",
    "name_en": "Loggerhead",
+   "rarity": 5,
    "name_cn": "空脑袋",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -3444,6 +3497,7 @@
    "character_id": "CHR-046",
    "name_ko": "파투투",
    "name_en": "Fatutu",
+   "rarity": 6,
    "name_cn": "图图石子",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -3518,6 +3572,7 @@
    "character_id": "CHR-047",
    "name_ko": "바르카롤라",
    "name_en": "Barcarola",
+   "rarity": 6,
    "name_cn": "芭卡洛儿",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -3592,6 +3647,7 @@
    "character_id": "CHR-048",
    "name_ko": "슬라우치 햇",
    "name_en": "Brimley",
+   "rarity": 5,
    "name_cn": "宽檐帽",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -3666,6 +3722,7 @@
    "character_id": "CHR-049",
    "name_ko": "플러터 페이지",
    "name_en": "Flutterpage",
+   "rarity": 6,
    "name_cn": "纸信圈儿",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -3740,6 +3797,7 @@
    "character_id": "CHR-050",
    "name_ko": "윌로우",
    "name_en": "Willow",
+   "rarity": 6,
    "name_cn": "笃笃骨",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -3815,6 +3873,7 @@
    "character_id": "CHR-051",
    "name_ko": "로페라",
    "name_en": "Lopera",
+   "rarity": 6,
    "name_cn": "洛佩拉",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -3892,6 +3951,7 @@
    "character_id": "CHR-052",
    "name_ko": "안조 날라",
    "name_en": "Anjo Nala",
+   "rarity": 6,
    "name_cn": "天使娜娜",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -3968,6 +4028,7 @@
    "character_id": "CHR-053",
    "name_ko": "던컨",
    "name_en": "Mr. Duncan",
+   "rarity": 5,
    "name_cn": "邓肯先生",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -4043,6 +4104,7 @@
    "character_id": "CHR-054",
    "name_ko": "화이트 럼",
    "name_en": "White Rum",
+   "rarity": 4,
    "name_cn": "白朗姆",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -4118,6 +4180,7 @@
    "character_id": "CHR-055",
    "name_ko": "아르고스",
    "name_en": "Argus",
+   "rarity": 6,
    "name_cn": "阿尔古斯",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -4193,6 +4256,7 @@
    "character_id": "CHR-056",
    "name_ko": "바바라",
    "name_en": "Barbara",
+   "rarity": 5,
    "name_cn": "数羊羔",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -4268,6 +4332,7 @@
    "character_id": "CHR-057",
    "name_ko": "튜즈데이",
    "name_en": "Tuesday",
+   "rarity": 6,
    "name_cn": "蓝手帕",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -4343,6 +4408,7 @@
    "character_id": "CHR-058",
    "name_ko": "머큐리아",
    "name_en": "Mercuria",
+   "rarity": 6,
    "name_cn": "环状水星",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -4418,6 +4484,7 @@
    "character_id": "CHR-059",
    "name_ko": "J",
    "name_en": "J",
+   "rarity": 6,
    "name_cn": "J",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -4493,6 +4560,7 @@
    "character_id": "CHR-060",
    "name_ko": "파이오니어",
    "name_en": "Pioneer",
+   "rarity": 3,
    "name_cn": "先驱者",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -4568,6 +4636,7 @@
    "character_id": "CHR-061",
    "name_ko": "카카니아",
    "name_en": "Kakania",
+   "rarity": 6,
    "name_cn": "卡卡尼亚",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -4643,6 +4712,7 @@
    "character_id": "CHR-062",
    "name_ko": "로렐라이",
    "name_en": "Lorelei",
+   "rarity": 5,
    "name_cn": "罗蕾莱",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -4718,6 +4788,7 @@
    "character_id": "CHR-063",
    "name_ko": "루시",
    "name_en": "Lucy",
+   "rarity": 6,
    "name_cn": "露西",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -4794,6 +4865,7 @@
    "character_id": "CHR-064",
    "name_ko": "제멜바이스",
    "name_en": "Semmelweis",
+   "rarity": 6,
    "name_cn": "塞梅尔维斯",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -4871,6 +4943,7 @@
    "character_id": "CHR-065",
    "name_ko": "윈드송",
    "name_en": "Windsong",
+   "rarity": 6,
    "name_cn": "北方哨歌",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -4947,6 +5020,7 @@
    "character_id": "CHR-066",
    "name_ko": "아브구스트",
    "name_en": "Avgust",
+   "rarity": 5,
    "name_cn": "阿夫西维",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -5022,6 +5096,7 @@
    "character_id": "CHR-067",
    "name_ko": "빌라",
    "name_en": "Vila",
+   "rarity": 6,
    "name_cn": "维拉",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -5097,6 +5172,7 @@
    "character_id": "CHR-068",
    "name_ko": "마커스",
    "name_en": "Marcus",
+   "rarity": 6,
    "name_cn": "马库斯",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -5172,6 +5248,7 @@
    "character_id": "CHR-069",
    "name_ko": "이졸데",
    "name_en": "Isolde",
+   "rarity": 6,
    "name_cn": "伊索尔德",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -5247,6 +5324,7 @@
    "character_id": "CHR-070",
    "name_ko": "갈천",
    "name_en": "Getian",
+   "rarity": 6,
    "name_cn": "葛天",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -5322,6 +5400,7 @@
    "character_id": "CHR-071",
    "name_ko": "곡랑",
    "name_en": "Jiu Niangzi",
+   "rarity": 6,
    "name_cn": "曲娘",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -5397,6 +5476,7 @@
    "character_id": "CHR-072",
    "name_ko": "예니세이",
    "name_en": "Yenisei",
+   "rarity": 5,
    "name_cn": "小叶尼塞",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -5472,6 +5552,7 @@
    "character_id": "CHR-073",
    "name_ko": "데저트 플란넬",
    "name_en": "Desert Flannel",
+   "rarity": 5,
    "name_cn": "沙丝绒",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -5547,6 +5628,7 @@
    "character_id": "CHR-074",
    "name_ko": "에즈라",
    "name_en": "Ezra",
+   "rarity": 6,
    "name_cn": "爱兹拉",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -5644,6 +5726,7 @@
    "character_id": "CHR-075",
    "name_ko": "스파토데아",
    "name_en": "Spathodea",
+   "rarity": 6,
    "name_cn": "可燃点",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -5719,6 +5802,7 @@
    "character_id": "CHR-076",
    "name_ko": "울루",
    "name_en": "Ulu",
+   "rarity": 5,
    "name_cn": "和平乌鲁",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -5794,6 +5878,7 @@
    "character_id": "CHR-077",
    "name_ko": "6",
    "name_en": "6",
+   "rarity": 6,
    "name_cn": "6",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -5869,6 +5954,7 @@
    "character_id": "CHR-078",
    "name_ko": "37",
    "name_en": "37",
+   "rarity": 6,
    "name_cn": "37",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -5944,6 +6030,7 @@
    "character_id": "CHR-079",
    "name_ko": "갈라보나",
    "name_en": "Kaalaa Baunaa",
+   "rarity": 6,
    "name_cn": "伽菈波那",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -6039,6 +6126,7 @@
    "character_id": "CHR-080",
    "name_ko": "칸지라",
    "name_en": "Kanjira",
+   "rarity": 5,
    "name_cn": "坎吉拉",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -6114,6 +6202,7 @@
    "character_id": "CHR-081",
    "name_ko": "갈기 모래",
    "name_en": "Shamane",
+   "rarity": 6,
    "name_cn": "鬃毛沙砾",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -6210,6 +6299,7 @@
    "character_id": "CHR-082",
    "name_ko": "호러피디아",
    "name_en": "Horropedia",
+   "rarity": 5,
    "name_cn": "恐怖通",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -6285,6 +6375,7 @@
    "character_id": "CHR-083",
    "name_ko": "제시카",
    "name_en": "Jessica",
+   "rarity": 6,
    "name_cn": "洁西卡",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -6378,6 +6469,7 @@
    "character_id": "CHR-084",
    "name_ko": "블로니",
    "name_en": "Blonney",
+   "rarity": 5,
    "name_cn": "金蜜儿",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -6453,6 +6545,7 @@
    "character_id": "CHR-085",
    "name_ko": "투스 페어리",
    "name_en": "Tooth Fairy",
+   "rarity": 6,
    "name_cn": "牙仙",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -6528,6 +6621,7 @@
    "character_id": "CHR-086",
    "name_ko": "디거스",
    "name_en": "Diggers",
+   "rarity": 5,
    "name_cn": "挖掘艺术",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -6603,6 +6697,7 @@
    "character_id": "CHR-087",
    "name_ko": "피클즈",
    "name_en": "Pickles",
+   "rarity": 6,
    "name_cn": "皮克勒斯",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -6678,6 +6773,7 @@
    "character_id": "CHR-088",
    "name_ko": "멜라니아",
    "name_en": "Melania",
+   "rarity": 6,
    "name_cn": "梅兰妮",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -6753,6 +6849,7 @@
    "character_id": "CHR-089",
    "name_ko": "A 나이트",
    "name_en": "A Knight",
+   "rarity": 6,
    "name_cn": "未锈铠",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -6828,6 +6925,7 @@
    "character_id": "CHR-090",
    "name_ko": "APPLe",
    "name_en": "APPLe",
+   "rarity": 4,
    "name_cn": "Apple",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -6903,6 +7001,7 @@
    "character_id": "CHR-091",
    "name_ko": "베이비 블루",
    "name_en": "Baby Blue",
+   "rarity": 5,
    "name_cn": "婴儿蓝",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -6978,6 +7077,7 @@
    "character_id": "CHR-092",
    "name_ko": "벌룬 파티",
    "name_en": "Balloon Party",
+   "rarity": 5,
    "name_cn": "气球派对",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -7053,6 +7153,7 @@
    "character_id": "CHR-093",
    "name_ko": "베티",
    "name_en": "Bette",
+   "rarity": 3,
    "name_cn": "贝蒂",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -7128,6 +7229,7 @@
    "character_id": "CHR-094",
    "name_ko": "콘블룸",
    "name_en": "Bkornblume",
+   "rarity": 5,
    "name_cn": "柏林以东",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -7203,6 +7305,7 @@
    "character_id": "CHR-095",
    "name_ko": "바니바니",
    "name_en": "Bunny Bunny",
+   "rarity": 4,
    "name_cn": "芭妮芭妮",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -7278,6 +7381,7 @@
    "character_id": "CHR-096",
    "name_ko": "센츄리온",
    "name_en": "Centurion",
+   "rarity": 6,
    "name_cn": "百夫长",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -7373,6 +7477,7 @@
    "character_id": "CHR-097",
    "name_ko": "찰리",
    "name_en": "Charlie",
+   "rarity": 5,
    "name_cn": "夏利",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -7448,6 +7553,7 @@
    "character_id": "CHR-098",
    "name_ko": "클릭",
    "name_en": "Click",
+   "rarity": 5,
    "name_cn": "喀嚓喀嚓",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -7523,6 +7629,7 @@
    "character_id": "CHR-099",
    "name_ko": "크리스탈로",
    "name_en": "Cristallo",
+   "rarity": 4,
    "name_cn": "铅玻璃",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -7598,6 +7705,7 @@
    "character_id": "CHR-100",
    "name_ko": "다그닥 달리",
    "name_en": "Darley Clatter",
+   "rarity": 3,
    "name_cn": "哒哒达利",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -7673,6 +7781,7 @@
    "character_id": "CHR-101",
    "name_ko": "디케",
    "name_en": "Dikke",
+   "rarity": 5,
    "name_cn": "帕米埃",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -7747,6 +7856,7 @@
    "character_id": "CHR-102",
    "name_ko": "문",
    "name_en": "Door",
+   "rarity": 2,
    "name_cn": "门",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -7821,6 +7931,7 @@
    "character_id": "CHR-103",
    "name_ko": "드루비스",
    "name_en": "Druvis III",
+   "rarity": 6,
    "name_cn": "槲寄生",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -7913,6 +8024,7 @@
    "character_id": "CHR-104",
    "name_ko": "이글",
    "name_en": "Eagle",
+   "rarity": 4,
    "name_cn": "小春雀儿",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -7987,6 +8099,7 @@
    "character_id": "CHR-105",
    "name_ko": "에릭",
    "name_en": "Erick",
+   "rarity": 4,
    "name_cn": "埃里克",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -8061,6 +8174,7 @@
    "character_id": "CHR-106",
    "name_ko": "이터니티",
    "name_en": "Eternity",
+   "rarity": 6,
    "name_cn": "温妮弗雷德",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -8155,6 +8269,7 @@
    "character_id": "CHR-107",
    "name_ko": "존 티토",
    "name_en": "John Titor",
+   "rarity": 3,
    "name_cn": "约翰·提托",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -8229,6 +8344,7 @@
    "character_id": "CHR-108",
    "name_ko": "라 수르스",
    "name_en": "La Source",
+   "rarity": 3,
    "name_cn": "拉拉泉",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -8303,6 +8419,7 @@
    "character_id": "CHR-109",
    "name_ko": "레일라니",
    "name_en": "Leilani",
+   "rarity": 3,
    "name_cn": "莉拉妮",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -8377,6 +8494,7 @@
    "character_id": "CHR-110",
    "name_ko": "릴리아",
    "name_en": "Lilya",
+   "rarity": 6,
    "name_cn": "红弩箭",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -8474,6 +8592,7 @@
    "character_id": "CHR-111",
    "name_ko": "마틸다",
    "name_en": "Matilda",
+   "rarity": 5,
    "name_cn": "玛蒂尔达",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -8568,6 +8687,7 @@
    "character_id": "CHR-112",
    "name_ko": "메디슨 포켓",
    "name_en": "Medicine Pocket",
+   "rarity": 6,
    "name_cn": "兔毛手袋",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -8642,6 +8762,7 @@
    "character_id": "CHR-113",
    "name_ko": "메스머 주니어",
    "name_en": "Mesmer Jr.",
+   "rarity": 4,
    "name_cn": "小梅斯梅尔",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -8716,6 +8837,7 @@
    "character_id": "CHR-114",
    "name_ko": "빨간 망토",
    "name_en": "Mondlicht",
+   "rarity": 4,
    "name_cn": "红斗篷",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -8790,6 +8912,7 @@
    "character_id": "CHR-115",
    "name_ko": "무아상",
    "name_en": "Ms. Moissan",
+   "rarity": 4,
    "name_cn": "莫桑女士",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -8864,6 +8987,7 @@
    "character_id": "CHR-116",
    "name_ko": "뉴바벨",
    "name_en": "Ms. NewBabel",
+   "rarity": 6,
    "name_cn": "新巴别塔",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -8938,6 +9062,7 @@
    "character_id": "CHR-117",
    "name_ko": "미스 라디오",
    "name_en": "Ms. Radio",
+   "rarity": 2,
    "name_cn": "无线电小姐",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -9012,6 +9137,7 @@
    "character_id": "CHR-118",
    "name_ko": "네크롤로지스트",
    "name_en": "Necrologist",
+   "rarity": 5,
    "name_cn": "讣告人",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -9086,6 +9212,7 @@
    "character_id": "CHR-119",
    "name_ko": "닉 보텀",
    "name_en": "Nick Bottom",
+   "rarity": 4,
    "name_cn": "尼克·波顿",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -9160,6 +9287,7 @@
    "character_id": "CHR-120",
    "name_ko": "어니언",
    "name_en": "ONiON",
+   "rarity": 3,
    "name_cn": "洋葱头",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -9234,6 +9362,7 @@
    "character_id": "CHR-121",
    "name_ko": "올리버 포그",
    "name_en": "Oliver Fog",
+   "rarity": 4,
    "name_cn": "雾行者",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -9308,6 +9437,7 @@
    "character_id": "CHR-122",
    "name_ko": "파비아",
    "name_en": "Pavia",
+   "rarity": 4,
    "name_cn": "狼群",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -9382,6 +9512,7 @@
    "character_id": "CHR-123",
    "name_ko": "폴터가이스트",
    "name_en": "Poltergeist",
+   "rarity": 4,
    "name_cn": "吵闹鬼",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -9456,6 +9587,7 @@
    "character_id": "CHR-124",
    "name_ko": "레이비스",
    "name_en": "Rabies",
+   "rarity": 4,
    "name_cn": "爱宠",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -9530,6 +9662,7 @@
    "character_id": "CHR-125",
    "name_ko": "레굴루스",
    "name_en": "Regulus",
+   "rarity": 6,
    "name_cn": "星锑",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -9624,6 +9757,7 @@
    "character_id": "CHR-126",
    "name_ko": "사츠키",
    "name_en": "Satsuki",
+   "rarity": 5,
    "name_cn": "五色月",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -9698,6 +9832,7 @@
    "character_id": "CHR-127",
    "name_ko": "소네트",
    "name_en": "Sonetto",
+   "rarity": 5,
    "name_cn": "十四行诗",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -9772,6 +9907,7 @@
    "character_id": "CHR-128",
    "name_ko": "소더비",
    "name_en": "Sotheby",
+   "rarity": 6,
    "name_cn": "苏芙比",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -9846,6 +9982,7 @@
    "character_id": "CHR-129",
    "name_ko": "스푸트니크",
    "name_en": "Sputnik",
+   "rarity": 3,
    "name_cn": "斯普特尼克",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -9920,6 +10057,7 @@
    "character_id": "CHR-130",
    "name_ko": "마릴린",
    "name_en": "Sweetheart",
+   "rarity": 5,
    "name_cn": "玛丽莲",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -9994,6 +10132,7 @@
    "character_id": "CHR-131",
    "name_ko": "TTT",
    "name_en": "TTT",
+   "rarity": 4,
    "name_cn": "TTT",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -10068,6 +10207,7 @@
    "character_id": "CHR-132",
    "name_ko": "테넌트",
    "name_en": "Tennant",
+   "rarity": 5,
    "name_cn": "坦南特",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -10142,6 +10282,7 @@
    "character_id": "CHR-133",
    "name_ko": "광대",
    "name_en": "The Fool",
+   "rarity": 3,
    "name_cn": "弄臣",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -10216,6 +10357,7 @@
    "character_id": "CHR-134",
    "name_ko": "리사&루이스",
    "name_en": "Twins Sleep",
+   "rarity": 3,
    "name_cn": "丽莎&路易斯",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -10290,6 +10432,7 @@
    "character_id": "CHR-135",
    "name_ko": "보이저",
    "name_en": "Voyager",
+   "rarity": 6,
    "name_cn": "远旅",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -10364,6 +10507,7 @@
    "character_id": "CHR-136",
    "name_ko": "X",
    "name_en": "X",
+   "rarity": 5,
    "name_cn": "X",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -10438,6 +10582,7 @@
    "character_id": "CHR-137",
    "name_ko": "에일리언 T",
    "name_en": "aliEn T",
+   "rarity": 3,
    "name_cn": "星之眼",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -10512,6 +10657,7 @@
    "character_id": "CHR-138",
    "name_ko": "겨울",
    "name_en": "Зима",
+   "rarity": 4,
    "name_cn": "冬",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -10586,6 +10732,7 @@
    "character_id": "CHR-139",
    "name_ko": "안안 리",
    "name_en": "An-an Lee",
+   "rarity": 6,
    "name_cn": "泥鯭的士",
    "roster_status": "BASELINE_139",
    "afflatus": {
@@ -10680,6 +10827,7 @@
    "character_id": "CHR-140",
    "name_ko": "애슐링",
    "name_en": "Aisling",
+   "rarity": 6,
    "name_cn": "爱丝琳",
    "roster_status": "VER_4_2_INCLUDED",
    "afflatus": {
@@ -10754,6 +10902,7 @@
    "character_id": "CHR-141",
    "name_ko": "오갈",
    "name_en": "Ògail",
+   "rarity": 5,
    "name_cn": "诺格青枝",
    "roster_status": "VER_4_2_INCLUDED",
    "afflatus": {
@@ -10828,6 +10977,7 @@
    "character_id": "CHR-142",
    "name_ko": "보제토",
    "name_en": "Bozzetto",
+   "rarity": 4,
    "name_cn": "波泽蒂",
    "roster_status": "VER_4_2_INCLUDED",
    "afflatus": {
@@ -10937,7 +11087,7 @@
    "boss_id": "BOSS-02",
    "name_ko": "늪의 괴물",
    "name_cn": "沼泽的怪象",
-   "name_en": null,
+   "name_en": "Marsh Creation",
    "boss_afflatus": "야수",
    "counter_afflatus": [
     "암석"
@@ -10962,15 +11112,17 @@
     "calc_formula": null
    },
    "source_urls": [
-    "https://res1999.huijiwiki.com/wiki/%E9%AC%83%E6%AF%9B%E9%82%AE%E6%8A%A5"
+    "https://res1999.huijiwiki.com/wiki/%E9%AC%83%E6%AF%9B%E9%82%AE%E6%8A%A5",
+    "https://res1999.huijiwiki.com/wiki/%E9%AC%83%E6%AF%9B%E9%82%AE%E6%8A%A5(3.2%E7%89%88%E6%9C%AC%E5%89%8D)",
+    "https://reverse1999.fandom.com/wiki/Mane%27s_Bulletin"
    ],
-   "notes": ""
+   "notes": "name_en v1.19(2026-12-21) 공식 영문명 확인: Marsh Creation"
   },
   {
    "boss_id": "BOSS-03",
    "name_ko": "동굴의 황금",
    "name_cn": "洞窟的黄金",
-   "name_en": null,
+   "name_en": "Gold in the Cave",
    "boss_afflatus": "영혼",
    "counter_afflatus": [
     "지능"
@@ -10992,9 +11144,11 @@
     "calc_formula": null
    },
    "source_urls": [
-    "https://res1999.huijiwiki.com/wiki/%E9%AC%83%E6%AF%9B%E9%82%AE%E6%8A%A5"
+    "https://res1999.huijiwiki.com/wiki/%E9%AC%83%E6%AF%9B%E9%82%AE%E6%8A%A5",
+    "https://res1999.huijiwiki.com/wiki/%E9%AC%83%E6%AF%9B%E9%82%AE%E6%8A%A5(3.2%E7%89%88%E6%9C%AC%E5%89%8D)",
+    "https://reverse1999.fandom.com/wiki/Mane%27s_Bulletin"
    ],
-   "notes": "환경 조건에서 영감별 20% 증가 미확인 — '없음' 확정 아님"
+   "notes": "환경 조건에서 영감별 20% 증가 미확인 — '없음' 확정 아님 · name_en v1.19(2026-12-21) 공식 영문명 확인: Gold in the Cave"
   },
   {
    "boss_id": "BOSS-04",
@@ -11042,7 +11196,7 @@
    "boss_id": "BOSS-05",
    "name_ko": "악몽의 그림자",
    "name_cn": "噩梦的影射",
-   "name_en": null,
+   "name_en": "Projection of Nightmare",
    "boss_afflatus": "지능",
    "counter_afflatus": [
     "영혼"
@@ -11064,15 +11218,17 @@
     "calc_formula": null
    },
    "source_urls": [
-    "https://res1999.huijiwiki.com/wiki/%E9%AC%83%E6%AF%9B%E9%82%AE%E6%8A%A5"
+    "https://res1999.huijiwiki.com/wiki/%E9%AC%83%E6%AF%9B%E9%82%AE%E6%8A%A5",
+    "https://res1999.huijiwiki.com/wiki/%E9%AC%83%E6%AF%9B%E9%82%AE%E6%8A%A5(3.2%E7%89%88%E6%9C%AC%E5%89%8D)",
+    "https://reverse1999.fandom.com/wiki/Mane%27s_Bulletin"
    ],
-   "notes": "'없음' 확정 아님"
+   "notes": "'없음' 확정 아님 · name_en v1.19(2026-12-21) 공식 영문명 확인: Projection of Nightmare"
   },
   {
    "boss_id": "BOSS-06",
    "name_ko": "선도의 절경",
    "name_cn": "仙岛的奇观",
-   "name_en": null,
+   "name_en": "Isle Cryptid",
    "boss_afflatus": "천체",
    "counter_afflatus": [
     "나무"
@@ -11099,16 +11255,19 @@
     "calc_formula": null
    },
    "source_urls": [
-    "https://res1999.huijiwiki.com/wiki/%E9%AC%83%E6%AF%9B%E9%82%AE%E6%8A%A5"
+    "https://res1999.huijiwiki.com/wiki/%E9%AC%83%E6%AF%9B%E9%82%AE%E6%8A%A5",
+    "https://res1999.huijiwiki.com/wiki/%E9%AC%83%E6%AF%9B%E9%82%AE%E6%8A%A5(3.2%E7%89%88%E6%9C%AC%E5%89%8D)",
+    "https://reverse1999.fandom.com/wiki/Mane%27s_Bulletin",
+    "https://www.prydwen.gg/re1999/guides/isle-cryptid"
    ],
-   "notes": "",
+   "notes": "name_en v1.19(2026-12-21) 공식 영문명 확인: Isle Cryptid",
    "alias_notes": "비공식 번역 변형: 선도의 기이한 풍경"
   },
   {
    "boss_id": "BOSS-07",
    "name_ko": "강당의 메아리",
    "name_cn": "厅堂的回响",
-   "name_en": null,
+   "name_en": "Echoes of Opera",
    "boss_afflatus": "영혼",
    "counter_afflatus": [
     "지능"
@@ -11137,16 +11296,18 @@
     "calc_formula": null
    },
    "source_urls": [
-    "https://res1999.huijiwiki.com/wiki/%E9%AC%83%E6%AF%9B%E9%82%AE%E6%8A%A5"
+    "https://res1999.huijiwiki.com/wiki/%E9%AC%83%E6%AF%9B%E9%82%AE%E6%8A%A5",
+    "https://res1999.huijiwiki.com/wiki/%E9%AC%83%E6%AF%9B%E9%82%AE%E6%8A%A5(3.2%E7%89%88%E6%9C%AC%E5%89%8D)",
+    "https://reverse1999.fandom.com/wiki/Mane%27s_Bulletin"
    ],
-   "notes": "환경 조건이 영감명을 지정하지 않음(TapTap 공략 교차 확인)",
+   "notes": "환경 조건이 영감명을 지정하지 않음(TapTap 공략 교차 확인) · name_en v1.19(2026-12-21) 공식 영문명 확인: Echoes of Opera",
    "alias_notes": "비공식 번역 변형: 전당의 메아리"
   },
   {
    "boss_id": "BOSS-08",
    "name_ko": "시대의 분노",
    "name_cn": "亘古的怒号",
-   "name_en": null,
+   "name_en": "Bellows of the Earth",
    "boss_afflatus": "지능",
    "counter_afflatus": [
     "영혼"
@@ -11168,16 +11329,18 @@
     "calc_formula": null
    },
    "source_urls": [
-    "https://res1999.huijiwiki.com/wiki/%E9%AC%83%E6%AF%9B%E9%82%AE%E6%8A%A5"
+    "https://res1999.huijiwiki.com/wiki/%E9%AC%83%E6%AF%9B%E9%82%AE%E6%8A%A5",
+    "https://res1999.huijiwiki.com/wiki/%E9%AC%83%E6%AF%9B%E9%82%AE%E6%8A%A5(3.2%E7%89%88%E6%9C%AC%E5%89%8D)",
+    "https://reverse1999.fandom.com/wiki/Mane%27s_Bulletin"
    ],
-   "notes": "'없음' 확정 아님",
+   "notes": "'없음' 확정 아님 · name_en v1.19(2026-12-21) 공식 영문명 확인: Bellows of the Earth",
    "alias_notes": "비공식 번역 변형: 대지의 굉음(영문명 직역 추정)"
   },
   {
    "boss_id": "BOSS-09",
    "name_ko": "전쟁의 그림자",
    "name_cn": "战争的阴霾",
-   "name_en": null,
+   "name_en": "Fog of War",
    "boss_afflatus": "나무",
    "counter_afflatus": [
     "야수"
@@ -11202,16 +11365,18 @@
     "calc_formula": null
    },
    "source_urls": [
-    "https://res1999.huijiwiki.com/wiki/%E9%AC%83%E6%AF%9B%E9%82%AE%E6%8A%A5"
+    "https://res1999.huijiwiki.com/wiki/%E9%AC%83%E6%AF%9B%E9%82%AE%E6%8A%A5",
+    "https://res1999.huijiwiki.com/wiki/%E9%AC%83%E6%AF%9B%E9%82%AE%E6%8A%A5(3.2%E7%89%88%E6%9C%AC%E5%89%8D)",
+    "https://reverse1999.fandom.com/wiki/Mane%27s_Bulletin"
    ],
-   "notes": "",
+   "notes": "name_en v1.19(2026-12-21) 공식 영문명 확인: Fog of War",
    "alias_notes": "비공식 번역 변형: 전쟁의 먹구름"
   },
   {
    "boss_id": "BOSS-10",
    "name_ko": "파괴의 바람",
    "name_cn": "焦土的焚风",
-   "name_en": null,
+   "name_en": "Wind of the Ravages",
    "boss_afflatus": "암석",
    "counter_afflatus": [
     "천체"
@@ -11236,15 +11401,17 @@
     "calc_formula": null
    },
    "source_urls": [
-    "https://res1999.huijiwiki.com/wiki/%E9%AC%83%E6%AF%9B%E9%82%AE%E6%8A%A5"
+    "https://res1999.huijiwiki.com/wiki/%E9%AC%83%E6%AF%9B%E9%82%AE%E6%8A%A5",
+    "https://res1999.huijiwiki.com/wiki/%E9%AC%83%E6%AF%9B%E9%82%AE%E6%8A%A5(3.2%E7%89%88%E6%9C%AC%E5%89%8D)",
+    "https://reverse1999.fandom.com/wiki/Mane%27s_Bulletin"
    ],
-   "notes": ""
+   "notes": "name_en v1.19(2026-12-21) 공식 영문명 확인: Wind of the Ravages"
   },
   {
    "boss_id": "BOSS-11",
    "name_ko": "괴물의 표상",
    "name_cn": "怪象的表征",
-   "name_en": null,
+   "name_en": "Avatar of Abhorrence",
    "boss_afflatus": "영혼",
    "counter_afflatus": [
     "지능"
@@ -11269,16 +11436,18 @@
     "calc_formula": null
    },
    "source_urls": [
-    "https://res1999.huijiwiki.com/wiki/%E9%AC%83%E6%AF%9B%E9%82%AE%E6%8A%A5"
+    "https://res1999.huijiwiki.com/wiki/%E9%AC%83%E6%AF%9B%E9%82%AE%E6%8A%A5",
+    "https://res1999.huijiwiki.com/wiki/%E9%AC%83%E6%AF%9B%E9%82%AE%E6%8A%A5(3.2%E7%89%88%E6%9C%AC%E5%89%8D)",
+    "https://reverse1999.fandom.com/wiki/Mane%27s_Bulletin"
    ],
-   "notes": "",
+   "notes": "name_en v1.19(2026-12-21) 공식 영문명 확인: Avatar of Abhorrence",
    "alias_notes": "비공식 번역 변형: 괴상의 표징"
   },
   {
    "boss_id": "BOSS-12",
    "name_ko": "속담 속의 기적",
    "name_cn": "古谚中的神迹",
-   "name_en": null,
+   "name_en": "A Miracle Revealed in Lore",
    "boss_afflatus": "암석",
    "counter_afflatus": [
     "천체"
@@ -11303,16 +11472,19 @@
     "calc_formula": null
    },
    "source_urls": [
-    "https://res1999.huijiwiki.com/wiki/%E9%AC%83%E6%AF%9B%E9%82%AE%E6%8A%A5"
+    "https://res1999.huijiwiki.com/wiki/%E9%AC%83%E6%AF%9B%E9%82%AE%E6%8A%A5",
+    "https://reverse1999.fandom.com/wiki/Mane%27s_Bulletin",
+    "https://steampeaks.com/patchnotes/19512633",
+    "https://www.reverse1999-simulator.com/en/mane_bulletin/13"
    ],
-   "notes": "어쌔신 크리드 콜라보. 후지위키 개별 페이지 환경 조건 직접 확인",
+   "notes": "어쌔신 크리드 콜라보. 후지위키 개별 페이지 환경 조건 직접 확인 · name_en v1.19(2026-12-21) 공식 영문명 확인: A Miracle Revealed in Lore",
    "alias_notes": "비공식 번역 변형: 고대 속담 속 신적"
   },
   {
    "boss_id": "BOSS-13",
    "name_ko": "공포의 존함",
    "name_cn": "恐惧的名讳",
-   "name_en": null,
+   "name_en": "The Terror's Name",
    "boss_afflatus": "야수",
    "counter_afflatus": [
     "암석"
@@ -11337,9 +11509,11 @@
     "calc_formula": null
    },
    "source_urls": [
-    "https://res1999.huijiwiki.com/wiki/%E9%AC%83%E6%AF%9B%E9%82%AE%E6%8A%A5"
+    "https://res1999.huijiwiki.com/wiki/%E9%AC%83%E6%AF%9B%E9%82%AE%E6%8A%A5",
+    "https://reverse1999.fandom.com/wiki/Mane%27s_Bulletin",
+    "https://steampeaks.com/patchnotes/19512633"
    ],
-   "notes": "어쌔신 크리드 콜라보. 후지위키 개별 페이지 직접 확인"
+   "notes": "어쌔신 크리드 콜라보. 후지위키 개별 페이지 직접 확인 · name_en v1.19(2026-12-21) 공식 영문명 확인: The Terror's Name"
   },
   {
    "boss_id": "BOSS-14",
