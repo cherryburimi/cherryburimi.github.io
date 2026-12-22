@@ -827382,8 +827382,8 @@
    "sample_id": "SMP-7904",
    "party_id": "r41_p054",
    "sample_type": "레이드",
-   "server": null,
-   "server_basis": "r41 final2 감사 — 원문 서버 표기",
+   "server": "JP",
+   "server_basis": "r42 감사 — JP UI·일본 스트리머 채널(あかしょちゃんねる) 근거 (화면 표기 없음 · r41 SMP-2439 선례)",
    "version": null,
    "version_verification": "UNVERIFIED",
    "version_evidence": {
@@ -827487,7 +827487,7 @@
      "sha256": "e783384b332b6f34937e79f537a6c16f9b5f3e677477e4059d766f05b888f766"
     }
    ],
-   "note": "[r41 병합 2026-12-22] final2 감사 확정 — 4인 완성 표본 | JP UI stream, special mode (スペシャルモード progress 447690/450000 t1565). Detail grid t205 編成中 members in grid order; lit_gauge_slots=[0, 0, 3, 0] NON_P0. Auto icon gray/inactive t400. 특수 모드(special/SP mode) 포함 건 — note 유지, track 확정 근거 별도 확인 필요. | [r41 정정] lit [0,0,3,0] · 특수 모드(スペシャルモード) 포함",
+   "note": "[r41 병합 2026-12-22] final2 감사 확정 — 4인 완성 표본 | JP UI stream, special mode (スペシャルモード progress 447690/450000 t1565). Detail grid t205 編成中 members in grid order; lit_gauge_slots=[0, 0, 3, 0] NON_P0. Auto icon gray/inactive t400. 특수 모드(special/SP mode) 포함 건 — note 유지, track 확정 근거 별도 확인 필요. | [r41 정정] lit [0,0,3,0] · 특수 모드(スペシャルモード) 포함 | [r42 판정 2026-12-22] server null→JP (JP UI·일본 채널 근거 · 화면 표기 없음은 유지) · version null 유지(화면 날짜 없음) · 단일 딜러 원천 표기 없음(현행 유지)",
    "raid_name": "전쟁의 그림자",
    "rollup_excluded": false,
    "duplicate_of": null,
@@ -827505,7 +827505,14 @@
    "card_judged_at": "2026-12-22",
    "card_p0_basis": [
     "게이지 화면 판독"
-   ]
+   ],
+   "server_before_correction": null,
+   "r42_patch": {
+    "date": "2026-12-22",
+    "changes": [
+     "server null→JP"
+    ]
+   }
   },
   {
    "sample_id": "SMP-7905",
@@ -834181,6 +834188,2981 @@
     "disposition": "MERGED"
    },
    "clear_time": "2026-11-08 23:21:43"
+  },
+  {
+   "sample_id": "SMP-7962",
+   "party_id": "r42_p001",
+   "sample_type": "레이드",
+   "server": "GL",
+   "server_basis": "r42 에3 감사 — 원문 서버 표기 (source_region TW)",
+   "version": "3.2",
+   "version_verification": "POST_DATE",
+   "version_evidence": {
+    "post_date": "2026-01-30 21:15:36",
+    "note": "GL/TW 3.2 기간(2026-01-20~2026-03-04) 내 게시",
+    "method": "POST_DATE",
+    "source_url": "https://forum.gamer.com.tw/C.php?bsn=75028&snA=3523"
+   },
+   "version_basis": "POST_DATE — 2026-01-30 21:15:36",
+   "boss_name": "탈피의 잔향",
+   "boss_name_raw": null,
+   "mode": "수동",
+   "total_damage": 10000000,
+   "score_precision": "10k_1dp",
+   "score_raw": "10,000,000",
+   "rank": null,
+   "source_urls": [
+    "https://forum.gamer.com.tw/C.php?bsn=75028&snA=3523"
+   ],
+   "source_url": "https://forum.gamer.com.tw/C.php?bsn=75028&snA=3523",
+   "source_author": "新傑(EugeoAlice)",
+   "posted_at": "2026-01-30 21:15:36",
+   "composition_basis": "direct",
+   "composition_evidence": "바하무트 본문 직접 표기: 隊伍: 貝麗爾 伊索爾德 紙信圈兒 圖圖石子 / 全0塑 / 蛻化的殘響 餘輝隊 1000W",
+   "composition_direct": true,
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "베릴",
+     "position": "딜러",
+     "euphoria_state": null,
+     "euphoria_status": "UNVERIFIED",
+     "portray": 0,
+     "portray_source": "text_meta_strict",
+     "name_raw": "貝麗爾"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "이졸데",
+     "position": "서폿",
+     "euphoria_state": null,
+     "euphoria_status": "UNVERIFIED",
+     "portray": 0,
+     "portray_source": "text_meta_strict",
+     "name_raw": "伊索爾德"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "플러터 페이지",
+     "position": "서폿",
+     "euphoria_state": null,
+     "euphoria_status": "UNVERIFIED",
+     "portray": 0,
+     "portray_source": "text_meta_strict",
+     "name_raw": "紙信圈兒"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "파투투",
+     "position": "탱커",
+     "euphoria_state": null,
+     "euphoria_status": "UNVERIFIED",
+     "portray": 0,
+     "portray_source": "text_meta_strict",
+     "name_raw": "圖圖石子"
+    }
+   ],
+   "captures": [
+    {
+     "kind": "result",
+     "priority": 1,
+     "t": 0,
+     "status": "PENDING_LOCAL_CAPTURE",
+     "path": "captures/CAND-AG3-R40C1-01_result.webp",
+     "screen_type": "5_result",
+     "track": "regular",
+     "ui_lang": "TW",
+     "source_urls": [
+      "https://forum.gamer.com.tw/C.php?bsn=75028&snA=3523"
+     ]
+    }
+   ],
+   "note": "[r42 병합 2026-12-22] 에3 감사 확정 — 4인 완성 표본 (원문 텍스트 근거 · composition direct) | capture PENDING_LOCAL_CAPTURE (실물 .webp 미확보 — 에3 pending_capture_requests 30건) | 본문 4인·전원0塑·1000W 수동 공략 확인. 클라우드 샌드박스 외부망 차단으로 원문 임베디드 영상/이미지 로컬 캡처 대기.",
+   "raid_name": "탈피의 잔향",
+   "rollup_excluded": false,
+   "duplicate_of": null,
+   "damage_share": null,
+   "card_p0_status": "CONFIRMED_P0",
+   "portray_source": "text_meta_strict",
+   "source_region": "TW",
+   "r42_source": {
+    "batch": "e3_fix1",
+    "original_id": "CAND-AG3-R40C1-01",
+    "queue_id": "CAND-AG3-R40C1-01",
+    "disposition": "MERGED"
+   }
+  },
+  {
+   "sample_id": "SMP-7963",
+   "party_id": "r42_p002",
+   "sample_type": "레이드",
+   "server": "GL",
+   "server_basis": "r42 에3 감사 — 원문 서버 표기 (source_region TW)",
+   "version": "3.2",
+   "version_verification": "POST_DATE",
+   "version_evidence": {
+    "post_date": "2026-02-07 21:19:36",
+    "note": "GL/TW 3.2 기간(2026-01-20~2026-03-04) 내 게시",
+    "method": "POST_DATE",
+    "source_url": "https://forum.gamer.com.tw/C.php?bsn=75028&snA=3523"
+   },
+   "version_basis": "POST_DATE — 2026-02-07 21:19:36",
+   "boss_name": "한계 초월의 죄수",
+   "boss_name_raw": null,
+   "mode": "자동",
+   "total_damage": 10000000,
+   "score_precision": "10k_1dp",
+   "score_raw": "10,000,000",
+   "rank": null,
+   "source_urls": [
+    "https://forum.gamer.com.tw/C.php?bsn=75028&snA=3523"
+   ],
+   "source_url": "https://forum.gamer.com.tw/C.php?bsn=75028&snA=3523",
+   "source_author": "我只是路過的(s4839262)",
+   "posted_at": "2026-02-07 21:19:36",
+   "composition_basis": "direct",
+   "composition_evidence": "바하무트 댓글 #3 직접 표기: 超限也能掛過去 / 隊伍: 圖圖石子(1) 娜娜(0) 伊索爾德(0) 貝麗爾(0)",
+   "composition_direct": true,
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "베릴",
+     "position": "딜러",
+     "euphoria_state": null,
+     "euphoria_status": "UNVERIFIED",
+     "portray": 0,
+     "portray_source": "text_meta_strict",
+     "name_raw": "貝麗爾"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "안조 날라",
+     "position": "서폿",
+     "euphoria_state": null,
+     "euphoria_status": "UNVERIFIED",
+     "portray": 0,
+     "portray_source": "text_meta_strict",
+     "name_raw": "娜娜"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "이졸데",
+     "position": "서폿",
+     "euphoria_state": null,
+     "euphoria_status": "UNVERIFIED",
+     "portray": 0,
+     "portray_source": "text_meta_strict",
+     "name_raw": "伊索爾德"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "파투투",
+     "position": "탱커",
+     "euphoria_state": null,
+     "euphoria_status": "UNVERIFIED",
+     "portray": 1,
+     "portray_source": "text_meta_strict",
+     "name_raw": "圖圖石子"
+    }
+   ],
+   "captures": [
+    {
+     "kind": "result",
+     "priority": 1,
+     "t": 0,
+     "status": "PENDING_LOCAL_CAPTURE",
+     "path": "captures/CAND-AG3-R40C1-02_result.webp",
+     "screen_type": "5_result",
+     "track": "regular",
+     "ui_lang": "TW",
+     "source_urls": [
+      "https://forum.gamer.com.tw/C.php?bsn=75028&snA=3523"
+     ]
+    }
+   ],
+   "note": "[r42 병합 2026-12-22] 에3 감사 확정 — 4인 완성 표본 (원문 텍스트 근거 · composition direct) | capture PENDING_LOCAL_CAPTURE (실물 .webp 미확보 — 에3 pending_capture_requests 30건) | 바하무트 #3 댓글 4인·형상(파투투 1형상) 명시. 클라우드 샌드박스 외부망 차단으로 첨부 이미지 로컬 캡처 대기.",
+   "raid_name": "한계 초월의 죄수",
+   "rollup_excluded": false,
+   "duplicate_of": null,
+   "damage_share": null,
+   "card_p0_status": "NON_P0_FOUND",
+   "portray_source": "text_meta_strict",
+   "source_region": "TW",
+   "r42_source": {
+    "batch": "e3_fix1",
+    "original_id": "CAND-AG3-R40C1-02",
+    "queue_id": "CAND-AG3-R40C1-02",
+    "disposition": "MERGED"
+   }
+  },
+  {
+   "sample_id": "SMP-7964",
+   "party_id": "r42_p003",
+   "sample_type": "레이드",
+   "server": "GL",
+   "server_basis": "r42 에3 감사 — 원문 서버 표기 (source_region TW)",
+   "version": "2.4",
+   "version_verification": "POST_DATE",
+   "version_evidence": {
+    "post_date": "2025-04-11 03:03:35",
+    "note": "GL/TW 2.4 기간(2025-03-27~2025-04-23) 내 게시",
+    "method": "POST_DATE",
+    "source_url": "https://forum.gamer.com.tw/C.php?bsn=75028&snA=2790"
+   },
+   "version_basis": "POST_DATE — 2025-04-11 03:03:35",
+   "boss_name": "강당의 메아리",
+   "boss_name_raw": null,
+   "mode": "수동",
+   "total_damage": 10000000,
+   "score_precision": "10k_1dp",
+   "score_raw": "10,000,000",
+   "rank": null,
+   "source_urls": [
+    "https://forum.gamer.com.tw/C.php?bsn=75028&snA=2790"
+   ],
+   "source_url": "https://forum.gamer.com.tw/C.php?bsn=75028&snA=2790",
+   "source_author": "宮九(cc1233)",
+   "posted_at": "2025-04-11 03:03:35",
+   "composition_basis": "direct",
+   "composition_evidence": "바하무트 #8 직접 표기: 終於破千萬了 / 哨1 紙0 維0 卡1",
+   "composition_direct": true,
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "윈드송",
+     "position": "딜러",
+     "euphoria_state": null,
+     "euphoria_status": "UNVERIFIED",
+     "portray": 1,
+     "portray_source": "text_meta_strict",
+     "name_raw": "哨"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "플러터 페이지",
+     "position": "서폿",
+     "euphoria_state": null,
+     "euphoria_status": "UNVERIFIED",
+     "portray": 0,
+     "portray_source": "text_meta_strict",
+     "name_raw": "紙"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "빌라",
+     "position": "탱커",
+     "euphoria_state": null,
+     "euphoria_status": "UNVERIFIED",
+     "portray": 0,
+     "portray_source": "text_meta_strict",
+     "name_raw": "維"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "카카니아",
+     "position": "서폿",
+     "euphoria_state": null,
+     "euphoria_status": "UNVERIFIED",
+     "portray": 1,
+     "portray_source": "text_meta_strict",
+     "name_raw": "卡"
+    }
+   ],
+   "captures": [
+    {
+     "kind": "result",
+     "priority": 1,
+     "t": 0,
+     "status": "PENDING_LOCAL_CAPTURE",
+     "path": "captures/CAND-AG3-R40C1-03_result.webp",
+     "screen_type": "5_result",
+     "track": "regular",
+     "ui_lang": "TW",
+     "source_urls": [
+      "https://forum.gamer.com.tw/C.php?bsn=75028&snA=2790"
+     ]
+    }
+   ],
+   "note": "[r42 병합 2026-12-22] 에3 감사 확정 — 4인 완성 표본 (원문 텍스트 근거 · composition direct) | capture PENDING_LOCAL_CAPTURE (실물 .webp 미확보 — 에3 pending_capture_requests 30건) | 바하무트 2.4 강당의 메아리 전적 스레드 #8 4인·형상 명시(破千萬). 클라우드 샌드박스 외부망 차단으로 첨부 이미지 로컬 캡처 대기.",
+   "raid_name": "강당의 메아리",
+   "rollup_excluded": false,
+   "duplicate_of": null,
+   "damage_share": null,
+   "card_p0_status": "NON_P0_FOUND",
+   "portray_source": "text_meta_strict",
+   "source_region": "TW",
+   "r42_source": {
+    "batch": "e3_fix1",
+    "original_id": "CAND-AG3-R40C1-03",
+    "queue_id": "CAND-AG3-R40C1-03",
+    "disposition": "MERGED"
+   }
+  },
+  {
+   "sample_id": "SMP-7965",
+   "party_id": "r42_p004",
+   "sample_type": "레이드",
+   "server": "CN",
+   "server_basis": "r42 에3 감사 — 원문 서버 표기 (source_region CN)",
+   "version": "1.7",
+   "version_verification": "POST_DATE",
+   "version_evidence": {
+    "post_date": "2024-03-31 23:53:00",
+    "note": "CN 1.7 기간(2024-02-22~2024-04-10) 내 게시",
+    "method": "POST_DATE",
+    "source_url": "https://nga.178.com/read.php?tid=39735126"
+   },
+   "version_basis": "POST_DATE — 2024-03-31 23:53:00",
+   "boss_name": "전시회의 허상",
+   "boss_name_raw": null,
+   "mode": "수동",
+   "total_damage": 2340000,
+   "score_precision": "10k_1dp",
+   "score_raw": "2,340,000",
+   "rank": null,
+   "source_urls": [
+    "https://nga.178.com/read.php?tid=39735126"
+   ],
+   "source_url": "https://nga.178.com/read.php?tid=39735126",
+   "source_author": "LRyuhui (UID:65306200)",
+   "posted_at": "2024-03-31 23:53:00",
+   "composition_basis": "direct",
+   "composition_evidence": "NGA 원문 #0 직접 표기: 全零塑234w / 可燃点, 142d(이졸데), 葛天, 牙仙",
+   "composition_direct": true,
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "스파토데아",
+     "position": "딜러",
+     "euphoria_state": "BASE",
+     "euphoria_status": "UNVERIFIED",
+     "portray": 0,
+     "portray_source": "text_meta_strict",
+     "name_raw": "可燃点"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "이졸데",
+     "position": "서폿",
+     "euphoria_state": "BASE",
+     "euphoria_status": "UNVERIFIED",
+     "portray": 0,
+     "portray_source": "text_meta_strict",
+     "name_raw": "142d"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "갈천",
+     "position": "서폿",
+     "euphoria_state": "BASE",
+     "euphoria_status": "UNVERIFIED",
+     "portray": 0,
+     "portray_source": "text_meta_strict",
+     "name_raw": "葛天"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "투스 페어리",
+     "position": "탱커",
+     "euphoria_state": "BASE",
+     "euphoria_status": "UNVERIFIED",
+     "portray": 0,
+     "portray_source": "text_meta_strict",
+     "name_raw": "牙仙"
+    }
+   ],
+   "captures": [
+    {
+     "kind": "result",
+     "priority": 1,
+     "t": 0,
+     "status": "PENDING_LOCAL_CAPTURE",
+     "path": "captures/CAND-AG3-R40C1-04_result.webp",
+     "screen_type": "5_result",
+     "track": "regular",
+     "ui_lang": "CN",
+     "source_urls": [
+      "https://img.nga.cn/attachments/mon_202404/01/axthQ19c-hiz3ZfT3cSsg-g0.jpg"
+     ]
+    }
+   ],
+   "note": "[r42 병합 2026-12-22] 에3 감사 확정 — 4인 완성 표본 (원문 텍스트 근거 · composition direct) | capture PENDING_LOCAL_CAPTURE (실물 .webp 미확보 — 에3 pending_capture_requests 30건) | NGA 원문 첨부 이미지 직링크 확보. r40 SMP-7388(v2.2 GL, 2,344,578)과는 버전·서버·멤버 상이(비중복). 샌드박스 외부망 차단으로 실이미지 다운로드 대기.",
+   "raid_name": "전시회의 허상",
+   "rollup_excluded": false,
+   "duplicate_of": null,
+   "damage_share": null,
+   "card_p0_status": "CONFIRMED_P0",
+   "portray_source": "text_meta_strict",
+   "source_region": "CN",
+   "r42_source": {
+    "batch": "e3_fix1",
+    "original_id": "CAND-AG3-R40C1-04",
+    "queue_id": "CAND-AG3-R40C1-04",
+    "disposition": "MERGED"
+   }
+  },
+  {
+   "sample_id": "SMP-7966",
+   "party_id": "r42_p005",
+   "sample_type": "레이드",
+   "server": "CN",
+   "server_basis": "r42 에3 감사 — 원문 서버 표기 (source_region CN)",
+   "version": "1.8",
+   "version_verification": "POST_DATE",
+   "version_evidence": {
+    "post_date": "2024-05-01 22:12:00",
+    "note": "CN 1.8 기간(2024-04-11~2024-05-15) 내 게시",
+    "method": "POST_DATE",
+    "source_url": "https://nga.178.com/read.php?tid=40045408"
+   },
+   "version_basis": "POST_DATE — 2024-05-01 22:12:00",
+   "boss_name": "동굴의 황금",
+   "boss_name_raw": null,
+   "mode": "수동",
+   "total_damage": 1930000,
+   "score_precision": "10k_1dp",
+   "score_raw": "1,930,000",
+   "rank": null,
+   "source_urls": [
+    "https://nga.178.com/read.php?tid=40045408"
+   ],
+   "source_url": "https://nga.178.com/read.php?tid=40045408",
+   "source_author": "UID:65306200",
+   "posted_at": "2024-05-01 22:12:00",
+   "composition_basis": "direct",
+   "composition_evidence": "NGA 원문 #0 직접 표기: 六星全0塑193w / 可燃点, 142d(이졸데), 6, 讣告人(5★ STAR_LE_5)",
+   "composition_direct": true,
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "스파토데아",
+     "position": "딜러",
+     "euphoria_state": "BASE",
+     "euphoria_status": "UNVERIFIED",
+     "portray": 0,
+     "portray_source": "text_meta_ranking_rule",
+     "name_raw": "可燃点"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "이졸데",
+     "position": "서폿",
+     "euphoria_state": "BASE",
+     "euphoria_status": "UNVERIFIED",
+     "portray": 0,
+     "portray_source": "text_meta_ranking_rule",
+     "name_raw": "142d"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "6",
+     "position": "서폿",
+     "euphoria_state": "BASE",
+     "euphoria_status": "UNVERIFIED",
+     "portray": 0,
+     "portray_source": "text_meta_ranking_rule",
+     "name_raw": "6"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "네크롤로지스트",
+     "position": "서폿",
+     "euphoria_state": "BASE",
+     "euphoria_status": "UNVERIFIED",
+     "portray": null,
+     "portray_exempt": "STAR_LE_5",
+     "portray_source": "text_meta_ranking_rule",
+     "name_raw": "讣告人"
+    }
+   ],
+   "captures": [
+    {
+     "kind": "result",
+     "priority": 1,
+     "t": 0,
+     "status": "PENDING_LOCAL_CAPTURE",
+     "path": "captures/CAND-AG3-R40C2-01_result.webp",
+     "screen_type": "5_result",
+     "track": "regular",
+     "ui_lang": "CN",
+     "source_urls": [
+      "https://img.nga.cn/attachments/mon_202405/02/axthQ7i87-b6hjZgT3cSsg-g0.jpg"
+     ]
+    }
+   ],
+   "note": "[r42 병합 2026-12-22] 에3 감사 확정 — 4인 완성 표본 (원문 텍스트 근거 · composition direct) | capture PENDING_LOCAL_CAPTURE (실물 .webp 미확보 — 에3 pending_capture_requests 30건) | 6성 3인 0塑, 5성 네크롤로지스트 STAR_LE_5 면제(원문 满塑 기재). 실이미지 로컬 캡처 대기.",
+   "raid_name": "동굴의 황금",
+   "rollup_excluded": false,
+   "duplicate_of": null,
+   "damage_share": null,
+   "card_p0_status": "CONFIRMED_P0",
+   "portray_source": "text_meta_ranking_rule",
+   "source_region": "CN",
+   "r42_source": {
+    "batch": "e3_fix1",
+    "original_id": "CAND-AG3-R40C2-01",
+    "queue_id": "CAND-AG3-R40C2-01",
+    "disposition": "MERGED"
+   }
+  },
+  {
+   "sample_id": "SMP-7967",
+   "party_id": "r42_p006",
+   "sample_type": "레이드",
+   "server": "CN",
+   "server_basis": "r42 에3 감사 — 원문 서버 표기 (source_region CN)",
+   "version": "1.8",
+   "version_verification": "POST_DATE",
+   "version_evidence": {
+    "post_date": "2024-05-02 01:04:00",
+    "note": "CN 1.8 기간(2024-04-11~2024-05-15) 내 게시",
+    "method": "POST_DATE",
+    "source_url": "https://nga.178.com/read.php?tid=40045408"
+   },
+   "version_basis": "POST_DATE — 2024-05-02 01:04:00",
+   "boss_name": "동굴의 황금",
+   "boss_name_raw": null,
+   "mode": "수동",
+   "total_damage": 1400000,
+   "score_precision": "10k_1dp",
+   "score_raw": "1,400,000",
+   "rank": null,
+   "source_urls": [
+    "https://nga.178.com/read.php?tid=40045408"
+   ],
+   "source_url": "https://nga.178.com/read.php?tid=40045408",
+   "source_author": "UID:64266157",
+   "posted_at": "2024-05-02 01:04:00",
+   "composition_basis": "direct",
+   "composition_evidence": "NGA 댓글 #4 직접 표기: 六星全零塑共十 / 140w (동일 스레드 편성 계승)",
+   "composition_direct": true,
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "스파토데아",
+     "position": "딜러",
+     "euphoria_state": "BASE",
+     "euphoria_status": "UNVERIFIED",
+     "portray": 0,
+     "portray_source": "text_meta_ranking_rule",
+     "name_raw": "可燃点"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "이졸데",
+     "position": "서폿",
+     "euphoria_state": "BASE",
+     "euphoria_status": "UNVERIFIED",
+     "portray": 0,
+     "portray_source": "text_meta_ranking_rule",
+     "name_raw": "伊索尔德"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "6",
+     "position": "서폿",
+     "euphoria_state": "BASE",
+     "euphoria_status": "UNVERIFIED",
+     "portray": 0,
+     "portray_source": "text_meta_ranking_rule",
+     "name_raw": "6"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "네크롤로지스트",
+     "position": "서폿",
+     "euphoria_state": "BASE",
+     "euphoria_status": "UNVERIFIED",
+     "portray": null,
+     "portray_exempt": "STAR_LE_5",
+     "portray_source": "text_meta_ranking_rule",
+     "name_raw": "讣告人"
+    }
+   ],
+   "captures": [
+    {
+     "kind": "result",
+     "priority": 1,
+     "t": 0,
+     "status": "PENDING_LOCAL_CAPTURE",
+     "path": "captures/CAND-AG3-R40C2-02_result.webp",
+     "screen_type": "5_result",
+     "track": "regular",
+     "ui_lang": "CN",
+     "source_urls": [
+      "https://nga.178.com/read.php?tid=40045408"
+     ]
+    }
+   ],
+   "note": "[r42 병합 2026-12-22] 에3 감사 확정 — 4인 완성 표본 (원문 텍스트 근거 · composition direct) | capture PENDING_LOCAL_CAPTURE (실물 .webp 미확보 — 에3 pending_capture_requests 30건) | 동일 스레드 댓글 #4 별도 플레이어(UID:64266157) 140w 기록. 5성 네크롤로지스트 STAR_LE_5 면제.",
+   "raid_name": "동굴의 황금",
+   "rollup_excluded": false,
+   "duplicate_of": null,
+   "damage_share": null,
+   "card_p0_status": "CONFIRMED_P0",
+   "portray_source": "text_meta_ranking_rule",
+   "source_region": "CN",
+   "r42_source": {
+    "batch": "e3_fix1",
+    "original_id": "CAND-AG3-R40C2-02",
+    "queue_id": "CAND-AG3-R40C2-02",
+    "disposition": "MERGED"
+   }
+  },
+  {
+   "sample_id": "SMP-7968",
+   "party_id": "r42_p007",
+   "sample_type": "레이드",
+   "server": "GL",
+   "server_basis": "r42 에3 감사 — 원문 서버 표기 (source_region TW)",
+   "version": "2.5",
+   "version_verification": "POST_DATE",
+   "version_evidence": {
+    "post_date": "2025-04-27 16:30:00",
+    "note": "GL/TW 2.5 仙島的奇觀 전적 스레드 게시",
+    "method": "POST_DATE",
+    "source_url": "https://forum.gamer.com.tw/C.php?bsn=75028&snA=2849"
+   },
+   "version_basis": "POST_DATE — 2025-04-27 16:30:00",
+   "boss_name": "선도의 절경",
+   "boss_name_raw": null,
+   "mode": "수동",
+   "total_damage": 980000,
+   "score_precision": "10k_1dp",
+   "score_raw": "980,000",
+   "rank": null,
+   "source_urls": [
+    "https://forum.gamer.com.tw/C.php?bsn=75028&snA=2849"
+   ],
+   "source_url": "https://forum.gamer.com.tw/C.php?bsn=75028&snA=2849",
+   "source_author": "凝望世界毀滅的瞬間",
+   "posted_at": "2025-04-27 16:30:00",
+   "composition_basis": "direct",
+   "composition_evidence": "바하무트 2.5 仙島的奇觀 #1-B1 직접 표기: 蘇芙比 篤篤骨 卡卡 維拉 均60級0塑10階 手控98萬",
+   "composition_direct": true,
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "윌로우",
+     "position": "딜러",
+     "euphoria_state": null,
+     "euphoria_status": "UNVERIFIED",
+     "portray": 0,
+     "portray_source": "text_meta_strict",
+     "name_raw": "篤篤骨"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "소더비",
+     "position": "탱커",
+     "euphoria_state": null,
+     "euphoria_status": "UNVERIFIED",
+     "portray": 0,
+     "portray_source": "text_meta_strict",
+     "name_raw": "蘇芙比"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "카카니아",
+     "position": "서폿",
+     "euphoria_state": null,
+     "euphoria_status": "UNVERIFIED",
+     "portray": 0,
+     "portray_source": "text_meta_strict",
+     "name_raw": "卡卡"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "빌라",
+     "position": "서폿",
+     "euphoria_state": null,
+     "euphoria_status": "UNVERIFIED",
+     "portray": 0,
+     "portray_source": "text_meta_strict",
+     "name_raw": "維拉"
+    }
+   ],
+   "captures": [
+    {
+     "kind": "result",
+     "priority": 1,
+     "t": 0,
+     "status": "PENDING_LOCAL_CAPTURE",
+     "path": "captures/CAND-AG3-R40C2-03_result.webp",
+     "screen_type": "5_result",
+     "track": "regular",
+     "ui_lang": "TW",
+     "source_urls": [
+      "https://forum.gamer.com.tw/C.php?bsn=75028&snA=2849"
+     ]
+    }
+   ],
+   "note": "[r42 병합 2026-12-22] 에3 감사 확정 — 4인 완성 표본 (원문 텍스트 근거 · composition direct) | capture PENDING_LOCAL_CAPTURE (실물 .webp 미확보 — 에3 pending_capture_requests 30건) | 바하무트 텍스트 댓글(스크린샷 없음 명시). 원문 보존 및 추후 검증 대기.",
+   "raid_name": "선도의 절경",
+   "rollup_excluded": false,
+   "duplicate_of": null,
+   "damage_share": null,
+   "card_p0_status": "CONFIRMED_P0",
+   "portray_source": "text_meta_strict",
+   "source_region": "TW",
+   "r42_source": {
+    "batch": "e3_fix1",
+    "original_id": "CAND-AG3-R40C2-03",
+    "queue_id": "CAND-AG3-R40C2-03",
+    "disposition": "MERGED"
+   }
+  },
+  {
+   "sample_id": "SMP-7969",
+   "party_id": "r42_p008",
+   "sample_type": "레이드",
+   "server": "GL",
+   "server_basis": "r42 에3 감사 — 원문 서버 표기 (source_region TW)",
+   "version": "1.9",
+   "version_verification": "POST_DATE",
+   "version_evidence": {
+    "post_date": "2024-10-12 07:28:00",
+    "note": "GL/TW 1.9 廳堂的迴響 전적 스레드 게시",
+    "method": "POST_DATE",
+    "source_url": "https://forum.gamer.com.tw/C.php?bsn=75028&snA=2386"
+   },
+   "version_basis": "POST_DATE — 2024-10-12 07:28:00",
+   "boss_name": "강당의 메아리",
+   "boss_name_raw": null,
+   "mode": "수동",
+   "total_damage": 4000000,
+   "score_precision": "10k_1dp",
+   "score_raw": "4,000,000",
+   "rank": null,
+   "source_urls": [
+    "https://forum.gamer.com.tw/C.php?bsn=75028&snA=2386"
+   ],
+   "source_url": "https://forum.gamer.com.tw/C.php?bsn=75028&snA=2386",
+   "source_author": "森林(SeasonFroest)",
+   "posted_at": "2024-10-12 07:28:00",
+   "composition_basis": "direct",
+   "composition_evidence": "바하무트 1.9 廳堂的迴響 #2 직접 표기: --1012--更新:終於凹破400萬分 / 北方 塑造1, 卡卡尼亞 塑造3, 6 塑造0, 薇拉 塑造0",
+   "composition_direct": true,
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "윈드송",
+     "position": "딜러",
+     "euphoria_state": "BASE",
+     "euphoria_status": "UNVERIFIED",
+     "portray": 1,
+     "portray_source": "text_meta_strict",
+     "name_raw": "北方"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "카카니아",
+     "position": "서폿",
+     "euphoria_state": "BASE",
+     "euphoria_status": "UNVERIFIED",
+     "portray": 3,
+     "portray_source": "text_meta_strict",
+     "name_raw": "卡卡尼亞"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "6",
+     "position": "서폿",
+     "euphoria_state": "BASE",
+     "euphoria_status": "UNVERIFIED",
+     "portray": 0,
+     "portray_source": "text_meta_strict",
+     "name_raw": "6"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "빌라",
+     "position": "탱커",
+     "euphoria_state": "BASE",
+     "euphoria_status": "UNVERIFIED",
+     "portray": 0,
+     "portray_source": "text_meta_strict",
+     "name_raw": "薇拉"
+    }
+   ],
+   "captures": [
+    {
+     "kind": "result",
+     "priority": 1,
+     "t": 0,
+     "status": "PENDING_LOCAL_CAPTURE",
+     "path": "captures/CAND-AG3-R40C3-01_result.webp",
+     "screen_type": "5_result",
+     "track": "regular",
+     "ui_lang": "TW",
+     "source_urls": [
+      "https://forum.gamer.com.tw/C.php?bsn=75028&snA=2386"
+     ]
+    }
+   ],
+   "note": "[r42 병합 2026-12-22] 에3 감사 확정 — 4인 완성 표본 (원문 텍스트 근거 · composition direct) | capture PENDING_LOCAL_CAPTURE (실물 .webp 미확보 — 에3 pending_capture_requests 30건) | 바하무트 1.9 廳堂的迴響 #2 1012 갱신 기록(400萬). 실이미지 로컬 캡처 대기.",
+   "raid_name": "강당의 메아리",
+   "rollup_excluded": false,
+   "duplicate_of": null,
+   "damage_share": null,
+   "card_p0_status": "NON_P0_FOUND",
+   "portray_source": "text_meta_strict",
+   "source_region": "TW",
+   "r42_source": {
+    "batch": "e3_fix1",
+    "original_id": "CAND-AG3-R40C3-01",
+    "queue_id": "CAND-AG3-R40C3-01",
+    "disposition": "MERGED"
+   }
+  },
+  {
+   "sample_id": "SMP-7970",
+   "party_id": "r42_p009",
+   "sample_type": "레이드",
+   "server": "GL",
+   "server_basis": "r42 에3 감사 — 원문 서버 표기 (source_region TW)",
+   "version": "1.9",
+   "version_verification": "POST_DATE",
+   "version_evidence": {
+    "post_date": "2024-10-04 00:00:00",
+    "note": "GL/TW 1.9 廳堂的迴響 전적 스레드 게시",
+    "method": "POST_DATE",
+    "source_url": "https://forum.gamer.com.tw/C.php?bsn=75028&snA=2386"
+   },
+   "version_basis": "POST_DATE — 2024-10-04 00:00:00",
+   "boss_name": "강당의 메아리",
+   "boss_name_raw": null,
+   "mode": "수동",
+   "total_damage": 2000000,
+   "score_precision": "10k_1dp",
+   "score_raw": "2,000,000",
+   "rank": null,
+   "source_urls": [
+    "https://forum.gamer.com.tw/C.php?bsn=75028&snA=2386"
+   ],
+   "source_url": "https://forum.gamer.com.tw/C.php?bsn=75028&snA=2386",
+   "source_author": "森林(SeasonFroest)",
+   "posted_at": "2024-10-04 00:00:00",
+   "composition_basis": "direct",
+   "composition_evidence": "바하무트 1.9 廳堂的迴響 #2 직접 표기: --1004-- 看到積分從30萬直接破200萬 / 北方 塑造1, 37 塑造2, 6 塑造0, 薇拉 塑造0",
+   "composition_direct": true,
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "윈드송",
+     "position": "딜러",
+     "euphoria_state": "BASE",
+     "euphoria_status": "UNVERIFIED",
+     "portray": 1,
+     "portray_source": "text_meta_strict",
+     "name_raw": "北方"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "37",
+     "position": "서폿",
+     "euphoria_state": "BASE",
+     "euphoria_status": "UNVERIFIED",
+     "portray": 2,
+     "portray_source": "text_meta_strict",
+     "name_raw": "37"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "6",
+     "position": "서폿",
+     "euphoria_state": "BASE",
+     "euphoria_status": "UNVERIFIED",
+     "portray": 0,
+     "portray_source": "text_meta_strict",
+     "name_raw": "6"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "빌라",
+     "position": "탱커",
+     "euphoria_state": "BASE",
+     "euphoria_status": "UNVERIFIED",
+     "portray": 0,
+     "portray_source": "text_meta_strict",
+     "name_raw": "薇拉"
+    }
+   ],
+   "captures": [
+    {
+     "kind": "result",
+     "priority": 1,
+     "t": 0,
+     "status": "PENDING_LOCAL_CAPTURE",
+     "path": "captures/CAND-AG3-R40C3-02_result.webp",
+     "screen_type": "5_result",
+     "track": "regular",
+     "ui_lang": "TW",
+     "source_urls": [
+      "https://forum.gamer.com.tw/C.php?bsn=75028&snA=2386"
+     ]
+    }
+   ],
+   "note": "[r42 병합 2026-12-22] 에3 감사 확정 — 4인 완성 표본 (원문 텍스트 근거 · composition direct) | capture PENDING_LOCAL_CAPTURE (실물 .webp 미확보 — 에3 pending_capture_requests 30건) | 바하무트 1.9 廳堂的迴響 #2 1004 기록(200萬). 실이미지 로컬 캡처 대기.",
+   "raid_name": "강당의 메아리",
+   "rollup_excluded": false,
+   "duplicate_of": null,
+   "damage_share": null,
+   "card_p0_status": "NON_P0_FOUND",
+   "portray_source": "text_meta_strict",
+   "source_region": "TW",
+   "r42_source": {
+    "batch": "e3_fix1",
+    "original_id": "CAND-AG3-R40C3-02",
+    "queue_id": "CAND-AG3-R40C3-02",
+    "disposition": "MERGED"
+   }
+  },
+  {
+   "sample_id": "SMP-7971",
+   "party_id": "r42_p010",
+   "sample_type": "레이드",
+   "server": "JP",
+   "server_basis": "r42 에3 감사 — 원문 서버 표기 (source_region JP)",
+   "version": "1.4",
+   "version_verification": "POST_DATE",
+   "version_evidence": {
+    "post_date": "2024-03-30 12:32:24",
+    "note": "JP v1.4 동굴의 황금 기간(2024-02-29~2024-04-17) 내 게시",
+    "method": "POST_DATE",
+    "source_url": "https://reverse1999.wikiru.jp/?%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88/%E9%9B%91%E8%AB%87%E6%8E%B2%E7%A4%BA%E6%9D%BF/6"
+   },
+   "version_basis": "POST_DATE — 2024-03-30 12:32:24",
+   "boss_name": "동굴의 황금",
+   "boss_name_raw": null,
+   "mode": "수동",
+   "total_damage": 857001,
+   "score_precision": "raw_integer",
+   "score_raw": "857,001",
+   "rank": null,
+   "source_urls": [
+    "https://reverse1999.wikiru.jp/?%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88/%E9%9B%91%E8%AB%87%E6%8E%B2%E7%A4%BA%E6%9D%BF/6"
+   ],
+   "source_url": "https://reverse1999.wikiru.jp/?%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88/%E9%9B%91%E8%AB%87%E6%8E%B2%E7%A4%BA%E6%9D%BF/6",
+   "source_author": "[WOWCBw5FOEQ]",
+   "posted_at": "2024-03-30 12:32:24",
+   "composition_basis": "direct",
+   "composition_evidence": "후지위키 잡담 게시판 6 직접 표기: トゥースフェアリー無しでたてがみ手配書洞窟の黄金SSS スコア 857001 / メラニア塑造0, ピクルス塑造0, コーン塑造5, サザビー塑造0",
+   "composition_direct": true,
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "멜라니아",
+     "position": "딜러",
+     "euphoria_state": "BASE",
+     "euphoria_status": "UNVERIFIED",
+     "portray": 0,
+     "portray_source": "text_meta_strict",
+     "name_raw": "メラニア"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "피클즈",
+     "position": "서폿",
+     "euphoria_state": "BASE",
+     "euphoria_status": "UNVERIFIED",
+     "portray": 0,
+     "portray_source": "text_meta_strict",
+     "name_raw": "ピクルス"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "콘블룸",
+     "position": "서폿",
+     "euphoria_state": "BASE",
+     "euphoria_status": "UNVERIFIED",
+     "portray": null,
+     "portray_exempt": "STAR_LE_5",
+     "portray_source": "text_meta_strict",
+     "name_raw": "コーン"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "소더비",
+     "position": "서폿",
+     "euphoria_state": "BASE",
+     "euphoria_status": "UNVERIFIED",
+     "portray": 0,
+     "portray_source": "text_meta_strict",
+     "name_raw": "サザビー"
+    }
+   ],
+   "captures": [
+    {
+     "kind": "result",
+     "priority": 1,
+     "t": 0,
+     "status": "PENDING_LOCAL_CAPTURE",
+     "path": "captures/CAND-AG3-R40C4-01_result.webp",
+     "screen_type": "5_result",
+     "track": "regular",
+     "ui_lang": "JP",
+     "source_urls": [
+      "https://reverse1999.wikiru.jp/?%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88/%E9%9B%91%E8%AB%87%E6%8E%B2%E7%A4%BA%E6%9D%BF/6"
+     ]
+    }
+   ],
+   "note": "[r42 병합 2026-12-22] 에3 감사 확정 — 4인 완성 표본 (원문 텍스트 근거 · composition direct) | capture PENDING_LOCAL_CAPTURE (실물 .webp 미확보 — 에3 pending_capture_requests 30건) | SMP-7535 KEEP 확정 대조 완료(동일 URL, 보스·점수 상이: 동굴의 황금 857,001 vs 늪의 괴물 855,619) | dedup_verdict=KEEP (동일 스레드 대조 완료 — KEEP)",
+   "raid_name": "동굴의 황금",
+   "rollup_excluded": false,
+   "duplicate_of": null,
+   "damage_share": null,
+   "card_p0_status": "CONFIRMED_P0",
+   "portray_source": "text_meta_strict",
+   "source_region": "JP",
+   "r42_source": {
+    "batch": "e3_fix1",
+    "original_id": "CAND-AG3-R40C4-01",
+    "queue_id": "CAND-AG3-R40C4-01",
+    "disposition": "MERGED"
+   },
+   "dedup_verdict": "KEEP"
+  },
+  {
+   "sample_id": "SMP-7972",
+   "party_id": "r42_p011",
+   "sample_type": "레이드",
+   "server": "JP",
+   "server_basis": "r42 에3 감사 — 원문 서버 표기 (source_region JP)",
+   "version": "1.4",
+   "version_verification": "POST_DATE",
+   "version_evidence": {
+    "post_date": "2024-04-07 21:18:00",
+    "note": "JP v1.4 심연의 어둠 기간(2024-02-29~2024-04-17) 내 게시",
+    "method": "POST_DATE",
+    "source_url": "https://note.com/doadoa1999re/n/n97fb243e2138"
+   },
+   "version_basis": "POST_DATE — 2024-04-07 21:18:00",
+   "boss_name": "심연의 어둠",
+   "boss_name_raw": null,
+   "mode": "수동",
+   "total_damage": 1620000,
+   "score_precision": "10k_unit",
+   "score_raw": "1,620,000",
+   "rank": null,
+   "source_urls": [
+    "https://note.com/doadoa1999re/n/n97fb243e2138"
+   ],
+   "source_url": "https://note.com/doadoa1999re/n/n97fb243e2138",
+   "source_author": "イルカ(ドア)",
+   "posted_at": "2024-04-07 21:18:00",
+   "composition_basis": "direct",
+   "composition_evidence": "note.com 본문 직접 표기: 以前は37/リーリャ/トゥース/レグルスのパーティで162万が最高スコアでした",
+   "composition_direct": true,
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "37",
+     "position": "딜러",
+     "euphoria_state": "BASE",
+     "euphoria_status": "UNVERIFIED",
+     "portray": null,
+     "name_raw": "37"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "릴리아",
+     "position": "서폿",
+     "euphoria_state": "BASE",
+     "euphoria_status": "UNVERIFIED",
+     "portray": null,
+     "name_raw": "リーリャ"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "투스 페어리",
+     "position": "서폿",
+     "euphoria_state": "BASE",
+     "euphoria_status": "UNVERIFIED",
+     "portray": null,
+     "name_raw": "トゥース"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "레굴루스",
+     "position": "서폿",
+     "euphoria_state": "BASE",
+     "euphoria_status": "UNVERIFIED",
+     "portray": null,
+     "name_raw": "レグルス"
+    }
+   ],
+   "captures": [
+    {
+     "kind": "result",
+     "priority": 1,
+     "t": 0,
+     "status": "PENDING_LOCAL_CAPTURE",
+     "path": "captures/CAND-AG3-R40C4-02_result.webp",
+     "screen_type": "5_result",
+     "track": "regular",
+     "ui_lang": "JP",
+     "source_urls": [
+      "https://note.com/doadoa1999re/n/n97fb243e2138"
+     ]
+    }
+   ],
+   "note": "[r42 병합 2026-12-22] 에3 감사 확정 — 4인 완성 표본 (원문 텍스트 근거 · composition direct) | capture PENDING_LOCAL_CAPTURE (실물 .webp 미확보 — 에3 pending_capture_requests 30건) | SMP-4346 대비 3/4인 일치(레굴루스 ↔ 6 상이) — KEEP 확정 | dedup_verdict=KEEP (동일 스레드 대조 완료 — KEEP)",
+   "raid_name": "심연의 어둠",
+   "rollup_excluded": false,
+   "duplicate_of": null,
+   "damage_share": null,
+   "card_p0_status": null,
+   "portray_source": null,
+   "source_region": "JP",
+   "r42_source": {
+    "batch": "e3_fix1",
+    "original_id": "CAND-AG3-R40C4-02",
+    "queue_id": "CAND-AG3-R40C4-02",
+    "disposition": "MERGED"
+   },
+   "dedup_verdict": "KEEP"
+  },
+  {
+   "sample_id": "SMP-7973",
+   "party_id": "r42_p012",
+   "sample_type": "레이드",
+   "server": "GL",
+   "server_basis": "r42 에3 감사 — 원문 서버 표기 (source_region TW)",
+   "version": "2.3",
+   "version_verification": "POST_DATE",
+   "version_evidence": {
+    "post_date": "2025-03-11 01:35:23",
+    "note": "GL/TW 2.3 戰爭的陰霾 스레드 및 BV18cRYY9Eeg 제목 2.3 표기",
+    "method": "POST_DATE",
+    "source_url": "https://forum.gamer.com.tw/C.php?bsn=75028&snA=2715"
+   },
+   "version_basis": "POST_DATE — 2025-03-11 01:35:23",
+   "boss_name": "전쟁의 그림자",
+   "boss_name_raw": null,
+   "mode": "수동",
+   "total_damage": 10900000,
+   "score_precision": "10k_unit",
+   "score_raw": "10,900,000",
+   "rank": null,
+   "source_urls": [
+    "https://forum.gamer.com.tw/C.php?bsn=75028&snA=2715",
+    "https://www.bilibili.com/video/BV18cRYY9Eeg/"
+   ],
+   "source_url": "https://forum.gamer.com.tw/C.php?bsn=75028&snA=2715",
+   "source_author": "宮九(cc1233)",
+   "posted_at": "2025-03-11 01:35:23",
+   "composition_basis": "direct",
+   "composition_evidence": "바하무트 2.3 戰爭的陰霾 #10 직접 표기: 參考b站影片(【重返未来】恭迎纸神！2.3国际服战争的阴霾北哨1090w开大回合) BV18cRYY9Eeg / 哨1塑 紙0塑 維0塑 卡1塑",
+   "composition_direct": true,
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "윈드송",
+     "position": "딜러",
+     "euphoria_state": "BASE",
+     "euphoria_status": "UNVERIFIED",
+     "portray": 1,
+     "portray_source": "text_meta_strict",
+     "name_raw": "哨"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "플러터 페이지",
+     "position": "서폿",
+     "euphoria_state": "BASE",
+     "euphoria_status": "UNVERIFIED",
+     "portray": 0,
+     "portray_source": "text_meta_strict",
+     "name_raw": "紙"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "빌라",
+     "position": "서폿",
+     "euphoria_state": "BASE",
+     "euphoria_status": "UNVERIFIED",
+     "portray": 0,
+     "portray_source": "text_meta_strict",
+     "name_raw": "維"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "카카니아",
+     "position": "탱커",
+     "euphoria_state": "BASE",
+     "euphoria_status": "UNVERIFIED",
+     "portray": 1,
+     "portray_source": "text_meta_strict",
+     "name_raw": "卡"
+    }
+   ],
+   "captures": [
+    {
+     "kind": "result",
+     "priority": 1,
+     "t": 0,
+     "status": "PENDING_LOCAL_CAPTURE",
+     "path": "captures/CAND-AG3-R40C5-01_result.webp",
+     "screen_type": "5_result",
+     "track": "regular",
+     "ui_lang": "TW",
+     "source_urls": [
+      "https://forum.gamer.com.tw/C.php?bsn=75028&snA=2715",
+      "https://www.bilibili.com/video/BV18cRYY9Eeg/"
+     ]
+    }
+   ],
+   "note": "[r42 병합 2026-12-22] 에3 감사 확정 — 4인 완성 표본 (원문 텍스트 근거 · composition direct) | capture PENDING_LOCAL_CAPTURE (실물 .webp 미확보 — 에3 pending_capture_requests 30건) | 점수 10,900,000은 인용된 BV18cRYY9Eeg 제목 표기 기준(원본 영상 실캡처 확인 필요).",
+   "raid_name": "전쟁의 그림자",
+   "rollup_excluded": false,
+   "duplicate_of": null,
+   "damage_share": null,
+   "card_p0_status": "NON_P0_FOUND",
+   "portray_source": "text_meta_strict",
+   "source_region": "TW",
+   "r42_source": {
+    "batch": "e3_fix1",
+    "original_id": "CAND-AG3-R40C5-01",
+    "queue_id": "CAND-AG3-R40C5-01",
+    "disposition": "MERGED"
+   }
+  },
+  {
+   "sample_id": "SMP-7974",
+   "party_id": "r42_p013",
+   "sample_type": "레이드",
+   "server": "CN",
+   "server_basis": "r42 에3 감사 — 원문 서버 표기 (source_region CN)",
+   "version": "1.9",
+   "version_verification": "POST_DATE",
+   "version_evidence": {
+    "post_date": "2024-07-05 18:17:00",
+    "note": "CN 카카니아 출시 전(1.9 말) 심연의 어둠 기록",
+    "method": "POST_DATE",
+    "source_url": "https://nga.178.com/read.php?tid=39205559&page=2"
+   },
+   "version_basis": "POST_DATE — 2024-07-05 18:17:00",
+   "boss_name": "심연의 어둠",
+   "boss_name_raw": null,
+   "mode": "수동",
+   "total_damage": 5280000,
+   "score_precision": "10k_unit",
+   "score_raw": "5,280,000",
+   "rank": null,
+   "source_urls": [
+    "https://nga.178.com/read.php?tid=39205559&page=2"
+   ],
+   "source_url": "https://nga.178.com/read.php?tid=39205559&page=2",
+   "source_author": "江小星(UID:65742604)",
+   "posted_at": "2024-07-05 18:17:00",
+   "composition_basis": "direct",
+   "composition_evidence": "NGA tid=39205559 #21/#22/#24 직접 표기: 在卡卡没出来前，就已经有人用露西维拉牙仙37打出四百八十多万分了 → 是528啦，b站动态有图",
+   "composition_direct": true,
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "루시",
+     "position": "딜러",
+     "euphoria_state": "BASE",
+     "euphoria_status": "UNVERIFIED",
+     "portray": null,
+     "name_raw": "露西"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "빌라",
+     "position": "서폿",
+     "euphoria_state": "BASE",
+     "euphoria_status": "UNVERIFIED",
+     "portray": null,
+     "name_raw": "维拉"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "투스 페어리",
+     "position": "서폿",
+     "euphoria_state": "BASE",
+     "euphoria_status": "UNVERIFIED",
+     "portray": null,
+     "name_raw": "牙仙"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "37",
+     "position": "서폿",
+     "euphoria_state": "BASE",
+     "euphoria_status": "UNVERIFIED",
+     "portray": null,
+     "name_raw": "37"
+    }
+   ],
+   "captures": [
+    {
+     "kind": "result",
+     "priority": 1,
+     "t": 0,
+     "status": "PENDING_LOCAL_CAPTURE",
+     "path": "captures/CAND-AG3-R40C5-02_result.webp",
+     "screen_type": "5_result",
+     "track": "regular",
+     "ui_lang": "CN",
+     "source_urls": [
+      "https://nga.178.com/read.php?tid=39205559&page=2"
+     ]
+    }
+   ],
+   "note": "[r42 병합 2026-12-22] 에3 감사 확정 — 4인 완성 표본 (원문 텍스트 근거 · composition direct) | capture PENDING_LOCAL_CAPTURE (실물 .webp 미확보 — 에3 pending_capture_requests 30건) | 형상 미기재로 portray: null / card_p0_status: UNKNOWN 유지.",
+   "raid_name": "심연의 어둠",
+   "rollup_excluded": false,
+   "duplicate_of": null,
+   "damage_share": null,
+   "card_p0_status": null,
+   "portray_source": null,
+   "source_region": "CN",
+   "r42_source": {
+    "batch": "e3_fix1",
+    "original_id": "CAND-AG3-R40C5-02",
+    "queue_id": "CAND-AG3-R40C5-02",
+    "disposition": "MERGED"
+   }
+  },
+  {
+   "sample_id": "SMP-7975",
+   "party_id": "r42_p014",
+   "sample_type": "레이드",
+   "server": "GL",
+   "server_basis": "r42 에3 감사 — 원문 서버 표기 (source_region TW)",
+   "version": "2.4",
+   "version_verification": "POST_DATE",
+   "version_evidence": {
+    "post_date": "2025-04-01 04:13:42",
+    "note": "GL/TW v2.4 파괴의 바람 기간(2025-03-27~2025-04-23) 내 게시",
+    "method": "POST_DATE",
+    "source_url": "https://forum.gamer.com.tw/C.php?bsn=75028&snA=2761"
+   },
+   "version_basis": "POST_DATE — 2025-04-01 04:13:42",
+   "boss_name": "파괴의 바람",
+   "boss_name_raw": null,
+   "mode": "수동",
+   "total_damage": 2000000,
+   "score_precision": "10k_unit",
+   "score_raw": "2,000,000",
+   "rank": null,
+   "source_urls": [
+    "https://forum.gamer.com.tw/C.php?bsn=75028&snA=2761"
+   ],
+   "source_url": "https://forum.gamer.com.tw/C.php?bsn=75028&snA=2761",
+   "source_author": "Eros(ReticentEros)",
+   "posted_at": "2025-04-01 04:13:42",
+   "composition_basis": "direct",
+   "composition_evidence": "바하무트 2.4 焦土的焚風 #12 직접 표기: 零塑37也想拗兩百萬 / 紙信圈兒0, 37 0, 洛佩拉0, 狂獵紅弩箭0",
+   "composition_direct": true,
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "플러터 페이지",
+     "position": "서폿",
+     "euphoria_state": "BASE",
+     "euphoria_status": "UNVERIFIED",
+     "portray": 0,
+     "portray_source": "text_meta_strict",
+     "name_raw": "紙信圈兒"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "37",
+     "position": "딜러",
+     "euphoria_state": "BASE",
+     "euphoria_status": "UNVERIFIED",
+     "portray": 0,
+     "portray_source": "text_meta_strict",
+     "name_raw": "37"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "로페라",
+     "position": "서폿",
+     "euphoria_state": "BASE",
+     "euphoria_status": "UNVERIFIED",
+     "portray": 0,
+     "portray_source": "text_meta_strict",
+     "name_raw": "洛佩拉"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "릴리아",
+     "position": "서폿",
+     "euphoria_state": "1광상",
+     "euphoria_status": "VERIFIED",
+     "portray": 0,
+     "portray_source": "text_meta_strict",
+     "name_raw": "狂獵紅弩箭"
+    }
+   ],
+   "captures": [
+    {
+     "kind": "result",
+     "priority": 1,
+     "t": 0,
+     "status": "PENDING_LOCAL_CAPTURE",
+     "path": "captures/CAND-AG3-R40C6-01_result.webp",
+     "screen_type": "5_result",
+     "track": "regular",
+     "ui_lang": "TW",
+     "source_urls": [
+      "https://forum.gamer.com.tw/C.php?bsn=75028&snA=2761"
+     ]
+    }
+   ],
+   "note": "[r42 병합 2026-12-22] 에3 감사 확정 — 4인 완성 표본 (원문 텍스트 근거 · composition direct) | capture PENDING_LOCAL_CAPTURE (실물 .webp 미확보 — 에3 pending_capture_requests 30건) | SMP-7668 KEEP 확정 대조 완료(동일 스레드 URL, 점수 2,000,000 vs 미기재) | dedup_verdict=KEEP (동일 스레드 대조 완료 — KEEP)",
+   "raid_name": "파괴의 바람",
+   "rollup_excluded": false,
+   "duplicate_of": null,
+   "damage_share": null,
+   "card_p0_status": "CONFIRMED_P0",
+   "portray_source": "text_meta_strict",
+   "source_region": "TW",
+   "r42_source": {
+    "batch": "e3_fix1",
+    "original_id": "CAND-AG3-R40C6-01",
+    "queue_id": "CAND-AG3-R40C6-01",
+    "disposition": "MERGED"
+   },
+   "dedup_verdict": "KEEP"
+  },
+  {
+   "sample_id": "SMP-7976",
+   "party_id": "r42_p015",
+   "sample_type": "레이드",
+   "server": "GL",
+   "server_basis": "r42 에3 감사 — 원문 서버 표기 (source_region TW)",
+   "version": "1.5",
+   "version_verification": "POST_DATE",
+   "version_evidence": {
+    "post_date": "2024-05-03 00:22:15",
+    "note": "GL/TW v1.5 동굴의 황금 기간(2024-04-18~2024-05-29) 내 게시",
+    "method": "POST_DATE",
+    "source_url": "https://forum.gamer.com.tw/C.php?bsn=75028&snA=1979&page=2"
+   },
+   "version_basis": "POST_DATE — 2024-05-03 00:22:15",
+   "boss_name": "동굴의 황금",
+   "boss_name_raw": null,
+   "mode": "수동",
+   "total_damage": 1400000,
+   "score_precision": "10k_unit",
+   "score_raw": "1,400,000",
+   "rank": null,
+   "source_urls": [
+    "https://forum.gamer.com.tw/C.php?bsn=75028&snA=1979&page=2"
+   ],
+   "source_url": "https://forum.gamer.com.tw/C.php?bsn=75028&snA=1979&page=2",
+   "source_author": "史塔夏(acica)",
+   "posted_at": "2024-05-03 00:22:15",
+   "composition_basis": "direct",
+   "composition_evidence": "바하무트 1.5 洞窟的黃金 #24 직접 표기: 凹了個140萬分 / 6(塑0), 37(塑4), 未鏽鎧(塑1), 訃告人(塑3)",
+   "composition_direct": true,
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "6",
+     "position": "딜러",
+     "euphoria_state": "BASE",
+     "euphoria_status": "UNVERIFIED",
+     "portray": 0,
+     "portray_source": "text_meta_strict",
+     "name_raw": "6"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "37",
+     "position": "서폿",
+     "euphoria_state": "BASE",
+     "euphoria_status": "UNVERIFIED",
+     "portray": 4,
+     "portray_source": "text_meta_strict",
+     "name_raw": "37"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "A 나이트",
+     "position": "서폿",
+     "euphoria_state": "BASE",
+     "euphoria_status": "UNVERIFIED",
+     "portray": 1,
+     "portray_source": "text_meta_strict",
+     "name_raw": "未鏽鎧"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "네크롤로지스트",
+     "position": "서폿",
+     "euphoria_state": "BASE",
+     "euphoria_status": "UNVERIFIED",
+     "portray": null,
+     "portray_exempt": "STAR_LE_5",
+     "portray_source": "text_meta_strict",
+     "name_raw": "訃告人"
+    }
+   ],
+   "captures": [
+    {
+     "kind": "result",
+     "priority": 1,
+     "t": 0,
+     "status": "PENDING_LOCAL_CAPTURE",
+     "path": "captures/CAND-AG3-R40C8-01_result.webp",
+     "screen_type": "5_result",
+     "track": "regular",
+     "ui_lang": "TW",
+     "source_urls": [
+      "https://forum.gamer.com.tw/C.php?bsn=75028&snA=1979&page=2"
+     ]
+    }
+   ],
+   "note": "[r42 병합 2026-12-22] 에3 감사 확정 — 4인 완성 표본 (원문 텍스트 근거 · composition direct) | capture PENDING_LOCAL_CAPTURE (실물 .webp 미확보 — 에3 pending_capture_requests 30건) | SMP-7708 KEEP 확정 대조 완료(동일 스레드 URL, 점수 1,400,000 vs 미기재) | dedup_verdict=KEEP (동일 스레드 대조 완료 — KEEP)",
+   "raid_name": "동굴의 황금",
+   "rollup_excluded": false,
+   "duplicate_of": null,
+   "damage_share": null,
+   "card_p0_status": "NON_P0_FOUND",
+   "portray_source": "text_meta_strict",
+   "source_region": "TW",
+   "r42_source": {
+    "batch": "e3_fix1",
+    "original_id": "CAND-AG3-R40C8-01",
+    "queue_id": "CAND-AG3-R40C8-01",
+    "disposition": "MERGED"
+   },
+   "dedup_verdict": "KEEP"
+  },
+  {
+   "sample_id": "SMP-7977",
+   "party_id": "r42_p016",
+   "sample_type": "레이드",
+   "server": "GL",
+   "server_basis": "r42 에3 감사 — 원문 서버 표기 (source_region TW)",
+   "version": "1.4",
+   "version_verification": "POST_DATE",
+   "version_evidence": {
+    "post_date": "2024-03-21 09:01:42",
+    "note": "GL/TW v1.4 동굴의 황금 기간(2024-02-29~2024-04-17) 내 게시",
+    "method": "POST_DATE",
+    "source_url": "https://forum.gamer.com.tw/C.php?bsn=75028&snA=1896"
+   },
+   "version_basis": "POST_DATE — 2024-03-21 09:01:42",
+   "boss_name": "동굴의 황금",
+   "boss_name_raw": null,
+   "mode": "수동",
+   "total_damage": 1000000,
+   "score_precision": "10k_unit",
+   "score_raw": "1,000,000",
+   "rank": null,
+   "source_urls": [
+    "https://forum.gamer.com.tw/C.php?bsn=75028&snA=1896"
+   ],
+   "source_url": "https://forum.gamer.com.tw/C.php?bsn=75028&snA=1896",
+   "source_author": "咪仔(d0988368808)",
+   "posted_at": "2024-03-21 09:01:42",
+   "composition_basis": "direct",
+   "composition_evidence": "바하무트 1.4 洞窟的黃金 #3 직접 표기: 1.4鬃毛全100萬分達成 / 大波塑2, 狗狗塑0, 柏林滿塑, 牙仙滿塑",
+   "composition_direct": true,
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "갈라보나",
+     "position": "딜러",
+     "euphoria_state": "BASE",
+     "euphoria_status": "UNVERIFIED",
+     "portray": 2,
+     "portray_source": "text_meta_strict",
+     "name_raw": "大波"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "피클즈",
+     "position": "서폿",
+     "euphoria_state": "BASE",
+     "euphoria_status": "UNVERIFIED",
+     "portray": 0,
+     "portray_source": "text_meta_strict",
+     "name_raw": "狗狗"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "콘블룸",
+     "position": "서폿",
+     "euphoria_state": "BASE",
+     "euphoria_status": "UNVERIFIED",
+     "portray": null,
+     "portray_exempt": "STAR_LE_5",
+     "portray_source": "text_meta_strict",
+     "name_raw": "柏林"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "투스 페어리",
+     "position": "서폿",
+     "euphoria_state": "BASE",
+     "euphoria_status": "UNVERIFIED",
+     "portray": 5,
+     "portray_source": "text_meta_strict",
+     "name_raw": "牙仙"
+    }
+   ],
+   "captures": [
+    {
+     "kind": "result",
+     "priority": 1,
+     "t": 0,
+     "status": "PENDING_LOCAL_CAPTURE",
+     "path": "captures/CAND-AG3-R40C8-02_result.webp",
+     "screen_type": "5_result",
+     "track": "regular",
+     "ui_lang": "TW",
+     "source_urls": [
+      "https://forum.gamer.com.tw/C.php?bsn=75028&snA=1896"
+     ]
+    }
+   ],
+   "note": "[r42 병합 2026-12-22] 에3 감사 확정 — 4인 완성 표본 (원문 텍스트 근거 · composition direct) | capture PENDING_LOCAL_CAPTURE (실물 .webp 미확보 — 에3 pending_capture_requests 30건) | SMP-4243/2177/2357 대비 3/4인 일치(피클즈 ↔ 6 상이) — KEEP 확정 | dedup_verdict=KEEP (동일 스레드 대조 완료 — KEEP)",
+   "raid_name": "동굴의 황금",
+   "rollup_excluded": false,
+   "duplicate_of": null,
+   "damage_share": null,
+   "card_p0_status": "NON_P0_FOUND",
+   "portray_source": "text_meta_strict",
+   "source_region": "TW",
+   "r42_source": {
+    "batch": "e3_fix1",
+    "original_id": "CAND-AG3-R40C8-02",
+    "queue_id": "CAND-AG3-R40C8-02",
+    "disposition": "MERGED"
+   },
+   "dedup_verdict": "KEEP"
+  },
+  {
+   "sample_id": "SMP-7978",
+   "party_id": "r42_p017",
+   "sample_type": "레이드",
+   "server": "GL",
+   "server_basis": "r42 에3 감사 — 원문 서버 표기 (source_region TW)",
+   "version": "1.4",
+   "version_verification": "POST_DATE",
+   "version_evidence": {
+    "post_date": "2024-03-08 03:12:31",
+    "note": "GL/TW v1.4 심연의 어둠 기간 내 게시",
+    "method": "POST_DATE",
+    "source_url": "https://forum.gamer.com.tw/C.php?bsn=75028&snA=1841"
+   },
+   "version_basis": "POST_DATE — 2024-03-08 03:12:31",
+   "boss_name": "심연의 어둠",
+   "boss_name_raw": null,
+   "mode": "수동",
+   "total_damage": 870000,
+   "score_precision": "10k_unit",
+   "score_raw": "870,000",
+   "rank": null,
+   "source_urls": [
+    "https://forum.gamer.com.tw/C.php?bsn=75028&snA=1841"
+   ],
+   "source_url": "https://forum.gamer.com.tw/C.php?bsn=75028&snA=1841",
+   "source_author": "∮神(u51230520)",
+   "posted_at": "2024-03-08 03:12:31",
+   "composition_basis": "direct",
+   "composition_evidence": "바하무트 1.4 鬃毛極限分數 #13 직접 표기: 國際服 / 87萬 / 37(0塑), 夏利(滿塑, 5★ 면제), 牙仙(0塑), 潔西卡(0塑)",
+   "composition_direct": true,
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "37",
+     "position": "딜러",
+     "euphoria_state": "BASE",
+     "euphoria_status": "UNVERIFIED",
+     "portray": 0,
+     "portray_source": "text_meta_strict",
+     "name_raw": "37"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "찰리",
+     "position": "서폿",
+     "euphoria_state": "BASE",
+     "euphoria_status": "UNVERIFIED",
+     "portray": null,
+     "portray_exempt": "STAR_LE_5",
+     "name_raw": "夏利"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "투스 페어리",
+     "position": "서폿",
+     "euphoria_state": "BASE",
+     "euphoria_status": "UNVERIFIED",
+     "portray": 0,
+     "portray_source": "text_meta_strict",
+     "name_raw": "牙仙"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "제시카",
+     "position": "서폿",
+     "euphoria_state": "BASE",
+     "euphoria_status": "UNVERIFIED",
+     "portray": 0,
+     "portray_source": "text_meta_strict",
+     "name_raw": "潔西卡"
+    }
+   ],
+   "captures": [
+    {
+     "kind": "result",
+     "priority": 1,
+     "t": 0,
+     "status": "PENDING_LOCAL_CAPTURE",
+     "path": "captures/CAND-AG3-R40C9-01_result.webp",
+     "screen_type": "5_result",
+     "track": "regular",
+     "ui_lang": "TW",
+     "source_urls": [
+      "https://forum.gamer.com.tw/C.php?bsn=75028&snA=1841"
+     ]
+    }
+   ],
+   "note": "[r42 병합 2026-12-22] 에3 감사 확정 — 4인 완성 표본 (원문 텍스트 근거 · composition direct) | capture PENDING_LOCAL_CAPTURE (실물 .webp 미확보 — 에3 pending_capture_requests 30건) | SMP-7377/1680/2373/4735 대비 3/4인 일치(제시카 ↔ 6 상이) — KEEP 확정 | v1.4 GL/TW 수동 87만. 5성 찰리(夏利)는 원문 滿塑 표기이나 v1.20 규칙에 따라 portray=null 및 portray_exempt=STAR_LE_5 처리. r40 마스터 심연의 어둠 ±10k 내 동일 조합 없음. | dedup_verdict=KEEP (동일 스레드 대조 완료 — KEEP)",
+   "raid_name": "심연의 어둠",
+   "rollup_excluded": false,
+   "duplicate_of": null,
+   "damage_share": null,
+   "card_p0_status": "NON_P0_FOUND",
+   "portray_source": "text_meta_strict",
+   "source_region": "TW",
+   "r42_source": {
+    "batch": "e3_fix1",
+    "original_id": "CAND-AG3-R40C9-01",
+    "queue_id": "CAND-AG3-R40C9-01",
+    "disposition": "MERGED"
+   },
+   "dedup_verdict": "KEEP"
+  },
+  {
+   "sample_id": "SMP-7979",
+   "party_id": "r42_p018",
+   "sample_type": "레이드",
+   "server": "GL",
+   "server_basis": "r42 에3 감사 — 원문 서버 표기 (source_region TW)",
+   "version": "1.4",
+   "version_verification": "POST_DATE",
+   "version_evidence": {
+    "post_date": "2024-03-07 11:42:42",
+    "note": "GL/TW v1.4 심연의 어둠 기간 내 게시 (3/8 150W 돌파)",
+    "method": "POST_DATE",
+    "source_url": "https://forum.gamer.com.tw/C.php?bsn=75028&snA=1841"
+   },
+   "version_basis": "POST_DATE — 2024-03-07 11:42:42",
+   "boss_name": "심연의 어둠",
+   "boss_name_raw": null,
+   "mode": "수동",
+   "total_damage": 1500000,
+   "score_precision": "10k_unit",
+   "score_raw": "1,500,000",
+   "rank": null,
+   "source_urls": [
+    "https://forum.gamer.com.tw/C.php?bsn=75028&snA=1841"
+   ],
+   "source_url": "https://forum.gamer.com.tw/C.php?bsn=75028&snA=1841",
+   "source_author": "Bobosa (smisgood6)",
+   "posted_at": "2024-03-07 11:42:42",
+   "composition_basis": "direct",
+   "composition_evidence": "바하무트 1.4 鬃毛極限分數 #6 직접 표기: 3/8終於破150W / 37(滿塑), 紅弩箭(滿塑), 牙仙(滿塑), 遠旅(塑4)",
+   "composition_direct": true,
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "37",
+     "position": "딜러",
+     "euphoria_state": "BASE",
+     "euphoria_status": "UNVERIFIED",
+     "portray": 5,
+     "portray_source": "text_meta_strict",
+     "name_raw": "37"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "릴리아",
+     "position": "서폿",
+     "euphoria_state": "BASE",
+     "euphoria_status": "UNVERIFIED",
+     "portray": 5,
+     "portray_source": "text_meta_strict",
+     "name_raw": "紅弩箭"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "투스 페어리",
+     "position": "서폿",
+     "euphoria_state": "BASE",
+     "euphoria_status": "UNVERIFIED",
+     "portray": 5,
+     "portray_source": "text_meta_strict",
+     "name_raw": "牙仙"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "보이저",
+     "position": "서폿",
+     "euphoria_state": "BASE",
+     "euphoria_status": "UNVERIFIED",
+     "portray": 4,
+     "portray_source": "text_meta_strict",
+     "name_raw": "遠旅"
+    }
+   ],
+   "captures": [
+    {
+     "kind": "result",
+     "priority": 1,
+     "t": 0,
+     "status": "PENDING_LOCAL_CAPTURE",
+     "path": "captures/CAND-AG3-R40C9-02_result.webp",
+     "screen_type": "5_result",
+     "track": "regular",
+     "ui_lang": "TW",
+     "source_urls": [
+      "https://forum.gamer.com.tw/C.php?bsn=75028&snA=1841"
+     ]
+    }
+   ],
+   "note": "[r42 병합 2026-12-22] 에3 감사 확정 — 4인 완성 표본 (원문 텍스트 근거 · composition direct) | capture PENDING_LOCAL_CAPTURE (실물 .webp 미확보 — 에3 pending_capture_requests 30건) | v1.4 GL/TW 150만 돌파(破150W). r40 마스터 심연의 어둠 ±10k 내 4건 있으나 모두 타 조합(중복 없음).",
+   "raid_name": "심연의 어둠",
+   "rollup_excluded": false,
+   "duplicate_of": null,
+   "damage_share": null,
+   "card_p0_status": "NON_P0_FOUND",
+   "portray_source": "text_meta_strict",
+   "source_region": "TW",
+   "r42_source": {
+    "batch": "e3_fix1",
+    "original_id": "CAND-AG3-R40C9-02",
+    "queue_id": "CAND-AG3-R40C9-02",
+    "disposition": "MERGED"
+   }
+  },
+  {
+   "sample_id": "SMP-7980",
+   "party_id": "r42_p019",
+   "sample_type": "레이드",
+   "server": "GL",
+   "server_basis": "r42 에3 감사 — 원문 서버 표기 (source_region TW)",
+   "version": "1.5",
+   "version_verification": "POST_DATE",
+   "version_evidence": {
+    "post_date": "2024-05-05 21:28:41",
+    "note": "GL/TW v1.5 동굴의 황금 기간(2024-04-18~2024-05-29) 내 게시",
+    "method": "POST_DATE",
+    "source_url": "https://forum.gamer.com.tw/C.php?bsn=75028&snA=1986"
+   },
+   "version_basis": "POST_DATE — 2024-05-05 21:28:41",
+   "boss_name": "동굴의 황금",
+   "boss_name_raw": null,
+   "mode": "수동",
+   "total_damage": 1800000,
+   "score_precision": "10k_unit",
+   "score_raw": "1,800,000",
+   "rank": null,
+   "source_urls": [
+    "https://forum.gamer.com.tw/C.php?bsn=75028&snA=1986"
+   ],
+   "source_url": "https://forum.gamer.com.tw/C.php?bsn=75028&snA=1986",
+   "source_author": "水牛(j62u6fu4k6)",
+   "posted_at": "2024-05-05 21:28:41",
+   "composition_basis": "direct",
+   "composition_evidence": "바하무트 1.5 攻略 鬃毛180萬 #1 직접 표기: 終於180萬 / 訃告人(滿塑, 5★ 면제), 牙仙(2塑), 6(滿塑), 37(滿塑)",
+   "composition_direct": true,
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "네크롤로지스트",
+     "position": "서폿",
+     "euphoria_state": "BASE",
+     "euphoria_status": "UNVERIFIED",
+     "portray": null,
+     "portray_exempt": "STAR_LE_5",
+     "name_raw": "訃告人"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "투스 페어리",
+     "position": "서폿",
+     "euphoria_state": "BASE",
+     "euphoria_status": "UNVERIFIED",
+     "portray": 2,
+     "portray_source": "text_meta_strict",
+     "name_raw": "牙仙"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "6",
+     "position": "딜러",
+     "euphoria_state": "BASE",
+     "euphoria_status": "UNVERIFIED",
+     "portray": 5,
+     "portray_source": "text_meta_strict",
+     "name_raw": "6"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "37",
+     "position": "서폿",
+     "euphoria_state": "BASE",
+     "euphoria_status": "UNVERIFIED",
+     "portray": 5,
+     "portray_source": "text_meta_strict",
+     "name_raw": "37"
+    }
+   ],
+   "captures": [
+    {
+     "kind": "result",
+     "priority": 1,
+     "t": 0,
+     "status": "PENDING_LOCAL_CAPTURE",
+     "path": "captures/CAND-AG3-R40C9-03_result.webp",
+     "screen_type": "5_result",
+     "track": "regular",
+     "ui_lang": "TW",
+     "source_urls": [
+      "https://forum.gamer.com.tw/C.php?bsn=75028&snA=1986"
+     ]
+    }
+   ],
+   "note": "[r42 병합 2026-12-22] 에3 감사 확정 — 4인 완성 표본 (원문 텍스트 근거 · composition direct) | capture PENDING_LOCAL_CAPTURE (실물 .webp 미확보 — 에3 pending_capture_requests 30건) | v1.5 GL/TW 수동 180만. 5성 네크롤로지스트(訃告人)는 원문 滿塑 표기이나 v1.20 규칙에 따라 portray=null 및 portray_exempt=STAR_LE_5 처리. r40 마스터 동굴의 황금 ±10k 내 0건.",
+   "raid_name": "동굴의 황금",
+   "rollup_excluded": false,
+   "duplicate_of": null,
+   "damage_share": null,
+   "card_p0_status": "NON_P0_FOUND",
+   "portray_source": "text_meta_strict",
+   "source_region": "TW",
+   "r42_source": {
+    "batch": "e3_fix1",
+    "original_id": "CAND-AG3-R40C9-03",
+    "queue_id": "CAND-AG3-R40C9-03",
+    "disposition": "MERGED"
+   }
+  },
+  {
+   "sample_id": "SMP-7981",
+   "party_id": "r42_p020",
+   "sample_type": "레이드",
+   "server": "GL",
+   "server_basis": "r42 에3 감사 — 원문 서버 표기 (source_region TW)",
+   "version": "1.4",
+   "version_verification": "POST_DATE",
+   "version_evidence": {
+    "post_date": "2024-03-07 10:42:26",
+    "note": "GL/TW v1.4 심연의 어둠 기간 내 게시 (B8 16:25 수동 130만 명시)",
+    "method": "POST_DATE",
+    "source_url": "https://forum.gamer.com.tw/C.php?bsn=75028&snA=1841"
+   },
+   "version_basis": "POST_DATE — 2024-03-07 10:42:26",
+   "boss_name": "심연의 어둠",
+   "boss_name_raw": null,
+   "mode": "수동",
+   "total_damage": 1300000,
+   "score_precision": "10k_unit",
+   "score_raw": "1,300,000",
+   "rank": null,
+   "source_urls": [
+    "https://forum.gamer.com.tw/C.php?bsn=75028&snA=1841"
+   ],
+   "source_url": "https://forum.gamer.com.tw/C.php?bsn=75028&snA=1841",
+   "source_author": "喜多魔(edward156)",
+   "posted_at": "2024-03-07 10:42:26",
+   "composition_basis": "direct",
+   "composition_evidence": "바하무트 1.4 鬃毛極限分數 #3 + B8 직접 표기: 滿塑37配紅, 牙仙, 安安 / 我手動可以130萬就好",
+   "composition_direct": true,
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "37",
+     "position": "딜러",
+     "euphoria_state": "BASE",
+     "euphoria_status": "UNVERIFIED",
+     "portray": 5,
+     "portray_source": "text_meta_strict",
+     "name_raw": "37"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "릴리아",
+     "position": "서폿",
+     "euphoria_state": "BASE",
+     "euphoria_status": "UNVERIFIED",
+     "portray": null,
+     "name_raw": "紅弩箭"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "투스 페어리",
+     "position": "서폿",
+     "euphoria_state": "BASE",
+     "euphoria_status": "UNVERIFIED",
+     "portray": null,
+     "name_raw": "牙仙"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "안안 리",
+     "position": "서폿",
+     "euphoria_state": "BASE",
+     "euphoria_status": "UNVERIFIED",
+     "portray": null,
+     "name_raw": "安安"
+    }
+   ],
+   "captures": [
+    {
+     "kind": "result",
+     "priority": 1,
+     "t": 0,
+     "status": "PENDING_LOCAL_CAPTURE",
+     "path": "captures/CAND-AG3-R40C10-01_result.webp",
+     "screen_type": "5_result",
+     "track": "regular",
+     "ui_lang": "TW",
+     "source_urls": [
+      "https://forum.gamer.com.tw/C.php?bsn=75028&snA=1841"
+     ]
+    }
+   ],
+   "note": "[r42 병합 2026-12-22] 에3 감사 확정 — 4인 완성 표본 (원문 텍스트 근거 · composition direct) | capture PENDING_LOCAL_CAPTURE (실물 .webp 미확보 — 에3 pending_capture_requests 30건) | SMP-2365 대비 3/4인 일치(릴리아 ↔ 레굴루스 상이) — KEEP 확정 | v1.4 GL/TW 수동 130만. 37 외 3인 형상은 원문 미표기로 null 유지. r40 마스터 심연의 어둠 ±10k 내 5건 모두 타 조합(중복 없음). | dedup_verdict=KEEP (동일 스레드 대조 완료 — KEEP)",
+   "raid_name": "심연의 어둠",
+   "rollup_excluded": false,
+   "duplicate_of": null,
+   "damage_share": null,
+   "card_p0_status": "NON_P0_FOUND",
+   "portray_source": "text_meta_strict",
+   "source_region": "TW",
+   "r42_source": {
+    "batch": "e3_fix1",
+    "original_id": "CAND-AG3-R40C10-01",
+    "queue_id": "CAND-AG3-R40C10-01",
+    "disposition": "MERGED"
+   },
+   "dedup_verdict": "KEEP"
+  },
+  {
+   "sample_id": "SMP-7982",
+   "party_id": "r42_p021",
+   "sample_type": "레이드",
+   "server": "GL",
+   "server_basis": "r42 에3 감사 — 원문 서버 표기 (source_region TW)",
+   "version": "1.4",
+   "version_verification": "POST_DATE",
+   "version_evidence": {
+    "post_date": "2024-03-07 23:08:55",
+    "note": "GL/TW v1.4 심연의 어둠 기간 내 게시",
+    "method": "POST_DATE",
+    "source_url": "https://forum.gamer.com.tw/C.php?bsn=75028&snA=1853"
+   },
+   "version_basis": "POST_DATE — 2024-03-07 23:08:55",
+   "boss_name": "심연의 어둠",
+   "boss_name_raw": null,
+   "mode": "수동",
+   "total_damage": 940000,
+   "score_precision": "10k_unit",
+   "score_raw": "940,000",
+   "rank": null,
+   "source_urls": [
+    "https://forum.gamer.com.tw/C.php?bsn=75028&snA=1853"
+   ],
+   "source_url": "https://forum.gamer.com.tw/C.php?bsn=75028&snA=1853",
+   "source_author": "史塔夏(acica)",
+   "posted_at": "2024-03-07 23:08:55",
+   "composition_basis": "direct",
+   "composition_evidence": "바하무트 1.4 37夏遠牙3S感想 #1 직접 표기: 第一場打了94萬 / 37(塑2), 夏利(塑5, 5★ 면제), 牙仙(塑0), 遠旅(塑0)",
+   "composition_direct": true,
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "37",
+     "position": "딜러",
+     "euphoria_state": "BASE",
+     "euphoria_status": "UNVERIFIED",
+     "portray": 2,
+     "portray_source": "text_meta_strict",
+     "name_raw": "37"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "찰리",
+     "position": "서폿",
+     "euphoria_state": "BASE",
+     "euphoria_status": "UNVERIFIED",
+     "portray": null,
+     "portray_exempt": "STAR_LE_5",
+     "name_raw": "夏利"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "투스 페어리",
+     "position": "서폿",
+     "euphoria_state": "BASE",
+     "euphoria_status": "UNVERIFIED",
+     "portray": 0,
+     "portray_source": "text_meta_strict",
+     "name_raw": "牙仙"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "보이저",
+     "position": "서폿",
+     "euphoria_state": "BASE",
+     "euphoria_status": "UNVERIFIED",
+     "portray": 0,
+     "portray_source": "text_meta_strict",
+     "name_raw": "遠旅"
+    }
+   ],
+   "captures": [
+    {
+     "kind": "result",
+     "priority": 1,
+     "t": 0,
+     "status": "PENDING_LOCAL_CAPTURE",
+     "path": "captures/CAND-AG3-R40C11-01_result.webp",
+     "screen_type": "5_result",
+     "track": "regular",
+     "ui_lang": "TW",
+     "source_urls": [
+      "https://forum.gamer.com.tw/C.php?bsn=75028&snA=1853"
+     ]
+    }
+   ],
+   "note": "[r42 병합 2026-12-22] 에3 감사 확정 — 4인 완성 표본 (원문 텍스트 근거 · composition direct) | capture PENDING_LOCAL_CAPTURE (실물 .webp 미확보 — 에3 pending_capture_requests 30건) | SMP-2343/6114 대비 3/4인 일치(보이저 ↔ 레굴루스 상이) — KEEP 확정 | v1.4 GL/TW 수동 94만. 5성 찰리(夏利)는 원문 塑5 표기이나 v1.20 규칙에 따라 portray=null 및 portray_exempt=STAR_LE_5 처리. r40 마스터 심연의 어둠 ±10k 내 동일 조합 없음. | dedup_verdict=KEEP (동일 스레드 대조 완료 — KEEP)",
+   "raid_name": "심연의 어둠",
+   "rollup_excluded": false,
+   "duplicate_of": null,
+   "damage_share": null,
+   "card_p0_status": "NON_P0_FOUND",
+   "portray_source": "text_meta_strict",
+   "source_region": "TW",
+   "r42_source": {
+    "batch": "e3_fix1",
+    "original_id": "CAND-AG3-R40C11-01",
+    "queue_id": "CAND-AG3-R40C11-01",
+    "disposition": "MERGED"
+   },
+   "dedup_verdict": "KEEP"
+  },
+  {
+   "sample_id": "SMP-7983",
+   "party_id": "r42_p022",
+   "sample_type": "레이드",
+   "server": "GL",
+   "server_basis": "r42 에3 감사 — 원문 서버 표기 (source_region TW)",
+   "version": "2.2",
+   "version_verification": "POST_DATE",
+   "version_evidence": {
+    "post_date": "2025-01-21 20:07:53",
+    "note": "GL/TW v2.2 전시회의 허상 尖峰聚焦(피크 포커스) 기간 내 게시",
+    "method": "POST_DATE",
+    "source_url": "https://forum.gamer.com.tw/C.php?bsn=75028&snA=2619"
+   },
+   "version_basis": "POST_DATE — 2025-01-21 20:07:53",
+   "boss_name": "전시회의 허상",
+   "boss_name_raw": null,
+   "mode": "자동",
+   "total_damage": 1000000,
+   "score_precision": "10k_unit",
+   "score_raw": "1,000,000",
+   "rank": null,
+   "source_urls": [
+    "https://forum.gamer.com.tw/C.php?bsn=75028&snA=2619"
+   ],
+   "source_url": "https://forum.gamer.com.tw/C.php?bsn=75028&snA=2619",
+   "source_author": "新傑(EugeoAlice)",
+   "posted_at": "2025-01-21 20:07:53",
+   "composition_basis": "direct",
+   "composition_evidence": "바하무트 2.2 展覽的假想 尖峰聚焦 全自動 全試用角色 100萬 #1 직접 표기: 百夫長, 安安, 小春雀兒, 沙絲絨",
+   "composition_direct": true,
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "센츄리온",
+     "position": "딜러",
+     "euphoria_state": "BASE",
+     "euphoria_status": "UNVERIFIED",
+     "portray": null,
+     "name_raw": "百夫長"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "안안 리",
+     "position": "서폿",
+     "euphoria_state": "BASE",
+     "euphoria_status": "UNVERIFIED",
+     "portray": null,
+     "name_raw": "安安"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "이글",
+     "position": "서폿",
+     "euphoria_state": "BASE",
+     "euphoria_status": "UNVERIFIED",
+     "portray": null,
+     "portray_exempt": "STAR_LE_5",
+     "name_raw": "小春雀兒"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "데저트 플란넬",
+     "position": "서폿",
+     "euphoria_state": "BASE",
+     "euphoria_status": "UNVERIFIED",
+     "portray": null,
+     "portray_exempt": "STAR_LE_5",
+     "name_raw": "沙絲絨"
+    }
+   ],
+   "captures": [
+    {
+     "kind": "result",
+     "priority": 1,
+     "t": 0,
+     "status": "PENDING_LOCAL_CAPTURE",
+     "path": "captures/CAND-AG3-R40C12-01_result.webp",
+     "screen_type": "5_result",
+     "track": "regular",
+     "ui_lang": "TW",
+     "source_urls": [
+      "https://forum.gamer.com.tw/C.php?bsn=75028&snA=2619"
+     ]
+    }
+   ],
+   "note": "[r42 병합 2026-12-22] 에3 감사 확정 — 4인 완성 표본 (원문 텍스트 근거 · composition direct) | capture PENDING_LOCAL_CAPTURE (실물 .webp 미확보 — 에3 pending_capture_requests 30건) | v2.2 GL/TW 尖峰聚焦(피크 포커스) 전지원/체험(全試用角色) AUTO 100만. 4성 이글·5성 데저트 플란넬 STAR_LE_5 면제 처리. r40 마스터 전시회의 허상 ±10k 내 동일 조합 없음.",
+   "raid_name": "전시회의 허상",
+   "rollup_excluded": false,
+   "duplicate_of": null,
+   "damage_share": null,
+   "card_p0_status": "NON_P0_FOUND",
+   "portray_source": null,
+   "source_region": "TW",
+   "r42_source": {
+    "batch": "e3_fix1",
+    "original_id": "CAND-AG3-R40C12-01",
+    "queue_id": "CAND-AG3-R40C12-01",
+    "disposition": "MERGED"
+   }
+  },
+  {
+   "sample_id": "SMP-7984",
+   "party_id": "r42_p023",
+   "sample_type": "레이드",
+   "server": "CN",
+   "server_basis": "r42 에3 감사 — 원문 서버 표기 (source_region CN)",
+   "version": "1.4",
+   "version_verification": "POST_DATE",
+   "version_evidence": {
+    "post_date": "2024-03-05 23:13:28",
+    "note": "글 제목 '1.4版本海淵的黑影' 명시 및 Bilibili v1.4 시범 영상 인용",
+    "method": "POST_DATE",
+    "source_url": "https://www.bilibili.com/video/BV1HC4y1n7w2?t=938.4"
+   },
+   "version_basis": "POST_DATE — 2024-03-05 23:13:28",
+   "boss_name": "심연의 어둠",
+   "boss_name_raw": null,
+   "mode": "수동",
+   "total_damage": 850000,
+   "score_precision": "10k_unit",
+   "score_raw": "850,000",
+   "rank": null,
+   "source_urls": [
+    "https://www.bilibili.com/video/BV1HC4y1n7w2?t=938.4",
+    "https://forum.gamer.com.tw/C.php?bsn=75028&snA=1838"
+   ],
+   "source_url": "https://www.bilibili.com/video/BV1HC4y1n7w2?t=938.4",
+   "source_author": "流漣(a450421882) / Bilibili 인용",
+   "posted_at": "2024-03-05 23:13:28",
+   "composition_basis": "direct",
+   "composition_evidence": "바하무트 1.4 海淵的黑影詳解 #1 인용 직접 표기: 遠旅 + 牙仙 + 共15夏利 + 嬰兒藍 / 壓線85萬 (BV1HC4y1n7w2)",
+   "composition_direct": true,
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "보이저",
+     "position": "서폿",
+     "euphoria_state": "BASE",
+     "euphoria_status": "UNVERIFIED",
+     "portray": null,
+     "name_raw": "遠旅"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "투스 페어리",
+     "position": "서폿",
+     "euphoria_state": "BASE",
+     "euphoria_status": "UNVERIFIED",
+     "portray": null,
+     "name_raw": "牙仙"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "찰리",
+     "position": "딜러",
+     "euphoria_state": "BASE",
+     "euphoria_status": "UNVERIFIED",
+     "portray": null,
+     "portray_exempt": "STAR_LE_5",
+     "name_raw": "夏利"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "베이비 블루",
+     "position": "서폿",
+     "euphoria_state": "BASE",
+     "euphoria_status": "UNVERIFIED",
+     "portray": null,
+     "portray_exempt": "STAR_LE_5",
+     "name_raw": "嬰兒藍"
+    }
+   ],
+   "captures": [
+    {
+     "kind": "result",
+     "priority": 1,
+     "t": 0,
+     "status": "PENDING_LOCAL_CAPTURE",
+     "path": "captures/CAND-AG3-R40C14-01_result.webp",
+     "screen_type": "5_result",
+     "track": "regular",
+     "ui_lang": "CN",
+     "source_urls": [
+      "https://www.bilibili.com/video/BV1HC4y1n7w2?t=938.4"
+     ]
+    }
+   ],
+   "note": "[r42 병합 2026-12-22] 에3 감사 확정 — 4인 완성 표본 (원문 텍스트 근거 · composition direct) | capture PENDING_LOCAL_CAPTURE (실물 .webp 미확보 — 에3 pending_capture_requests 30건) | v1.4 CN 시범 영상(BV1HC4y1n7w2, 마스터 0건) 수동 85만. 5성 찰리·베이비 블루 STAR_LE_5 면제 처리. 보이저·투스 페어리 형상은 미표기로 null 유지.",
+   "raid_name": "심연의 어둠",
+   "rollup_excluded": false,
+   "duplicate_of": null,
+   "damage_share": null,
+   "card_p0_status": "NON_P0_FOUND",
+   "portray_source": null,
+   "source_region": "CN",
+   "r42_source": {
+    "batch": "e3_fix1",
+    "original_id": "CAND-AG3-R40C14-01",
+    "queue_id": "CAND-AG3-R40C14-01",
+    "disposition": "MERGED"
+   }
+  },
+  {
+   "sample_id": "SMP-7985",
+   "party_id": "r42_p024",
+   "sample_type": "레이드",
+   "server": "GL",
+   "server_basis": "r42 에3 감사 — 원문 서버 표기 (source_region TW)",
+   "version": "1.4",
+   "version_verification": "POST_DATE",
+   "version_evidence": {
+    "post_date": "2024-03-08 23:45:17",
+    "note": "글 제목 '1.4鬃毛郵報海淵的黑影SSS 147w' 명시",
+    "method": "POST_DATE",
+    "source_url": "https://forum.gamer.com.tw/C.php?bsn=75028&snA=1858"
+   },
+   "version_basis": "POST_DATE — 2024-03-08 23:45:17",
+   "boss_name": "심연의 어둠",
+   "boss_name_raw": null,
+   "mode": "수동",
+   "total_damage": 1470000,
+   "score_precision": "10k_unit",
+   "score_raw": "1,470,000",
+   "rank": null,
+   "source_urls": [
+    "https://forum.gamer.com.tw/C.php?bsn=75028&snA=1858"
+   ],
+   "source_url": "https://forum.gamer.com.tw/C.php?bsn=75028&snA=1858",
+   "source_author": "疏雨行煙(bxg880626)",
+   "posted_at": "2024-03-08 23:45:17",
+   "composition_basis": "direct",
+   "composition_evidence": "바하무트 1.4 海淵的黑影SSS 147w #1 직접 표기: 滿塑３７ 36015 / １塑安安33009 / ０塑遠旅33009 / ０塑牙仙33010",
+   "composition_direct": true,
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "37",
+     "position": "딜러",
+     "euphoria_state": "BASE",
+     "euphoria_status": "UNVERIFIED",
+     "portray": 5,
+     "name_raw": "３７"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "안안 리",
+     "position": "서폿",
+     "euphoria_state": "BASE",
+     "euphoria_status": "UNVERIFIED",
+     "portray": 1,
+     "name_raw": "安安"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "보이저",
+     "position": "서폿",
+     "euphoria_state": "BASE",
+     "euphoria_status": "UNVERIFIED",
+     "portray": 0,
+     "name_raw": "遠旅"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "투스 페어리",
+     "position": "서폿",
+     "euphoria_state": "BASE",
+     "euphoria_status": "UNVERIFIED",
+     "portray": 0,
+     "name_raw": "牙仙"
+    }
+   ],
+   "captures": [
+    {
+     "kind": "result",
+     "priority": 1,
+     "t": 0,
+     "status": "PENDING_LOCAL_CAPTURE",
+     "path": "captures/CAND-AG3-R40C15-01_result.webp",
+     "screen_type": "5_result",
+     "track": "regular",
+     "ui_lang": "TW",
+     "source_urls": [
+      "https://forum.gamer.com.tw/C.php?bsn=75028&snA=1858"
+     ]
+    }
+   ],
+   "note": "[r42 병합 2026-12-22] 에3 감사 확정 — 4인 완성 표본 (원문 텍스트 근거 · composition direct) | capture PENDING_LOCAL_CAPTURE (실물 .webp 미확보 — 에3 pending_capture_requests 30건) | SMP-2331 대비 3/4인 일치(보이저 ↔ 릴리아 상이) — KEEP 확정 | 제목 147w, 본문 첨부 영상은 144w 동일 수법. 마스터 내 SMP-2331(1.4 KR 1471401, YT zz0afQ_oYwk)과 서버·출처 별개. | dedup_verdict=KEEP (동일 스레드 대조 완료 — KEEP)",
+   "raid_name": "심연의 어둠",
+   "rollup_excluded": false,
+   "duplicate_of": null,
+   "damage_share": null,
+   "card_p0_status": "NON_P0_FOUND",
+   "portray_source": null,
+   "source_region": "TW",
+   "r42_source": {
+    "batch": "e3_fix1",
+    "original_id": "CAND-AG3-R40C15-01",
+    "queue_id": "CAND-AG3-R40C15-01",
+    "disposition": "MERGED"
+   },
+   "dedup_verdict": "KEEP"
+  },
+  {
+   "sample_id": "SMP-7986",
+   "party_id": "r42_p025",
+   "sample_type": "레이드",
+   "server": "GL",
+   "server_basis": "r42 에3 감사 — 원문 서버 표기 (source_region TW)",
+   "version": "1.4",
+   "version_verification": "POST_DATE",
+   "version_evidence": {
+    "post_date": "2024-03-07 12:48:28",
+    "note": "작성일 및 1.4 해연의 흑영 시즌 개막일 일치",
+    "method": "POST_DATE",
+    "source_url": "https://forum.gamer.com.tw/C.php?bsn=75028&snA=1845"
+   },
+   "version_basis": "POST_DATE — 2024-03-07 12:48:28",
+   "boss_name": "심연의 어둠",
+   "boss_name_raw": null,
+   "mode": "수동",
+   "total_damage": 1000000,
+   "score_precision": "10k_unit",
+   "score_raw": "1,000,000",
+   "rank": null,
+   "source_urls": [
+    "https://forum.gamer.com.tw/C.php?bsn=75028&snA=1845"
+   ],
+   "source_url": "https://forum.gamer.com.tw/C.php?bsn=75028&snA=1845",
+   "source_author": "靜說細語(tingtommy11)",
+   "posted_at": "2024-03-07 12:48:28",
+   "composition_basis": "direct",
+   "composition_evidence": "바하무트 1.4 海淵的黑影 100萬 #1+B2 직접 표기: 紅弩箭3 30 10 / 牙仙3 60 10 / 37(滿塑) 3 60 13 / 遠旅3 30 9",
+   "composition_direct": true,
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "릴리아",
+     "position": "서폿",
+     "euphoria_state": "BASE",
+     "euphoria_status": "UNVERIFIED",
+     "portray": null,
+     "name_raw": "紅弩箭"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "투스 페어리",
+     "position": "서폿",
+     "euphoria_state": "BASE",
+     "euphoria_status": "UNVERIFIED",
+     "portray": null,
+     "name_raw": "牙仙"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "37",
+     "position": "딜러",
+     "euphoria_state": "BASE",
+     "euphoria_status": "UNVERIFIED",
+     "portray": 5,
+     "name_raw": "37"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "보이저",
+     "position": "서폿",
+     "euphoria_state": "BASE",
+     "euphoria_status": "UNVERIFIED",
+     "portray": null,
+     "name_raw": "遠旅"
+    }
+   ],
+   "captures": [
+    {
+     "kind": "result",
+     "priority": 1,
+     "t": 0,
+     "status": "PENDING_LOCAL_CAPTURE",
+     "path": "captures/CAND-AG3-R40C15-02_result.webp",
+     "screen_type": "5_result",
+     "track": "regular",
+     "ui_lang": "TW",
+     "source_urls": [
+      "https://forum.gamer.com.tw/C.php?bsn=75028&snA=1845"
+     ]
+    }
+   ],
+   "note": "[r42 병합 2026-12-22] 에3 감사 확정 — 4인 완성 표본 (원문 텍스트 근거 · composition direct) | capture PENDING_LOCAL_CAPTURE (실물 .webp 미확보 — 에3 pending_capture_requests 30건) | SMP-3108/4877 대비 3/4인 일치(보이저 ↔ 레굴루스 상이) — KEEP 확정 | B2에서 직전 97만 후 100만 달성 시도 확인. 37 외 형상 미기재로 null 유지. 마스터 SMP-4877(1.4 GL 992587, YT)와 URL 별개. | dedup_verdict=KEEP (동일 스레드 대조 완료 — KEEP)",
+   "raid_name": "심연의 어둠",
+   "rollup_excluded": false,
+   "duplicate_of": null,
+   "damage_share": null,
+   "card_p0_status": "NON_P0_FOUND",
+   "portray_source": null,
+   "source_region": "TW",
+   "r42_source": {
+    "batch": "e3_fix1",
+    "original_id": "CAND-AG3-R40C15-02",
+    "queue_id": "CAND-AG3-R40C15-02",
+    "disposition": "MERGED"
+   },
+   "dedup_verdict": "KEEP"
+  },
+  {
+   "sample_id": "SMP-7987",
+   "party_id": "r42_p026",
+   "sample_type": "레이드",
+   "server": "GL",
+   "server_basis": "r42 에3 감사 — 원문 서버 표기 (source_region TW)",
+   "version": "1.4",
+   "version_verification": "POST_DATE",
+   "version_evidence": {
+    "post_date": "2024-03-23 04:45:05",
+    "note": "글 제목 '1.4鬃毛郵報洞窟的黃金SSS 122w' 명시",
+    "method": "POST_DATE",
+    "source_url": "https://forum.gamer.com.tw/C.php?bsn=75028&snA=1898"
+   },
+   "version_basis": "POST_DATE — 2024-03-23 04:45:05",
+   "boss_name": "동굴의 황금",
+   "boss_name_raw": null,
+   "mode": "수동",
+   "total_damage": 1220000,
+   "score_precision": "10k_unit",
+   "score_raw": "1,220,000",
+   "rank": null,
+   "source_urls": [
+    "https://forum.gamer.com.tw/C.php?bsn=75028&snA=1898"
+   ],
+   "source_url": "https://forum.gamer.com.tw/C.php?bsn=75028&snA=1898",
+   "source_author": "疏雨行煙(bxg880626)",
+   "posted_at": "2024-03-23 04:45:05",
+   "composition_basis": "direct",
+   "composition_evidence": "바하무트 1.4 洞窟的黃金SSS 122w #1 직접 표기: 2塑梅蘭妮36015 / 5塑柏林以東33010 / 5塑訃告人33009 / 0塑牙仙33010",
+   "composition_direct": true,
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "멜라니아",
+     "position": "딜러",
+     "euphoria_state": "BASE",
+     "euphoria_status": "UNVERIFIED",
+     "portray": 2,
+     "name_raw": "梅蘭妮"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "콘블룸",
+     "position": "서폿",
+     "euphoria_state": "BASE",
+     "euphoria_status": "UNVERIFIED",
+     "portray": null,
+     "portray_exempt": "STAR_LE_5",
+     "name_raw": "柏林以東"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "네크롤로지스트",
+     "position": "서폿",
+     "euphoria_state": "BASE",
+     "euphoria_status": "UNVERIFIED",
+     "portray": null,
+     "portray_exempt": "STAR_LE_5",
+     "name_raw": "訃告人"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "투스 페어리",
+     "position": "서폿",
+     "euphoria_state": "BASE",
+     "euphoria_status": "UNVERIFIED",
+     "portray": 0,
+     "name_raw": "牙仙"
+    }
+   ],
+   "captures": [
+    {
+     "kind": "result",
+     "priority": 1,
+     "t": 0,
+     "status": "PENDING_LOCAL_CAPTURE",
+     "path": "captures/CAND-AG3-R40C16-01_result.webp",
+     "screen_type": "5_result",
+     "track": "regular",
+     "ui_lang": "TW",
+     "source_urls": [
+      "https://forum.gamer.com.tw/C.php?bsn=75028&snA=1898"
+     ]
+    }
+   ],
+   "note": "[r42 병합 2026-12-22] 에3 감사 확정 — 4인 완성 표본 (원문 텍스트 근거 · composition direct) | capture PENDING_LOCAL_CAPTURE (실물 .webp 미확보 — 에3 pending_capture_requests 30건) | 5성 콘블룸·네크롤로지스트 STAR_LE_5 면제 처리. 마스터 SMP-2371(KR 1215286)/SMP-4139(GL 1211780)와 별개.",
+   "raid_name": "동굴의 황금",
+   "rollup_excluded": false,
+   "duplicate_of": null,
+   "damage_share": null,
+   "card_p0_status": "NON_P0_FOUND",
+   "portray_source": null,
+   "source_region": "TW",
+   "r42_source": {
+    "batch": "e3_fix1",
+    "original_id": "CAND-AG3-R40C16-01",
+    "queue_id": "CAND-AG3-R40C16-01",
+    "disposition": "MERGED"
+   }
+  },
+  {
+   "sample_id": "SMP-7988",
+   "party_id": "r42_p027",
+   "sample_type": "레이드",
+   "server": "CN",
+   "server_basis": "r42 에3 감사 — 원문 서버 표기 (source_region CN)",
+   "version": "1.4",
+   "version_verification": "POST_DATE",
+   "version_evidence": {
+    "post_date": "2024-03-23 04:45:05",
+    "note": "1.4 동굴의 황금 공략 글 내 B站 참고 전적",
+    "method": "POST_DATE",
+    "source_url": "https://forum.gamer.com.tw/C.php?bsn=75028&snA=1898"
+   },
+   "version_basis": "POST_DATE — 2024-03-23 04:45:05",
+   "boss_name": "동굴의 황금",
+   "boss_name_raw": null,
+   "mode": "수동",
+   "total_damage": 1850000,
+   "score_precision": "10k_unit",
+   "score_raw": "1,850,000",
+   "rank": null,
+   "source_urls": [
+    "https://forum.gamer.com.tw/C.php?bsn=75028&snA=1898"
+   ],
+   "source_url": "https://forum.gamer.com.tw/C.php?bsn=75028&snA=1898",
+   "source_author": "疏雨行煙(bxg880626) / Bilibili 인용",
+   "posted_at": "2024-03-23 04:45:05",
+   "composition_basis": "direct",
+   "composition_evidence": "바하무트 snA=1898 #1 B站 특수 전법 인용: 1.6鎧訃牙185w",
+   "composition_direct": true,
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "6",
+     "position": "딜러",
+     "euphoria_state": "BASE",
+     "euphoria_status": "UNVERIFIED",
+     "portray": null,
+     "name_raw": "6"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "A 나이트",
+     "position": "서폿",
+     "euphoria_state": "BASE",
+     "euphoria_status": "UNVERIFIED",
+     "portray": null,
+     "name_raw": "鎧"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "네크롤로지스트",
+     "position": "서폿",
+     "euphoria_state": "BASE",
+     "euphoria_status": "UNVERIFIED",
+     "portray": null,
+     "portray_exempt": "STAR_LE_5",
+     "name_raw": "訃"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "투스 페어리",
+     "position": "서폿",
+     "euphoria_state": "BASE",
+     "euphoria_status": "UNVERIFIED",
+     "portray": null,
+     "name_raw": "牙"
+    }
+   ],
+   "captures": [
+    {
+     "kind": "result",
+     "priority": 1,
+     "t": 0,
+     "status": "PENDING_LOCAL_CAPTURE",
+     "path": "captures/CAND-AG3-R40C16-02_result.webp",
+     "screen_type": "5_result",
+     "track": "regular",
+     "ui_lang": "CN",
+     "source_urls": [
+      "https://forum.gamer.com.tw/C.php?bsn=75028&snA=1898"
+     ]
+    }
+   ],
+   "note": "[r42 병합 2026-12-22] 에3 감사 확정 — 4인 완성 표본 (원문 텍스트 근거 · composition direct) | capture PENDING_LOCAL_CAPTURE (실물 .webp 미확보 — 에3 pending_capture_requests 30건) | 원문 '應該是全滿塑' 추정 표현이므로 6성 형상 null 유지, 네크롤로지스트(5성) STAR_LE_5 면제.",
+   "raid_name": "동굴의 황금",
+   "rollup_excluded": false,
+   "duplicate_of": null,
+   "damage_share": null,
+   "card_p0_status": "NON_P0_FOUND",
+   "portray_source": null,
+   "source_region": "CN",
+   "r42_source": {
+    "batch": "e3_fix1",
+    "original_id": "CAND-AG3-R40C16-02",
+    "queue_id": "CAND-AG3-R40C16-02",
+    "disposition": "MERGED"
+   }
+  },
+  {
+   "sample_id": "SMP-7989",
+   "party_id": "r42_p028",
+   "sample_type": "레이드",
+   "server": "CN",
+   "server_basis": "r42 에3 감사 — 원문 서버 표기 (source_region CN)",
+   "version": "1.4",
+   "version_verification": "POST_DATE",
+   "version_evidence": {
+    "post_date": "2024-03-23 04:45:05",
+    "note": "1.4 동굴의 황금 공략 글 내 B站 참고 전적",
+    "method": "POST_DATE",
+    "source_url": "https://forum.gamer.com.tw/C.php?bsn=75028&snA=1898"
+   },
+   "version_basis": "POST_DATE — 2024-03-23 04:45:05",
+   "boss_name": "동굴의 황금",
+   "boss_name_raw": null,
+   "mode": "수동",
+   "total_damage": 950000,
+   "score_precision": "10k_unit",
+   "score_raw": "950,000",
+   "rank": null,
+   "source_urls": [
+    "https://forum.gamer.com.tw/C.php?bsn=75028&snA=1898"
+   ],
+   "source_url": "https://forum.gamer.com.tw/C.php?bsn=75028&snA=1898",
+   "source_author": "疏雨行煙(bxg880626) / Bilibili 인용",
+   "posted_at": "2024-03-23 04:45:05",
+   "composition_basis": "direct",
+   "composition_evidence": "바하무트 snA=1898 #1 B站 특수 전법 인용: 2.6訃門莉95w 2T循環",
+   "composition_direct": true,
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "6",
+     "position": "딜러",
+     "euphoria_state": "BASE",
+     "euphoria_status": "UNVERIFIED",
+     "portray": null,
+     "name_raw": "6"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "네크롤로지스트",
+     "position": "서폿",
+     "euphoria_state": "BASE",
+     "euphoria_status": "UNVERIFIED",
+     "portray": null,
+     "portray_exempt": "STAR_LE_5",
+     "name_raw": "訃"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "문",
+     "position": "서폿",
+     "euphoria_state": "BASE",
+     "euphoria_status": "UNVERIFIED",
+     "portray": null,
+     "portray_exempt": "STAR_LE_5",
+     "name_raw": "門"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "레일라니",
+     "position": "서폿",
+     "euphoria_state": "BASE",
+     "euphoria_status": "UNVERIFIED",
+     "portray": null,
+     "portray_exempt": "STAR_LE_5",
+     "name_raw": "莉"
+    }
+   ],
+   "captures": [
+    {
+     "kind": "result",
+     "priority": 1,
+     "t": 0,
+     "status": "PENDING_LOCAL_CAPTURE",
+     "path": "captures/CAND-AG3-R40C16-03_result.webp",
+     "screen_type": "5_result",
+     "track": "regular",
+     "ui_lang": "CN",
+     "source_urls": [
+      "https://forum.gamer.com.tw/C.php?bsn=75028&snA=1898"
+     ]
+    }
+   ],
+   "note": "[r42 병합 2026-12-22] 에3 감사 확정 — 4인 완성 표본 (원문 텍스트 근거 · composition direct) | capture PENDING_LOCAL_CAPTURE (실물 .webp 미확보 — 에3 pending_capture_requests 30건) | 2T 순환 특수 전법(문 자폭 부활). 5성 이하 3명 STAR_LE_5 면제.",
+   "raid_name": "동굴의 황금",
+   "rollup_excluded": false,
+   "duplicate_of": null,
+   "damage_share": null,
+   "card_p0_status": "NON_P0_FOUND",
+   "portray_source": null,
+   "source_region": "CN",
+   "r42_source": {
+    "batch": "e3_fix1",
+    "original_id": "CAND-AG3-R40C16-03",
+    "queue_id": "CAND-AG3-R40C16-03",
+    "disposition": "MERGED"
+   }
+  },
+  {
+   "sample_id": "SMP-7990",
+   "party_id": "r42_p029",
+   "sample_type": "레이드",
+   "server": "CN",
+   "server_basis": "r42 에3 감사 — 원문 서버 표기 (source_region CN)",
+   "version": "1.4",
+   "version_verification": "POST_DATE",
+   "version_evidence": {
+    "post_date": "2024-03-23 04:45:05",
+    "note": "1.4 동굴의 황금 공략 글 내 B站 참고 전적",
+    "method": "POST_DATE",
+    "source_url": "https://forum.gamer.com.tw/C.php?bsn=75028&snA=1898"
+   },
+   "version_basis": "POST_DATE — 2024-03-23 04:45:05",
+   "boss_name": "동굴의 황금",
+   "boss_name_raw": null,
+   "mode": "수동",
+   "total_damage": 890000,
+   "score_precision": "10k_unit",
+   "score_raw": "890,000",
+   "rank": null,
+   "source_urls": [
+    "https://forum.gamer.com.tw/C.php?bsn=75028&snA=1898"
+   ],
+   "source_url": "https://forum.gamer.com.tw/C.php?bsn=75028&snA=1898",
+   "source_author": "疏雨行煙(bxg880626) / Bilibili 인용",
+   "posted_at": "2024-03-23 04:45:05",
+   "composition_basis": "direct",
+   "composition_evidence": "바하무트 snA=1898 #1 B站 특수 전법 인용: 3.6訃門收音機89w",
+   "composition_direct": true,
+   "members": [
+    {
+     "slot_no": 1,
+     "character_name": "6",
+     "position": "딜러",
+     "euphoria_state": "BASE",
+     "euphoria_status": "UNVERIFIED",
+     "portray": null,
+     "name_raw": "6"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "네크롤로지스트",
+     "position": "서폿",
+     "euphoria_state": "BASE",
+     "euphoria_status": "UNVERIFIED",
+     "portray": null,
+     "portray_exempt": "STAR_LE_5",
+     "name_raw": "訃"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "문",
+     "position": "서폿",
+     "euphoria_state": "BASE",
+     "euphoria_status": "UNVERIFIED",
+     "portray": null,
+     "portray_exempt": "STAR_LE_5",
+     "name_raw": "門"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "미스 라디오",
+     "position": "서폿",
+     "euphoria_state": "BASE",
+     "euphoria_status": "UNVERIFIED",
+     "portray": null,
+     "portray_exempt": "STAR_LE_5",
+     "name_raw": "收音機"
+    }
+   ],
+   "captures": [
+    {
+     "kind": "result",
+     "priority": 1,
+     "t": 0,
+     "status": "PENDING_LOCAL_CAPTURE",
+     "path": "captures/CAND-AG3-R40C16-04_result.webp",
+     "screen_type": "5_result",
+     "track": "regular",
+     "ui_lang": "CN",
+     "source_urls": [
+      "https://forum.gamer.com.tw/C.php?bsn=75028&snA=1898"
+     ]
+    }
+   ],
+   "note": "[r42 병합 2026-12-22] 에3 감사 확정 — 4인 완성 표본 (원문 텍스트 근거 · composition direct) | capture PENDING_LOCAL_CAPTURE (실물 .webp 미확보 — 에3 pending_capture_requests 30건) | 2~3T 순환 특수 전법(문 열정 회복 + 미스 라디오 쫄 의식 봉인). 5성 이하 3명 STAR_LE_5 면제.",
+   "raid_name": "동굴의 황금",
+   "rollup_excluded": false,
+   "duplicate_of": null,
+   "damage_share": null,
+   "card_p0_status": "NON_P0_FOUND",
+   "portray_source": null,
+   "source_region": "CN",
+   "r42_source": {
+    "batch": "e3_fix1",
+    "original_id": "CAND-AG3-R40C16-04",
+    "queue_id": "CAND-AG3-R40C16-04",
+    "disposition": "MERGED"
+   }
   }
  ]
 }

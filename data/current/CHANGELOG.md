@@ -1,5 +1,16 @@
 # v10.6-r10 (2026-12-14) — 4회차: 사용자 승인 11건 정정 (제미나이 R1 승인)
 
+## v10.6-r42 (2026-12-22) — r42 통합: 에3 29레코드 편입(SMP-7962~7990) · 뮤즈 v2/에1·에2·에4 HOLD 이월 · 디자인팀 CSS/문구 2·3·4·5번 — 스테이징
+
+- 근거: 사용자 r42 브리프 + 디자인팀 5번 재확인 · 제미나이 총괄 R1·R2(`work/r42_staging_20261222/gemini_r1_request.md`·`gemini_r1_response.md`·`gemini_r2_response.md`) · 감사 보고서 3종(`r42_fix1_audit`·`r42_muse_fix1_audit`·`design_review_r41`). 작업장 `work/r42_staging_20261222/`(격리 스테이징 전용 — 정본·라이브·공용 마스터·앱 내 미니앱 무수정).
+- **에3 r42_fix1 29레코드 정식 편입**: `SMP-7962~7990` · `r42_p001~029` — 4인 완성(원문 직접 표기 `composition_basis:direct`) · 보스 정본 9종 · 버전 전건 있음(1.4~3.2 · `version_verification:POST_DATE`) · mode 수동 27/자동 2 · server GL 19/CN 8/JP 2 · card_p0 CONFIRMED_P0 7 / NON_P0_FOUND 20 / 미판정 2 · captures `PENDING_LOCAL_CAPTURE`(실물 `.webp` 미확보 29건).
+- **메타 뮤즈 v2 128건 HOLD 이월(편입 0)**: 잔존 r41 중복 7건 EXCLUDE(KEEP r41 `SMP-7947·7952·7893·7906·7907·7908·7911` — `AG1-R40B-140` C51B FAIL 자동 해소) · 오제외 2건 복원(`SMP-W2B06-041`·`SMP-W2B07-036`, HOLD_NO_GAUGE) · `AG1-R40B-075` slot4 `is_assist:true` 복원(协助 배지 실물 확인). 유효(non-HOLD) 0건.
+- **에1 598 · 에2 69 · 에4 680 HOLD 풀 이월**: 전건 `HOLD_NEEDS_CAPTURE`. 교차 중복 정리 — `AG4-R40S17-001` EXCLUDE(KEEP 에1 `AG1-R40B-291`, BV1hxp9zyEpA) · 에2↔에4 26쌍 KEEP 에2 / EXCLUDE 에4. 상세 `hold/r42_hold_list.json`.
+- **판정 반영**: `SMP-7902` version null 유지(화면 근거 없음) · `SMP-7904` server null→**JP**(JP UI·일본 스트리머 채널 근거 · r41 `SMP-2439` 선례) · version null 유지 · 단일 딜러 원천 표기 없음(현행 유지) · `SMP-0712` 02 배지 1키(`459→458`) 이월(R1 판정).
+- **원장 후**: 표본 **6,266**(+29) · 유효 **5,302**(+29) · `rollup_excluded` 964 · `duplicate_of` 276 · 파티 **4,129**(활성 3,990 · deleted 139 · 신규 `r42_p001~029`) · 삭제 92 · `card_p0_status` CONFIRMED_P0 1,670(+7) / NON_P0_FOUND 1,190(+20) / NO_EVIDENCE 699 / null 2,707 · valid06 **3,978**(+29) · valid06∧CONFIRMED_P0 **1,301**(+7) · 01 확장 84(`x42_001~084`) · 07 TIER3 **43→44**(Gate-B 84 · Gate-A 44 · combos 319 · HOLD n=1 218·단일셀 17) · 02 영상 매핑 458키/545셀 · manifest `v10.6-r42`·schema 1.5.2 · snapshot `e7cf0140351be30968056a4b15b8bd69` · `specimen_numbering.last SMP-7990 / next SMP-7991`.
+- **CSS/문구(디자인팀 2·3·4·5번 — `#r42css`)**: 3번 04 카드 펼침(390) `white-space:nowrap` 해제·`.dhead` wrap·`.stamp` wrap → 전 카드 초과 0px(1280 무영향) · 5번 03 단위 글자('만') vs 4번째 얼굴 겹침 → `@media(max-width:719px){.dprbox{width:104px}}` + `.score .unit 11px` → 360/375/390 간격 **+23.08px**(`.face` 기준 · 이전 +3.44px) `elementFromPoint`=`unit` · 2번 특이도 3규칙(`.gwhead .gk`·`.gturnleg .gtl-lab`·`.srow .smain .pnm .bd`) 재선언 + 03/04표/06/08 11px 미만 표 값·라벨 상향(390 lt11: 03 bm detail 1,959→385 · 04 a4 상세 688→195 · 04 a4 표 324→156 · 06 127→1 · 08 440→1) · 4번 `raidBossSpec()` kind `해당 방 기록 그래프`(합산 `raidSumSpec()` 문구 유지).
+- **검증**: `v1.20 --ledger-check` PASS · FAIL 0 · WARN 433 · 고정 회귀 · verify_p0video · Playwright 1280/390/375/360 · 불변 md5(v14_mmr·mmr_v5·mmr_v4·r26_ref·tab08·ssot_chars·raid_parties·SCHEMA) 유지.
+
 ## v10.6-r41 (2026-12-22) — r41 통합 병합: 뮤즈 1~4차·비리비리 54·64 실물 정정 + 신규 111표본(SMP-7851~7961) + CSS 피드백 3건 — 스테이징
 
 - 근거: 사용자 야간 일괄 위임 브리프 · 제미나이 총괄 R1·R2(`work/r41_staging_20261222/gemini_r1_request.md`·`gemini_r1_response.md`·`gemini_r2_response.md`) · 감사 보고서 8종(`r41_muse36`·`r41_batch2`/`fix`·`r41_batch3`/`fix`·`r41_batch4`·`r41_muse_fix2_check`·`r41_bili54`·`r41_bili64`·`r41_final_handoff_check`). 작업장 `work/r41_staging_20261222/`(격리 스테이징 전용 — 정본·라이브·앱 내 미니앱·공용 마스터 무수정).

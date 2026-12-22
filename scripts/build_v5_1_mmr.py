@@ -1,19 +1,19 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""07 MMR v5.1 — 실측 확장 우주(TIER3 43조합) + 01 확장 파티 84조합 빌드 (v10.6-r41, R2 스테이징).
+"""07 MMR v5.1 — 실측 확장 우주(TIER3 44조합) + 01 확장 파티 84조합 빌드 (v10.6-r42, R2 스테이징).
 
 - 입력(읽기 전용): repo/data/current/{specimens.json,parties.json,ssot.js}
   · repo/data/inline/{data.js,mmr_v5.js,v14_mmr.js}
   · repo/scripts/v5_reference/{r29_final_ei_S2.json,repro_v4_S2_raw_v3rows.json,official98_baseline_md5.json}
 - 산출(스테이징 repo 안):
-  · data/inline/mmr_v5_1.js  (window.MMRV5_T3 — TIER3 43 + 확장 84 요약)
+  · data/inline/mmr_v5_1.js  (window.MMRV5_T3 — TIER3 44 + 확장 84 요약)
   · data/inline/data.js      (D.parties 108 → 192: 기존 108 + 신규 84 is_extended)
   · artifacts/mmr_v5_1_build.json
 - 정식 98 보호:
   · 프리플라이트에서 v14_mmr.js · mmr_v5.js MD5 + 정식 98 결과 해시 불변 확인 (실패 시 중단)
   · v14_mmr.js · mmr_v5.js 파일은 쓰지 않는다(바이트 무수정)
 - R1·R1b·R1c 제미나이 총괄 확정안 반영:
-  · Gate-B(01) = 셀≥2 ∧ n≥2 = 84 / Gate-A(07 TIER3) = 셀≥3 ∧ n≥3 = 43 / HOLD 231
+  · Gate-B(01) = 셀≥2 ∧ n≥2 = 84 / Gate-A(07 TIER3) = 셀≥3 ∧ n≥3 = 44 / HOLD 235
   · n_eff(λ=0.30, ICC=0.5) · [구버전] n_eff<0.5 · [표본극소참고] 1≤n_eff<3
   · μ_emp = v2e 동결 앙상블(0.20 ridge + 0.30 KRR + 0.50 hier kNN) — 정식 98 전원 피팅, 신규는 Inference만
   · SE = 99.2715 / sqrt(max(n_eff, 1.0)) · L/U = μ ± 1.96·SE (R1c 확정)
@@ -379,7 +379,7 @@ def main():
         return ko2cid.get(cn(name)) or (ko2ch.get(cn(name)) or {}).get('cid') or 'ZZZ'
 
     # ── 1) 우주 · 게이트
-    print('[v5.1] ── 1) r41 우주(valid06 ∧ CONFIRMED_P0) 추출')
+    print('[v5.1] ── 1) r42 우주(valid06 ∧ CONFIRMED_P0) 추출')
     d108 = {tuple(sorted(cn(m) for m in p['members'])) for p in ORIG_PARTIES}
     combos = collections.defaultdict(lambda: {'cells': collections.Counter(), 'pids': collections.Counter(), 'specs': []})
     for x in SPEC:
@@ -395,10 +395,10 @@ def main():
         c['cells'][(str(x['version']), x['boss_name'], x['mode'])] += 1
         c['pids'][x.get('assigned_party_id') or x.get('party_id')] += 1
         c['specs'].append(x)
-    assert len(combos) == 315, len(combos)
+    assert len(combos) == 319, len(combos)
     gateB = sorted([k for k, c in combos.items() if sum(c['cells'].values()) >= 2 and len(c['cells']) >= 2])
     gateA = sorted([k for k in gateB if sum(combos[k]['cells'].values()) >= 3 and len(combos[k]['cells']) >= 3])
-    assert len(gateB) == 84 and len(gateA) == 43, (len(gateB), len(gateA))
+    assert len(gateB) == 84 and len(gateA) == 44, (len(gateB), len(gateA))
     hold_n1 = sum(1 for k, c in combos.items() if sum(c['cells'].values()) == 1)
     hold_single_cell = len(combos) - len(gateB) - hold_n1
     print('  new combos', len(combos), '· Gate-B', len(gateB), '· Gate-A', len(gateA),
@@ -657,10 +657,10 @@ def main():
                   'high_conf': m['c_raw'] >= 5 and m['n_raw'] >= 5 and ne >= 3.0})
         ext_rows.append(m)
 
-    # ── 4) id 정렬 (Gate-B 84: M 내림차순) & TIER3 43 (M 내림차순)
+    # ── 4) id 정렬 (Gate-B 84: M 내림차순) & TIER3 44 (M 내림차순)
     ext_sorted = sorted(ext_rows, key=lambda r: (-r['M'], -r['neff'], r['combo']))
     for i, r in enumerate(ext_sorted, 1):
-        r['id'] = 'x41_%03d' % i
+        r['id'] = 'x42_%03d' % i
         r['name'] = '%s %s 파티 · %s' % (r['dealer'], r['tag'], '·'.join(r['members'][1:]))
     names = collections.Counter(r['name'] for r in ext_sorted)
     dup_names = {n: c for n, c in names.items() if c > 1}
@@ -682,7 +682,7 @@ def main():
     def est_obj(r):
         return {'total': r['M'], 'manual': r['M'], 'auto': r['M'], 'l': r['L'], 'u': r['U'],
                 'se': r['se'], 'n_eff': round(r['neff'], 2), 'n_eff_raw': round(r['neff'], 4),
-                'n_raw': r['n_raw'], 'c_raw': r['c_raw'], 'via': 'tier3_emp_r41'}
+                'n_raw': r['n_raw'], 'c_raw': r['c_raw'], 'via': 'tier3_emp_r42'}
 
     ext_parties = []
     for r in ext_sorted:
@@ -695,7 +695,7 @@ def main():
         }
         ext_parties.append(p)
 
-    # ── 6) mmr_v5_1.js (TIER3 43 + ext83 compact)
+    # ── 6) mmr_v5_1.js (TIER3 44 + ext83 compact)
     def badge_t3(r):
         b = ['EXT_EMPIRICAL', 'NO_THEORY']
         if 1.0 <= r['neff'] < 3.0:
@@ -733,7 +733,7 @@ def main():
                    for r in ext_sorted]
 
     t3_doc = {
-        'schema': 'mmr_v5_1_universe_tier3_r41_v1', 'rev': 'v10.6-r41', 'built': '2026-12-22',
+        'schema': 'mmr_v5_1_universe_tier3_r42_v1', 'rev': 'v10.6-r42', 'built': '2026-12-22',
         'status': 'STAGING_PENDING_GEMINI_R2', 'generated_at_kst': NOW,
         'source': {
             'specimens_md5': md5f(os.path.join(REPO, 'data/current/specimens.json')),
@@ -745,14 +745,14 @@ def main():
         },
         'method': {
             'name': 'v5.1_empirical_tier3_inference', 'lambda': LAM, 'icc': ICC, 'v_latest': V_LATEST,
-            'n_eff': 'Σ_c n_c/(1+(n_c-1)*0.5) * exp(-lambda*max(0,4.2-v)*10) ; 표본 = r41 원장 valid06 ∧ CONFIRMED_P0(1,294)',
+            'n_eff': 'Σ_c n_c/(1+(n_c-1)*0.5) * exp(-lambda*max(0,4.2-v)*10) ; 표본 = r42 원장 valid06 ∧ CONFIRMED_P0(1,301)',
             'mu_emp': 'v2e 동결 앙상블 0.20*ridge + 0.30*KRR + 0.50*hier_kNN — 정식 98 전원 피팅(actual mmr), 신규는 Inference만(LOO 누수 없음)',
             'sigma_pool': SIGMA_POOL, 'se': 'sigma_pool / sqrt(max(n_eff, 1.0))', 'interval': 'L/U = mu_emp ± 1.96*SE',
             'badges': 'EXT_EMPIRICAL 실측확장 · NO_THEORY 이론치미보유 · SMALL_SAMPLE 표본극소참고(1<=n_eff<3) · STALE_OLD 구버전(n_eff<0.5) · EUPH_UNKNOWN 광상미확인 · TAG_IMPUTED 태그추정',
-            'tier3_sort': 'M 내림차순 · 정식 98 순위·등급과 무관 · top_pct = round(rank/43*100)%',
+            'tier3_sort': 'M 내림차순 · 정식 98 순위·등급과 무관 · top_pct = round(rank/44*100)%',
             'preflight': 'v14_mmr.js·mmr_v5.js MD5 및 정식 98 결과(해시 2종) 불변 PASS · v2e LOO 재현(max|ΔM| %.6f)' % max_diff,
         },
-        'gate': {'total_new': 315, 'gateB': 84, 'gateA': 43, 'hold_n1': hold_n1, 'hold_single_cell': hold_single_cell,
+        'gate': {'total_new': 319, 'gateB': 84, 'gateA': 44, 'hold_n1': hold_n1, 'hold_single_cell': hold_single_cell,
                  'high_conf': sum(1 for r in t3_rows if r['high_conf']),
                  't3_stale': sum(1 for r in t3_rows if r['stale']),
                  't3_small': sum(1 for r in t3_rows if 1.0 <= r['neff'] < 3.0),
@@ -765,9 +765,9 @@ def main():
         'ext83': ext_compact,
     }
     js_body = json.dumps(t3_doc, ensure_ascii=False, separators=(',', ':'))
-    js = ('/* 07 MMR v5.1 — TIER3 실측 확장 참고 43조합 · 01 확장 84조합 (v10.6-r41, R2 스테이징) · 정식 98팀 순위·등급(v14_mmr.js) 무수정\n'
+    js = ('/* 07 MMR v5.1 — TIER3 실측 확장 참고 44조합 · 01 확장 84조합 (v10.6-r42, R2 스테이징) · 정식 98팀 순위·등급(v14_mmr.js) 무수정\n'
           '   산출: scripts/build_v5_1_mmr.py · v2e 동결 앙상블(정식 98 피팅·신규 Inference) · sigma_pool 99.2715 · SE=σ/√max(n_eff,1.0)\n'
-          '   표본 = r41 원장 valid06 ∧ CONFIRMED_P0 · 01 확장 84조합은 data/inline/data.js D.parties(is_extended) */\n'
+          '   표본 = r42 원장 valid06 ∧ CONFIRMED_P0 · 01 확장 84조합은 data/inline/data.js D.parties(is_extended) */\n'
           'window.MMRV5_T3=' + js_body + ';\n')
     outp = os.path.join(REPO, 'data/inline/mmr_v5_1.js')
     open(outp, 'w', encoding='utf-8').write(js)
@@ -782,14 +782,14 @@ def main():
     assert arr_end == arr_start + len(data_dec[arr_start:arr_end])
     assert len(arr) in (108, 191, 192), len(arr)
     raw_arr = data_dec[arr_start:arr_end]
-    _cuts = [i for i in (raw_arr.find(',{"id":"x39_'), raw_arr.find(',{"id":"x40_')) if i >= 0]
+    _cuts = [i for i in (raw_arr.find(',{"id":"x39_'), raw_arr.find(',{"id":"x40_'), raw_arr.find(',{"id":"x41_'), raw_arr.find(',{"id":"x42_')) if i >= 0]
     assert _cuts, 'no ext marker in data.js parties array'
     base_text = raw_arr[:min(_cuts)]
     _base_items = json.loads(base_text + ']')
     assert len(_base_items) == 108 and not any(p.get('is_extended') for p in _base_items), len(_base_items)
     new_rows_text = ','.join(json.dumps(r, ensure_ascii=False, separators=(',', ':')) for r in ext_parties)
     new_dec = data_dec[:arr_start] + base_text + ',' + new_rows_text + ']' + data_dec[arr_end:]
-    header = ('/* D1 split — #data 원문 텍스트 보존 + r41 우주 확장 84조합(x41_001~084, is_extended·mmrExcl) 인라인 추가.\n'
+    header = ('/* D1 split — #data 원문 텍스트 보존 + r42 우주 확장 84조합(x42_001~084, is_extended·mmrExcl) 인라인 추가.\n'
               '   같은 id 의 JSON 요소를 이 스크립트 바로 앞에 재물질화해 기존 소비 코드(getElementById + JSON.parse)와\n'
               '   ssot.js 의 재작성 경로를 그대로 둔다. */\n')
     tail_tpl = ("(function(){var T='%s';var s=document.createElement('script');s.type='application/json';s.id='data';"
@@ -804,7 +804,7 @@ def main():
     # ── 8) 산출 artifacts + 검토 목록
     os.makedirs(os.path.join(REPO, 'artifacts'), exist_ok=True)
     review = {
-        'rev': 'v10.6-r41', 'generated_at_kst': NOW,
+        'rev': 'v10.6-r42', 'generated_at_kst': NOW,
         'tag_imputed_list': [{'id': r['id'], 'combo': r['combo'], 'dealer': r['dealer'], 'tag': r['tag'],
                               'tag_source': r['tag_source'], 'tag_review': r['tag_review'],
                               'gateA': r['combo'] in {' | '.join(k) for k in gateA}}
