@@ -1380,7 +1380,7 @@ a.p0vid .p0vv{font-family:var(--f-mono);font-size:9px;color:var(--tx-faint)}
   min-width:0;cursor:pointer;transition:background .16s,border-color .16s,transform .12s;
 }
 .owncard:active{transform:scale(.97)}
-.owncard .oph{width:56px;height:56px;border-radius:50%;overflow:hidden;position:relative;
+.owncard .oph{display:block;width:56px;height:56px;border-radius:50%;overflow:hidden;position:relative;
   border:1px solid var(--line);background:var(--panel2);flex:none}
 .owncard .oph .ig{position:absolute;inset:0;background-repeat:no-repeat}
 .owncard .oph.unk{display:grid;place-items:center;border-style:dashed}
@@ -21147,6 +21147,8 @@ nav.subnav .subtab2:focus-visible{outline:1px solid var(--gold);outline-offset:2
 #panel-o .pmain .psets{top:0;right:0;max-width:56px}
 #panel-o .pmain .psets .pset{font-size:10px;min-width:14px;height:14px;line-height:14px;padding:0 3px;border-radius:3px}
 #panel-o .pmain .euphb{font-size:11px;line-height:1.2;padding:0 3px;max-width:56px;border-radius:5px}
+/* r54 — 01 파티 카드 1광·2광 배지를 얼굴 위(좌상단)에서 원형 우하단 코너로: 얼굴 가림 0 · 02·07 배치 불변 */
+#panel-o .pslot .pmain .euphb{left:calc(50% + 5px);top:33px;right:auto;bottom:auto}
 #panel-o .pslot .palts{position:static;height:auto;margin-top:2px;padding-bottom:4px;flex-wrap:nowrap;justify-content:center;align-items:flex-start;gap:3px;overflow:visible}
 #panel-o .pslot .palts.pvarrow{position:static;height:auto;margin-top:2px;gap:3px;justify-content:center;align-items:flex-start;overflow:visible}
 #panel-o .palt.archvar{position:relative;width:24px;height:24px;min-width:24px;min-height:24px;border-radius:50%;overflow:visible;padding:0;background:var(--panel2);border:1px solid var(--line-soft)}
