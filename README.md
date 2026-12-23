@@ -5,7 +5,7 @@
 - 사이트: <https://cherryburimi.github.io/>
 - 정적 페이지: [/dpr/](https://cherryburimi.github.io/dpr/) · [/raid/](https://cherryburimi.github.io/raid/) · [/mmr/](https://cherryburimi.github.io/mmr/)
 - 배포: GitHub Pages(`cherryburimi.github.io`) 전용 — 2026-12-20부터 앱 내 미니앱 동기화는 중단
-- 데이터 판본: **v10.6-r42** (스키마 1.5.2 · 정본은 `data/current/manifest.json`)
+- 데이터 판본: **v10.6-r43** (스키마 1.5.2 · 정본은 `data/current/manifest.json`)
 - 화면 갱신: 2026-12-21
 
 ## 화면 구성 (8탭)
@@ -17,7 +17,7 @@
 | 03 명함 DPR | 폭우과산일기 평가표 — 수동일반 10턴 / 수동레이드 15턴 / 자동 / 구간 DPR(3.3·3.2) |
 | 04 명함 수동 DPR | 아이스후드 판본 — 일반·레이드 4.1~ / ~4.0, 판본 합본 |
 | 05 풀형상 수동 DPR | 기린Kt 판본 — 상성/비상성 총피해 |
-| 06 실측 표본 | 레이드 실측 표본 3,978행, 버전·보스·전투방식·상태·중복 필터 |
+| 06 실측 표본 | 레이드 실측 표본 3,987행, 버전·보스·전투방식·상태·중복 필터 |
 | 07 MMR 부록 | 4인 고정 파티 MMR(v14) · 등급 · 수동/자동 비율 · MMR v5 하이브리드(실배포 · v5 단일 보기) |
 | 08 비고 | 캐릭터 한·중·영·일 명칭, 레이드 버전·방 대조, 용어 대조표 |
 

@@ -1,5 +1,15 @@
 # v10.6-r10 (2026-12-14) — 4회차: 사용자 승인 11건 정정 (제미나이 R1 승인)
 
+## v10.6-r43 (2026-12-23) — r43 정규 9건 편입(SMP-7991~7999 · SMP-8000 HOLD) · 디자인팀 제안 1~4번(#r43css_a·#r43css_b) — 스테이징
+
+- 근거: 부민님 브리프 + 제미나이 총괄 R1 조건부 승인(2026-12-23 · https://gemini.google.com/app/3a88623c2e7ad829) · r43 정규 변환(`work/r43_canonical_10_20261223/REPORT.md`, v1.21 PASS FAIL 0 · WARN 6 → 9건 기준 WARN 4). 작업장 `work/r43_staging_20261223/`(격리 스테이징 전용 — 정본·라이브·공용 마스터 무수정, git push 금지).
+- **r43 정규 9건 편입**: `SMP-7991~7999` · `r43_p001~r43_p009` (`SMP-8000 oRlq-rJI6T8` 은 HOLD 분리 — clear_time null(5_result 부재) + 시즌표 미등재(1.7) + 드루비스 vs 콘블룸 4:4 경합(CONTEST), v1.22 반영 후 r43.1). `hold/r43_hold.json`.
+- **표본 구성**: server CN 4(7991·7993·7996·7999) · KR 3(7992·7997·7998) · GL 2(7994·7995) — 정확한 집계는 `apply_r43_ledger.json`. mode 수동 8 / 자동 1(7991 제목 '自动挂机' 근거) · card_p0 CONFIRMED_P0 1(`SMP-7992 BPIaK56retc`) / NON_P0_FOUND 8 · 캡처 `.webp` 87장(전건 CAPTURED · sha256)
+- **딜러·기믹·저해상도**: `SMP-7996` 딜러 노사전 실측 지분 **6.55%** 유지 + 비캐릭터 기믹 행(即兴咒语 80.14%) 포함으로 1위 아님을 `dealer_share_pct`·`dealer_is_top_share:false`·`dealer_top_mismatch:true`·`note`로 분리(v1.21 무수정 · 원장 딜러 지분 키는 `dealer_share_pct` 단일(구 딜러 피해 키 미도입)). `SMP-7994`(1280×576)·`SMP-7997`(854×474) 캡처 `quality: low_res_verified` + 저해상도 사유 note. `SMP-7999` 5★ 이하 정책② `portray:null + portray_exempt:STAR_LE_5`. `SMP-7992`는 최근 2일 내 클리어(2026-12-19 00:55:52 KR · 05:00 리셋 전 게임일 2026-12-18 · 한섭 4.0).
+- **원장 후**: 표본 **6,275**(+9) · 유효 **5,311**(+9) · `rollup_excluded` 964 · `duplicate_of` 276 · 파티 **4,138**(활성 3,999 · deleted 139 · 신규 `r43_p001~009`) · 삭제 92 · `card_p0_status` CONFIRMED_P0 1,671(+1) / NON_P0_FOUND 1,198(+8) / NO_EVIDENCE 699 / null 2,707 · valid06 **3,987**(+9) · valid06∧CONFIRMED_P0 **1,302**(+1) · 01 확장 84(`x42_001~084` 유지) · 07 TIER3 **44 유지**(Gate-B 84 · Gate-A 44 · combos 319 · HOLD 235 — SMP-7992 조합은 정식 108팀 내라 우주 변동 0) · 02 영상 매핑 **458키/545셀**(최고점 동일 · `SMP-7992` alternates 추가) · manifest `v10.6-r43`·schema 1.5.2 · snapshot `8f805ae37fcfbfd818cfd512de5707f3` · `specimen_numbering.last SMP-7999 / next SMP-8000`.
+- **CSS(디자인팀 제안 1~4번 — 커밋 단위 분리)**: `#r43css_a` — ① 06 출처 링크 골드색(`.srow .smain span a{color:var(--gold)}`) ② 02 보스 타일 모바일 `height:auto;min-height:106px`(360px 3~6px 잘림 해소) · `#r43css_b` — ③ 08 칩 줄 390px `flex-wrap:wrap` ④ 04 카드 머리글 날짜 `white-space:nowrap`. CSS 전용(값·점수·계산식·정식 98 JS 무수정).
+- **검증**: v1.21 `--ledger-check` PASS · FAIL 0 · WARN 433 · `tab08` sha256 `3ad49e88…` 일치 · Playwright 360/390/1280 · 불변 md5(v14_mmr·mmr_v5·mmr_v4·r26_ref·tab08·ssot_chars·raid_parties·SCHEMA) 유지 · 정식 98 MMR md5 불변.
+
 ## v10.6-r42 (2026-12-22) — r42 통합: 에3 29레코드 편입(SMP-7962~7990) · 뮤즈 v2/에1·에2·에4 HOLD 이월 · 디자인팀 CSS/문구 2·3·4·5번 — 스테이징
 
 - 근거: 사용자 r42 브리프 + 디자인팀 5번 재확인 · 제미나이 총괄 R1·R2(`work/r42_staging_20261222/gemini_r1_request.md`·`gemini_r1_response.md`·`gemini_r2_response.md`) · 감사 보고서 3종(`r42_fix1_audit`·`r42_muse_fix1_audit`·`design_review_r41`). 작업장 `work/r42_staging_20261222/`(격리 스테이징 전용 — 정본·라이브·공용 마스터·앱 내 미니앱 무수정).

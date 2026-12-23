@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""07 MMR v5.1 — 실측 확장 우주(TIER3 44조합) + 01 확장 파티 84조합 빌드 (v10.6-r42, R2 스테이징).
+"""07 MMR v5.1 — 실측 확장 우주(TIER3 44조합) + 01 확장 파티 84조합 빌드 (v10.6-r43, 스테이징).
 
 - 입력(읽기 전용): repo/data/current/{specimens.json,parties.json,ssot.js}
   · repo/data/inline/{data.js,mmr_v5.js,v14_mmr.js}
@@ -379,7 +379,7 @@ def main():
         return ko2cid.get(cn(name)) or (ko2ch.get(cn(name)) or {}).get('cid') or 'ZZZ'
 
     # ── 1) 우주 · 게이트
-    print('[v5.1] ── 1) r42 우주(valid06 ∧ CONFIRMED_P0) 추출')
+    print('[v5.1] ── 1) r43 우주(valid06 ∧ CONFIRMED_P0) 추출')
     d108 = {tuple(sorted(cn(m) for m in p['members'])) for p in ORIG_PARTIES}
     combos = collections.defaultdict(lambda: {'cells': collections.Counter(), 'pids': collections.Counter(), 'specs': []})
     for x in SPEC:
@@ -682,7 +682,7 @@ def main():
     def est_obj(r):
         return {'total': r['M'], 'manual': r['M'], 'auto': r['M'], 'l': r['L'], 'u': r['U'],
                 'se': r['se'], 'n_eff': round(r['neff'], 2), 'n_eff_raw': round(r['neff'], 4),
-                'n_raw': r['n_raw'], 'c_raw': r['c_raw'], 'via': 'tier3_emp_r42'}
+                'n_raw': r['n_raw'], 'c_raw': r['c_raw'], 'via': 'tier3_emp_r43'}
 
     ext_parties = []
     for r in ext_sorted:
@@ -733,7 +733,7 @@ def main():
                    for r in ext_sorted]
 
     t3_doc = {
-        'schema': 'mmr_v5_1_universe_tier3_r42_v1', 'rev': 'v10.6-r42', 'built': '2026-12-22',
+        'schema': 'mmr_v5_1_universe_tier3_r43_v1', 'rev': 'v10.6-r43', 'built': '2026-12-23',
         'status': 'STAGING_PENDING_GEMINI_R2', 'generated_at_kst': NOW,
         'source': {
             'specimens_md5': md5f(os.path.join(REPO, 'data/current/specimens.json')),
@@ -745,7 +745,7 @@ def main():
         },
         'method': {
             'name': 'v5.1_empirical_tier3_inference', 'lambda': LAM, 'icc': ICC, 'v_latest': V_LATEST,
-            'n_eff': 'Σ_c n_c/(1+(n_c-1)*0.5) * exp(-lambda*max(0,4.2-v)*10) ; 표본 = r42 원장 valid06 ∧ CONFIRMED_P0(1,301)',
+            'n_eff': 'Σ_c n_c/(1+(n_c-1)*0.5) * exp(-lambda*max(0,4.2-v)*10) ; 표본 = r43 원장 valid06 ∧ CONFIRMED_P0(1,302)',
             'mu_emp': 'v2e 동결 앙상블 0.20*ridge + 0.30*KRR + 0.50*hier_kNN — 정식 98 전원 피팅(actual mmr), 신규는 Inference만(LOO 누수 없음)',
             'sigma_pool': SIGMA_POOL, 'se': 'sigma_pool / sqrt(max(n_eff, 1.0))', 'interval': 'L/U = mu_emp ± 1.96*SE',
             'badges': 'EXT_EMPIRICAL 실측확장 · NO_THEORY 이론치미보유 · SMALL_SAMPLE 표본극소참고(1<=n_eff<3) · STALE_OLD 구버전(n_eff<0.5) · EUPH_UNKNOWN 광상미확인 · TAG_IMPUTED 태그추정',
@@ -765,9 +765,9 @@ def main():
         'ext83': ext_compact,
     }
     js_body = json.dumps(t3_doc, ensure_ascii=False, separators=(',', ':'))
-    js = ('/* 07 MMR v5.1 — TIER3 실측 확장 참고 44조합 · 01 확장 84조합 (v10.6-r42, R2 스테이징) · 정식 98팀 순위·등급(v14_mmr.js) 무수정\n'
+    js = ('/* 07 MMR v5.1 — TIER3 실측 확장 참고 44조합 · 01 확장 84조합 (v10.6-r43, 스테이징) · 정식 98팀 순위·등급(v14_mmr.js) 무수정\n'
           '   산출: scripts/build_v5_1_mmr.py · v2e 동결 앙상블(정식 98 피팅·신규 Inference) · sigma_pool 99.2715 · SE=σ/√max(n_eff,1.0)\n'
-          '   표본 = r42 원장 valid06 ∧ CONFIRMED_P0 · 01 확장 84조합은 data/inline/data.js D.parties(is_extended) */\n'
+          '   표본 = r43 원장 valid06 ∧ CONFIRMED_P0 · 01 확장 84조합은 data/inline/data.js D.parties(is_extended) */\n'
           'window.MMRV5_T3=' + js_body + ';\n')
     outp = os.path.join(REPO, 'data/inline/mmr_v5_1.js')
     open(outp, 'w', encoding='utf-8').write(js)
@@ -789,7 +789,7 @@ def main():
     assert len(_base_items) == 108 and not any(p.get('is_extended') for p in _base_items), len(_base_items)
     new_rows_text = ','.join(json.dumps(r, ensure_ascii=False, separators=(',', ':')) for r in ext_parties)
     new_dec = data_dec[:arr_start] + base_text + ',' + new_rows_text + ']' + data_dec[arr_end:]
-    header = ('/* D1 split — #data 원문 텍스트 보존 + r42 우주 확장 84조합(x42_001~084, is_extended·mmrExcl) 인라인 추가.\n'
+    header = ('/* D1 split — #data 원문 텍스트 보존 + r43 우주 확장 84조합(x42_001~084, is_extended·mmrExcl) 인라인 추가.\n'
               '   같은 id 의 JSON 요소를 이 스크립트 바로 앞에 재물질화해 기존 소비 코드(getElementById + JSON.parse)와\n'
               '   ssot.js 의 재작성 경로를 그대로 둔다. */\n')
     tail_tpl = ("(function(){var T='%s';var s=document.createElement('script');s.type='application/json';s.id='data';"
@@ -804,7 +804,7 @@ def main():
     # ── 8) 산출 artifacts + 검토 목록
     os.makedirs(os.path.join(REPO, 'artifacts'), exist_ok=True)
     review = {
-        'rev': 'v10.6-r42', 'generated_at_kst': NOW,
+        'rev': 'v10.6-r43', 'generated_at_kst': NOW,
         'tag_imputed_list': [{'id': r['id'], 'combo': r['combo'], 'dealer': r['dealer'], 'tag': r['tag'],
                               'tag_source': r['tag_source'], 'tag_review': r['tag_review'],
                               'gateA': r['combo'] in {' | '.join(k) for k in gateA}}

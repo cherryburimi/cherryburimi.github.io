@@ -211894,6 +211894,420 @@
     "SMP-7990"
    ],
    "r42_note": "r42 병합 — 에3 CAND-AG3-R40C16-04"
+  },
+  {
+   "party_id": "r43_p001",
+   "party_name": "사냥 서약의 마녀 릴리아·37·리아논·J 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "사냥 서약의 마녀 릴리아",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "37",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "J",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7991"
+   ],
+   "r43_note": "r43 편입 — SMP-7991 (AG1-R40B-448)"
+  },
+  {
+   "party_id": "r43_p002",
+   "party_name": "라모나·튜즈데이·에지오 아디토레·마샤 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "라모나",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "튜즈데이",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "에지오 아디토레",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "마샤",
+     "position": "탱커",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7992"
+   ],
+   "r43_note": "r43 편입 — SMP-7992 (BPIaK56retc)"
+  },
+  {
+   "party_id": "r43_p003",
+   "party_name": "쌍둥이·헤도네·리아논·에버에코 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "쌍둥이",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "헤도네",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "에버에코",
+     "position": "탱커",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7993"
+   ],
+   "r43_note": "r43 편입 — SMP-7993 (sfh-4i6pt_I)"
+  },
+  {
+   "party_id": "r43_p004",
+   "party_name": "플러터 페이지·코르부스·카론·키페리나 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "플러터 페이지",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "코르부스",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "카론",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "키페리나",
+     "position": "탱커",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7994"
+   ],
+   "r43_note": "r43 편입 — SMP-7994 (daogHa2kiB0)"
+  },
+  {
+   "party_id": "r43_p005",
+   "party_name": "로페라·이고르·몰디르·J 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "로페라",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "이고르",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "몰디르",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "J",
+     "position": "탱커",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7995"
+   ],
+   "r43_note": "r43 편입 — SMP-7995 (obyrHmPTLp8)"
+  },
+  {
+   "party_id": "r43_p006",
+   "party_name": "키페리나·머큐리아·노사전·투스 페어리 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "키페리나",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "머큐리아",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "노사전",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "투스 페어리",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7996"
+   ],
+   "r43_note": "r43 편입 — SMP-7996 (youtube-c1-0062)"
+  },
+  {
+   "party_id": "r43_p007",
+   "party_name": "양월·플러터 페이지·빌라·리아논 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "양월",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "플러터 페이지",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "빌라",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "리아논",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7997"
+   ],
+   "r43_note": "r43 편입 — SMP-7997 (youtube-c1-0069)"
+  },
+  {
+   "party_id": "r43_p008",
+   "party_name": "키페리나·카론·플러터 페이지·코르부스 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "키페리나",
+     "position": "탱커",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "카론",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "플러터 페이지",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "코르부스",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7998"
+   ],
+   "r43_note": "r43 편입 — SMP-7998 (arca-c1-0116)"
+  },
+  {
+   "party_id": "r43_p009",
+   "party_name": "테넌트·사츠키·네크롤로지스트·다그닥 달리 파티",
+   "party_archetype": null,
+   "slots": [
+    {
+     "slot_no": 1,
+     "character_name": "테넌트",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 2,
+     "character_name": "사츠키",
+     "position": "딜러",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 3,
+     "character_name": "네크롤로지스트",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    },
+    {
+     "slot_no": 4,
+     "character_name": "다그닥 달리",
+     "position": "서폿",
+     "euphoria_state": null,
+     "position_status": "UNVERIFIED",
+     "euphoria_status": "UNVERIFIED"
+    }
+   ],
+   "verification_status": "UNVERIFIED",
+   "status": "active",
+   "merged_into": null,
+   "sample_ids": [
+    "SMP-7999"
+   ],
+   "r43_note": "r43 편입 — SMP-7999 (v6XwVgtyC2k)"
   }
  ]
 }
