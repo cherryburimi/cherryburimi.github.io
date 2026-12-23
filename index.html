@@ -2730,7 +2730,7 @@ body[data-view="graphinline"] #v85-list,body[data-view="graphinline"] .v85auto,b
         <button type="button" data-region="4.0" aria-pressed="false">4.0</button>
       </div>
       <label class="pcheck" id="own-loan-lab" data-on="1" title="끄면 보유 4명으로 완성되는 파티만 추천합니다"><input type="checkbox" id="own-loan" checked><span>친구 대여 포함</span></label>
-      <label class="pcheck" id="own-v6-lab" data-on="0" title="OFF = MMR v6 CONFIRMED_P0 정식 416조합 우선 + 1,471 전용 1,055조합은 참고(비명함/미확인)로 후순위 · ON = 명함 제한 없음(1,471조합 · mmr_v6_unrestricted · UNRESTRICTED 배지) — 02·07과 같은 전역 상태"><input type="checkbox" id="own-v6"><span>명함 제한 없음</span></label>
+      <label class="pcheck" id="own-v6-lab" data-on="0" title="OFF = MMR v6 정식(명함 확인) 416조합 우선 + 1,471 전용 1,055조합은 참고(비명함/미확인)로 후순위 · ON = 명함 제한 없음(1,471조합) — 02·07과 같은 전역 상태"><input type="checkbox" id="own-v6"><span>명함 제한 없음</span></label>
       <label class="pcheck" id="own-old-lab" data-on="1" title="구버전 포함 — 명함 제한 없음과 완전히 별개 토글. ON = 오늘 기준 1년 이전 조합(구버전)도 함께 표시하고 카드에 구버전 배지 · OFF = 구버전 조합 제외"><input type="checkbox" id="own-old" checked><span>구버전 포함</span></label>
     </div>
   </div>
@@ -3865,7 +3865,7 @@ body[data-view="graphinline"] #v85-list,body[data-view="graphinline"] .v85auto,b
 
 <footer class="pfoot">
   <p class="sig">Reverse : 1999 · DPR Archive</p>
-  <p class="sigmeta" id="deploy-meta">데이터 v10.6-r43 · MMR v6 · 콘텐츠 커밋 382dfbf · 화면 갱신 2026-12-23</p>
+  <p class="sigmeta" id="deploy-meta">데이터 v10.6-r43 · MMR v6 · 콘텐츠 커밋 PENDING · 화면 갱신 2026-12-23</p>
 </footer>
 
 </div>
@@ -9608,26 +9608,30 @@ function partyUniverse(){ return v6DefsReady()? v6PartyDefs() : (D.parties || []
 function v6CardState(p){
   var v = (p && p.__v6) || null; if (!v) return null;
   var on = v6ToggleOn();
-  if (on) return { cls: 'un', txt: 'UNRESTRICTED', rk: v.unRank, lcb: v.unLcb, badges: v.badges || [],
-    tip: '명함 제한 없음(UNRESTRICTED) · mmr_v6_unrestricted 순위 #' + v.unRank + ' · 정식 CONFIRMED_P0 416조합과 비교하지 않습니다' };
-  if (v.p0) return { cls: 'p0', txt: 'CONFIRMED_P0', rk: v.p0Rank, lcb: v.p0Lcb, badges: v.p0Badges || [],
-    tip: 'MMR v6 CONFIRMED_P0 정식 · v6-miss-1 LCB_pen 순위 #' + v.p0Rank + ' (416조합)' };
+  if (on) return { cls: 'un', txt: '명함 제한 없음', rk: v.unRank, lcb: v.unLcb, badges: v.badges || [],
+    tip: '명함 제한 없음(1,471조합) · 순위 #' + v.unRank + ' · 정식(명함 확인) 416조합과 비교하지 않습니다' };
+  if (v.p0) return { cls: 'p0', txt: '명함 확인', rk: v.p0Rank, lcb: v.p0Lcb, badges: v.p0Badges || [],
+    tip: 'MMR v6 정식(명함 확인) · 하한 점수 순위 #' + v.p0Rank + ' (416조합)' };
   return { cls: 'ref', txt: '참고 · 비명함/미확인', rk: v.unRank, lcb: v.unLcb, badges: v.badges || [],
-    tip: 'MMR v6 1,471조합(mmr_v6_unrestricted)에만 있는 참고 조합 — 정식 CONFIRMED_P0 416조합과 섞지 않고 후순위로 표시' };
+    tip: 'MMR v6 1,471조합의 참고 조합 — 정식(명함 확인) 416조합과 섞지 않고 후순위로 표시' };
 }
 function v6CardBarHTML(p, b){
   var st = v6CardState(p); if (!st) return '';
   var v = p.__v6;
   function fx(x, d){ var n = Number(x); return isFinite(n) ? n.toFixed(d) : '—'; }
   var bgs = st.badges || [];
-  var ex = '';
-  if (bgs.indexOf('MISS_PENALTY') >= 0) ex += '<span class="v6bg miss" title="보스 결측 감점 P_miss ' + fx(v.pMiss, 4) + ' · 결측 ' + (v.missing == null ? '—' : v.missing) + '보스">MISS_PENALTY</span>';
-  if (bgs.indexOf('LOW_N') >= 0) ex += '<span class="v6bg low" title="유효 표본 n_eff ' + fx(v.nEff, 2) + ' &lt; 1.5">LOW_N</span>';
-  var pre = (st.cls === 'ref') ? 'unrestricted 참고 점수(정식 416과 비교 불가) · ' : '';
+  var pre = (st.cls === 'ref') ? '참고 점수(정식 416조합과 비교 불가) · ' : '';
+  var det = [];
+  det.push('유효 표본 ' + fx(v.nEff, 2) + ' (표본 ' + (v.nSamples == null ? '—' : v.nSamples) + '건)');
+  det.push('결측 ' + (v.missing == null ? '—' : v.missing) + '보스 · 결측 감점 확률 ' + fx(v.pMiss, 4));
+  det.push('딜러 ' + (v.dealer || '미상'));
+  if (bgs.indexOf('MISS_PENALTY') >= 0) det.push('보정 — 보스 결측 감점');
+  if (bgs.indexOf('LOW_N') >= 0) det.push('보정 — 유효 표본 적음');
+  det.push('하한 점수 = 추정 점수 − 신뢰 오차 − 결측 감점');
   return '<div class="v6bar" data-v6bar="' + st.cls + '">'
-    + '<b>#' + st.rk + ' · LCB_pen ' + fx(st.lcb, 4) + '</b>'
-    + ex
-    + '<i>' + esc(pre + '표본 ' + (v.nSamples == null ? '—' : v.nSamples) + ' · n_eff ' + fx(v.nEff, 2) + ' · 결측 ' + (v.missing == null ? '—' : v.missing) + ' · 딜러 ' + (v.dealer || '미상')) + '</i>'
+    + '<b>#' + st.rk + ' · 하한 점수 ' + fx(st.lcb, 4) + '</b>'
+    + '<i>' + esc(pre + '표본 ' + (v.nSamples == null ? '—' : v.nSamples) + ' · 딜러 ' + (v.dealer || '미상')) + '</i>'
+    + '<details class="v6det"><summary>점수 상세</summary><div class="v6detbody">' + esc(det.join(' · ')) + '</div></details>'
     + '</div>';
 }
 /* ═══════════ r46 — 01 파티 계열(아키타입) v2 · 계열 필터 · 1·2·3·4 변동 파츠 ═══════════
@@ -9635,7 +9639,7 @@ function v6CardBarHTML(p, b){
    같은 계열·같은 등급(p0/ref/un) 안에서 3인 고정 + 1자리 교체가 되는 조합은 대표 카드 1장 +
    교체 슬롯의 변동 파츠 칩(.pslot .palts .palt.archvar)으로 묶고, 다른 조합 카드는 DOM에 둔 채 숨긴다. */
 var V6_ARCH_FILTER = '';
-var PARTY_ARCH_CHIPS = [['','전체'],['전력','전력'],['신혈','신혈'],['여광','여광'],['간파','간파'],['중독','중독'],['술식','술식'],['계시','계시'],['승급','승급'],['마도구','마도구'],['변위','변위'],['추가 행동','추공'],['기타/혼합','기타']];
+var PARTY_ARCH_CHIPS = [['','전체'],['전력','전력'],['신혈','신혈'],['여광','여광'],['간파','간파'],['중독','중독'],['술식','술식'],['계시','계시'],['승급','승급'],['마도구','마도구'],['변위','변위'],['추가 행동','추공']];
 function archData(){ return (window.PARTY_ARCH_V2 && window.PARTY_ARCH_V2.combos) ? window.PARTY_ARCH_V2 : null; }
 function archLabelOf(a){
   if(a==='추가 행동') return '추공';
@@ -9659,7 +9663,7 @@ function archChipsHTML(){
   return h+'</div></div>';
 }
 function v6ArchSet(f){
-  f=String(f==null?'':f); V6_ARCH_FILTER=f;
+  f=String(f==null?'':f); V6_ARCH_FILTER=(f!=='' && V6_ARCH_FILTER===f)? '' : f;
   try{ if($('#own-parties')) partyHTML(); }catch(e){}
 }
 function archGroupList(list){
@@ -9706,7 +9710,7 @@ function archGroupList(list){
   return { groups:groups, byPid:byPid, hiddenN:hiddenN };
 }
 function archVarChipsHTML(g, curPid, arch){
-  var h='';
+  var h='<span class="archvlab" aria-hidden="true">교체</span>';
   g.members.forEach(function(pid2){
     var nm=g.disps[pid2]||g.vars[pid2]||pid2, on=(pid2===curPid);
     h+='<button type="button" class="palt archvar" data-arch-to="'+esc(pid2)+'" aria-pressed="'+(on?'true':'false')+'" aria-label="'+esc(nm)+' — 이 변동 조합으로 전환" title="'+esc(nm+' — '+archLabelOf(arch)+' 변동 조합으로 전환')+'">'
@@ -11553,20 +11557,28 @@ function partyHTML(){
   if(!_v6on) list.forEach(function(b){ if(b && b.p && b.p.__v6 && !b.p.__v6.p0) _v6refN++; });
   var AG=archGroupList(list);
   var _archVisN=AG? (list.length-AG.hiddenN) : list.length;
+  var _poolN=0;
+  try{
+    var _pl=v6FeasiblePool();
+    if(V6_ARCH_FILTER) _pl=_pl.filter(function(p){ return archOfParty(p) === V6_ARCH_FILTER; });
+    _poolN=_pl.length;
+  }catch(e){ _poolN=0; }
   var h=(archData()? archChipsHTML():'')+'<div class="pphead"><b>파티 자동완성</b>'
-    + '<span>'+list.length+'개 파티'+(AG? ' · 변동 파츠 묶음 '+AG.hiddenN+'조합 접힘 → '+_archVisN+'카드':'')+' · 파티 사용 '+usedN+'명 · '+(v6DefsReady()
-        ? (_v6on ? 'MMR v6 명함 제한 없음 1,471조합' : ('MMR v6 CONFIRMED_P0 416조합 우선'+( _v6refN? ' + 참고 '+_v6refN+'개(비명함/미확인)':'')))
+    + '<span>'+(V6_ARCH_FILTER? ('<b class="archfg">'+esc(archLabelOf(V6_ARCH_FILTER))+'</b> '+_poolN+'조합 중 ') : '')+list.length+'개 파티'+(AG? ' · 변동 파츠 묶음 '+AG.hiddenN+'조합 접힘 → '+_archVisN+'카드':'')+' · 파티 사용 '+usedN+'명 · '+(v6DefsReady()
+        ? (_v6on ? 'MMR v6 명함 제한 없음 1,471조합' : ('MMR v6 정식(명함 확인) 416조합 우선'+( _v6refN? ' + 참고 '+_v6refN+'개(비명함/미확인)':'')))
         : '')+'</span>'
     + '<span class="ptip">추천 편성은 1번 → 2번 → 3번 → 4번 자리 순</span>'
     + '</div>';
   if(v6DefsReady()){
-    h+='<p class="v6note01" id="own-v6-note">'+(_v6on
-      ? '<b>ON — 명함 제한 없음</b> · MMR v6 <b>1,471조합</b>(mmr_v6_unrestricted) · unrestricted 점수·순위 기준 · 모든 카드에 <b>UNRESTRICTED</b> 배지. <b>정식 CONFIRMED_P0 416조합과 점수를 비교하지 않습니다.</b>'
-      : '<b>OFF — CONFIRMED_P0 정식</b> · MMR v6 <b>416조합</b>(v6-miss-1 LCB_pen) 최우선 정렬 + 1,471 전용 <b>1,055조합</b>은 <b>참고 · 비명함/미확인</b> 배지로 후순위(상위 12개까지) 표시. <b>명함 제한 없음</b>을 켜면 1,471조합 순위로 바뀝니다.')+'</p>';
     var _oldOn=v6OldIncludeOn(), _oldCut=v6OldCutoff();
-    h+='<p class="v6note01" id="own-old-note">'+(_oldOn
+    h+='<details class="v6help" id="own-help"><summary>점수·목록 보는 법</summary><div class="v6helpbody">'
+      + '<p class="v6note01" id="own-v6-note">'+(_v6on
+      ? '<b>ON — 명함 제한 없음</b> · MMR v6 <b>1,471조합</b> 기준 · 명함 제한 없음 점수·순위로 정렬하며 모든 카드에 <b>명함 제한 없음</b> 배지가 붙습니다. <b>정식(명함 확인) 416조합과 점수를 비교하지 않습니다.</b>'
+      : '<b>OFF — 정식(명함 확인)</b> · MMR v6 <b>416조합</b> 하한 점수 최우선 정렬 + 1,471 전용 <b>1,055조합</b>은 <b>참고 · 비명함/미확인</b> 배지로 후순위(상위 12개까지) 표시. <b>명함 제한 없음</b>을 켜면 1,471조합 순위로 바뀝니다.')+'</p>'
+      + '<p class="v6note01" id="own-old-note">'+(_oldOn
       ? '<b>구버전 포함 ON</b> — 오늘 기준 1년(컷오프 '+_oldCut+') 이전 조합도 함께 표시하고 카드에 <b>구버전</b> 배지를 답니다. 끄면 구버전 조합을 제외합니다.'
-      : '<b>구버전 포함 OFF</b> — 오늘 기준 1년(컷오프 '+_oldCut+') 이전 조합(구버전)을 제외했습니다. 켜면 <b>구버전</b> 배지와 함께 다시 표시합니다.')+'</p>';
+      : '<b>구버전 포함 OFF</b> — 오늘 기준 1년(컷오프 '+_oldCut+') 이전 조합(구버전)을 제외했습니다. 켜면 <b>구버전</b> 배지와 함께 다시 표시합니다.')+'</p>'
+      + '</div></details>';
   }
   try{ h+=partyNoticeHTML(allList); }catch(e){}
   try{ h+=partyNearHTML(true); }catch(e){}
@@ -20110,6 +20122,84 @@ footer.pfoot .sig,.pfoot .sigmeta{font-size:11px}
 #mmr-v6 .mv6dmeta .mv6dstat{font-weight:700;color:var(--tx)}
 #mmr-v6 .mv6dwrap{align-items:flex-start}
 #mmr-v6 tr.mv6drow td{padding:7px 9px 9px}
+</style>
+
+<style id="r48css">
+/* ═══════════════════════════════════════════════════════════════════════════
+   r48 — 01 v2.1(기타 0건·100%) + 디자인팀 폴리시 6건 · 01 탭 전용(#panel-o)
+   02·04·06·07 무수정 · 값·점수·계산식 무수정
+   ═══════════════════════════════════════════════════════════════════════════ */
+#panel-o .apmeta{font-size:11px}
+#panel-o .profbar .proflab{font-size:11px}
+#panel-o .profnote{font-size:11px}
+#panel-o .ownsum .big span{font-size:11px}
+#panel-o .ownsum .sub{font-size:11px}
+#panel-o .ownrange{font-size:11px}
+#panel-o .pcheck{min-height:40px}
+#panel-o .pcheck-desc{font-size:11px}
+#panel-o .seg.sm button{font-size:11px}
+#panel-o .data-mgmt>summary{font-size:11px}
+#panel-o .data-mgmt .dmlab{font-size:11px}
+#panel-o .data-mgmt .devreset button{font-size:11px}
+#panel-o .chips .chip{font-size:11px}
+#panel-o .chip .n{font-size:11px}
+#panel-o .ownhint{font-size:11px}
+#panel-o .count,#panel-o .count span{font-size:11px}
+#panel-o .fbar .fbtn{font-size:11px}
+#panel-o details.foot>summary{font-size:11px}
+#panel-o details.foot li{font-size:11px}
+#panel-o .owndiv{font-size:11px}
+#panel-o .ownmiss{font-size:11px}
+/* 01 보유 카드 */
+#panel-o .owncard .ometa{font-size:11px}
+#panel-o .owncard .ochk{font-size:11px}
+#panel-o .owncard .mtag{font-size:11px;line-height:16px;padding:0 5px}
+#panel-o .avlab{font-size:11px;line-height:16px;padding:0 5px}
+#panel-o .owncard .ofree{font-size:11px;line-height:15px;padding:0 4px}
+#panel-o .ownwrap>.lov{width:36px;height:36px;font-size:14px;line-height:1;top:0;right:0;overflow:hidden}
+/* 01 파티 자동완성 상단 */
+#panel-o .pphead span{font-size:11px}
+#panel-o .pphead span b{font-size:11px}
+#panel-o .pphead .ptip{font-size:11px}
+#panel-o .pphead .archfg{color:var(--gold-hi)}
+#panel-o .v6help{margin:0 0 2px}
+#panel-o .v6help>summary{display:list-item;min-height:36px;padding:9px 2px;font-size:11px;line-height:1.45;color:var(--tx-dim);cursor:pointer}
+#panel-o .v6help .v6note01{font-size:11px;line-height:1.55;margin:2px 0 4px}
+/* 카드 머리 — 제목 2줄 허용(잘림 없음) · 계열 배지까지 2줄 안에 */
+#panel-o .pcard-h .pname{flex:1 1 100%;min-width:0;white-space:normal;overflow:visible;text-overflow:clip;word-break:keep-all;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.3;font-size:13px}
+#panel-o .v6bg{font-size:11px;line-height:1.5;padding:1px 6px}
+#panel-o .pextb{font-size:11px;line-height:1.5;padding:1px 6px}
+#panel-o .pcard .psbtn{min-height:36px;min-width:36px;font-size:11px;padding:0 6px}
+#panel-o .pcard .plbtn{font-size:11px;min-height:36px}
+/* 점수 바 · 상세 접힘(<details>) */
+#panel-o .v6bar{font-size:11px;line-height:1.5}
+#panel-o .v6bar b{font-size:11px}
+#panel-o .v6det{flex:1 1 100%;min-width:0}
+#panel-o .v6det>summary{display:list-item;min-height:36px;padding:9px 2px;font-size:11px;line-height:1.45;color:var(--tx-dim);cursor:pointer}
+#panel-o .v6detbody{padding:2px 0 4px;font-size:11px;line-height:1.55;color:var(--tx-dim);word-break:keep-all}
+/* 슬롯 글자 11px · 터치 36px · 교체 라벨 */
+#panel-o .popt .pnm{font-size:11px;line-height:1.3}
+#panel-o .pslot .pmain .pnm{font-size:11px;line-height:1.25;white-space:normal;text-overflow:clip;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all;overflow-wrap:anywhere}
+#panel-o .popt .prole{font-size:11px;line-height:1.3}
+#panel-o .pmain .euphb{font-size:11px;line-height:1.3;max-width:56px;padding:1px 4px}
+#panel-o .pmain .pset{font-size:11px;line-height:1.5;min-width:16px;padding:0 4px}
+#panel-o .pmain .psets .pset{font-size:11px;min-width:16px;height:16px;line-height:16px;padding:0 3px}
+#panel-o .pslot{height:132px;padding-bottom:36px}
+#panel-o .pslot.has-var{height:auto;min-height:126px;padding-bottom:2px;overflow:visible}
+#panel-o .pslot .palts{height:30px}
+#panel-o .pslot .palts.pvarrow{height:auto;align-items:center;gap:4px}
+#panel-o .archvlab{flex:1 1 100%;display:block;text-align:center;font-family:var(--f-body);font-size:11px;line-height:1.3;font-weight:600;letter-spacing:.02em;color:var(--tx-dim)}
+/* 빈 결과·안내 */
+#panel-o .pempty{font-size:11px;line-height:1.55}
+#panel-o .pempty-l{font-size:11px;line-height:1.65}
+#panel-o .pnear>summary b{font-size:12px}
+#panel-o .pnear>summary em,#panel-o .pnear>summary i{font-size:11px}
+#panel-o .pnear .pnear-l,#panel-o .pnear .pnear-l i{font-size:11px}
+#panel-o .pnote{font-size:11px;line-height:1.5}
+#panel-o .plovnote{font-size:11px;line-height:1.5}
+#panel-o .prefhead>span,#panel-o .prefnote{font-size:11px}
+#panel-o .refcard .pref-lines,#panel-o .refcard .pref-tier,#panel-o .refcard .pref-new,#panel-o .refcard .pref-mmr em{font-size:11px}
+#panel-o #own-ref-fb-btn{min-height:36px}
 </style>
 </body>
 </html>
