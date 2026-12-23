@@ -1,5 +1,16 @@
 # v10.6-r10 (2026-12-14) — 4회차: 사용자 승인 11건 정정 (제미나이 R1 승인)
 
+## v10.6-r43 · MMR v6 통합 (2026-12-23) — v6-miss-1 + 명함 제한 없음(unrestricted) + 02 통합 · 07 MMR v6 UI
+
+- 근거: 부민님 지시("다시 설계 후 제미나이 무결 받으면 배포까지") · 제미나이 4단계 조건부 승인(통합 배포 허용 · 2026-12-23) · 설계 `work/mmr_pure_party_redesign_20261223/` · 빌드 `work/mmr_v6_r43_build_20261223/` · 스테이징 `work/r43_staging_20261223/repo/`.
+- **v6-miss-1**: 출시 후 미사용 조합 감점 `P_miss = min(0.60, 0.12·Σ γ_cov·d_v)` · `LCB_pen = θ̂ − 1.2816·SE − P_miss` · CONFIRMED_P0 **416조합** · 감점 390 · P_cap 도달 339 · q076 무감점 1위 → 4위 · ρ(pen, v14) 0.6427 · MAE 0.7536 · PI80 83.64% · recency_gate=0 유예 4.2·4.1.
+- **조건 ① 분모 보스**: version ≥ 4.1 = 상시 10종(`rotation.permanent_10`) ∪ 4.1 이상 ~ version 이하 신규 개방 보스 → 4.1 **13종** · 4.2 **14종**(구보스 탄환의 겨울·자기연민자 혼입 제거).
+- **`명함 제한 없음` ON**: 별도 엔진 `mmr_v6_unrestricted` · valid06 3,987표본 · **1,471조합** · `UNRESTRICTED` 배지 강제 · 정식 CONFIRMED_P0와 절대 혼합 금지.
+- **02 통합**: 가상값 토글·가상값 행 제거(`rvVirtual=false`) · valid06 전체 4인 파티 단위(버전 통합) · OFF=CONFIRMED_P0 최고점+출처+영상 / ON=valid06 전체 최고점+출처+영상 실시간 전환(대표 변경 156 · 출처 156 · 영상 133번들) · 대표 최고점 툴팁 `version` 병기 · 합산 랭킹 순수 4인 기본 + `딜러별 보기` · 기존 랭킹 영상 전용 표는 `랭킹 영상만` 보조 필터로 축소.
+- **07 MMR v6**: 기본 CONFIRMED_P0(v6-miss-1 · LCB_pen·θ̂·SE·n_eff·표본수·배지 `CONFIRMED_P0 / MISS_PENALTY / LOW_N`) · `명함 제한 없음` 토글 · 상위 10위 내 `MISS_PENALTY` 포화 경고(P_cap 0.60 도달 339/416 · 상위 10위 1조합 포화) · v14 정식 98팀·MMR v5는 참고/레거시로 보존(불변).
+- 파일: `data/inline/mmr_v6.js` · `mmr_v6_unrestricted.js` · `tab02_v6.js` · `index.html`(`#r6-*`·`#mmr-v6`·`#r43v6css`·`#r43v6uijs`) · 푸터 `데이터 v10.6-r43 · MMR v6`.
+- 검증: `verify_r43_v6` 29/29 PASS(360/390/1280) · v1.21 `--ledger-check` PASS FAIL 0 WARN 433 · tab08 sha256 일치 · v14/v5 정식 98 MD5 불변.
+
 ## v10.6-r43 (2026-12-23) — r43 정규 9건 편입(SMP-7991~7999 · SMP-8000 HOLD) · 디자인팀 제안 1~4번(#r43css_a·#r43css_b) — 스테이징
 
 - 근거: 부민님 브리프 + 제미나이 총괄 R1 조건부 승인(2026-12-23 · https://gemini.google.com/app/3a88623c2e7ad829) · r43 정규 변환(`work/r43_canonical_10_20261223/REPORT.md`, v1.21 PASS FAIL 0 · WARN 6 → 9건 기준 WARN 4). 작업장 `work/r43_staging_20261223/`(격리 스테이징 전용 — 정본·라이브·공용 마스터 무수정, git push 금지).
