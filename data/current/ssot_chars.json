@@ -177,7 +177,16 @@
      "rows": 6
     }
    },
-   "name_status": "KR_OFFICIAL"
+   "name_status": "KR_OFFICIAL",
+   "stage_roles": {
+    "1광상": {
+     "roles": [
+      "딜러"
+     ],
+     "status": "확정",
+     "version": "3.1"
+    }
+   }
   },
   {
    "cid": "CHR-116",
@@ -332,7 +341,16 @@
      "rows": 6
     }
    },
-   "name_status": "KR_OFFICIAL"
+   "name_status": "KR_OFFICIAL",
+   "stage_roles": {
+    "1광상": {
+     "roles": [
+      "탱커"
+     ],
+     "status": "확정",
+     "version": "2.3"
+    }
+   }
   },
   {
    "cid": "CHR-103",
@@ -435,6 +453,7 @@
    ],
    "afflatus_status": "VERIFIED",
    "roles": [
+    "서브딜러",
     "서폿"
    ],
    "official": [
@@ -514,7 +533,23 @@
      "rows": 6
     }
    },
-   "name_status": "KR_OFFICIAL"
+   "name_status": "KR_OFFICIAL",
+   "stage_roles": {
+    "1광상": {
+     "roles": [
+      "서폿"
+     ],
+     "status": "확정",
+     "version": "2.3"
+    },
+    "2광상": {
+     "roles": [
+      "서폿"
+     ],
+     "status": "확정",
+     "version": "3.0"
+    }
+   }
   },
   {
    "cid": "CHR-125",
@@ -619,6 +654,7 @@
    ],
    "afflatus_status": "VERIFIED",
    "roles": [
+    "서브딜러",
     "서폿"
    ],
    "official": [
@@ -694,7 +730,23 @@
      "rows": 6
     }
    },
-   "name_status": "KR_OFFICIAL"
+   "name_status": "KR_OFFICIAL",
+   "stage_roles": {
+    "1광상": {
+     "roles": [
+      "서폿"
+     ],
+     "status": "확정",
+     "version": "2.8"
+    },
+    "2광상": {
+     "roles": [
+      "딜러"
+     ],
+     "status": "확정",
+     "version": "3.7"
+    }
+   }
   },
   {
    "cid": "CHR-110",
@@ -802,7 +854,8 @@
    ],
    "afflatus_status": "VERIFIED",
    "roles": [
-    "딜러"
+    "서브딜러",
+    "서폿"
    ],
    "official": [
     "딜러"
@@ -883,7 +936,23 @@
      "rows": 6
     }
    },
-   "name_status": "KR_OFFICIAL"
+   "name_status": "KR_OFFICIAL",
+   "stage_roles": {
+    "1광상": {
+     "roles": [
+      "딜러"
+     ],
+     "status": "확정",
+     "version": "2.3"
+    },
+    "2광상": {
+     "roles": [
+      "딜러"
+     ],
+     "status": "확정",
+     "version": "2.3"
+    }
+   }
   },
   {
    "cid": "CHR-112",
@@ -968,7 +1037,7 @@
    ],
    "afflatus_status": "VERIFIED",
    "roles": [
-    "탱커"
+    "힐러"
    ],
    "official": [
     "탱커",
@@ -1041,7 +1110,16 @@
      "rows": 6
     }
    },
-   "name_status": "KR_OFFICIAL"
+   "name_status": "KR_OFFICIAL",
+   "stage_roles": {
+    "1광상": {
+     "roles": [
+      "힐러"
+     ],
+     "status": "확정",
+     "version": "2.6"
+    }
+   }
   },
   {
    "cid": "CHR-135",
@@ -1126,6 +1204,7 @@
    ],
    "afflatus_status": "VERIFIED",
    "roles": [
+    "서브딜러",
     "서폿"
    ],
    "official": [
@@ -1199,7 +1278,16 @@
      "rows": 6
     }
    },
-   "name_status": "KR_OFFICIAL"
+   "name_status": "KR_OFFICIAL",
+   "stage_roles": {
+    "1광상": {
+     "roles": [
+      "서폿"
+     ],
+     "status": "확정",
+     "version": "2.4"
+    }
+   }
   },
   {
    "cid": "CHR-096",
@@ -1305,7 +1393,7 @@
    ],
    "afflatus_status": "VERIFIED",
    "roles": [
-    "서폿"
+    "딜러"
    ],
    "official": [
     "딜러"
@@ -1379,7 +1467,26 @@
      "rows": 6
     }
    },
-   "name_status": "KR_OFFICIAL"
+   "name_status": "KR_OFFICIAL",
+   "stage_roles": {
+    "1광상": {
+     "roles": [
+      "딜러"
+     ],
+     "status": "확정",
+     "version": "3.0"
+    },
+    "2광상": {
+     "roles": null,
+     "status": "검토 필요",
+     "version": "4.0",
+     "keep_existing": true,
+     "note": "상태=검토 필요 — 값 추측 금지, 기존 값 유지(사용자 지시) · CSV 값 미적용",
+     "csv_roles_ignored": [
+      "서폿"
+     ]
+    }
+   }
   },
   {
    "cid": "CHR-128",
@@ -1464,7 +1571,8 @@
    ],
    "afflatus_status": "VERIFIED",
    "roles": [
-    "탱커"
+    "힐러",
+    "딜러"
    ],
    "official": [
     "탱커"
@@ -1536,7 +1644,16 @@
      "rows": 6
     }
    },
-   "name_status": "KR_OFFICIAL"
+   "name_status": "KR_OFFICIAL",
+   "stage_roles": {
+    "1광상": {
+     "roles": [
+      "힐러"
+     ],
+     "status": "확정",
+     "version": "2.3"
+    }
+   }
   },
   {
    "cid": "CHR-139",
@@ -1723,7 +1840,23 @@
      "rows": 6
     }
    },
-   "name_status": "KR_OFFICIAL"
+   "name_status": "KR_OFFICIAL",
+   "stage_roles": {
+    "1광상": {
+     "roles": [
+      "서폿"
+     ],
+     "status": "확정",
+     "version": "2.5"
+    },
+    "2광상": {
+     "roles": [
+      "서폿"
+     ],
+     "status": "확정",
+     "version": "3.3"
+    }
+   }
   },
   {
    "cid": "CHR-106",
@@ -1902,7 +2035,23 @@
      "rows": 6
     }
    },
-   "name_status": "KR_OFFICIAL"
+   "name_status": "KR_OFFICIAL",
+   "stage_roles": {
+    "1광상": {
+     "roles": [
+      "서폿"
+     ],
+     "status": "확정",
+     "version": "2.3"
+    },
+    "2광상": {
+     "roles": [
+      "딜러"
+     ],
+     "status": "확정",
+     "version": "2.75"
+    }
+   }
   },
   {
    "cid": "CHR-088",
@@ -1988,7 +2137,7 @@
    ],
    "afflatus_status": "VERIFIED",
    "roles": [
-    "서폿"
+    "딜러"
    ],
    "official": [
     "딜러"
@@ -2053,7 +2202,16 @@
      "rows": 6
     }
    },
-   "name_status": "KR_OFFICIAL"
+   "name_status": "KR_OFFICIAL",
+   "stage_roles": {
+    "1광상": {
+     "roles": [
+      "서폿"
+     ],
+     "status": "확정",
+     "version": "2.6"
+    }
+   }
   },
   {
    "cid": "CHR-087",
@@ -2208,7 +2366,16 @@
      "rows": 6
     }
    },
-   "name_status": "KR_OFFICIAL"
+   "name_status": "KR_OFFICIAL",
+   "stage_roles": {
+    "1광상": {
+     "roles": [
+      "서폿"
+     ],
+     "status": "확정",
+     "version": "2.5"
+    }
+   }
   },
   {
    "cid": "CHR-083",
@@ -2312,7 +2479,7 @@
    ],
    "afflatus_status": "VERIFIED",
    "roles": [
-    "서폿"
+    "딜러"
    ],
    "official": [
     "딜러"
@@ -2390,7 +2557,23 @@
      "rows": 6
     }
    },
-   "name_status": "KR_OFFICIAL"
+   "name_status": "KR_OFFICIAL",
+   "stage_roles": {
+    "1광상": {
+     "roles": [
+      "딜러"
+     ],
+     "status": "확정",
+     "version": "2.4"
+    },
+    "2광상": {
+     "roles": [
+      "서폿"
+     ],
+     "status": "확정",
+     "version": "2.8"
+    }
+   }
   },
   {
    "cid": "CHR-085",
@@ -2476,7 +2659,7 @@
    ],
    "afflatus_status": "VERIFIED",
    "roles": [
-    "탱커"
+    "힐러"
    ],
    "official": [
     "탱커",
@@ -2549,7 +2732,16 @@
      "rows": 6
     }
    },
-   "name_status": "KR_OFFICIAL"
+   "name_status": "KR_OFFICIAL",
+   "stage_roles": {
+    "1광상": {
+     "roles": [
+      "힐러"
+     ],
+     "status": "확정",
+     "version": "3.4"
+    }
+   }
   },
   {
    "cid": "CHR-081",
@@ -2656,6 +2848,7 @@
    ],
    "afflatus_status": "VERIFIED",
    "roles": [
+    "서브딜러",
     "서폿"
    ],
    "official": [
@@ -2739,7 +2932,23 @@
      "rows": 6
     }
    },
-   "name_status": "KR_OFFICIAL"
+   "name_status": "KR_OFFICIAL",
+   "stage_roles": {
+    "1광상": {
+     "roles": [
+      "서폿"
+     ],
+     "status": "확정",
+     "version": "2.3"
+    },
+    "2광상": {
+     "roles": [
+      "서폿"
+     ],
+     "status": "확정",
+     "version": "4.1"
+    }
+   }
   },
   {
    "cid": "CHR-079",
@@ -2925,7 +3134,23 @@
      "rows": 6
     }
    },
-   "name_status": "KR_OFFICIAL"
+   "name_status": "KR_OFFICIAL",
+   "stage_roles": {
+    "1광상": {
+     "roles": [
+      "딜러"
+     ],
+     "status": "확정",
+     "version": "3.2"
+    },
+    "2광상": {
+     "roles": [
+      "딜러"
+     ],
+     "status": "확정",
+     "version": "4.2"
+    }
+   }
   },
   {
    "cid": "CHR-078",
@@ -3011,6 +3236,7 @@
    ],
    "afflatus_status": "VERIFIED",
    "roles": [
+    "서브딜러",
     "서폿"
    ],
    "official": [
@@ -3091,7 +3317,16 @@
      "rows": 6
     }
    },
-   "name_status": "KR_OFFICIAL"
+   "name_status": "KR_OFFICIAL",
+   "stage_roles": {
+    "1광상": {
+     "roles": [
+      "서폿"
+     ],
+     "status": "확정",
+     "version": "4.0"
+    }
+   }
   },
   {
    "cid": "CHR-077",
@@ -3252,7 +3487,16 @@
      "rows": 6
     }
    },
-   "name_status": "KR_OFFICIAL"
+   "name_status": "KR_OFFICIAL",
+   "stage_roles": {
+    "1광상": {
+     "roles": [
+      "서폿"
+     ],
+     "status": "확정",
+     "version": "3.4"
+    }
+   }
   },
   {
    "cid": "CHR-075",
@@ -3407,7 +3651,16 @@
      "rows": 6
     }
    },
-   "name_status": "KR_OFFICIAL"
+   "name_status": "KR_OFFICIAL",
+   "stage_roles": {
+    "1광상": {
+     "roles": [
+      "딜러"
+     ],
+     "status": "확정",
+     "version": "3.5"
+    }
+   }
   },
   {
    "cid": "CHR-074",
@@ -3515,7 +3768,8 @@
    ],
    "afflatus_status": "VERIFIED",
    "roles": [
-    "탱커"
+    "탱커",
+    "서폿"
    ],
    "official": [
     "탱커",
@@ -3598,7 +3852,23 @@
      "rows": 6
     }
    },
-   "name_status": "KR_OFFICIAL"
+   "name_status": "KR_OFFICIAL",
+   "stage_roles": {
+    "1광상": {
+     "roles": [
+      "힐러"
+     ],
+     "status": "확정",
+     "version": "2.7"
+    },
+    "2광상": {
+     "roles": [
+      "서폿"
+     ],
+     "status": "확정",
+     "version": "2.7"
+    }
+   }
   },
   {
    "cid": "CHR-070",
@@ -3684,6 +3954,7 @@
    ],
    "afflatus_status": "VERIFIED",
    "roles": [
+    "서브딜러",
     "서폿"
    ],
    "official": [
@@ -3759,7 +4030,16 @@
      "rows": 6
     }
    },
-   "name_status": "KR_OFFICIAL"
+   "name_status": "KR_OFFICIAL",
+   "stage_roles": {
+    "1광상": {
+     "roles": [
+      "서폿"
+     ],
+     "status": "확정",
+     "version": "3.0"
+    }
+   }
   },
   {
    "cid": "CHR-071",
@@ -3919,7 +4199,16 @@
      "rows": 6
     }
    },
-   "name_status": "KR_OFFICIAL"
+   "name_status": "KR_OFFICIAL",
+   "stage_roles": {
+    "1광상": {
+     "roles": [
+      "딜러"
+     ],
+     "status": "확정",
+     "version": "2.7"
+    }
+   }
   },
   {
    "cid": "CHR-068",
@@ -4080,7 +4369,16 @@
      "rows": 6
     }
    },
-   "name_status": "KR_OFFICIAL"
+   "name_status": "KR_OFFICIAL",
+   "stage_roles": {
+    "1광상": {
+     "roles": [
+      "딜러"
+     ],
+     "status": "확정",
+     "version": "3.05"
+    }
+   }
   },
   {
    "cid": "CHR-069",
@@ -4166,6 +4464,7 @@
    ],
    "afflatus_status": "VERIFIED",
    "roles": [
+    "서브딜러",
     "서폿"
    ],
    "official": [
@@ -4238,7 +4537,17 @@
      "rows": 6
     }
    },
-   "name_status": "KR_OFFICIAL"
+   "name_status": "KR_OFFICIAL",
+   "stage_roles": {
+    "1광상": {
+     "roles": [
+      "서브딜러",
+      "서폿"
+     ],
+     "status": "확정",
+     "version": "3.2"
+    }
+   }
   },
   {
    "cid": "CHR-067",
@@ -4324,7 +4633,7 @@
    ],
    "afflatus_status": "VERIFIED",
    "roles": [
-    "탱커"
+    "힐러"
    ],
    "official": [
     "탱커",
@@ -4402,7 +4711,16 @@
      "rows": 6
     }
    },
-   "name_status": "KR_OFFICIAL"
+   "name_status": "KR_OFFICIAL",
+   "stage_roles": {
+    "1광상": {
+     "roles": [
+      "힐러"
+     ],
+     "status": "확정",
+     "version": "3.05"
+    }
+   }
   },
   {
    "cid": "CHR-065",
@@ -4563,7 +4881,16 @@
      "rows": 6
     }
    },
-   "name_status": "KR_OFFICIAL"
+   "name_status": "KR_OFFICIAL",
+   "stage_roles": {
+    "1광상": {
+     "roles": [
+      "딜러"
+     ],
+     "status": "확정",
+     "version": "3.85"
+    }
+   }
   },
   {
    "cid": "CHR-063",
@@ -4721,7 +5048,16 @@
      "rows": 6
     }
    },
-   "name_status": "KR_OFFICIAL"
+   "name_status": "KR_OFFICIAL",
+   "stage_roles": {
+    "1광상": {
+     "roles": [
+      "딜러"
+     ],
+     "status": "확정",
+     "version": "2.8"
+    }
+   }
   },
   {
    "cid": "CHR-064",
@@ -4884,7 +5220,16 @@
      "rows": 6
     }
    },
-   "name_status": "KR_OFFICIAL"
+   "name_status": "KR_OFFICIAL",
+   "stage_roles": {
+    "1광상": {
+     "roles": [
+      "서폿"
+     ],
+     "status": "확정",
+     "version": "2.8"
+    }
+   }
   },
   {
    "cid": "CHR-061",
@@ -4970,7 +5315,8 @@
    ],
    "afflatus_status": "VERIFIED",
    "roles": [
-    "탱커"
+    "서브딜러",
+    "힐러"
    ],
    "official": [
     "탱커",
@@ -5113,7 +5459,8 @@
    ],
    "afflatus_status": "VERIFIED",
    "roles": [
-    "탱커"
+    "탱커",
+    "딜러"
    ],
    "official": [
     "탱커",
@@ -5189,7 +5536,17 @@
      "rows": 6
     }
    },
-   "name_status": "KR_OFFICIAL"
+   "name_status": "KR_OFFICIAL",
+   "stage_roles": {
+    "1광상": {
+     "roles": [
+      "탱커",
+      "딜러"
+     ],
+     "status": "확정",
+     "version": "3.8"
+    }
+   }
   },
   {
    "cid": "CHR-058",
@@ -5349,7 +5706,19 @@
      "rows": 6
     }
    },
-   "name_status": "KR_OFFICIAL"
+   "name_status": "KR_OFFICIAL",
+   "stage_roles": {
+    "1광상": {
+     "roles": null,
+     "status": "검토 필요",
+     "version": "3.3",
+     "keep_existing": true,
+     "note": "상태=검토 필요 — 값 추측 금지, 기존 값 유지(사용자 지시) · CSV 값 미적용",
+     "csv_roles_ignored": [
+      "서폿"
+     ]
+    }
+   }
   },
   {
    "cid": "CHR-055",
@@ -5512,7 +5881,16 @@
      "rows": 6
     }
    },
-   "name_status": "KR_OFFICIAL"
+   "name_status": "KR_OFFICIAL",
+   "stage_roles": {
+    "1광상": {
+     "roles": [
+      "서폿"
+     ],
+     "status": "확정",
+     "version": "3.1"
+    }
+   }
   },
   {
    "cid": "CHR-057",
@@ -5675,7 +6053,16 @@
      "rows": 6
     }
    },
-   "name_status": "KR_OFFICIAL"
+   "name_status": "KR_OFFICIAL",
+   "stage_roles": {
+    "1광상": {
+     "roles": [
+      "서폿"
+     ],
+     "status": "확정",
+     "version": "3.5"
+    }
+   }
   },
   {
    "cid": "CHR-051",
@@ -5841,7 +6228,16 @@
      "rows": 6
     }
    },
-   "name_status": "KR_OFFICIAL"
+   "name_status": "KR_OFFICIAL",
+   "stage_roles": {
+    "1광상": {
+     "roles": [
+      "서폿"
+     ],
+     "status": "확정",
+     "version": "3.85"
+    }
+   }
   },
   {
    "cid": "CHR-052",
@@ -5928,7 +6324,7 @@
    ],
    "afflatus_status": "VERIFIED",
    "roles": [
-    "서폿"
+    "딜러"
    ],
    "official": [
     "딜러"
@@ -6010,7 +6406,16 @@
      "rows": 6
     }
    },
-   "name_status": "KR_OFFICIAL"
+   "name_status": "KR_OFFICIAL",
+   "stage_roles": {
+    "1광상": {
+     "roles": [
+      "딜러"
+     ],
+     "status": "확정",
+     "version": "3.2"
+    }
+   }
   },
   {
    "cid": "CHR-050",
@@ -6096,7 +6501,7 @@
    ],
    "afflatus_status": "VERIFIED",
    "roles": [
-    "서폿"
+    "딜러"
    ],
    "official": [
     "딜러"
@@ -6170,7 +6575,19 @@
      "rows": 6
     }
    },
-   "name_status": "KR_OFFICIAL"
+   "name_status": "KR_OFFICIAL",
+   "stage_roles": {
+    "1광상": {
+     "roles": null,
+     "status": "검토 필요",
+     "version": "3.4",
+     "keep_existing": true,
+     "note": "상태=검토 필요 — 값 추측 금지, 기존 값 유지(사용자 지시) · CSV 값 미적용",
+     "csv_roles_ignored": [
+      "딜러"
+     ]
+    }
+   }
   },
   {
    "cid": "CHR-049",
@@ -6562,7 +6979,7 @@
    ],
    "afflatus_status": "VERIFIED",
    "roles": [
-    "탱커"
+    "힐러"
    ],
    "official": [
     "탱커"
@@ -6785,7 +7202,16 @@
      "rows": 6
     }
    },
-   "name_status": "KR_OFFICIAL"
+   "name_status": "KR_OFFICIAL",
+   "stage_roles": {
+    "1광상": {
+     "roles": [
+      "딜러"
+     ],
+     "status": "확정",
+     "version": "3.9"
+    }
+   }
   },
   {
    "cid": "CHR-044",
@@ -6944,7 +7370,16 @@
      "rows": 6
     }
    },
-   "name_status": "KR_OFFICIAL"
+   "name_status": "KR_OFFICIAL",
+   "stage_roles": {
+    "1광상": {
+     "roles": [
+      "딜러"
+     ],
+     "status": "확정",
+     "version": "3.4"
+    }
+   }
   },
   {
    "cid": "CHR-042",
@@ -7029,7 +7464,7 @@
    ],
    "afflatus_status": "VERIFIED",
    "roles": [
-    "서폿"
+    "딜러"
    ],
    "official": [
     "딜러",
@@ -7103,7 +7538,16 @@
      "rows": 6
     }
    },
-   "name_status": "KR_OFFICIAL"
+   "name_status": "KR_OFFICIAL",
+   "stage_roles": {
+    "1광상": {
+     "roles": [
+      "딜러"
+     ],
+     "status": "확정",
+     "version": "3.6"
+    }
+   }
   },
   {
    "cid": "CHR-041",
@@ -7341,7 +7785,8 @@
    ],
    "afflatus_status": "VERIFIED",
    "roles": [
-    "탱커"
+    "탱커",
+    "서폿"
    ],
    "official": [
     "탱커",
@@ -7495,6 +7940,7 @@
    ],
    "afflatus_status": "VERIFIED",
    "roles": [
+    "서브딜러",
     "서폿"
    ],
    "official": [
@@ -7569,7 +8015,16 @@
      "rows": 6
     }
    },
-   "name_status": "KR_OFFICIAL"
+   "name_status": "KR_OFFICIAL",
+   "stage_roles": {
+    "1광상": {
+     "roles": [
+      "딜러"
+     ],
+     "status": "확정",
+     "version": "3.8"
+    }
+   }
   },
   {
    "cid": "CHR-036",
@@ -7728,7 +8183,16 @@
      "rows": 6
     }
    },
-   "name_status": "KR_OFFICIAL"
+   "name_status": "KR_OFFICIAL",
+   "stage_roles": {
+    "1광상": {
+     "roles": [
+      "딜러"
+     ],
+     "status": "확정",
+     "version": "3.7"
+    }
+   }
   },
   {
    "cid": "CHR-034",
@@ -7890,7 +8354,16 @@
      "rows": 6
     }
    },
-   "name_status": "KR_OFFICIAL"
+   "name_status": "KR_OFFICIAL",
+   "stage_roles": {
+    "1광상": {
+     "roles": [
+      "서폿"
+     ],
+     "status": "확정",
+     "version": "3.9"
+    }
+   }
   },
   {
    "cid": "CHR-037",
@@ -7976,6 +8449,7 @@
    ],
    "afflatus_status": "VERIFIED",
    "roles": [
+    "서브딜러",
     "서폿"
    ],
    "official": [
@@ -8057,7 +8531,17 @@
      "rows": 6
     }
    },
-   "name_status": "KR_OFFICIAL"
+   "name_status": "KR_OFFICIAL",
+   "stage_roles": {
+    "1광상": {
+     "roles": [
+      "서브딜러",
+      "서폿"
+     ],
+     "status": "확정",
+     "version": "4.1"
+    }
+   }
   },
   {
    "cid": "CHR-033",
@@ -8142,6 +8626,7 @@
    ],
    "afflatus_status": "VERIFIED",
    "roles": [
+    "서브딜러",
     "서폿"
    ],
    "official": [
@@ -8450,7 +8935,7 @@
    ],
    "afflatus_status": "VERIFIED",
    "roles": [
-    "탱커"
+    "힐러"
    ],
    "official": [
     "탱커",
@@ -8525,7 +9010,17 @@
      "rows": 6
     }
    },
-   "name_status": "KR_OFFICIAL"
+   "name_status": "KR_OFFICIAL",
+   "stage_roles": {
+    "1광상": {
+     "roles": [
+      "힐러",
+      "서폿"
+     ],
+     "status": "확정",
+     "version": "4.2"
+    }
+   }
   },
   {
    "cid": "CHR-027",
@@ -8842,7 +9337,16 @@
      "rows": 6
     }
    },
-   "name_status": "KR_OFFICIAL"
+   "name_status": "KR_OFFICIAL",
+   "stage_roles": {
+    "1광상": {
+     "roles": [
+      "딜러"
+     ],
+     "status": "확정",
+     "version": "4.0"
+    }
+   }
   },
   {
    "cid": "CHR-023",
@@ -8928,7 +9432,7 @@
    ],
    "afflatus_status": "VERIFIED",
    "roles": [
-    "서폿"
+    "딜러"
    ],
    "official": [
     "딜러",
@@ -10003,7 +10507,8 @@
    ],
    "afflatus_status": "VERIFIED",
    "roles": [
-    "탱커"
+    "탱커",
+    "서폿"
    ],
    "official": [
     "탱커",
@@ -10156,7 +10661,8 @@
    ],
    "afflatus_status": "VERIFIED",
    "roles": [
-    "서폿"
+    "서폿",
+    "힐러"
    ],
    "official": [
     "서폿"
@@ -10501,6 +11007,7 @@
    ],
    "afflatus_status": "VERIFIED",
    "roles": [
+    "서브딜러",
     "서폿"
    ],
    "official": [
@@ -11095,7 +11602,7 @@
    ],
    "afflatus_status": "VERIFIED",
    "roles": [
-    "탱커"
+    "힐러"
    ],
    "official": [
     "탱커",
@@ -11245,6 +11752,7 @@
    ],
    "afflatus_status": "VERIFIED",
    "roles": [
+    "서브딜러",
     "서폿"
    ],
    "official": [
@@ -11846,7 +12354,7 @@
    ],
    "afflatus_status": "VERIFIED",
    "roles": [
-    "탱커"
+    "힐러"
    ],
    "official": [
     "탱커",
@@ -12297,7 +12805,7 @@
    ],
    "afflatus_status": "VERIFIED",
    "roles": [
-    "서폿"
+    "딜러"
    ],
    "official": [
     "딜러",
@@ -12601,7 +13109,7 @@
    ],
    "afflatus_status": "VERIFIED",
    "roles": [
-    "딜러"
+    "서폿"
    ],
    "official": [],
    "p5": [
@@ -12737,7 +13245,7 @@
    ],
    "afflatus_status": "VERIFIED",
    "roles": [
-    "탱커"
+    "힐러"
    ],
    "official": [],
    "p5": [
@@ -13029,6 +13537,7 @@
    ],
    "afflatus_status": "VERIFIED",
    "roles": [
+    "서브딜러",
     "서폿"
    ],
    "official": [],
@@ -13103,7 +13612,23 @@
      "rows": 6
     }
    },
-   "name_status": "KR_OFFICIAL"
+   "name_status": "KR_OFFICIAL",
+   "stage_roles": {
+    "1광상": {
+     "roles": [
+      "서폿"
+     ],
+     "status": "확정",
+     "version": "2.4"
+    },
+    "2광상": {
+     "roles": [
+      "서폿"
+     ],
+     "status": "확정",
+     "version": "4.0"
+    }
+   }
   },
   {
    "cid": "CHR-092",
@@ -13189,7 +13714,7 @@
    ],
    "afflatus_status": "VERIFIED",
    "roles": [
-    "탱커"
+    "힐러"
    ],
    "official": [],
    "p5": [
@@ -13464,7 +13989,8 @@
    ],
    "afflatus_status": "VERIFIED",
    "roles": [
-    "딜러"
+    "서브딜러",
+    "서폿"
    ],
    "official": [],
    "p5": [
@@ -13733,7 +14259,8 @@
    ],
    "afflatus_status": "VERIFIED",
    "roles": [
-    "딜러"
+    "서브딜러",
+    "서폿"
    ],
    "official": [],
    "p5": [
@@ -13870,6 +14397,7 @@
    ],
    "afflatus_status": "VERIFIED",
    "roles": [
+    "서브딜러",
     "서폿"
    ],
    "official": [],
@@ -13935,7 +14463,16 @@
      "rows": 6
     }
    },
-   "name_status": "KR_OFFICIAL"
+   "name_status": "KR_OFFICIAL",
+   "stage_roles": {
+    "1광상": {
+     "roles": [
+      "딜러"
+     ],
+     "status": "확정",
+     "version": "2.3"
+    }
+   }
   },
   {
    "cid": "CHR-098",
@@ -14156,7 +14693,8 @@
    ],
    "afflatus_status": "VERIFIED",
    "roles": [
-    "탱커"
+    "탱커",
+    "서브딜러"
    ],
    "official": [],
    "p5": [
@@ -14221,7 +14759,16 @@
      "rows": 6
     }
    },
-   "name_status": "KR_OFFICIAL"
+   "name_status": "KR_OFFICIAL",
+   "stage_roles": {
+    "1광상": {
+     "roles": [
+      "서폿"
+     ],
+     "status": "확정",
+     "version": "2.4"
+    }
+   }
   },
   {
    "cid": "CHR-086",
@@ -14444,7 +14991,7 @@
    ],
    "afflatus_status": "VERIFIED",
    "roles": [
-    "서폿"
+    "딜러"
    ],
    "official": [],
    "p5": [
@@ -14582,6 +15129,7 @@
    ],
    "afflatus_status": "VERIFIED",
    "roles": [
+    "서브딜러",
     "서폿"
    ],
    "official": [],
@@ -14721,6 +15269,7 @@
    ],
    "afflatus_status": "VERIFIED",
    "roles": [
+    "서브딜러",
     "서폿"
    ],
    "official": [],
@@ -15141,7 +15690,7 @@
    ],
    "afflatus_status": "VERIFIED",
    "roles": [
-    "탱커"
+    "힐러"
    ],
    "official": [],
    "p5": [
@@ -15279,7 +15828,7 @@
    ],
    "afflatus_status": "VERIFIED",
    "roles": [
-    "탱커"
+    "힐러"
    ],
    "official": [],
    "p5": [
@@ -15418,6 +15967,7 @@
    ],
    "afflatus_status": "VERIFIED",
    "roles": [
+    "서브딜러",
     "서폿"
    ],
    "official": [],
@@ -15556,7 +16106,8 @@
    ],
    "afflatus_status": "VERIFIED",
    "roles": [
-    "탱커"
+    "탱커",
+    "서폿"
    ],
    "official": [],
    "p5": [
@@ -15972,7 +16523,7 @@
    ],
    "afflatus_status": "VERIFIED",
    "roles": [
-    "탱커"
+    "서폿"
    ],
    "official": [],
    "p5": [
@@ -16530,7 +17081,8 @@
    ],
    "afflatus_status": "VERIFIED",
    "roles": [
-    "딜러"
+    "딜러",
+    "서폿"
    ],
    "official": [],
    "p5": [
@@ -16674,7 +17226,8 @@
    ],
    "afflatus_status": "VERIFIED",
    "roles": [
-    "탱커"
+    "힐러",
+    "서폿"
    ],
    "official": [],
    "p5": [
@@ -17494,7 +18047,8 @@
    ],
    "afflatus_status": "VERIFIED",
    "roles": [
-    "탱커"
+    "탱커",
+    "서폿"
    ],
    "official": [],
    "p5": [
@@ -17632,7 +18186,8 @@
    ],
    "afflatus_status": "VERIFIED",
    "roles": [
-    "탱커"
+    "힐러",
+    "서폿"
    ],
    "official": [],
    "p5": [
@@ -18178,7 +18733,8 @@
    ],
    "afflatus_status": "VERIFIED",
    "roles": [
-    "딜러"
+    "서브딜러",
+    "서폿"
    ],
    "official": [],
    "p5": [
@@ -18997,7 +19553,8 @@
    ],
    "afflatus_status": "VERIFIED",
    "roles": [
-    "서폿"
+    "서폿",
+    "딜러"
    ],
    "official": [],
    "p5": [
@@ -19530,7 +20087,8 @@
    ],
    "afflatus_status": "VERIFIED",
    "roles": [
-    "탱커"
+    "힐러",
+    "서폿"
    ],
    "official": [],
    "p5": [
@@ -19660,6 +20218,7 @@
    ],
    "afflatus_status": "VERIFIED",
    "roles": [
+    "서브딜러",
     "서폿"
    ],
    "official": [],
@@ -19922,7 +20481,8 @@
    ],
    "afflatus_status": "VERIFIED",
    "roles": [
-    "탱커"
+    "탱커",
+    "서폿"
    ],
    "official": [],
    "p5": [
@@ -20442,7 +21002,8 @@
    ],
    "afflatus_status": "VERIFIED",
    "roles": [
-    "탱커"
+    "탱커",
+    "서폿"
    ],
    "official": [],
    "p5": [
@@ -20575,7 +21136,8 @@
    ],
    "afflatus_status": "VERIFIED",
    "roles": [
-    "탱커"
+    "탱커",
+    "서폿"
    ],
    "official": [],
    "p5": [
@@ -21215,7 +21777,9 @@
     "https://www.3839.com/a/136385.htm"
    ],
    "afflatus_status": "VERIFIED",
-   "roles": [],
+   "roles": [
+    "딜러"
+   ],
    "official": [],
    "p5": [],
    "main": [],
