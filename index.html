@@ -2993,31 +2993,11 @@ body[data-view="graphinline"] #v85-list,body[data-view="graphinline"] .v85auto,b
   <!-- 2026-12-09 체리부리미님 지시 — 4.1~ 신환경을 앞에 둔다(기본 선택 = 일반 4.1~).
        10턴 수동은 03 명함 DPR 로 옮겼으므로 이 탭에는 아이스후드 자료만 남는다. -->
   <details class="iceguide" id="iceguide-a">
-    <summary>04 기준 설명 — 자료 기준 · 판본 제외 기준 (펼치기)</summary>
+    <summary>04 기준 설명 — 자료 기준 · 육성 기준 · 적 스탯 (펼치기)</summary>
     <div class="iceguide-body">
       <p class="apmeta" id="apmeta-a">자료 기준 — v4.1 · 2026-12-08 · 신환경(4.1~)</p>
       <p class="apsub" id="apsub-a"></p>
-    </div>
-  </details>
-  <div class="subtabs" id="subtabs-a" role="tablist" aria-label="명함 수동 하위 자료">
-    <button class="subtab" role="tab" data-sub="a4" aria-pressed="true"><b class="t-normal">일반 4.1~</b><small>(아이스후드 · 신환경)</small></button>
-    <button class="subtab" role="tab" data-sub="a5" aria-pressed="false"><b class="t-raid">레이드 4.1~</b><small>(아이스후드 · 신환경)</small></button>
-    <button class="subtab" role="tab" data-sub="a2" aria-pressed="false"><b class="t-normal">일반 ~4.0</b><small>(아이스후드 · 구환경)</small></button>
-    <button class="subtab" role="tab" data-sub="a3" aria-pressed="false"><b class="t-raid">레이드 ~4.0</b><small>(아이스후드 · 구환경)</small></button>
-  </div>
-
-  <div class="subpanel" id="sub-a2" data-active="1">
-  <div class="controls">
-    <label class="search fsearch">
-      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="7" cy="7" r="4.6"/><path d="M10.4 10.4 L14 14"/></svg>
-      <input id="q-mn" type="search" inputmode="search" autocomplete="off" spellcheck="false" placeholder="계열 · 캐릭터 · 비고 (예: 여광, 마도구, 전력)">
-    </label>
-    <button class="onlyfav" id="onlyfav-mn" aria-pressed="false"><span class="st">★</span>즐겨찾기</button>
-  </div>
-  <p class="basline" id="bas-mn"></p>
-  <details class="iceguide2" id="iceguide-mn">
-    <summary>04 기준 설명 — 일반 DPR · 육성 기준 · 적 스탯 (펼치기)</summary>
-    <div class="iceg2-body">
+      <div class="iceg2-body" id="iceg2-mn">
       <p class="phead"><span class="tag normal">일반 DPR</span>0형상 · 단일 대상 · 일반 환경 · 4인 파티<span class="tag gold">Icehood 분석</span></p>
       <p class="icebasis" id="icebasis-mn">육성 기준: 전원 0형상(0돌파) · 공명 10(조율) · 의지 최적(증폭 최대) · 상성 우위 아님 · 일반 환경(약 10턴) / 적 스탯 (일반 환경): 방어 1,000 / 치명타 방어 25% / 피해 감소 20%</p>
       <div class="icebar" id="icebar-mn"></div>
@@ -3032,46 +3012,8 @@ body[data-view="graphinline"] #v85-list,body[data-view="graphinline"] .v85auto,b
           <p class="tiny" id="banner-tiny-mn"></p>
         </div>
       </div>
-    </div>
-  </details>
-  <details class="iceflt" id="iceflt-mn">
-    <summary>필터 · 정렬 — 보유 조합 · 친구 대여 · 애정캐 · 초기화 (펼치기)</summary>
-    <div class="fbar" data-fbar="mn">
-    <span class="vsortbar" data-vsbar="mn" role="group" aria-label="정렬 기준"><span class="vslab">정렬</span><button type="button" data-vs="tab" aria-pressed="true" title="표에 실린 환산 점수 순">표 기준</button><button type="button" data-vs="r06" aria-pressed="false" title="참고 순위 — 07 MMR 레거시 v14 정식 98팀 순위 기준(새 기본 보기는 MMR v6)">07 참고 순위</button></span>
-    <button class="fbtn" data-f="own" aria-pressed="false">☐ 보유 캐릭터로 구성 가능한 조합만</button>
-    <button class="fbtn" data-f="borrow" aria-pressed="false">☐ 친구 대여 포함</button>
-    <button class="fbtn lovtop" data-f="lovtop" aria-pressed="false">☐ ♥ 애정캐 최상단</button>
-    <button class="fbtn freset2" data-f="reset">필터 초기화</button>
-  </div>
-  </details>
-  <div class="chips" id="chips-mn"></div>
-  <p class="count"><span id="count-mn"></span><span id="range-mn"></span></p>
-  <div class="dmode-slot" data-slot="a-a2"></div>
-  <div class="iceswitch" id="iceswitch-mn"></div>
-  <div id="icecards-mn"></div>
-  <div id="ice-mn"></div>
-  <details class="basis26" id="basis26-mn">
-    <summary><span class="bmark">기준</span><span class="bt26">일반은 일반끼리 · 레이드는 레이드끼리 — 03·04 비교</span><i class="b26hintline">접혀 있습니다 — 누르면 비교표가 열립니다</i></summary>
-    <p class="icetblhint b26hint">좌우로 밀어서 보기 →</p>
-    <div class="basis26-body" id="basis26-mn-body"></div>
-  </details>
-  <div class="gslot" id="graph-a2"></div>
-  <div class="list" id="list-mn"></div>
-  <details class="foot"><summary>출처 · 판본</summary><ul id="foot-mn"></ul></details>
-  </div>
-
-  <div class="subpanel" id="sub-a3" data-active="0">
-  <div class="controls">
-    <label class="search fsearch">
-      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="7" cy="7" r="4.6"/><path d="M10.4 10.4 L14 14"/></svg>
-      <input id="q-rd" type="search" inputmode="search" autocomplete="off" spellcheck="false" placeholder="계열 · 캐릭터 · 비고 (예: 여광, 코펠리아, 양월)">
-    </label>
-    <button class="onlyfav" id="onlyfav-rd" aria-pressed="false"><span class="st">★</span>즐겨찾기</button>
-  </div>
-  <p class="basline" id="bas-rd"></p>
-  <details class="iceguide2" id="iceguide-rd">
-    <summary>04 기준 설명 — 레이드 DPR · 육성 기준 · 적 스탯 (펼치기)</summary>
-    <div class="iceg2-body">
+      </div>
+      <div class="iceg2-body" id="iceg2-rd">
       <p class="phead"><span class="tag raid">레이드 DPR</span>0형상 · 4인 파티 · 레이드 적 스탯 · 앞 10턴/총피해<span class="tag gold">Icehood 분석</span></p>
       <p class="icebasis" id="icebasis-rd">육성 기준: 전원 0형상(0돌파) · 공명 15(조율) · 의지 최적(증폭 최대) · 상성 우위 아님 · 레이드 환경 / 적 스탯 (레이드 환경): 방어 1,300 / 치명타 방어 30% / 피해 감소 40% + 선형 재조 피해 감소</p>
       <div class="icebar" id="icebar-rd"></div>
@@ -3086,8 +3028,64 @@ body[data-view="graphinline"] #v85-list,body[data-view="graphinline"] .v85auto,b
           <p class="tiny" id="banner-tiny-rd"></p>
         </div>
       </div>
+      </div>
     </div>
   </details>
+  <div class="subtabs" id="subtabs-a" role="tablist" aria-label="명함 수동 하위 자료">
+    <button class="subtab" role="tab" data-sub="a4" aria-pressed="true"><b class="t-normal">일반 4.1~</b><small>(아이스후드 · 신환경)</small></button>
+    <button class="subtab" role="tab" data-sub="a5" aria-pressed="false"><b class="t-raid">레이드 4.1~</b><small>(아이스후드 · 신환경)</small></button>
+    <button class="subtab" role="tab" data-sub="a2" aria-pressed="false"><b class="t-normal">일반 ~4.0</b><small>(아이스후드 · 구환경)</small></button>
+    <button class="subtab" role="tab" data-sub="a3" aria-pressed="false"><b class="t-raid">레이드 ~4.0</b><small>(아이스후드 · 구환경)</small></button>
+  </div>
+
+  <div class="subpanel" id="sub-a2" data-active="1">
+  <div class="iceslot" id="iceslot-mn"></div>
+  <div class="controls">
+    <label class="search fsearch">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="7" cy="7" r="4.6"/><path d="M10.4 10.4 L14 14"/></svg>
+      <input id="q-mn" type="search" inputmode="search" autocomplete="off" spellcheck="false" placeholder="계열 · 캐릭터 · 비고 (예: 여광, 마도구, 전력)">
+    </label>
+    <button class="onlyfav" id="onlyfav-mn" aria-pressed="false"><span class="st">★</span>즐겨찾기</button>
+  </div>
+  <p class="basline" id="bas-mn"></p>
+  <details class="iceflt" id="iceflt-mn">
+    <summary>필터 · 정렬 — 보유 조합 · 친구 대여 · 애정캐 · 초기화 (펼치기)</summary>
+    <div class="fbar" data-fbar="mn">
+    <span class="vsortbar" data-vsbar="mn" role="group" aria-label="정렬 기준"><span class="vslab">정렬</span><button type="button" data-vs="tab" aria-pressed="true" title="표에 실린 환산 점수 순">표 기준</button><button type="button" data-vs="r06" aria-pressed="false" title="참고 순위 — 07 MMR 레거시 v14 정식 98팀 순위 기준(새 기본 보기는 MMR v6)">07 참고 순위</button></span>
+    <button class="fbtn" data-f="own" aria-pressed="false">☐ 보유 캐릭터로 구성 가능한 조합만</button>
+    <button class="fbtn" data-f="borrow" aria-pressed="false">☐ 친구 대여 포함</button>
+    <button class="fbtn lovtop" data-f="lovtop" aria-pressed="false">☐ ♥ 애정캐 최상단</button>
+    <button class="fbtn freset2" data-f="reset">필터 초기화</button>
+  </div>
+  </details>
+  <div class="chips" id="chips-mn"></div>
+  <p class="count"><span id="count-mn"></span><span id="range-mn"></span></p>
+  <div class="icetoolbar" id="icetoolbar-mn">
+  <div class="dmode-slot" data-slot="a-a2"></div>
+  <div class="iceswitch" id="iceswitch-mn"></div>
+  </div>
+  <div id="icecards-mn"></div>
+  <div id="ice-mn"></div>
+  <details class="basis26" id="basis26-mn">
+    <summary><span class="bmark">기준</span><span class="bt26">일반은 일반끼리 · 레이드는 레이드끼리 — 03·04 비교</span><i class="b26hintline">접혀 있습니다 — 누르면 비교표가 열립니다</i></summary>
+    <p class="icetblhint b26hint">좌우로 밀어서 보기 →</p>
+    <div class="basis26-body" id="basis26-mn-body"></div>
+  </details>
+  <div class="gslot" id="graph-a2"></div>
+  <div class="list" id="list-mn"></div>
+  <details class="foot"><summary>출처 · 판본</summary><ul id="foot-mn"></ul></details>
+  </div>
+
+  <div class="subpanel" id="sub-a3" data-active="0">
+  <div class="iceslot" id="iceslot-rd"></div>
+  <div class="controls">
+    <label class="search fsearch">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="7" cy="7" r="4.6"/><path d="M10.4 10.4 L14 14"/></svg>
+      <input id="q-rd" type="search" inputmode="search" autocomplete="off" spellcheck="false" placeholder="계열 · 캐릭터 · 비고 (예: 여광, 코펠리아, 양월)">
+    </label>
+    <button class="onlyfav" id="onlyfav-rd" aria-pressed="false"><span class="st">★</span>즐겨찾기</button>
+  </div>
+  <p class="basline" id="bas-rd"></p>
   <details class="iceflt" id="iceflt-rd">
     <summary>필터 · 정렬 — 보유 조합 · 친구 대여 · 애정캐 · 초기화 (펼치기)</summary>
     <div class="fbar" data-fbar="rd">
@@ -3100,8 +3098,10 @@ body[data-view="graphinline"] #v85-list,body[data-view="graphinline"] .v85auto,b
   </details>
   <div class="chips" id="chips-rd"></div>
   <p class="count"><span id="count-rd"></span><span id="range-rd"></span></p>
+  <div class="icetoolbar" id="icetoolbar-rd">
   <div class="dmode-slot" data-slot="a-a3"></div>
   <div class="iceswitch" id="iceswitch-rd"></div>
+  </div>
   <div id="icecards-rd"></div>
   <div id="ice-rd"></div>
   <div class="gslot" id="graph-a3"></div>
@@ -3242,7 +3242,7 @@ body[data-view="graphinline"] #v85-list,body[data-view="graphinline"] .v85auto,b
   <label class="mv6search"><span class="mv6slab">검색</span><input id="mv6-q" type="search" inputmode="search" autocomplete="off" spellcheck="false" placeholder="파티 · 캐릭터 이름 검색 (예: 릴리아)"></label>
   <div class="mv6cards" id="mv6-cards"></div>
   <div class="mv6wrap"><table class="mv6tbl" id="mv6-tbl">
-    <thead><tr><th>#</th><th>4인 조합</th><th title="신뢰 하한 점수">점수</th><th>θ̂</th><th>SE</th><th>n_eff</th><th>표본</th><th title="행을 누르면 배지·상세가 열립니다">상세</th></tr></thead>
+    <thead><tr><th>#</th><th>4인 조합</th><th title="신뢰 하한 점수">점수</th><th title="이 조합의 유효 표본 수">표본</th><th title="행을 누르면 상세(θ̂·SE·n_eff·배지)가 열립니다">상세</th></tr></thead>
     <tbody id="mv6-body"></tbody>
   </table></div>
 </div>
@@ -3865,7 +3865,7 @@ body[data-view="graphinline"] #v85-list,body[data-view="graphinline"] .v85auto,b
 
 <footer class="pfoot">
   <p class="sig">Reverse : 1999 · DPR Archive</p>
-  <p class="sigmeta" id="deploy-meta">데이터 v10.6-r43 · MMR v6 · 콘텐츠 커밋 f611fc2 · 화면 갱신 2026-12-23</p>
+  <p class="sigmeta" id="deploy-meta">데이터 v10.6-r43 · MMR v6 · 콘텐츠 커밋 PENDING · 화면 갱신 2026-12-23</p>
 </footer>
 
 </div>
@@ -6967,14 +6967,16 @@ function iceTitleShort(t){
   return (t.date||'')+' '+verLab(iceVerShort(t));
 }
 function icebarPlace(env){
-  /* r45 — 04 기준 설명 접기: 4.1~ 안내문(icebar)은 접힌 details 안에, ~4.0 판본 선택(icebar)은 밖에 보이게. */
+  /* r47 — 04 기준 설명 1칸 통합: 4.1~ 안내문(icebar)은 통합 details 안 env 블록에, ~4.0 판본 선택(icebar)은 details 밖 iceslot에. */
   try{
-    var host=$('#icebar-'+env), det=document.getElementById('iceguide-'+env);
-    if(!host||!det) return;
-    var body=det.querySelector('.iceg2-body');
-    if(!body) return;
-    if(A41.on){ if(host.parentNode!==body) body.appendChild(host); }
-    else { if(host.parentNode===body) det.parentNode.insertBefore(host, det); }
+    var host=$('#icebar-'+env); if(!host) return;
+    if(A41.on){
+      var body=document.getElementById('iceg2-'+env); if(!body) return;
+      if(host.parentNode!==body){ var bw=body.querySelector('.banner-wrap'); if(bw) body.insertBefore(host, bw); else body.appendChild(host); }
+    } else {
+      var slot=document.getElementById('iceslot-'+env); if(!slot) return;
+      if(host.parentNode!==slot) slot.appendChild(host);
+    }
   }catch(e){}
 }
 function renderIceBar(env){
@@ -14327,6 +14329,7 @@ var SUB={a:sget('sub_a','a4'), b:sget('sub_b','bm')};
 /* 2026-12-16 (샤드2 A3) — 04 상단 기준 표기를 지금 하위 탭의 환경으로 바꾸고,
    접힘(판본 자료) 안에만 있던 "단일·2체 제외" 기준을 화면에 한 줄로 드러낸다. 값·점수는 건드리지 않는다. */
 function renderABasis(){
+  var _pa=document.getElementById('panel-a'); if(_pa) _pa.setAttribute('data-iceenv', (SUB.a==='a3'||SUB.a==='a5')? 'rd':'mn');
   var pm=document.getElementById('apmeta-a'); if(!pm) return;
   var old=(SUB.a==='a2'||SUB.a==='a3');
   pm.textContent='자료 기준 — '+(old? '4.0 · 2026-10-16 · 구환경(~4.0)' : 'v4.1 · 2026-12-08 · 신환경(4.1~)');
@@ -14402,7 +14405,7 @@ function syncPhoto(){
     var _tb=document.getElementById('tab-photo');
     if(_tb){
       if(CURTAB==='o'){ _tb.textContent='📷 현재 파티 사진 저장'; _tb.title='현재 보유 캐릭터를 PNG로 (파티 자동완성 켜면 추천 파티 상위 12개 + 미편성 보유 캐릭터)'; }
-      else{ _tb.textContent='📷 이 탭 사진 저장'; _tb.title='지금 보고 있는 탭을 PNG로 저장'; }
+      else{ _tb.innerHTML='📷 <span class="ph-wide">이 탭 사진 </span>저장'; _tb.title='지금 보고 있는 탭을 PNG로 저장'; }
     }
   }catch(e){}
 }
@@ -19179,19 +19182,16 @@ button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible,
         + '<td class="mv6rk">' + r.rank + '</td>'
         + '<td class="mv6cmb"><span class="mv6cmbin"><span class="mv6tfaces">' + tf + '</span><span class="mv6tnames">' + combo + '<span class="mv6dl">딜러 ' + esc(dk || '미상') + '</span></span></span></td>'
         + '<td class="mv6m">' + fx(r.lcb_pen) + '</td>'
-        + '<td>' + fx(r.theta) + '</td>'
-        + '<td>' + fx(r.se) + '</td>'
-        + '<td>' + neffTxt(r.n_eff) + '</td>'
         + '<td>' + (r.n_samples == null ? '—' : r.n_samples) + '</td>'
         + '<td class="mv6xcell"><span class="mv6xchev" aria-hidden="true">▾</span></td>'
         + '</tr>'
-        + '<tr class="mv6drow" hidden><td colspan="8"><div class="mv6dwrap">'
+        + '<tr class="mv6drow" hidden><td colspan="5"><div class="mv6dwrap">'
         + (badges ? '<span class="mv6dbg">' + badges + '</span>' : '<span class="mv6dbg mv6dnone">배지 없음</span>')
-        + '<span class="mv6dmeta">P_miss ' + fx(r.p_miss) + ' · 결측 ' + (r.missing_boss_count == null ? '—' : r.missing_boss_count) + ' · 조합 코드 <code>' + esc(r.combo || '') + '</code></span>'
+        + '<span class="mv6dmeta"><b class="mv6dstat">θ̂ ' + fx(r.theta) + ' · SE ' + fx(r.se) + ' · n_eff ' + neffTxt(r.n_eff) + '</b> · P_miss ' + fx(r.p_miss) + ' · 결측 ' + (r.missing_boss_count == null ? '—' : r.missing_boss_count) + ' · 조합 코드 <code>' + esc(r.combo || '') + '</code></span>'
         + '</div></td></tr>';
       ch += m6CardHtml(r, useUn);
     }
-    host.innerHTML = rows.length ? h : '<tr class="mv6none"><td colspan="8">검색과 일치하는 파티가 없습니다.</td></tr>';
+    host.innerHTML = rows.length ? h : '<tr class="mv6none"><td colspan="5">검색과 일치하는 파티가 없습니다.</td></tr>';
     if (cardHost) cardHost.innerHTML = ch || '<p class="mv6empty">검색과 일치하는 파티가 없습니다.</p>';
 
     var btn = document.getElementById('mv6-toggle');
@@ -20071,6 +20071,45 @@ footer.pfoot .sig,.pfoot .sigmeta{font-size:11px}
 .palt.archvar[aria-pressed="true"]{border-color:var(--gold);box-shadow:0 0 0 2px rgba(201,168,108,.35);opacity:1}
 .palt.archvar[data-owned="0"]{opacity:.5}
 .palt.archvar:active{transform:translateY(1px)}
+</style>
+<style id="r47css">
+/* ═══════════════════════════════════════════════════════════════════════════
+   r47 — 04 기준 설명 1칸 통합 · 보기 메뉴 1줄 · 07 PC 얼굴 32px · θ̂/SE/n_eff 상세 이동
+   (2026-12-23) 값·점수·계산식·데이터 무수정 · 밝은 톤 유지 · 스코프: #panel-a / #mmr-v6.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── 04: 통합 기준 설명 — 일반/레이드 환경 블록 전환 ── */
+#panel-a #iceg2-rd{display:none}
+#panel-a[data-iceenv="rd"] #iceg2-rd{display:block}
+#panel-a[data-iceenv="rd"] #iceg2-mn{display:none}
+#panel-a .iceguide-body .iceg2-body{margin:6px 0 0;padding:0;border-top:1px dashed var(--line-soft)}
+#panel-a .iceguide-body .iceg2-body .phead{margin:6px 0 3px}
+#panel-a .iceguide-body .iceg2-body .icebasis{margin:4px 0}
+#panel-a .iceslot:empty{display:none}
+#panel-a .iceslot{margin:0 0 4px}
+
+/* ── 04: 보기 메뉴 1줄(간략히·자세히·그래프·저장 + 카드·표) ── */
+#panel-a .icetoolbar{display:flex;align-items:center;gap:4px;flex-wrap:nowrap;margin:2px 0 8px;min-width:0;max-width:100%}
+#panel-a .icetoolbar .dmode-slot{flex:1 1 auto;min-width:0}
+#panel-a .icetoolbar .dmode-slot .dmode{margin:0;flex-wrap:nowrap;gap:4px;min-width:0}
+#panel-a .icetoolbar .iceswitch{flex:none;flex-wrap:nowrap;margin:0;gap:4px}
+@media (max-width:640px){
+  #panel-a .icetoolbar{margin:2px 0 4px;gap:4px}
+  #panel-a .icetoolbar .iceswitch .icslab,#panel-a .icetoolbar .iceswitch .icsn{display:none}
+  #panel-a .icetoolbar .iceswitch button{padding:4px 8px;min-height:36px;font-size:11px}
+  #panel-a .icetoolbar .dmode button{padding:8px 4px;font-size:11px;min-height:36px;white-space:nowrap}
+  #panel-a .icetoolbar .dmode #tab-photo{flex:0 0 auto;padding:6px 6px}
+  #panel-a .dmode #tab-photo .ph-wide{display:none}
+}
+
+/* ── 07 PC 표: 얼굴 32px · 상세 행 안 θ̂·SE·n_eff ── */
+#mmr-v6 .mv6tfaces{gap:3px}
+#mmr-v6 .mv6tfaces .m7fi{width:32px;height:32px;border-radius:5px}
+#mmr-v6 .mv6tfaces .m7fi.unk{font-size:15px}
+#mmr-v6 .mv6cmbin{gap:7px}
+#mmr-v6 .mv6dmeta .mv6dstat{font-weight:700;color:var(--tx)}
+#mmr-v6 .mv6dwrap{align-items:flex-start}
+#mmr-v6 tr.mv6drow td{padding:7px 9px 9px}
 </style>
 </body>
 </html>
