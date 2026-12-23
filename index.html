@@ -6624,7 +6624,7 @@ function iceCardHTML(t, env, max){
   s+='<span class="rank">'+t.rank+'</span>';
   s+='<span class="who"><span class="tname">'+esc(t.name||'')+'</span>';
   s+='<span class="tsub"><b class="t-'+ (env==='rd'? 'raid':'normal') +'" style="font-weight:600">'+(env==='rd'? '레이드 DPR':'일반 DPR')+'</b>'
-    +' · '+esc(t.date||'')+' · <span class="pverb" title="구성 기준 버전(4인 출시·활성 광상 중 가장 최근)">'+esc(verLab(iceVerShort({ver:t.partyVer||t.ver})))+'</span>'
+    +' · <span class="idate">'+esc(t.date||'')+'</span> · <span class="pverb" title="구성 기준 버전(4인 출시·활성 광상 중 가장 최근)">'+esc(verLab(iceVerShort({ver:t.partyVer||t.ver})))+'</span>'
     +(t.un? ' · <span class="badge">광상 전</span>':'')
     +' · <span style="color:var(--tx-faint)">'+(iceRd(env)? ('원본 총 '+fmt(t.sum)+'만'+(t.turns? ' · '+t.turns+'턴':''))
       : ('턴 평균 '+fmt(t.avg)+'만'+(t.sum? ' · 원본 총 '+fmt(t.sum)+'만':'')+(t.turns? ' · '+t.turns+'턴':'')))+'</span></span>';
@@ -17579,6 +17579,15 @@ button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible,
 @media (max-width:719px){
   .bosstile{height:auto;min-height:106px}
 }
+</style>
+<style id="r43css_b">
+/* r43b CSS (2026-12-23) — 디자인팀 제안 3·4번 · CSS 전용: 값·점수·계산식·정식 98팀 JS·데이터 무수정 */
+/* ③ 제안 3 — 08 비고 칩 줄: 모바일(390px)에서 가로 넘침 대신 두 줄로 줄바꿈 */
+@media (max-width:719px){
+  .nchips{flex-wrap:wrap}
+}
+/* ④ 제안 4 — 04 명함 수동 DPR 카드 머리글 날짜: 날짜 토큰 줄바꿈 방지 */
+.icecard .card-head .idate{white-space:nowrap}
 </style>
 </body>
 </html>
