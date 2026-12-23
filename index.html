@@ -2690,10 +2690,9 @@ body[data-view="graphinline"] #v85-list,body[data-view="graphinline"] .v85auto,b
         <button type="button" data-region="4.0" aria-pressed="false">4.0</button>
       </div>
       <label class="pcheck" id="own-loan-lab" data-on="1" title="끄면 보유 4명으로 완성되는 파티만 추천합니다"><input type="checkbox" id="own-loan" checked><span>친구 대여 포함</span></label>
-      <label class="pcheck" id="own-v6-lab" data-on="0" title="OFF = MMR v6.1 정식(명함 확인) 427조합 우선 + 1,442조합 중 나머지는 참고(비명함/미확인)로 후순위 · ON = 명함 제한 없음(1,442조합 + 미확인 226) — 02·07과 같은 전역 상태"><input type="checkbox" id="own-v6"><span>명함 제한 없음</span></label>
-      <label class="pcheck" id="own-old-lab" data-on="1" title="구버전 포함 — 명함 제한 없음과 완전히 별개 토글. ON = 오늘 기준 1년 이전 조합(구버전)도 함께 표시하고 카드에 구버전 배지 · OFF = 구버전 조합 제외"><input type="checkbox" id="own-old" checked><span>구버전 포함</span></label>
+      <label class="pcheck" id="own-old-lab" data-on="1" title="구버전 포함 — ON = 오늘 기준 1년 이전 조합(구버전)도 함께 표시하고 카드에 구버전 배지 · OFF = 구버전 조합 제외"><input type="checkbox" id="own-old" checked><span>구버전 포함</span></label>
     </div>
-  <p class="pcheck-desc r52togdesc" id="own-toggle-desc">명함 제한 없음 = 전체 실측 표본 보기 · 구버전 포함 = 1년 이전 조합 포함</p>
+  <p class="pcheck-desc r52togdesc" id="own-toggle-desc">구버전 포함 = 1년 이전 조합 포함</p>
   <div class="dmode-slot" data-slot="o"></div>
   <div class="ownparties" id="own-parties" hidden></div>
   
@@ -3199,14 +3198,12 @@ body[data-view="graphinline"] #v85-list,body[data-view="graphinline"] .v85auto,b
     <p class="sechint apcap"><b>전면 유추(이 축 실측 0건)</b> = 07의 버전×보스 칸에 실측 기록이 없다는 뜻입니다. 바로 옆 <b>06 구성 N건</b>은 같은 4인 구성의 레이드 실측 표본으로, 07의 칸 기준과 달라 서로 다른 지표입니다.</p>
     <p class="tnote" id="ap-def">※ <b>칸</b> = 버전×보스 셀 수(최대 15칸) · <b>건(표본)</b> = 그 축의 실측 기록 건수입니다. 칸이 같아도 건수가 다를 수 있습니다(한 칸에 여러 건).</p>
 <p class="mv6legacy">아래는 <b>참고 · 레거시</b> — v14 정식 98팀(불변 보존)과 MMR v5 검증 구간입니다. 새 기본 보기는 위의 <b>MMR v6.1</b>입니다.</p>
-    <p class="mv6sub" id="mv6-sub">명함 확인 · 427조합 (+ 광상 미확인 26) · 1,302표본</p>
-    <p class="mv6note" id="mv6-note">v6 데이터를 불러오는 중입니다.</p>
+    <p class="mv6sub" id="mv6-sub">명함 제한 없음 · 1,442조합 (+ 광상 미확인 226) · valid06 3,987표본</p>
       </div>
     </details>
-<div id="mmr-v6" data-mv6="off">
+<div id="mmr-v6" data-mv6="on">
   <div class="mv6head">
     <h3 class="mv6h"><span class="mv6b">MMR v6.1</span>순수 4인 파티 MMR</h3>
-    <button type="button" class="fbtn" id="mv6-toggle" aria-pressed="false" title="OFF = 명함 확인 정식(427조합 + 광상 미확인 26) · ON = 명함 제한 없음(valid06 전체 1,442조합 + 광상 미확인 226 · 별도 엔진 mmr_v61_unrestricted · UNRESTRICTED 배지 강제) — 두 점수는 절대 섞지 않습니다">☐ 명함 제한 없음</button>
   </div>
   <p class="mv6cnt" id="mv6-count">—</p>
   <label class="mv6search"><span class="mv6slab">검색</span><input id="mv6-q" type="search" inputmode="search" autocomplete="off" spellcheck="false" placeholder="파티 · 캐릭터 이름 검색 (예: 릴리아)"></label>
@@ -3794,7 +3791,7 @@ body[data-view="graphinline"] #v85-list,body[data-view="graphinline"] .v85auto,b
       <dt>04 명함 수동 DPR</dt><dd>아이스후드 판본(4.1~ / ~4.0) 카드·표 보기, 10턴·15턴 환산 값.</dd>
       <dt>05 풀형상 수동 DPR</dt><dd>기린Kt 판본, 전원 5형상 기준 상성·비상성 총딜(명함 표와 합치지 않음).</dd>
       <dt>06 실측 표본</dt><dd>공개 영상 결산 화면에서 판독한 레이드 표본 3,987행. 판본·보스·전투방식 필터, 점수·표본 수 정렬, 사진 저장.</dd>
-      <dt>07 MMR 부록</dt><dd>4인 고정 파티 MMR v6.1 — 정식(명함 확인) 427조합(+ 광상 미확인 26)과 「명함 제한 없음」 1,442조합(+ 미확인 226 · UNRESTRICTED 배지). LEGACY(구버전·저표본)는 기본 접힘.</dd>
+      <dt>07 MMR 부록</dt><dd>4인 고정 파티 MMR v6.1 — 명함 제한 없음(전체 표본 1,442조합 + 광상 미확인 226 · UNRESTRICTED 배지) 기준. LEGACY(구버전·저표본)는 기본 접힘.</dd>
       <dt>08 비고</dt><dd>캐릭터 142명의 한·중·영·일 이름과 레이드 보스·명칭 대조표, 네 언어 검색·행별 복사.</dd>
     </dl>
     <h2>정적 요약 · 판본 v10.6-r43 · 일반 10턴 총피해 상위 8파티 (표 값은 2026-12-23 r43 스냅샷)</h2>
@@ -3876,7 +3873,7 @@ body[data-view="graphinline"] #v85-list,body[data-view="graphinline"] .v85auto,b
     <dt>MMR</dt><dd>4인 고정 파티를 1,000점 기준으로 매긴 상대 평가 점수입니다. 수동·자동 비율로 합산하며, 등급은 S+~? 7단계입니다.</dd>
     <dt>파티</dt><dd>4인 조합입니다. 자리 순서는 무관하고, 광상 여부가 다르면 다른 파티로 셉니다.</dd>
     <dt>광상</dt><dd>캐릭터의 추가 형태(1광상·2광상)입니다. 같은 캐릭터라도 광상에 따라 계열과 역할이 달라질 수 있어 별도 파티로 다룹니다.</dd>
-    <dt>MMR v6.1</dt><dd>07 MMR 부록의 현행 4인 파티 MMR입니다. 정식(명함 확인) 427조합(+ 광상 미확인 26)을 하한 점수(LCB_pen) 기준으로 매기고, 「명함 제한 없음」을 켜면 valid06 전체 1,442조합(+ 광상 미확인 226)을 별도 엔진(mmr_v61_unrestricted · UNRESTRICTED 배지)으로 보여 줍니다. 두 점수는 섞지 않습니다.</dd>
+    <dt>MMR v6.1</dt><dd>04 MMR의 현행 4인 파티 MMR입니다. 명함 제한 없음(valid06 전체 1,442조합 + 광상 미확인 226)을 별도 엔진(mmr_v61_unrestricted · UNRESTRICTED 배지)으로 보여 줍니다. 02 레이드의 명함 확인(427조합)과는 별개입니다.</dd>
   </dl>
 </details>
 
@@ -9620,25 +9617,7 @@ function v6FixName(n){
   return s;
 }
 function v6DefsReady(){ return !!(window.MMRV61 && window.MMRV61.combos && window.MMRV61_UN && window.MMRV61_UN.combos); }
-function v6ToggleOn(){
-  try{
-    var v = window.localStorage.getItem('v6_un_on');
-    if (v === '1') return true;
-    if (v === '0') return false;
-    if (window.localStorage.getItem('mv6_on') === '1') return true;
-    if (window.localStorage.getItem('r6_on') === '1') return true;
-  }catch(e){}
-  return false;
-}
-function v6ToggleSet(on){
-  on = !!on;
-  try{
-    window.localStorage.setItem('v6_un_on', on ? '1' : '0');
-    window.localStorage.setItem('r6_on', on ? '1' : '0');
-    window.localStorage.setItem('mv6_on', on ? '1' : '0');
-  }catch(e){}
-  try{ window.dispatchEvent(new window.CustomEvent('v6-unified-toggle', { detail: { on: on } })); }catch(e){}
-}
+function v6ToggleOn(){ return true; }   /* r55 — 01 보유는 항상 명함 제한 없음(전체 표본 mmr_v61_unrestricted) 전용 */
 /* ── r43 01 구버전 포함 — `명함 제한 없음`과 완전히 별개 토글 (브라우저 오늘 날짜 − 1년 동적 판정) ──
    판정: ① 대표 표본 clear_time(OLDVER_MAP.ct[조합키]) 있으면 clear_time >= cutoff → 최신(구버전 아님)
          ② clear_time 없으면 콤보 버전(4인 ver 중 최신) 출시일(OLDVER_MAP.ver_rel) >= cutoff → 최신
@@ -10209,12 +10188,6 @@ function v6PartyCycle(){
   }
   return out;
 }
-window.addEventListener('v6-unified-toggle', function(e){
-  var on = !!(e && e.detail && e.detail.on);
-  try{ var vcb = document.getElementById('own-v6'), vlab = document.getElementById('own-v6-lab'); if (vcb) vcb.checked = on; if (vlab) vlab.setAttribute('data-on', on ? '1' : '0'); }catch(_e){}
-  try{ if (typeof renderOwn === 'function') renderOwn(); }catch(_e){}
-  try{ if (typeof reapplyAll === 'function') reapplyAll(); }catch(_e){}
-});
 window.addEventListener('v6-oldver-toggle', function(e){
   var on = !!(e && e.detail && e.detail.on);
   try{ var ocb = document.getElementById('own-old'), olab = document.getElementById('own-old-lab'); if (ocb) ocb.checked = on; if (olab) olab.setAttribute('data-on', on ? '1' : '0'); }catch(_e){}
@@ -13608,9 +13581,6 @@ function partyApply(){
   if(cb) cb.checked=!!PT.on;
   if(lab) lab.setAttribute('data-on', PT.on?'1':'0');
   if(cb) cb.setAttribute('aria-checked', PT.on?'true':'false');
-  var vcb=$('#own-v6'), vlab=$('#own-v6-lab'), _von=v6ToggleOn();
-  if(vcb) vcb.checked=_von;
-  if(vlab) vlab.setAttribute('data-on', _von?'1':'0');
   var ocb0=$('#own-old'), olab0=$('#own-old-lab'), _oldon=v6OldIncludeOn();
   if(ocb0) ocb0.checked=_oldon;
   if(olab0) olab0.setAttribute('data-on', _oldon?'1':'0');
@@ -13645,10 +13615,6 @@ function bindParty(){
   var lcb=$('#own-loan'), llab=$('#own-loan-lab');
   function paintLoan(){ var on=(PT.loan!==false); if(lcb) lcb.checked=on; if(llab) llab.setAttribute('data-on', on?'1':'0'); }
   paintLoan();
-  var vcb=$('#own-v6'), vlab=$('#own-v6-lab');
-  function paintV6(){ var on=v6ToggleOn(); if(vcb) vcb.checked=on; if(vlab) vlab.setAttribute('data-on', on?'1':'0'); }
-  paintV6();
-  if(vcb) vcb.onchange=function(){ v6ToggleSet(!!vcb.checked); };
   var ocbO=$('#own-old'), olabO=$('#own-old-lab');
   function paintOldVer(){ var on=v6OldIncludeOn(); if(ocbO) ocbO.checked=on; if(olabO) olabO.setAttribute('data-on', on?'1':'0'); }
   paintOldVer();
@@ -19078,22 +19044,16 @@ button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible,
     var lab=r5StageLabel(st); if(!lab) return '';
     return '<i class="m7st ov '+r5StageCls(st)+'" data-v61-stage="'+esc(String(st))+'" title="'+esc((nm?nm+' — ':'')+lab+' · 광상 단계별 점수·순위는 합산하지 않습니다')+'">'+lab+'</i>';
   }
-  /* r43 v6 01 연동 — `명함 제한 없음` 전역 상태 (01·02·07 공유: v6_un_on · 구 키 r6_on/mv6_on 호환) */
-  function v6OnRead() {
-    var v = lsGet('v6_un_on', null);
-    if (v === '1') return true;
-    if (v === '0') return false;
-    return lsGet('mv6_on', '0') === '1' || lsGet('r6_on', '0') === '1';
-  }
-  function v6OnWrite(on) {
+  /* r55 — 02 레이드 `명함 제한 없음` 토글은 02 전용 로컬 상태(r6_un_on · 기본 OFF=명함 확인). 01·04 MMR과 공유하지 않는다. */
+  function r6UnRead() { return lsGet('r6_un_on', '0') === '1'; }
+  function r6UnWrite(on) {
     on = !!on;
-    lsSet('v6_un_on', on ? '1' : '0');
-    lsSet('r6_on', on ? '1' : '0');
-    lsSet('mv6_on', on ? '1' : '0');
-    try { window.dispatchEvent(new CustomEvent('v6-unified-toggle', { detail: { on: on } })); } catch (e) {}
+    lsSet('r6_un_on', on ? '1' : '0');
+    R6.on = on;
+    r6Render();
   }
   var R6 = {
-    on: v6OnRead(),
+    on: r6UnRead(),
     legacy: lsGet('r6_legacy', '0') === '1',
     mode: lsGet('r6_mode', 'manual') === 'auto' ? 'auto' : 'manual',
     boss: lsGet('r6_boss', ''),
@@ -19381,7 +19341,7 @@ button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible,
         + '<span class="r6fck" aria-hidden="true">' + (on ? '✓' : '') + '</span>'
         + '<span class="r6ftxt"><span class="r6flab">' + lab + '</span><span class="r6fdesc">' + desc + '</span></span></button>';
     }
-    return opt('un', R6.on, '명함 제한 없음', '끔 = 명함 확인 표본만 · 켬 = 전체 실측 표본 · 01·07과 같은 설정')
+    return opt('un', R6.on, '명함 제한 없음', '끔 = 명함 확인 표본만 · 켬 = 전체 실측 표본 · 02 전용(01·04와 별개)')
       + opt('legacy', R6.legacy, '랭킹 영상만', '기존 02 레이드 랭킹 영상 전용 표(참고)로 보기')
       + opt('old', oldOn, '구버전 포함', '오늘 기준 1년 이전 조합도 함께 표시 · 01·07과 같은 설정')
       + opt('dealer', R6.dealer, '딜러별 보기', '3보스 합산 랭킹을 딜러별로 묶어 보기');
@@ -19652,7 +19612,7 @@ button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible,
       var fo = t.closest('[data-r6f]');
       if (fo) {
         var k = fo.getAttribute('data-r6f');
-        if (k === 'un') { v6OnWrite(!R6.on); }
+        if (k === 'un') { r6UnWrite(!R6.on); }
         else if (k === 'legacy') { R6.legacy = !R6.legacy; lsSet('r6_legacy', R6.legacy ? '1' : '0'); r6Render(); }
         else if (k === 'old') {
           var o2 = r6OldOn();
@@ -19697,7 +19657,7 @@ button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible,
   };
 
 /* ════════════════════════════ 07 MMR v6 (MMRV6 / MMRV6_UN) ════════════════════════════ */
-  var M6 = { on: v6OnRead(), q: '' };
+  var M6 = { q: '' };   /* r55 — 04 MMR은 항상 명함 제한 없음(전체 표본 mmr_v61_unrestricted) 전용 */
 
   function m6BadgeHtml(b) {
     var cls = 'mv6bg';
@@ -19798,7 +19758,7 @@ button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible,
     var host = document.getElementById('mv6-body');
     var cardHost = document.getElementById('mv6-cards');
     if (!host || !P) return;
-    var useUn = M6.on && !!U;
+    var useUn = !!U;
     var src = useUn ? U : P;
     var q = String(M6.q || '').trim().toLowerCase();
     var toks = q ? q.split(/\s+/).filter(Boolean) : [];
@@ -19861,16 +19821,10 @@ button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible,
     if (ldet) ldet.open = !!(toks.length && !mainRows.length && legRows.length);
     if (udet) udet.open = !!(toks.length && !mainRows.length && !legRows.length && unkRows.length);
 
-    var btn = document.getElementById('mv6-toggle');
-    if (btn) {
-      btn.setAttribute('aria-pressed', M6.on ? 'true' : 'false');
-      btn.innerHTML = (M6.on ? '☑' : '☐') + ' 명함 제한 없음';
-    }
     var root = document.getElementById('mmr-v6');
     if (root) root.setAttribute('data-mv6', useUn ? 'on' : 'off');
     var sub = document.getElementById('mv6-sub');
     var cnt = document.getElementById('mv6-count');
-    var note = document.getElementById('mv6-note');
     var nAll = formalAll.length.toLocaleString('ko-KR');
     var nUnk = unkAll.length.toLocaleString('ko-KR');
     var nTxt = formal.length.toLocaleString('ko-KR');
@@ -19882,28 +19836,9 @@ button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible,
     if (cnt) cnt.textContent = toks.length
       ? ('검색 결과 ' + nTxt + '조합 / 전체 ' + nAll + '조합')
       : ('전체 ' + nAll + '조합 (+ 광상 미확인 ' + nUnk + ' · LEGACY ' + legRows.length + ' 접힘) · 점수 높은 순');
-
-    if (note) {
-      var pr = src.prior_refit || {};
-      if (useUn) {
-        note.innerHTML = '<b>ON — 명함 제한 없음 (UNRESTRICTED)</b> · 별도 엔진 <b>mmr_v61_unrestricted</b> · 별도 Prior(μ0 ' + fx(pr.mu0_all) + ' · σ ' + fx(pr.sigma_all, 3) + ' · τ ' + fx(pr.tau_all, 3) + ') · valid06 3,987표본 전체 <b>' + nAll + '조합</b> (+ 광상 미확인 ' + nUnk + ') 랭킹 · 모든 행에 <b>UNRESTRICTED</b> 배지 강제. '
-          + '<b>정식 명함 확인 점수·순위와 절대 혼합하지 않습니다.</b> 배지: UNRESTRICTED · MISS_PENALTY · LOW_N · LEGACY. '
-          + '표시 점수는 이 엔진의 최저 0점 · 최고 1,000점 선형 환산이며(1위 = 1,000점), 순위·정렬은 원래 하한 점수 기준 그대로입니다.';
-      } else {
-        var ps = src.p_miss_summary || {};
-        var capN = Number(ps.saturated) || 0, capPct = Number(ps.saturated_pct) || 0, penN = Number(ps.penalized) || 0;
-        note.innerHTML = '<b>OFF — 명함 확인 정식</b> · <b>' + nAll + '조합</b> (+ 광상 미확인 ' + nUnk + ') · 하한 점수 = θ̂ − 1.2816·SE − 결측 확률 (α_miss 0.12 · P_cap 0.60 · n_cap 3 · Prior μ0 ' + fx(pr.mu0_p0) + ' · σ ' + fx(pr.sigma_p0) + ' · τ ' + fx(pr.tau_p0) + '). 배지: MISS_PENALTY · LOW_N. '
-          + '<b>결측 감점 포화율 ' + capPct + '%</b> (' + intTxt(capN) + '/' + intTxt(penN) + '조합 · v6 81.5% → 39.51%). '
-          + '<b>구버전·저표본 (LEGACY)</b> — 최대 버전 3.2 미만 또는 유효 표본 0.1 미만 — 은 아래 접힘으로 분리했습니다. '
-          + '<b>구버전끼리 순서가 뒤집히는 경우가 있어 이 검증 항목은 예외로 승인하고 참고 지표만으로 다룹니다</b>. 광상 단계별 점수·순위는 합산하지 않습니다. '
-          + '<b>표시 점수는 이 엔진의 최저 0점 · 최고 1,000점 선형 환산</b>이며(1위 = 1,000점), 순위·정렬은 원래 하한 점수 기준 그대로입니다.';
-      }
-    }
   }
 
   function m6Bind() {
-    var btn = document.getElementById('mv6-toggle');
-    if (btn) btn.onclick = function () { v6OnWrite(!M6.on); };
     var qi = document.getElementById('mv6-q');
     if (qi) {
       var qtm = null;
@@ -19935,13 +19870,6 @@ button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible,
     }
   }
 
-  window.addEventListener('v6-unified-toggle', function (e) {
-    var on = !!(e && e.detail && e.detail.on);
-    R6.on = on;
-    M6.on = on;
-    r6Render();
-    m6Render();
-  });
   window.addEventListener('v6-oldver-toggle', function () { try { r6Render(); } catch (e) {} });
 
   /* ── init ── */
