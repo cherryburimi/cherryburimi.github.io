@@ -9029,32 +9029,72 @@ function ownExportObj(){
 }
 function ownExportText(){ try{ return JSON.stringify(ownExportObj()); }catch(e){ return ''; } }
 
+function ownImportNames(list, out){
+  if(list==null) return;
+  if(Object.prototype.toString.call(list)!=='[object Array]'){
+    if(typeof list==='string' || typeof list==='number'){ list=[list]; }
+    else if(typeof list==='object'){ list=[list]; }
+    else return;
+  }
+  list.forEach(function(x){
+    if(x==null) return;
+    if(typeof x==='string' || typeof x==='number'){
+      var nm=String(x).trim(); if(!nm) return;
+      out.named++;
+      var id=ownIdFlexible(nm);
+      if(!id){ if(out.bad.length<40) out.bad.push(nm); return; }
+      if(!out.seen[id]){ out.seen[id]=1; out.ids.push(id); }
+      return;
+    }
+    if(typeof x==='object'){
+      if(Object.prototype.toString.call(x)==='[object Array]'){ ownImportNames(x, out); return; }
+      /* 이름/보유 필드가 있는 객체 배열·맵 형태도 인식 */
+      var cand=['ko','name','이름','char','character','캐릭터','en','id'];
+      for(var ci=0; ci<cand.length; ci++){ var v=x[cand[ci]]; if(typeof v==='string' && v.trim()){ ownImportNames([v], out); return; } }
+      for(var k in x){ if(!Object.prototype.hasOwnProperty.call(x,k)) continue; if(x[k]===true || (typeof x[k]==='number' && x[k]>0)) ownImportNames([k], out); }
+      return;
+    }
+  });
+}
+/* r51 — JSON 파일 모양을 가리지 않고 읽는다:
+   · 내보내기 JSON {app, v, own:[...], lov, fav} · 문자열 배열 · 객체 배열 [{name|ko|en|id}] · {이름: 1} 맵
+   · 저장 레코드 형태 {v, o:{...}, l:{...}, f:{...}} · {own:{이름:1}} · {보유:[...]} / {characters:[...]} 등 임의 키 */
 function ownImportParse(text){
   var t=String(text==null? '':text).replace(/^\uFEFF/,'').replace(/^RV1999:/i,'').trim();
   if(!t) return {ok:false, msg:'불러올 내용이 비어 있습니다.'};
   var raw=null;
   try{ raw=JSON.parse(t); }catch(e){ raw=null; }
-  var list=[], lov={}, fav=[];
+  var lov={}, fav=[];
+  var out={ids:[], seen:{}, bad:[], named:0};
+  function takeLovObj(o){ if(o && typeof o==='object'){ Object.keys(o).forEach(function(k){ if(!lov[k]) lov[k]=o[k]; }); } }
   if(raw && typeof raw==='object'){
     if(Object.prototype.toString.call(raw)==='[object Array]'){
-      list=raw.slice();
+      ownImportNames(raw, out);
     }else{
-      list=(Object.prototype.toString.call(raw.own)==='[object Array]')? raw.own.slice() : [];
-      if(raw.lov && typeof raw.lov==='object') lov=raw.lov;
-      if(Object.prototype.toString.call(raw.fav)==='[object Array]') fav=raw.fav.slice();
+      /* 내보내기/저장 레코드 공통 키 */
+      if(Object.prototype.toString.call(raw.own)==='[object Array]') ownImportNames(raw.own, out);
+      else if(raw.own && typeof raw.own==='object') ownImportNames(raw.own, out);
+      if(raw.o && typeof raw.o==='object' && Object.prototype.toString.call(raw.o)!=='[object Array]') ownImportNames(raw.o, out);
+      takeLovObj(raw.lov); takeLovObj(raw.l);
+      var favArr=(Object.prototype.toString.call(raw.fav)==='[object Array]')? raw.fav : ((Object.prototype.toString.call(raw.f)==='[object Array]')? raw.f : []);
+      fav=favArr.slice();
+      if(!out.ids.length){
+        /* own/o 가 없으면 모든 배열/객체 값을 이름 목록 후보로 훑는다 */
+        ['owned','holdings','characters','chars','보유','캐릭터','list','items','data','roster'].forEach(function(k){ if(raw[k]!=null) ownImportNames(raw[k], out); });
+        if(!out.ids.length){
+          Object.keys(raw).forEach(function(k){
+            var v=raw[k];
+            if(Object.prototype.toString.call(v)==='[object Array]') ownImportNames(v, out);
+            else if(v && typeof v==='object' && ['meta','gacha','info'].indexOf(k)<0) ownImportNames(v, out);
+          });
+        }
+        if(!out.ids.length && !Object.keys(lov).length) ownImportNames([raw], out);
+      }
     }
   }else{
-    list=t.split(/[,;\n\r]+/);
+    ownImportNames(t.split(/[,;\n\r]+/), out);
   }
-  var ids=[], seen={}, bad=[], lovOut={}, favOut=[], nNamed=0;
-  list.forEach(function(x){
-    var nm=String(x==null? '':x).trim(); if(!nm) return;
-    nNamed++;
-    var id=ownIdFlexible(nm);
-    if(!id){ if(bad.length<40) bad.push(nm); return; }
-    if(seen[id]) return;
-    seen[id]=1; ids.push(id);
-  });
+  var ids=out.ids.slice(), lovOut={}, favOut=[];
   Object.keys(lov).forEach(function(k){
     var id=ownIdOf(k) || (ownIdInRoster(k)? k : '');
     var n=Number(lov[k]);
@@ -9064,9 +9104,8 @@ function ownImportParse(text){
     var id=ownIdOf(k) || (ownIdInRoster(k)? k : '');
     if(id && favOut.indexOf(id)<0) favOut.push(id);
   });
-  return {ok:true, ids:ids, lov:lovOut, fav:favOut, bad:bad, named:nNamed};
-}
-function ownImportApply(res, replace){
+  return {ok:true, ids:ids, lov:lovOut, fav:favOut, bad:out.bad, named:out.named};
+}function ownImportApply(res, replace){
   var total=0, lv=0, favN=0, mx=0;
   if(replace){ REC.o={}; REC.l={}; REC.f={}; }
   res.ids.forEach(function(id){ REC.o[id]=1; total++; });
@@ -9370,6 +9409,16 @@ function ownIdFlexible(nm){
   if(id) return id;
   var key=ownNormName(raw);
   if(!key) return '';
+  /* r51 — 로스터에 보이는 이름(ownName·ko·en·zh)과 정확히 같으면 퍼지 매칭보다 먼저 확정
+     (예: '은빛 이글' 이 부분문자열 '이글'→Eagle 로 잘못 매칭되던 문제) */
+  try{
+    var _cs=OWN.chars||[];
+    for(var _ci=0; _ci<_cs.length; _ci++){
+      var _c=_cs[_ci], _dn='';
+      try{ _dn=ownName(_c); }catch(e){ _dn=_c.ko||''; }
+      if(key===ownNormName(_dn) || key===ownNormName(_c.ko||'') || key===ownNormName(_c.en||'') || key===ownNormName(_c.zh||'')) return _c.id;
+    }
+  }catch(e){}
   var A=OWN.alias||{}, a, nb, best='', bestLen=0;
   for(a in A){
     if(!A.hasOwnProperty(a)) continue;
@@ -9735,7 +9784,7 @@ function v6CardState(p){
         tip: '광상 미확인(v6.1 명함 제한 없음 226키 · 순위 미집계 unk_rank #' + v.unRank + ')' };
     }
     if (v.p0) return { cls: 'p0', txt: '명함 확인', rk: v.p0Rank, lcb: v.p0Lcb, badges: v.p0Badges || [],
-      tip: 'MMR v6.1 정식(명함 확인) · 하한 점수 순위 #' + v.p0Rank + ' (427조합)' };
+      tip: 'MMR v6.1 정식(명함 확인) · 순위 #' + v.p0Rank + ' (427조합)' };
     if (v.p0Unk) return { cls: 'ref', txt: '참고 · 광상 미확인', rk: v.p0UnkRank, lcb: v.p0UnkLcb, badges: v.badges || [],
       tip: '광상 미확인(v6.1 정식 427조합 밖 · unk_rank #' + v.p0UnkRank + ')' };
     return { cls: 'ref', txt: '참고 · 비명함/미확인', rk: v.unRank, lcb: v.unLcb, badges: v.badges || [],
@@ -9744,29 +9793,15 @@ function v6CardState(p){
   if (on) return { cls: 'un', txt: '명함 제한 없음', rk: v.unRank, lcb: v.unLcb, badges: v.badges || [],
     tip: '명함 제한 없음(1,471조합) · 순위 #' + v.unRank + ' · 정식(명함 확인) 416조합과 비교하지 않습니다' };
   if (v.p0) return { cls: 'p0', txt: '명함 확인', rk: v.p0Rank, lcb: v.p0Lcb, badges: v.p0Badges || [],
-    tip: 'MMR v6 정식(명함 확인) · 하한 점수 순위 #' + v.p0Rank + ' (416조합)' };
+    tip: 'MMR v6 정식(명함 확인) · 순위 #' + v.p0Rank + ' (416조합)' };
   return { cls: 'ref', txt: '참고 · 비명함/미확인', rk: v.unRank, lcb: v.unLcb, badges: v.badges || [],
     tip: 'MMR v6 1,471조합의 참고 조합 — 정식(명함 확인) 416조합과 섞지 않고 후순위로 표시' };
 }
 function v6CardBarHTML(p, b){
   var st = v6CardState(p); if (!st) return '';
-  var v = p.__v6;
   function fx(x, d){ var n = Number(x); return isFinite(n) ? n.toFixed(d) : '—'; }
-  var bgs = st.badges || [];
-  var pre = (st.cls === 'ref') ? '참고 점수(정식 427조합과 비교 불가) · ' : '';
-  var det = [];
-  det.push('유효 표본 ' + fx(v.nEff, 2) + ' (표본 ' + (v.nSamples == null ? '—' : v.nSamples) + '건)');
-  det.push('결측 ' + (v.missing == null ? '—' : v.missing) + '보스 · 결측 감점 확률 ' + fx(v.pMiss, 4));
-  det.push('딜러 ' + (v.dealer || '미상'));
-  if (bgs.indexOf('MISS_PENALTY') >= 0) det.push('보정 — 보스 결측 감점');
-  if (bgs.indexOf('LOW_N') >= 0) det.push('보정 — 유효 표본 적음');
-  if (bgs.indexOf('LEGACY') >= 0) det.push('구버전·저표본 (최대 버전 3.2 미만 또는 유효 표본 0.1 미만)');
-  if (v.stage_sig) det.push('광상 단계 서명 ' + v.stage_sig);
-  det.push('하한 점수 = 추정 점수 − 신뢰 오차 − 결측 감점');
   return '<div class="v6bar" data-v6bar="' + st.cls + '">'
-    + '<b>#' + st.rk + ' · 하한 점수 ' + fx(st.lcb, 4) + '</b>'
-    + '<i>' + esc(pre + '표본 ' + (v.nSamples == null ? '—' : v.nSamples) + ' · 딜러 ' + (v.dealer || '미상')) + '</i>'
-    + '<details class="v6det"><summary>점수 상세</summary><div class="v6detbody">' + esc(det.join(' · ')) + '</div></details>'
+    + '<b>#' + st.rk + ' · ' + fx(st.lcb, 4) + '</b>'
     + '</div>';
 }
 /* ═══════════ r46 — 01 파티 계열(아키타입) v2 · 계열 필터 · 1·2·3·4 변동 파츠 ═══════════
@@ -9791,12 +9826,15 @@ function archOfParty(p){
   if(p.__v6 && p.__v6.arch) return p.__v6.arch;
   return '';
 }
-function archChipsHTML(){
+function archChipsHTML(counts){
   var A=archData(); if(!A) return '';
   var cur=V6_ARCH_FILTER||'';
+  var total=0; if(counts){ for(var ck in counts){ if(Object.prototype.hasOwnProperty.call(counts,ck)) total+=counts[ck]; } }
   var h='<div class="archbar" id="own-arch" role="group" aria-label="파티 계열 필터"><span class="archlab">계열</span><div class="chips archchips">';
   PARTY_ARCH_CHIPS.forEach(function(it){
-    h+='<button type="button" class="chip archchip" data-arch-f="'+esc(it[0])+'" aria-pressed="'+(cur===it[0]?'true':'false')+'">'+esc(it[1])+'</button>';
+    var f=it[0], n=(f==='')? total : ((counts && counts[f]!=null)? counts[f] : 0);
+    var zero=(n===0 && !(f==='' && cur==='' && !counts));
+    h+='<button type="button" class="chip archchip'+(zero?' is-zero':'')+'" data-arch-f="'+esc(f)+'" data-zero="'+(zero?'1':'0')+'" data-n="'+n+'" aria-pressed="'+(cur===f?'true':'false')+'"'+(zero?' aria-disabled="true"':'')+' title="'+esc(it[1])+' '+n+'개">'+esc(it[1])+'<span class="n">'+n+'</span></button>';
   });
   return h+'</div></div>';
 }
@@ -9874,6 +9912,178 @@ function archSwitchCard(toPid){
   tgt.classList.remove('arch-hidden');
   try{ tgt.scrollIntoView({ block:'nearest' }); }catch(e){}
 }
+/* ═══════════ r51 — 1·2·3·4 세트 버튼 원복 + 비중복 첫 화면 + 더 보기 ═══════════
+   r42(MMR v6 전환 전)의 1·2·3·4 세트 버튼 방식을 MMR v6.1 데이터 구조 위에서 되살린다.
+   같은 계열·같은 등급 안에서 3인 고정 + 1자리 교체가 되는 조합을 한 카드의 세트 1..4 로 묶는다(랭크순).
+   세트 번호는 PT.activeSetByPid[repPid] 로 기억하고 partySelectSet 이 그대로 담당한다. */
+var R51_PARTY_N = 0;
+function r51OwnSum(have, nparty){
+  var el=$('#own-sum'); if(!el) return;
+  var h='<span class="sub">보유 <b>'+have+'</b>명';
+  if(nparty!=null) h+=' · 파티 <b>'+nparty+'</b>개';
+  el.innerHTML=h+'</span>';
+}
+function r51GroupCards(list){
+  var items=[], idx={};
+  (list||[]).forEach(function(b, ii){
+    var p=b&&b.p; if(!p) return;
+    var arch=archOfParty(p)||''; if(!arch) return;
+    var st=v6CardState(p); if(!st) return;
+    var mem=(p.members||[]).map(partyBaseKey);
+    if(mem.length!==4) return;
+    items.push({ii:ii, b:b, pid:String(p.id||p.name), arch:arch, tier:st.cls, mem:mem});
+  });
+  items.forEach(function(it){
+    for(var k=0;k<4;k++){
+      var trio=it.mem.slice(0,k).concat(it.mem.slice(k+1)).slice().sort().join('|');
+      var key=it.arch+'§'+it.tier+'§'+trio;
+      (idx[key]=idx[key]||[]).push(it);
+    }
+  });
+  var cands=[];
+  for(var kk in idx){ if(idx[kk].length>=2) cands.push({key:kk, v:idx[kk]}); }
+  cands.sort(function(a,b){ return (b.v.length-a.v.length) || (a.key<b.key?-1:(a.key>b.key?1:0)); });
+  var assigned={}, groups=[];
+  cands.forEach(function(c){
+    var free=c.v.filter(function(it){ return assigned[it.ii]===undefined; });
+    if(free.length<2) return;
+    free.sort(function(x,y){ return x.ii-y.ii; });
+    var gi=groups.length;
+    groups.push({ id:'gs'+(gi+1), key:c.key, arch:c.v[0].arch, items:free });
+    free.forEach(function(it){ assigned[it.ii]=gi; });
+  });
+  var cards=[];
+  (list||[]).forEach(function(b, ii){
+    var p=b&&b.p; if(!p) return;
+    var gi=assigned[ii];
+    if(gi===undefined){
+      cards.push({ id:'', arch:archOfParty(p)||'', sets:[{ b:b, pid:String(p.id||p.name), ii:ii }], single:1 });
+      return;
+    }
+    var g=groups[gi];
+    if(g.emitted) return;
+    g.emitted=1;
+    var sets=g.items.slice(0, PSET_MAX).map(function(it){ return { b:it.b, pid:it.pid, ii:it.ii }; });
+    sets.forEach(function(st, si){ st.set=si+1; });
+    cards.push({ id:g.id, arch:g.arch, sets:sets, key:g.key });
+    if(g.items.length > PSET_MAX){
+      g.items.slice(PSET_MAX).forEach(function(it){
+        cards.push({ id:'', arch:g.arch, sets:[{ b:it.b, pid:it.pid, ii:it.ii }], single:1 });
+      });
+    }
+  });
+  cards.sort(function(a,b){ return (a.sets[0].ii||0)-(b.sets[0].ii||0); });
+  return cards;
+}
+function r51CardChars(card){
+  var out=[], seen={};
+  ((card && card.sets)||[]).forEach(function(st){
+    var mem=(st.b && st.b.p && st.b.p.members)||[];
+    mem.forEach(function(nm){ var k=partyBaseKey(nm); if(k && !seen[k]){ seen[k]=1; out.push(k); } });
+  });
+  return out;
+}
+function r51ViewDef(card, setNo, repB){
+  var n=card.sets.length;
+  var entry=card.sets[setNo-1]||card.sets[0];
+  var vp=entry.b && entry.b.p; if(!vp) return null;
+  if(n<2) return vp;
+  var base=partyBaseKey;
+  var order=(repB && repB.order && repB.order.length===4) ? repB.order.slice() : ((card.sets[0].b.p.members||[]).slice());
+  function alignFor(k){
+    var mm=card.sets[k-1].b.p, mem=(mm.members||[]).slice();
+    var extras=mem.filter(function(nm){ return !order.some(function(r){ return base(r)===base(nm); }); });
+    return order.map(function(rn){
+      for(var i=0;i<mem.length;i++){ if(base(mem[i])===base(rn)) return mem[i]; }
+      return extras.shift() || rn;
+    });
+  }
+  function roleOfName(mm, nm){
+    var core=mm.core||[];
+    for(var i=0;i<core.length;i++){
+      var c=core[i], cn=Array.isArray(c)?c[0]:((c&&c.name)||''), cr=Array.isArray(c)?c[1]:((c&&c.role)||'');
+      if(base(cn)===base(nm)) return cr||'';
+    }
+    var rr=null; try{ rr=roleOf(nm)||[]; }catch(e){ rr=[]; }
+    return rr.length? rr[0] : '서폿';
+  }
+  var lineups=[], allSets=[];
+  for(var k=1;k<=n;k++){
+    allSets.push(k);
+    var am=alignFor(k), mm=card.sets[k-1].b.p;
+    lineups.push({ set:k, members:am, roles:am.map(function(nm){ return roleOfName(mm, nm); }) });
+  }
+  var cur=lineups[setNo-1]||lineups[0];
+  var v={};
+  for(var kk in vp){ if(Object.prototype.hasOwnProperty.call(vp,kk)) v[kk]=vp[kk]; }
+  v.id=card.sets[0].pid;
+  v.core=cur.members.map(function(nm,i){ return [nm, cur.roles[i]||'']; });
+  v.coreSets=cur.members.map(function(){ return allSets.slice(); });
+  v.slots=[];
+  v.lineups=lineups;
+  v.totalSets=n; v.vsets=n;
+  v.isFixedLineup=false;
+  return v;
+}
+function r51VarSlotNo(card, b, cardSet){
+  if(!(card && card.sets && card.sets.length>1)) return 0;
+  var base=partyBaseKey, common={};
+  (card.sets[0].b.p.members||[]).forEach(function(nm){ common[base(nm)]=1; });
+  card.sets.forEach(function(st){
+    var cur={}; (st.b.p.members||[]).forEach(function(nm){ cur[base(nm)]=1; });
+    Object.keys(common).forEach(function(k){ if(!cur[k]) delete common[k]; });
+  });
+  var no=0;
+  (b.core||[]).forEach(function(c){ if(!no && common[base(c.name)]===undefined) no=Number(c.no)||0; });
+  if(no) return no;
+  /* 광상 단계만 다른 세트 — 단계가 갈리는 캐릭터의 자리 */
+  function stMap(mm){ var m={}, st=(mm.__v6&&mm.__v6.stages)||[]; (mm.members||[]).forEach(function(nm,i){ m[base(nm)]=st[i]||0; }); return m; }
+  var sm0=stMap(card.sets[0].b.p), names=Object.keys(sm0), diff='';
+  for(var i=0;i<names.length && !diff;i++){
+    for(var k=1;k<card.sets.length;k++){
+      var smk=stMap(card.sets[k].b.p);
+      if((smk[names[i]]||0)!==(sm0[names[i]]||0)){ diff=names[i]; break; }
+    }
+  }
+  if(diff){ (b.core||[]).forEach(function(c){ if(!no && base(c.name)===diff) no=Number(c.no)||0; }); }
+  return no;
+}
+function r51SetChipsHTML(card, activeSet, p, exclPid){
+  var h='<span class="archvlab" aria-hidden="true">교체</span>';
+  var base=partyBaseKey, common={};
+  (card.sets[0].b.p.members||[]).forEach(function(nm){ common[base(nm)]=1; });
+  card.sets.forEach(function(st){
+    var cur={}; (st.b.p.members||[]).forEach(function(nm){ cur[base(nm)]=1; });
+    Object.keys(common).forEach(function(k){ if(!cur[k]) delete common[k]; });
+  });
+  function stMap(mm){ var m={}, st=(mm.__v6&&mm.__v6.stages)||[]; (mm.members||[]).forEach(function(nm,i){ m[base(nm)]=st[i]||0; }); return m; }
+  var stageDiff='';
+  (function(){
+    var sm0=stMap(card.sets[0].b.p), names=Object.keys(sm0);
+    for(var i=0;i<names.length && !stageDiff;i++){
+      for(var k=1;k<card.sets.length;k++){
+        var smk=stMap(card.sets[k].b.p);
+        if((smk[names[i]]||0)!==(sm0[names[i]]||0)){ stageDiff=names[i]; break; }
+      }
+    }
+  })();
+  card.sets.forEach(function(st, si){
+    var k=si+1, mm=st.b.p, mem=(mm.members||[]).slice();
+    var extras=mem.filter(function(nm){ return common[base(nm)]===undefined; });
+    var pick=extras.length? extras[0] : (stageDiff || mem[0]);
+    var mi=-1; for(var q=0;q<mem.length;q++){ if(base(mem[q])===base(pick)){ mi=q; break; } }
+    var stg=0; if(mi>=0){ var sts=(mm.__v6&&mm.__v6.stages)||[]; stg=sts[mi]||0; }
+    var lab=v61StageLabel(stg);
+    var disp=pick; try{ disp=koName(pick)||pick; }catch(e){ disp=pick; }
+    var on=(k===activeSet);
+    var conf=false; try{ conf = p ? partySetConflict(p, k, exclPid) : false; }catch(e){ conf=false; }
+    var ttl=disp+(lab? ' · '+lab : '')+' — 이 변동 조합으로 전환';
+    if(conf) ttl+=' (편성 중인 다른 파티와 캐릭터가 겹칩니다)';
+    h+='<button type="button" class="palt archvar'+(conf?' is-over':'')+'" data-set-btn="'+k+'" data-pid="'+esc(card.sets[0].pid)+'"'+(conf?' disabled aria-disabled="true"':'')+' aria-pressed="'+(on?'true':'false')+'" aria-label="'+esc(ttl)+'" title="'+esc(ttl)+'">'
+      + partyFaceHTML(pick) + (lab? '<i class="avst '+v61StageCls(stg)+'">'+esc(lab)+'</i>' : '') + '</button>';
+  });
+  return h;
+}
 function v6FeasiblePool(){
   try{ partyLockRefresh(); }catch(e){}
   var out = [], uni = partyUniverse();
@@ -9901,7 +10111,6 @@ function v6FeasiblePool(){
 function v6PartyCycle(){
   var on = v6ToggleOn();
   var pool = v6FeasiblePool();
-  if (V6_ARCH_FILTER) pool = pool.filter(function(p){ return archOfParty(p) === V6_ARCH_FILTER; });
   pool.sort(function(a, b){
     var ta = v6TierOf(a, on), tb = v6TierOf(b, on);
     if (ta !== tb) return ta - tb;
@@ -11646,28 +11855,30 @@ try{ window.__ownRefProxyToggle=function(){ OWN_PROXY_HIDE=!OWN_PROXY_HIDE; try{
 function partyHTML(){
   var host=$('#own-parties');
   if(!host) return;
-  if(!PT.on){ host.hidden=true; host.innerHTML=''; return; }
+  if(!PT.on){ host.hidden=true; host.innerHTML=''; try{ R51_PARTY_N=0; var _hv0=(OWN.chars||[]).filter(function(c){ return ownOn(c.id); }).length; r51OwnSum(_hv0, null); }catch(e){} return; }
   var allList=partyList();
-  var list=allList;
-  if(OV.tags && OV.tags.length) list=list.filter(partyTagOk);
-  if(V6_ARCH_FILTER) list=list.filter(function(b){ return archOfParty(b && b.p) === V6_ARCH_FILTER; });
+  var baseList=allList;
+  if(OV.tags && OV.tags.length) baseList=baseList.filter(partyTagOk);
   host.hidden=false;
-  /* r50 — LEGACY(구버전·저표본: n_eff<0.1 또는 최대 버전<3.2, 2.7 단독 포함)는 기본 접힘/하단 분리 */
-  var _legacyList=list.filter(function(b){ return !!(b && b.p && b.p.__v6 && b.p.__v6.legacy); });
-  list=list.filter(function(b){ return !(b && b.p && b.p.__v6 && b.p.__v6.legacy); });
-  if(!list.length && !_legacyList.length){
-    PARTY_SHOWN_N=0;
+  /* r51 — LEGACY 는 r50 그대로 하단 접힘 / 나머지는 계열 묶음(세트 1·2·3·4 카드)으로 묶는다 */
+  var _legacyBase=baseList.filter(function(b){ return !!(b && b.p && b.p.__v6 && b.p.__v6.legacy); });
+  var _nonLegBase=baseList.filter(function(b){ return !(b && b.p && b.p.__v6 && b.p.__v6.legacy); });
+  var _cardsBase=[]; try{ _cardsBase=r51GroupCards(_nonLegBase); }catch(e){ _cardsBase=[]; }
+  var _archCounts={}; _cardsBase.forEach(function(c){ if(c.arch) _archCounts[c.arch]=(_archCounts[c.arch]||0)+1; });
+  var cards = V6_ARCH_FILTER ? _cardsBase.filter(function(c){ return c.arch===V6_ARCH_FILTER; }) : _cardsBase;
+  var _legacyList = V6_ARCH_FILTER ? _legacyBase.filter(function(b){ return archOfParty(b && b.p) === V6_ARCH_FILTER; }) : _legacyBase;
+  var _have=0; try{ _have=(OWN.chars||[]).filter(function(c){ return ownOn(c.id); }).length; }catch(e){ _have=0; }
+  function _legacyCard(b){ return { id:'', arch:archOfParty(b && b.p)||'', sets:[{ b:b, pid:String((b&&b.p&&(b.p.id||b.p.name))||'') }], single:1 }; }
+  if(!cards.length && !_legacyList.length){
+    PARTY_SHOWN_N=0; R51_PARTY_N=0;
     if(V6_ARCH_FILTER && archData()){
-      host.innerHTML=archChipsHTML()+'<div class="pempty"><b>파티 자동완성</b> — <b>'+esc(archLabelOf(V6_ARCH_FILTER))+'</b> 계열에서 지금 조건으로 완성되는 파티가 없습니다. 다른 계열을 골라 보세요.</div>';
+      host.innerHTML=archChipsHTML(_archCounts)+'<div class="pempty"><b>파티 자동완성</b> — <b>'+esc(archLabelOf(V6_ARCH_FILTER))+'</b> 계열에서 지금 조건으로 완성되는 파티가 없습니다. 다른 계열을 골라 보세요.</div>';
+      r51OwnSum(_have, 0);
       return;
     }
-    /* T-A3(P1-9) — 완성 0개일 때: 보유 N명 · 완성 0개 · 가장 가까운 조합까지 몇 명 부족 ·
-       부족 후보 이름 · 친구 대여 포함 시 부족 인원 · 다음 행동 한 줄 */
-    var _ownN=0;
-    /* P0-3 — 01 헤더의 보유 수와 같은 기준(배포 지급 포함)으로 센다. 그래야 보유 2명에서도 빈 결과 안내가 나온다. */
-    try{ _ownN=(OWN.chars||[]).filter(function(c){ return ownOn(c.id); }).length; }catch(e){ _ownN=0; }
-    if(!_ownN){
-      host.innerHTML=(archData()? archChipsHTML():'')+'<div class="pempty"><b>파티 자동완성</b> — 보유로 체크한 캐릭터가 한 파티에 3명 이상 모이면 여기에 <b>OO 파티</b>로 나오고, 편성된 캐릭터는 아래 목록에서 빠집니다.</div>';
+    if(!_have){
+      host.innerHTML=(archData()? archChipsHTML(_archCounts):'')+'<div class="pempty"><b>파티 자동완성</b> — 보유로 체크한 캐릭터가 한 파티에 3명 이상 모이면 여기에 <b>OO 파티</b>로 나오고, 편성된 캐릭터는 아래 목록에서 빠집니다.</div>';
+      r51OwnSum(_have, 0);
       return;
     }
     var _near=null;
@@ -11688,7 +11899,7 @@ function partyHTML(){
     }catch(e){ _near=null; }
     var _h='<div class="pempty"><b>파티 자동완성</b> — 지금은 <b>완성된 파티 0개</b>입니다.</div>';
     _h+='<ul class="pempty-l">';
-    _h+='<li>보유 캐릭터 <b>'+_ownN+'명</b> · 완성 파티 <b>0개</b></li>';
+    _h+='<li>보유 캐릭터 <b>'+_have+'명</b> · 완성 파티 <b>0개</b></li>';
     if(_near && _near.miss.length){
       _h+='<li>가장 가까운 조합은 <b>'+esc(_near.name||'—')+'</b> — 4명 중 <b>'+_near.miss.length+'명 부족</b></li>';
       _h+='<li>부족한 후보: <b>'+esc(_near.miss.slice(0,4).join(' · '))+'</b></li>';
@@ -11706,42 +11917,53 @@ function partyHTML(){
     }
     _h+='<li>다음 행동: 위 <b>01 보유 캐릭터</b>에서 이름을 검색해 체크하거나, 가진 캐릭터를 모두 등록한 뒤 다시 눌러 주세요.</li>';
     _h+='</ul>';
-    host.innerHTML=(function(){ try{ return partyNoticeHTML(allList); }catch(e){ return ''; } })()+_h+partyNearHTML(false)+(function(){ try{ return ownRefPoolHTML(); }catch(e){ return ''; } })();
+    host.innerHTML=(function(){ try{ return partyNoticeHTML(allList); }catch(e){ return ''; } })()+_h+(function(){ try{ return ownRefPoolHTML(); }catch(e){ return ''; } })();
+    r51OwnSum(_have, 0);
     return;
   }
-  var usedN=partyUsedIds().length;
-  PARTY_SHOWN_N=list.length;   /* R1-5 — 부수 문구·상한 안내가 같은 수를 본다 */
-  var cycN=0; list.forEach(function(b){ if(b.cycle>cycN) cycN=b.cycle; });
-  var _v6on=v6ToggleOn(), _v6refN=0;
-  if(!_v6on) list.forEach(function(b){ if(b && b.p && b.p.__v6 && !b.p.__v6.p0) _v6refN++; });
-  var AG=archGroupList(list);
-  var _archVisN=AG? (list.length-AG.hiddenN) : list.length;
-  var _poolN=0;
-  try{
-    var _pl=v6FeasiblePool();
-    if(V6_ARCH_FILTER) _pl=_pl.filter(function(p){ return archOfParty(p) === V6_ARCH_FILTER; });
-    _poolN=_pl.length;
-  }catch(e){ _poolN=0; }
-  var h=(archData()? archChipsHTML():'')+'<div class="pphead"><b>파티 자동완성</b>'
-    + '<span>'+(V6_ARCH_FILTER? ('<b class="archfg">'+esc(archLabelOf(V6_ARCH_FILTER))+'</b> '+_poolN+'조합 중 ') : '')+list.length+'개 파티'+(AG? ' · 변동 파츠 묶음 '+AG.hiddenN+'조합 접힘 → '+_archVisN+'카드':'')+(_legacyList.length? ' · 구버전·저표본 '+_legacyList.length+'개 접힘(LEGACY)':'')+' · 파티 사용 '+usedN+'명 · '+(v6DefsReady()
-        ? (_v6on ? 'MMR v6.1 명함 제한 없음 1,442조합' : ('MMR v6.1 정식(명함 확인) 427조합 우선'+( _v6refN? ' + 참고 '+_v6refN+'개(비명함/미확인)':'')))
-        : '')+'</span>'
-    + '<span class="ptip">추천 편성은 1번 → 2번 → 3번 → 4번 자리 순</span>'
-    + '</div>';
-  if(v6DefsReady()){
-    var _oldOn=v6OldIncludeOn(), _oldCut=v6OldCutoff();
-  }
+  /* r51 — 첫 화면은 캐릭터가 겹치지 않는 파티만(랭크순 그리디) · 겹치는 나머지는 '더 보기' 안에 접기 */
+  var _usedChars={}, mainCards=[], moreCards=[];
+  cards.forEach(function(cd){
+    var ch=r51CardChars(cd), hit=false;
+    for(var i=0;i<ch.length;i++){ if(_usedChars[ch[i]]){ hit=true; break; } }
+    if(hit){ moreCards.push(cd); return; }
+    for(var j=0;j<ch.length;j++) _usedChars[ch[j]]=1;
+    mainCards.push(cd);
+  });
+  PARTY_SHOWN_N=cards.length;
+  R51_PARTY_N=cards.length;
+  var h='<div class="pphead"><b>파티 자동완성</b></div>';
   try{ h+=partyNoticeHTML(allList); }catch(e){}
-  try{ h+=partyNearHTML(true); }catch(e){}
-  var OCC = partyOccupiedIds(null);        
-  function r50PartyCard(b){
-    var p=b.p;
+  if(archData()) h+=archChipsHTML(_archCounts);
+  var OCC = partyOccupiedIds(null);
+  /* 세트 전환·편성 재렌더에도 '더 보기'·LEGACY 펼침 상태 유지 */
+  var _prevMoreOpen=false, _prevLegOpen=false;
+  try{ var _pm0=document.getElementById('own-more'); if(_pm0) _prevMoreOpen=!!_pm0.open; var _pl0=document.getElementById('own-legacy'); if(_pl0) _prevLegOpen=!!_pl0.open; }catch(e){}
+
+  function r50PartyCard(c0){
+    var card = (c0 && c0.sets) ? c0 : _legacyCard(c0);
+    var isGroup = !!(card.sets && card.sets.length>1);
+    var P0 = card.sets[0].pid;
+    var lEnt0 = partyLineupOf(P0);
+    var cardSet = 1;
+    if(isGroup){
+      var wantSet = Number(PT.activeSetByPid && PT.activeSetByPid[P0]) || 0;
+      if(wantSet>=1 && wantSet<=card.sets.length) cardSet = wantSet;
+      else if(lEnt0 && Number(lEnt0.set)>=1 && Number(lEnt0.set)<=card.sets.length) cardSet = Number(lEnt0.set);
+    }
+    var entry = card.sets[cardSet-1] || card.sets[0];
+    var b0 = entry.b || null;
+    var p=null, b=null;
+    if(isGroup){
+      try{ p = r51ViewDef(card, cardSet, card.sets[0].b); b = partyBuild(p); }catch(e){ p=null; b=null; }
+      if(!p || !b){ p=b0.p; b=b0; }
+      try{ b.cycle=b0.cycle; b.cycleTag=b0.cycleTag; }catch(e){}
+    } else { p=b0.p; b=b0; }
     var _src42=(p && String(p.partyVer||p.ver||'')==='4.2')? partySrcOf(p) : null;
     var pid=String(p.id||p.name);
     var lEntry=partyLineupOf(pid), isLineup=!!lEntry;
-    var fixed=!!p.id && !!p.isFixedLineup;              
-    PT_CARD_DEFS[pid]=p;                              
-    
+    var fixed=!!p.id && !!p.isFixedLineup;
+    PT_CARD_DEFS[pid]=p;
     (function(){
       var mem=[null,null,null,null], rl=[null,null,null,null], got=0;
       b.core.forEach(function(c){ var i=(Number(c.no)||0)-1; if(i<0||i>3) return; mem[i]=c.name; rl[i]=c.role; got++; });
@@ -11750,27 +11972,26 @@ function partyHTML(){
     })();
     var setNums= fixed? [] : (p.lineups||[]).map(function(l){ return Number(l.set)||1; })
       .filter(function(n,i,arr){ return n>=1 && n<=PSET_MAX && arr.indexOf(n)===i; });
-    
     var exSetNums=[];
     (p.lineups||[]).forEach(function(l){
       if(partyExclOf(l.members||[])){ var _n=Number(l.set)||1; if(exSetNums.indexOf(_n)<0) exSetNums.push(_n); }
     });
     var activeSet=isLineup? (Number(lEntry.set)||1)
-      : (Number(b.activeSet)||Number(PT.activeSetByPid&&PT.activeSetByPid[pid])||setNums[0]||1);
+      : (isGroup? cardSet : (Number(b.activeSet)||Number(PT.activeSetByPid&&PT.activeSetByPid[pid])||setNums[0]||1));
     var occOthers=isLineup? partyOccupiedIds(pid) : OCC;
     var curIds=partySetOwnedIds(p, activeSet);
     var curConflict=curIds.some(function(id){ return occOthers.indexOf(id)>=0; });
     var _v6st = v6CardState(p);
     var _v6old = !!(_v6st && v6IsOldCombo(p)), _v6ow = _v6old? v6OldWhy(p) : null;
     var _arch = archOfParty(p);
-    var _ag = (AG && AG.byPid[pid]) ? AG.byPid[pid] : null;
-    h+='<article class="pcard'+(isLineup?' is-lineup':'')+((!isLineup && curConflict)?' is-blocked':'')+((_ag && !_ag.rep)?' arch-hidden':'')+'" data-party="'+esc(pid)+'" data-cycle="'+(b.cycle||1)+'" data-done="'+(b.complete?'1':'0')+'" data-cycle-tag="'+esc(b.cycleTag||'')+'"'+(_arch? ' data-arch="'+esc(_arch)+'"' : '')+(_ag? ' data-arch-group="'+esc(_ag.g.id)+'"' : '')+(_v6st? ' data-v6="'+_v6st.cls+'" data-v6-rank="'+_v6st.rk+'" data-v6-combo="'+esc((p.members||[]).join('|'))+'"' : '')+((p&&p.__v6&&p.__v6.party_key)? ' data-party-key="'+esc(p.__v6.party_key)+'"':'')+((p&&p.__v6&&p.__v6.legacy)? ' data-legacy="1"':'')+(_v6old? ' data-old="1"' : '')+'>';
-    
+    var _gid = isGroup ? (card.id||('g'+P0)) : '';
+    h+='<article class="pcard'+(isLineup?' is-lineup':'')+((!isLineup && curConflict)?' is-blocked':'')+'" data-party="'+esc(pid)+'" data-cycle="'+(b.cycle||1)+'" data-done="'+(b.complete?'1':'0')+'" data-cycle-tag="'+esc(b.cycleTag||'')+'"'+(_arch? ' data-arch="'+esc(_arch)+'"' : '')+(_gid? ' data-arch-group="'+esc(_gid)+'" data-set-n="'+card.sets.length+'" data-set-active="'+cardSet+'" data-set-chars="'+esc(r51CardChars(card).join('|'))+'"' : '')+(_v6st? ' data-v6="'+_v6st.cls+'" data-v6-rank="'+_v6st.rk+'" data-v6-combo="'+esc((p.members||[]).join('|'))+'"' : '')+((p&&p.__v6&&p.__v6.party_key)? ' data-party-key="'+esc(p.__v6.party_key)+'"':'')+((p&&p.__v6&&p.__v6.legacy)? ' data-legacy="1"':'')+(_v6old? ' data-old="1"' : '')+'>';
+
     h+='<div class="pcard-h">'
       +'<b class="pname" title="'+esc(b.dispName||p.name)+'">'+esc(b.dispName||p.name)+'</b>'
       +(_v6st? '<span class="v6bg '+_v6st.cls+'" data-v6-badge="'+_v6st.cls+'" title="'+esc(_v6st.tip)+'">'+esc(_v6st.txt)+'</span>' : '')
-      +(_arch? '<span class="archb" data-arch-badge="'+esc(_arch)+'" title="'+esc('파티 계열 — '+archLabelOf(_arch))+'">'+esc(archLabelOf(_arch))+'</span>' : '')
-      +(_v6old? '<span class="pextb old" data-old-badge="1" title="'+esc('구버전 — '+( _v6ow.basis==='clear_time' ? ('대표 표본 clear_time '+_v6ow.date) : ('버전 출시일 '+_v6ow.date))+' < 오늘−1년 컷오프 '+_v6ow.cutoff)+'">구버전</span>' : '')
+      +(_arch? '<span class="archb" data-arch-badge="'+esc(_arch)+'" title="'+esc('파티 계열 — '+archLabelOf(_arch))+'\">'+esc(archLabelOf(_arch))+'</span>' : '')
+      +(_v6old? '<span class="pextb old" data-old-badge="1" title="'+esc('구버전 — '+( _v6ow.basis==='clear_time' ? ('대표 표본 clear_time '+_v6ow.date) : ('버전 출시일 '+_v6ow.date))+' < 오늘−1년 컷오프 '+_v6ow.cutoff)+'\">구버전</span>' : '')
       +(p.is_extended? '<span class="pextb" title="실측 확장 84조합(Gate-B) — 정식 98·참고 10과 구분되는 실측 참고 파티">실측참고</span>'
         +(p.tag_imputed? '<span class="pextb est" title="파티명에 태그가 없어 딜러·구성원 태그를 상속한 추정 태그">태그추정</span>':'')
         +(p.stale? '<span class="pextb old" title="n_eff < 0.5 — 구버전 편중 조합(λ=0.30 버전 감쇠)">구버전</span>':'')
@@ -11787,9 +12008,8 @@ function partyHTML(){
       + ((!isLineup && PARTY_FAIL[pid])? '<span class="plwarn" role="status">편성되지 않음 — '+esc(PARTY_FAIL[pid])+'</span>' : '')
       + '</div>';
     h+=partyUnrevBarHTML(p, b);
-    
+
     var multi=(!fixed && (b.variants||1)>1);
-    
     function partSets(sets, name){
       if(sets && sets.length) return sets;
       var n=partyPartSet(b, name); return [n];
@@ -11797,8 +12017,7 @@ function partyHTML(){
     function setAttr(sets){ return multi? ' data-set="'+(Math.min.apply(null, sets)||1)+'"' : ''; }
     function setsHTML(sets){
       if(!multi || !sets || !sets.length) return '';
-      if(sets.length >= b.variants) return '';        
-      
+      if(sets.length >= b.variants) return '';
       return '<span class="psets">' + normalizeBadgeItems(sets).map(function(it){
         if(it.type === 'more') return '<i class="pset more" title="' + esc('나머지 ' + (sets.length - 2) + '세트') + '">' + esc(it.n) + '</i>';
         return '<i class="pset' + (it.n===b.activeSet? ' on':'') + '" data-set="' + it.n + '">' + it.n + '</i>';
@@ -11827,10 +12046,9 @@ function partyHTML(){
       order.forEach(function(oi,k){
         var o=s.opts[oi], alt=(k>0), on=(k===0 && o.owned);
         var tip=o.disp+' · '+s.role+partyOwnLab(o.owned)+((alt&&o.owned)?' — 눌러서 이 캐릭터로 편성':'');
-        
-        if(alt && o.id && OCC.indexOf(o.id) >= 0) return;   
-        if(alt && isLineup) return;          
-        if(alt && fixed) return;             
+        if(alt && o.id && OCC.indexOf(o.id) >= 0) return;
+        if(alt && isLineup) return;
+        if(alt && fixed) return;
         if(alt){
           var _as=partSets(o.sets, o.name), _ovAll=false, _ovPlay=[], _ovOver=[];
           if(!o.owned){
@@ -11858,18 +12076,12 @@ function partyHTML(){
       });
     });
     var _varNo=0;
-    if(_ag){
-      var _trio=_ag.g.trio||[];
-      var _vc=null;
-      b.core.forEach(function(c){ if(!_vc && _trio.indexOf(partyBaseKey(c.name))<0) _vc=c; });
-      if(!_vc){ b.core.forEach(function(c){ if(!_vc && partyBaseKey(c.name)===_ag.g.vars[pid]) _vc=c; }); }
-      if(_vc) _varNo=Number(_vc.no)||0;
-    }
+    if(isGroup) _varNo=r51VarSlotNo(card, b, cardSet);
     h+='<div class="pline">';
     groups.sort(function(x,y){ return x.no-y.no; }).slice(0,4).forEach(function(g){
-      if(_ag && _varNo && g.no===_varNo){
+      if(isGroup && _varNo && g.no===_varNo){
         h+='<div class="pslot has-var">'+g.cells.join('')
-          +'<span class="palts pvarrow" data-arch-vars="'+esc(_ag.g.id)+'">'+archVarChipsHTML(_ag.g, pid, _arch)+'</span></div>';
+          +'<span class="palts pvarrow" data-arch-vars="'+esc(_gid)+'">'+r51SetChipsHTML(card, cardSet, p, isLineup? pid : null)+'</span></div>';
       } else {
         h+='<div class="pslot">'+g.cells.join('')
           +(g.alts.length? '<span class="palts">'+g.alts.join('')+'</span>':'')+'</div>';
@@ -11878,19 +12090,24 @@ function partyHTML(){
     h+='</div>';
     h+='</article>';
   }
-  if(!list.length && _legacyList.length){
+  if(!cards.length && _legacyList.length){
     h+='<p class="pempty" id="own-legacy-only">조건에 맞는 최신 메타(3.2~4.2) 파티는 없고 <b>구버전·저표본(LEGACY)</b>만 있습니다 — 아래 접힘을 펼쳐 보세요.</p>';
   }
-  list.forEach(r50PartyCard);
+  mainCards.forEach(function(cd){ r50PartyCard(cd); });
+  if(moreCards.length){
+    h+='<details class="pmore" id="own-more" data-more-n="'+moreCards.length+'"'+(_prevMoreOpen?' open':'')+'><summary>더 보기 — 겹치는 파티 '+moreCards.length+'개</summary><div class="pmorebody">';
+    moreCards.forEach(function(cd){ r50PartyCard(cd); });
+    h+='</div></details>';
+  }
   if(_legacyList.length){
-    h+='<details class="plegacy" id="own-legacy" data-legacy-n="'+_legacyList.length+'"><summary>구버전·저표본 (LEGACY) — '+_legacyList.length+'개 파티 · 기본 접힘</summary><div class="plegacybody">';
-    _legacyList.forEach(r50PartyCard);
+    h+='<details class="plegacy" id="own-legacy" data-legacy-n="'+_legacyList.length+'"'+(_prevLegOpen?' open':'')+'><summary>구버전·저표본 (LEGACY) — '+_legacyList.length+'개 파티 · 기본 접힘</summary><div class="plegacybody">';
+    _legacyList.forEach(function(b){ r50PartyCard(_legacyCard(b)); });
     h+='</div></details>';
   }
   try{ h+=ownRefPoolHTML(); }catch(e){}
   host.innerHTML=h;
+  r51OwnSum(_have, cards.length);
 }
-
 
 function mainTagChips(n){
   var c=charOf(n); if(!c) return '';
@@ -12120,9 +12337,7 @@ function ownLightSync(){
   var total=OWN.chars.length; if(!total) return;
   var have=0;
   OWN.chars.forEach(function(c){ if(ownOn(c.id)) have++; });
-  var big=$('#own-sum .big b'); if(big) big.textContent=have;
-  var subs=document.querySelectorAll('#own-sum .sub');
-  if(subs && subs.length && subs[0]) subs[0].innerHTML='보유 <b>'+have+'</b>명 · 미보유 <b>'+(total-have)+'</b>명';
+  try{ r51OwnSum(have, (typeof PT!=='undefined' && PT.on)? R51_PARTY_N : null); }catch(e){}
   var oc=$('#own-count');
   if(oc && !oc.textContent) oc.textContent='';
   /* R1-5(원인 E) — 자동완성이 꺼져 있으면 renderOwn이 돌지 않아 부수 문구·일괄 라벨이 옛 값으로 남았다 */
@@ -12248,14 +12463,9 @@ function renderOwn(){
   var _sc={6:0,5:0,4:0,3:0};
   OWN.chars.forEach(function(c){ var _r=Number(c.r)||0; if(_r>=6) _sc[6]++; else if(_r===5) _sc[5]++; else if(_r===4) _sc[4]++; else _sc[3]++; });
   var nloved=OWN.chars.filter(function(c){ return lovOf(c.id)>0; }).length;
-  var nparty=PT.on? partyList().length : 0;
-  $('#own-sum').innerHTML='<span class="big"><b>'+have+'</b><span>/ '+total+'</span></span>'
-    +'<span class="sub">보유 <b>'+have+'</b>명 · 미보유 <b>'+(total-have)+'</b>명</span>'
-    +'<span class="sub">6성 <b>'+_sc[6]+'</b>명 · 5성 <b>'+_sc[5]+'</b>명 · 4성 <b>'+_sc[4]+'</b>명 · 3성↓ <b>'+_sc[3]+'</b>명</span>'
-    +(nparty? '<span class="sub">파티 <b>'+nparty+'</b>개 · 파티 사용 <b>'+used.length+'</b>명</span>' : '')
-    +((PT.lineup||[]).length? '<span class="sub">편성 <b>'+(PT.lineup||[]).length+'</b>개</span>' : '')
-    +(nloved? '<span class="sub lovn">♥ 애정캐 <b>'+nloved+'</b>명</span>' : '');
-  $('#own-count').textContent=(PT.on && exclude && used.length)? ('파티 사용 '+used.length+'명 제외') : '';
+  /* r51 — 상단 요약 1줄: 보유 N명 · 파티 M개 (내부 표기 삭제) */
+  r51OwnSum(have, PT.on? R51_PARTY_N : null);
+  $('#own-count').textContent='';   /* r51 — 헷갈리는 '파티 사용 N명 제외' 표기 삭제(아래 구분선이 안내) */
   $('#own-lov').textContent='';
   try{ var _bn=$('#own-bulk-note'); if(_bn) _bn.textContent='보유 '+have+' / '+total+'명'; }catch(e){}
   if(OWN_RESTORED && (OWN_RESTORED.own || OWN_RESTORED.lov)){
@@ -13418,14 +13628,14 @@ function bindParty(){
   var host=$('#own-parties');
   if(host) host.onclick=function(e){
     var _ach=e.target.closest('[data-arch-f]');
-    if(_ach){ v6ArchSet(_ach.getAttribute('data-arch-f')||''); return; }
+    if(_ach){ if(_ach.getAttribute('aria-disabled')==='true') return; v6ArchSet(_ach.getAttribute('data-arch-f')||''); return; }
     var _avt=e.target.closest('[data-arch-to]');
     if(_avt){ archSwitchCard(_avt.getAttribute('data-arch-to')); return; }
     var sb=e.target.closest('[data-set-btn]');
     if(sb){
       if(sb.getAttribute('aria-disabled')==='true' || sb.disabled) return;
       var spid=sb.getAttribute('data-pid'), sn=Number(sb.getAttribute('data-set-btn'));
-      if(spid && sn){ partyDefCacheBust(); partySelectSet(spid, sn); }
+      if(spid && sn){ partyDefCacheBust(); var _sy=0; try{ _sy=window.scrollY; }catch(_e){} partySelectSet(spid, sn); try{ window.scrollTo(0, _sy); }catch(_e){} }
       return;
     }
     
@@ -20830,6 +21040,23 @@ nav.subnav .subtab2:focus-visible{outline:1px solid var(--gold);outline-offset:2
 #mmr-v6 .mv6bg.unk{color:var(--tx-dim);border-color:var(--line-hard);border-style:dashed}
 #mmr-v6 .mv6sec .mv6none td{text-align:center;color:var(--tx-faint)}
 #panel-o .pcard-legacy-note{font-size:11px}
+</style>
+<style id="r51css">
+/* r51 — 01 파티 자동완성: 계열 칩 개수·0개 흐림 · 더 보기 접힘 · 1·2·3·4 세트 버튼 */
+#panel-o .archchip .n{font-family:var(--f-mono);font-size:11px;line-height:1;margin-left:4px;opacity:.75}
+#panel-o .archchip.is-zero{opacity:.38}
+#panel-o .archchip.is-zero .n{opacity:.85}
+#panel-o details.pmore{margin:8px 0 4px;border:1px solid var(--line-soft);border-radius:8px;background:var(--panel3)}
+#panel-o details.pmore>summary{display:flex;align-items:center;min-height:40px;padding:6px 10px;font-size:12px;line-height:1.35;color:var(--tx-dim);cursor:pointer;list-style:none}
+#panel-o details.pmore>summary::-webkit-details-marker{display:none}
+#panel-o details.pmore>summary::after{content:"▾";margin-left:auto;font-family:var(--f-mono);font-size:11px;color:var(--tx-faint)}
+#panel-o details.pmore[open]>summary::after{transform:rotate(180deg)}
+#panel-o .pmorebody{padding:2px 0 4px;border-top:1px solid var(--line-soft)}
+#panel-o .pcard .psetbtns{gap:4px;flex-wrap:wrap}
+#panel-o .pcard .psbtn{font-family:var(--f-mono);font-size:11px;line-height:1;min-width:36px;min-height:36px;padding:0 6px;border:1px solid var(--line-soft);border-radius:6px;background:transparent;color:var(--tx-dim);cursor:pointer}
+#panel-o .pcard .psbtn.on{border-color:var(--gold);color:var(--gold-hi);background:rgba(201,168,108,.16);font-weight:700}
+#panel-o .pcard .psbtn[disabled]{opacity:.35;cursor:not-allowed}
+#panel-o .palt.archvar[disabled]{opacity:1;filter:grayscale(1);cursor:not-allowed}
 </style>
 </body>
 </html>
