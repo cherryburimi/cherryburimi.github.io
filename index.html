@@ -2672,50 +2672,31 @@ body[data-view="graphinline"] #v85-list,body[data-view="graphinline"] .v85auto,b
 <section id="graph-view" aria-live="polite"></section>
 <!-- ───────── 01 명함 수동 ───────── -->
 <section class="panel" id="panel-o" role="tabpanel" aria-labelledby="tab-o" data-active="1">
-  <h2 class="sec r49h"><span class="r49hno">01</span>보유 캐릭터</h2>
-<div class="profbar" id="prof-bar" role="group" aria-label="보유 기록 프로필">
-    <span class="proflab">프로필</span>
-    <button class="profbtn" type="button" data-prof="main" aria-pressed="true">본계</button>
-    <button class="profbtn" type="button" data-prof="sub" aria-pressed="false">부계</button>
-    <button class="profbtn" type="button" data-prof="test" aria-pressed="false">테스트</button>
-    <span class="profnote" id="prof-note">본계 — 이 기기에 저장됩니다.</span>
+<div class="profbar o-topbar" id="prof-bar" role="group" aria-label="보유 프로필 · 불러오기 · 사진저장">
+    <span class="otop-left">
+      <button class="profbtn" type="button" data-prof="main" aria-pressed="true">본계</button>
+      <button class="profbtn" type="button" data-prof="sub" aria-pressed="false">부계</button>
+      <button class="profbtn" type="button" data-prof="test" aria-pressed="false">테스트</button>
+    </span>
+    <button class="otop-btn otop-center" type="button" id="own-import">불러오기</button>
+    <button class="otop-btn otop-right" type="button" id="own-photo">사진저장</button>
   </div>
-  <div class="ownsum" id="own-sum"></div>
-    <div class="phrow-auto r49auto" role="group" aria-label="파티 자동완성 설정">
-      <label class="pcheck" id="own-party-lab" data-on="0" title="보유 캐릭터로 만들 수 있는 파티를 점수 순으로 자동 완성합니다"><input type="checkbox" id="own-party"><span>파티 자동완성</span></label>
-      <span class="pcheck-desc" id="own-party-desc">보유 캐릭터 <b>N</b>명으로 파티를 자동 완성</span>
-      <div class="seg sm regionseg" id="own-region" role="group" aria-label="파티 자동완성 버전">
-        <button type="button" data-region="4.2" aria-pressed="true">4.2</button>
-        <button type="button" data-region="4.1" aria-pressed="false">4.1</button>
-        <button type="button" data-region="4.0" aria-pressed="false">4.0</button>
-      </div>
-      <label class="pcheck" id="own-loan-lab" data-on="1" title="끄면 보유 4명으로 완성되는 파티만 추천합니다"><input type="checkbox" id="own-loan" checked><span>친구 대여 포함</span></label>
-      <label class="pcheck" id="own-old-lab" data-on="1" title="구버전 포함 — ON = 오늘 기준 1년 이전 조합(구버전)도 함께 표시하고 카드에 구버전 배지 · OFF = 구버전 조합 제외"><input type="checkbox" id="own-old" checked><span>구버전 포함</span></label>
+  <p class="photonote" id="own-photo-note" role="status" aria-live="polite"></p>
+  <details class="autofold" id="own-auto-fold" open>
+    <summary><span class="af-title">파티 자동완성</span><span class="af-n" id="own-auto-n"></span></summary>
+    <div class="af-body">
+      <div class="dmode-slot" data-slot="o"></div>
+      <div class="ownparties" id="own-parties"></div>
     </div>
-  <p class="pcheck-desc r52togdesc" id="own-toggle-desc">구버전 포함 = 1년 이전 조합 포함</p>
-  <div class="dmode-slot" data-slot="o"></div>
-  <div class="ownparties" id="own-parties" hidden></div>
-  
-  <div class="r49gridtop">
-  <p class="apmeta">자료 기준 — v4.2 / v4.1 / v4.0 (선택)</p>
-  <p class="ownrange" id="own-range">이 목록은 <b>전체 142명</b>입니다 — 6★ 77 · 5★ 31 · 4★ 21 · 3★ 11 · 2★ 2 (08 대조표·ssot_chars.json 정본과 같은 전체 로스터)</p>
-      <p class="ownjump"><button type="button" id="own-input-jump" class="ownjumpbtn">↓ 보유 캐릭터 입력으로 바로 가기</button></p>
-  <div class="photobar">
-    <div class="phrow phrow-photo">
-      <button class="photobtn" id="own-photo" type="button">📸 보유 캐릭터 사진 저장</button>
-    </div>
-    <p class="photonote" id="own-photo-note" role="status" aria-live="polite"></p>
-  </div>
+  </details>
   <details class="data-mgmt" id="data-mgmt">
-    <summary class="dmlab">데이터 관리 — 내보내기 · 불러오기 · 초기화</summary>
+    <summary class="dmlab">데이터 관리 — 내보내기 · 초기화</summary>
     <div class="iobar">
       <button class="iobtn" id="own-export" type="button">보유 내보내기</button>
-      <button class="iobtn" id="own-import" type="button">보유 불러오기(캡처 가능)</button>
     </div>
     <p class="iostatus" id="own-io-status"></p>
     <div class="devreset"><button type="button" id="dev-reset" data-arm="0" title="두 번 누르면 현재 프로필의 보유·애정캐·즐겨찾기가 지워집니다(보유 0명)">현재 프로필 보유·즐겨찾기 전체 지우기</button></div>
   </details>
-    </div>
 <div class="controls">
     <label class="search fsearch">
       <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="7" cy="7" r="4.6"/><path d="M10.4 10.4 L14 14"/></svg>
@@ -2728,7 +2709,6 @@ body[data-view="graphinline"] #v85-list,body[data-view="graphinline"] .v85auto,b
     <button data-oview="none" aria-pressed="false">미보유 캐릭터만</button>
   </div>
   <div class="chips" id="own-tags"></div>
-  <p class="ownhint" id="own-taghint"></p>
   <div class="chips" id="own-attr"></div>
   <div class="chips" id="own-star" role="group" aria-label="성급 필터"></div>
   <div class="fbar" data-fbar="o">
@@ -8942,8 +8922,8 @@ var OATTR = ['야수','천체','나무','암석','영혼','지능'];
 
 var PT_TIMER = 0;   
 var PT = {
-  on: (function(){ try{ var _ga=gget('auto'); if(_ga==='0'||_ga==='1') return _ga==='1'; }catch(e){} return sget('own_party','0')==='1'; })(),
-  loan: gget('loan')!=='0',
+  on: true,   /* r56 — 01 파티 자동완성 항상 켜짐(토글 UI 제거) */
+  loan: true, /* r56 — 친구 대여 포함 토글 제거: 대여 로직 유지(1명 대여 허용) */
   ext: (function(){ try{ return gget('auto_ext')!=='0'; }catch(e){ return true; } })(),
   undo: null,
   pick: {},                       
@@ -9539,8 +9519,8 @@ function affIcon(a){
    데이터: data/inline/mmr_v61.js · mmr_v61_unrestricted.js · tab02_v61.js · party_archetypes_v61.js
    원칙: 단계가 다르면 다른 파티(party_key). 단계별 점수·순위는 절대 합산하지 않는다. */
 function v61StageLabel(st){
-  if(st===1) return '1광';
-  if(st===2) return '2광';
+  if(st===1) return '1광상';
+  if(st===2) return '2광상';
   return '';
 }
 function v61StageCls(st){ return st==='U'?'eN':(st===1?'e1':(st===2?'e2':'')); }
@@ -9624,8 +9604,7 @@ function v6ToggleOn(){ return true; }   /* r55 — 01 보유는 항상 명함 �
    cutoff = new Date() 오늘 − 1년 (YYYY-MM-DD · 2026-12-23 이면 2025-12-23). 원점수 컷은 쓰지 않는다. */
 var V6_OLD_STORE = 'v6_old_on';
 function v6OldIncludeOn(){
-  try{ var v = window.localStorage.getItem(V6_OLD_STORE); if (v === '1') return true; if (v === '0') return false; }catch(e){}
-  return true;   /* 기본 ON — 현행처럼 전체 조합 표시 + 구버전 배지. 끄면 구버전 조합 제외 */
+  return true;   /* r56 — 01 탭에서 구버전 포함 토글 제거: 모든 실측 점수 파티를 항상 함께 표시 */
 }
 function v6OldIncludeSet(on){
   on = !!on;
@@ -9807,7 +9786,7 @@ function v6CardBarHTML(p, b){
    같은 계열·같은 등급(p0/ref/un) 안에서 3인 고정 + 1자리 교체가 되는 조합은 대표 카드 1장 +
    교체 슬롯의 변동 파츠 칩(.pslot .palts .palt.archvar)으로 묶고, 다른 조합 카드는 DOM에 둔 채 숨긴다. */
 var V6_ARCH_FILTER = '';
-var PARTY_ARCH_CHIPS = [['','전체'],['전력','전력'],['신혈','신혈'],['여광','여광'],['간파','간파'],['중독','중독'],['술식','술식'],['계시','계시'],['승급','승급'],['마도구','마도구'],['변위','변위'],['추가 행동','추공']];
+var PARTY_ARCH_CHIPS = [['','전체'],['애정캐','♥ 애정캐'],['전력','전력'],['신혈','신혈'],['여광','여광'],['간파','간파'],['중독','중독'],['술식','술식'],['계시','계시'],['승급','승급'],['마도구','마도구'],['변위','변위'],['추가 행동','추가 행동']];
 function archData(){ return (window.PARTY_ARCH_V61 && window.PARTY_ARCH_V61.combos_map) ? window.PARTY_ARCH_V61 : null; }
 function archLabelOf(a){
   if(a==='추가 행동') return '추공';
@@ -9827,7 +9806,7 @@ function archOfParty(p){
 function archChipsHTML(counts){
   var A=archData(); if(!A) return '';
   var cur=V6_ARCH_FILTER||'';
-  var total=0; if(counts){ for(var ck in counts){ if(Object.prototype.hasOwnProperty.call(counts,ck)) total+=counts[ck]; } }
+  var total=0; if(counts){ if(counts.__total!=null) total=Number(counts.__total)||0; else for(var ck in counts){ if(Object.prototype.hasOwnProperty.call(counts,ck)) total+=counts[ck]; } }
   var h='<div class="archbar" id="own-arch" role="group" aria-label="파티 계열 필터"><span class="archlab">계열</span><div class="chips archchips">';
   PARTY_ARCH_CHIPS.forEach(function(it){
     var f=it[0], n=(f==='')? total : ((counts && counts[f]!=null)? counts[f] : 0);
@@ -10099,7 +10078,6 @@ function v6FeasiblePool(){
     var p = uni[i];
     var mem = p.members || [];
     if (mem.length !== 4) continue;
-    if (!v6OldIncludeOn() && v6IsOldCombo(p)) continue;   /* r43 01 구버전 포함 OFF — 구버전 조합 제외 */
     try{ if (!partyRegionOk(mem)) continue; }catch(e){}
     try{ if (p.__v6 && p.__v6.v61) { if (!v61PartyEuphOk(p, mem)) continue; } else if (!partyEuphOk(mem, (p.tags || [])[0] || '')) continue; }catch(e){}
     var miss = 0;
@@ -10137,7 +10115,7 @@ function v6PartyCycle(){
     if (extra){ for (var x in extra){ if (extra.hasOwnProperty(x)) b[x] = extra[x]; } }
     return b;
   }
-  function isLeg(p){ return !!(p && p.__v6 && p.__v6.legacy); }
+  /* r56 — LEGACY(구버전·저표본) 기본 접힘/분리 제거: 모든 실측 점수 파티를 한 목록에 함께 둔다 */
   var lovIds = [];
   try{ lovIds = lovIdsInOrder() || []; }catch(e){ lovIds = []; }
   var nLovMain = 0, nLovRef = 0;
@@ -10146,7 +10124,6 @@ function v6PartyCycle(){
       var p = pool[i], hit = false;
       for (var j = 0; j < 4; j++){ if (ownIdOf(p.members[j]) === lid){ hit = true; break; } }
       if (!hit) continue;
-      if (isLeg(p)) continue;   /* r50 — LEGACY 는 하단 접힘으로 분리 */
       var b = mk(p, { lovFirst: true, cycle: 0, cycleTag: '♥ 애정캐' });
       if (b){
         out.push(b);
@@ -10155,36 +10132,11 @@ function v6PartyCycle(){
       }
     }
   });
-  var maxMain = PARTY_CYCLE_MAX_EXT;   /* 36 */
-  var nMain = 0, nRef = 0;
-  if (on){
-    for (var i2 = 0; i2 < pool.length && (nLovMain + nMain) < maxMain; i2++){
-      if (isLeg(pool[i2])) continue;
-      var b2 = mk(pool[i2], null);
-      if (b2){ out.push(b2); nMain++; }
-    }
-  } else {
-    for (var i3 = 0; i3 < pool.length && (nLovMain + nMain) < maxMain; i3++){
-      var p3 = pool[i3];
-      if (p3.__v6.legacy || !p3.__v6.p0) continue;
-      var b3 = mk(p3, null);
-      if (b3){ out.push(b3); nMain++; }
-    }
-    for (var i4 = 0; i4 < pool.length && (nLovRef + nRef) < V6_REF_MAX; i4++){
-      var p4 = pool[i4];
-      if (p4.__v6.legacy || p4.__v6.p0) continue;
-      var b4 = mk(p4, null);
-      if (b4){ out.push(b4); nRef++; }
-    }
-  }
-  /* r50 — LEGACY(구버전·저표본) 하단 분리: 별도 목록으로 모은다(기본 접힘) */
-  var nLeg = 0, usedLeg = {};
-  for (var i5 = 0; i5 < pool.length && nLeg < V6_LEGACY_MAX; i5++){
-    var p5 = pool[i5];
-    if (!isLeg(p5)) continue;
-    if (usedLeg[p5.id]) continue;
-    var b5 = mk(p5, { legacySep: 1, cycle: 2 });
-    if (b5){ usedLeg[p5.id] = 1; out.push(b5); nLeg++; }
+  var maxMain = PARTY_CYCLE_MAX_EXT + V6_LEGACY_MAX;   /* 36 + 24 = 60 — 구버전·저표본 포함 한 목록 */
+  var nMain = 0;
+  for (var i2 = 0; i2 < pool.length && (nLovMain + nMain) < maxMain; i2++){
+    var b2 = mk(pool[i2], null);
+    if (b2){ out.push(b2); nMain++; }
   }
   return out;
 }
@@ -11114,7 +11066,7 @@ function buildFinalPartyList(){
     var pid = b && b.p && b.p.id;
     if(pid && em[pid] !== undefined){
       
-      if(!b.p.isFixedLineup){
+      if(!b.p.isFixedLineup && !b.p.__v6){   /* r56 — v6.1 파티는 세트 전환을 카드가 직접 하므로 원본 유지 */
         var it = partyLineupOf(pid), fd = null, bu = null;
         try{ fd = partyFixedDef(it, b.p); }catch(e){ fd = null; }
         if(fd){ try{ bu = partyBuild(fd); }catch(e){ bu = null; } }
@@ -11128,6 +11080,13 @@ function buildFinalPartyList(){
     if(seen[it.pid]) return;
     var srcDef = null, fd = null, bu = null;
     try{ srcDef = (PARTY_DEF_CACHE||{})[it.pid] || partyDefByPid(it.pid); }catch(e){ srcDef = null; }
+    if(srcDef && srcDef.__v6){   /* r56 — v6.1 파티는 원본 그대로 (세트는 카드가 partyLineupOf.set 으로 고름) */
+      try{ bu = partyBuild(srcDef); }catch(e){ bu = null; }
+      if(!bu) return;
+      bu.cycle = 0; bu.cycleTag = '편성';
+      grp1.push(bu); seen[it.pid] = 1;
+      return;
+    }
     try{ fd = partyFixedDef(it, srcDef); }catch(e){ fd = null; }
     if(!fd) return;
     try{ bu = partyBuild(fd); }catch(e){ bu = null; }
@@ -11214,9 +11173,8 @@ function partyLineupLoad(prof){
   PT.seqCounter = out.seqCounter;
   PT.activeSetByPid = {};
   var _gauto=null; try{ _gauto=gget('auto'); }catch(e){ _gauto=null; }
-  if(_gauto==='0'||_gauto==='1') PT.on = (_gauto==='1');
-  else if(out.lineup.length) PT.on = true;    
-  else if(raw) PT.on = !!out.on;
+  PT.on = true;   /* r56 — 파티 자동완성 토글 제거: 항상 켜짐 */
+  PT.loan = true; /* r56 — 친구 대여 포함 토글 제거: 대여 로직 유지 */
   return out;
 }
 function partyLineupOf(pid){
@@ -11853,289 +11811,248 @@ function ownRefPoolHTML(){
 }
 try{ window.__ownRefProxyToggle=function(){ OWN_PROXY_HIDE=!OWN_PROXY_HIDE; try{ partyHTML(); }catch(e){} }; }catch(e){}
 
+/* ═══════════ r56 — 01 파티 자동완성: 4슬롯 변동 그룹 · 한 목록 정렬 · 컴팩트 카드 ═══════════ */
+function r56HasLoved(b){
+  try{
+    var ids=lovIdsInOrder(); if(!ids.length) return false;
+    var mem=(b && b.p && b.p.members)||[];
+    for(var i=0;i<mem.length;i++){ var id=ownIdOf(mem[i]); if(id && ids.indexOf(id)>=0) return true; }
+  }catch(e){}
+  return false;
+}
+function r56GroupCards(list){
+  var items=[];
+  (list||[]).forEach(function(b, ii){
+    var p=b&&b.p; if(!p) return;
+    var arch=archOfParty(p)||'기타/혼합';
+    var st=null; try{ st=v6CardState(p); }catch(e){ st=null; }
+    if(!st) return;
+    var mem=(p.members||[]).map(partyBaseKey);
+    if(mem.length!==4) return;
+    var sc=-1;
+    if(st.lcb!=null){ try{ var x=v6Score1000(st.lcb, v6ToggleOn()); if(x!=null) sc=x; }catch(e){} }
+    items.push({ ii:ii, b:b, pid:String(p.id||p.name), arch:arch, tier:st.cls||'',
+                 mem:mem, have:Number(b.have)||0, score:sc, rk:(st.rk!=null? Number(st.rk):99999) });
+  });
+  /* 같은 계열·같은 등급 안에서 두 명 이상 겹치면 한 카드로 묶는다(고정 3인+1인 제한 없이 4슬롯 모두 변동 가능) */
+  var par=items.map(function(_,i){ return i; });
+  function find(x){ while(par[x]!==x){ par[x]=par[par[x]]; x=par[x]; } return x; }
+  function uni(a,b){ a=find(a); b=find(b); if(a!==b) par[b]=a; }
+  var n=items.length;
+  for(var i=0;i<n;i++){
+    for(var j=i+1;j<n;j++){
+      if(items[i].arch!==items[j].arch || items[i].tier!==items[j].tier) continue;
+      var sh=0;
+      for(var k=0;k<4;k++){ if(items[j].mem.indexOf(items[i].mem[k])>=0) sh++; }
+      if(sh>=2) uni(i,j);
+    }
+  }
+  var comps={}, order=[];
+  items.forEach(function(it,i){
+    var r=find(i);
+    if(!comps[r]){ comps[r]=[]; order.push(r); }
+    comps[r].push(it);
+  });
+  order.sort(function(a,b){ return (comps[a][0].ii)-(comps[b][0].ii); });
+  function cmpItem(x,y){ return (y.have-x.have) || (y.score-x.score) || (x.rk-y.rk) || (x.ii-y.ii); }
+  var cards=[], cid=0;
+  var _luSeq={}; try{ (PT.lineup||[]).forEach(function(it){ if(it && it.pid) _luSeq[String(it.pid)]=Number(it.seq)||0; }); }catch(e){}
+  function cmpItemLu(x,y){
+    var lx=(_luSeq[x.pid]!=null && _luSeq[x.pid]>0)? _luSeq[x.pid] : 0;
+    var ly=(_luSeq[y.pid]!=null && _luSeq[y.pid]>0)? _luSeq[y.pid] : 0;
+    if(lx && ly) return lx-ly;
+    if(lx) return -1;
+    if(ly) return 1;
+    return cmpItem(x,y);
+  }
+  order.forEach(function(r){
+    var g=comps[r];
+    g.sort(cmpItemLu);
+    for(var k=0;k<g.length;k+=PSET_MAX){
+      var chunk=g.slice(k,k+PSET_MAX);
+      if(!chunk.length) continue;
+      var sets=chunk.map(function(it,si){ return { b:it.b, pid:it.pid, ii:it.ii, set:si+1 }; });
+      cards.push({ id:'r56g'+(++cid), arch:chunk[0].arch, sets:sets,
+                   have:chunk[0].have, score:chunk[0].score, rk:chunk[0].rk, ii:chunk[0].ii });
+    }
+  });
+  return cards;
+}
+/* 정렬: 계열 사이클 → 보유 인원(4>3>2>1) → 점수(1,000점 만점) → 편성 카드 최상단 고정.
+   카드 키는 항상 세트 1(대표) 기준 → 1·2·3·4 세트 전환만으로는 순서가 바뀌지 않는다. */
+function r56OrderCards(cards){
+  var byArch={}, aord=[];
+  (cards||[]).forEach(function(c){
+    if(!byArch[c.arch]){ byArch[c.arch]=[]; aord.push(c.arch); }
+    byArch[c.arch].push(c);
+  });
+  var pref={}; PARTY_ARCH_CHIPS.forEach(function(it,i){ if(it[0] && it[0]!=='애정캐') pref[it[0]]=i; });
+  aord.sort(function(a,b){
+    var pa=(pref[a]!=null? pref[a] : 98), pb=(pref[b]!=null? pref[b] : 98);
+    return (pa-pb) || (a<b?-1:(a>b?1:0));
+  });
+  function cmpCard(x,y){ return (y.have-x.have) || (y.score-x.score) || (x.rk-y.rk) || (x.ii-y.ii); }
+  aord.forEach(function(a){ byArch[a].sort(cmpCard); });
+  var out=[], round=0, left=(cards||[]).length;
+  while(left>0 && round<100){
+    var cyc=[];
+    aord.forEach(function(a){ var g=byArch[a]; if(g && g.length){ cyc.push(g.shift()); left--; } });
+    if(!cyc.length) break;
+    cyc.sort(cmpCard);
+    cyc.forEach(function(c){ out.push(c); });
+    round++;
+  }
+  var luSeq={};
+  (PT.lineup||[]).forEach(function(it){ if(it && it.pid) luSeq[String(it.pid)]=Number(it.seq)||0; });
+  var pin=[], rest=[];
+  out.forEach(function(c){
+    var pid=(c.sets && c.sets[0])? c.sets[0].pid : '';
+    if(luSeq[pid]!=null && luSeq[pid]>0) pin.push(c); else rest.push(c);
+  });
+  pin.sort(function(a,b){ return (luSeq[a.sets[0].pid]||0)-(luSeq[b.sets[0].pid]||0); });
+  return pin.concat(rest);
+}
+function r56PartyCardHTML(card){
+  var pid0=card.sets[0].pid, n=card.sets.length;
+  var wantSet=Number(PT.activeSetByPid && PT.activeSetByPid[pid0])||0;
+  var cardSet=1;
+  if(n>1){
+    var le=null; try{ le=partyLineupOf(pid0); }catch(e){ le=null; }
+    if(wantSet>=1 && wantSet<=n) cardSet=wantSet;
+    else if(le){
+      /* 편성된 세트 pid를 카드 세트 목록에서 찾아 그 세트를 연다 */
+      var _lk=-1;
+      for(var _li=0;_li<n;_li++){ if(String(card.sets[_li].pid)===String(le.pid)){ _lk=_li; break; } }
+      if(_lk>=0) cardSet=_lk+1;
+      else if(Number(le.set)>=1 && Number(le.set)<=n) cardSet=Number(le.set);
+    }
+  }
+  var entry=card.sets[cardSet-1]||card.sets[0];
+  var b0=entry.b;
+  var p=null, b=null;
+  try{ p=r51ViewDef(card, cardSet, b0); b=partyBuild(p); }catch(e){ p=null; b=null; }
+  if(!p || !b){ p=b0.p; b=b0; }
+  var pid=String(p.id||p.name);
+  var isLu=!!partyLineupOf(pid);
+  PT_CARD_DEFS[pid]=p;
+  (function(){
+    var mem=[], rl=[], got=0;
+    (p.core||[]).forEach(function(c){
+      var nm=Array.isArray(c)? c[0] : ((c&&c.name)||'');
+      var rr=Array.isArray(c)? c[1] : ((c&&c.role)||'');
+      if(nm){ mem.push(nm); rl.push(rr||''); got++; }
+    });
+    if(got===4) PT_CARD_MEM[pid]={ mem:mem, roles:rl }; else delete PT_CARD_MEM[pid];
+  })();
+  var occOthers=partyOccupiedIds(isLu? pid : null);
+  var curIds=[]; try{ curIds=partySetOwnedIds(p, cardSet); }catch(e){ curIds=[]; }
+  var curConflict=(!isLu) && curIds.some(function(id){ return occOthers.indexOf(id)>=0; });
+  var st=null; try{ st=v6CardState(p); }catch(e){ st=null; }
+  if(!st) st={};
+  var arch=archOfParty(p)||card.arch||'';
+  var scTxt=(st.lcb!=null)? v6ScoreTxt(st.lcb, v6ToggleOn()) : '';
+  var lineups=p.lineups||[];
+  var h='<article class="pcard'+(isLu?' is-lineup':'')+((!isLu&&curConflict)?' is-blocked':'')+'" data-party="'+esc(pid)+'" data-cycle="'+(b.cycle||1)+'" data-done="'+(b.complete?'1':'0')+'" data-arch="'+esc(arch)+'" data-arch-group="'+esc(card.id)+'" data-set-n="'+n+'" data-set-active="'+cardSet+'"'+(isLu?' data-lineup="1"':'')+'>';
+  h+='<div class="pcard-h"><span class="pleft">';
+  if(arch) h+='<span class="ptag" data-arch-tag="'+esc(arch)+'" title="'+esc(b.dispName||p.name||'')+'">'+esc(arch)+'</span>';
+  if(scTxt) h+='<b class="pscore">'+esc(scTxt)+'</b>';
+  h+='</span><span class="phact">';
+  if(n>1){
+    h+='<span class="psetbtns">';
+    for(var k=1;k<=n;k++){
+      var conf=false; try{ conf=partySetConflict(p, k, isLu? pid : null); }catch(e){ conf=false; }
+      h+='<button type="button" class="psbtn'+(k===cardSet?' on':'')+'" data-set-btn="'+k+'" data-pid="'+esc(pid)+'" aria-pressed="'+(k===cardSet?'true':'false')+'"'+(conf?' disabled aria-disabled="true" title="다른 편성 파티와 캐릭터가 겹치는 세트"':' title="세트 '+k+'로 전환"')+'>'+k+'</button>';
+    }
+    h+='</span>';
+  }
+  h+='<button type="button" class="plbtn'+(isLu?' on':'')+'" data-party-toggle data-pid="'+esc(pid)+'" aria-pressed="'+(isLu?'true':'false')+'"'+((!isLu&&curConflict)?' disabled aria-disabled="true" title="이미 편성된 파티와 캐릭터가 겹칩니다"':' title="'+(isLu?'누르면 편성을 해제합니다':'이 파티를 편성합니다')+'"')+'>'+(isLu?'편성됨 ✓':(curConflict?'캐릭터 중복':'편성'))+'</button>';
+  h+='</span></div>';
+  if(!isLu && PARTY_FAIL[pid]) h+='<div class="plwarn" role="status">편성되지 않음 — '+esc(PARTY_FAIL[pid])+'</div>';
+  h+='<div class="pline">';
+  for(var si=0; si<4; si++){
+    var luAct=lineups[cardSet-1]||null;
+    var curNm=(luAct && luAct.members && luAct.members[si]) || (p.members||[])[si] || '';
+    var curRole=(luAct && luAct.roles && luAct.roles[si]) || '서폿';
+    var cid=ownIdOf(curNm); var owned=!!(cid && ownOn(cid));
+    var cands=[], candIdx={};
+    for(var k2=1;k2<=n;k2++){
+      if(k2===cardSet) continue;
+      var lu2=lineups[k2-1]; if(!lu2 || !lu2.members) continue;
+      var nm2=lu2.members[si]; if(!nm2) continue;
+      var bk=partyBaseKey(nm2);
+      if(bk===partyBaseKey(curNm)) continue;
+      if(!candIdx[bk]){ candIdx[bk]={ nm:nm2, key:bk, sets:[], stage:0 }; cands.push(candIdx[bk]); }
+      if(candIdx[bk].sets.indexOf(k2)<0) candIdx[bk].sets.push(k2);
+      if(!candIdx[bk].stage){
+        try{ candIdx[bk].stage=v61StageOfName(card.sets[k2-1].b.p, nm2)||0; }catch(e){}
+      }
+    }
+    h+='<div class="pslot" data-slot-idx="'+si+'">';
+    h+='<span class="popt pmain" data-role="'+esc(curRole)+'" data-owned="'+(owned?'1':'0')+'" data-slot-idx="'+si+'">';
+    h+='<span class="pfwrap">'+partyFaceHTML(curNm)+'<i class="slotstar" title="현재 선택된 세트 '+cardSet+'에 포함">★</i>'+((p && p.__v6 && p.__v6.v61)? v61StageBadge(p, curNm) : '')+'</span>';
+    h+='<span class="pnm">'+esc(narrowName(partyName(curNm)||curNm))+'</span>';
+    h+='</span>';
+    if(cands.length){
+      h+='<span class="palts">';
+      cands.forEach(function(cd2){
+        var cid2=ownIdOf(cd2.nm); var ow2=!!(cid2 && ownOn(cid2));
+        var stl=cd2.stage? v61StageLabel(cd2.stage) : '';
+        var firstSet=cd2.sets[0]||1;
+        h+='<span class="palt altcand" data-owned="'+(ow2?'1':'0')+'">';
+        h+='<button type="button" class="altface" data-set-btn="'+firstSet+'" data-pid="'+esc(pid)+'" data-owned="'+(ow2?'1':'0')+'" title="'+esc((partyName(cd2.nm)||cd2.nm)+' — 세트 '+firstSet+'로 전환')+'">'+partyFaceHTML(cd2.nm)+(stl? '<i class="cstage '+v61StageCls(cd2.stage)+'">'+esc(stl)+'</i>':'')+'</button>';
+        h+='<span class="altnos">';
+        cd2.sets.slice(0,3).forEach(function(sn){
+          var conf2=false; try{ conf2=partySetConflict(p, sn, isLu? pid : null); }catch(e){ conf2=false; }
+          h+='<button type="button" class="altno" data-set="'+sn+'" data-set-btn="'+sn+'" data-pid="'+esc(pid)+'"'+(conf2?' disabled aria-disabled="true"':'')+' title="세트 '+sn+'로 전환" aria-label="세트 '+sn+'">'+sn+'</button>';
+        });
+        h+='</span></span>';
+      });
+      h+='</span>';
+    }
+    h+='</div>';
+  }
+  h+='</div></article>';
+  return h;
+}
 function partyHTML(){
   var host=$('#own-parties');
   if(!host) return;
-  if(!PT.on){ host.hidden=true; host.innerHTML=''; try{ R51_PARTY_N=0; var _hv0=(OWN.chars||[]).filter(function(c){ return ownOn(c.id); }).length; r51OwnSum(_hv0, null); }catch(e){} return; }
+  var an=$('#own-auto-n');
+  var have=0; try{ have=(OWN.chars||[]).filter(function(c){ return ownOn(c.id); }).length; }catch(e){ have=0; }
+  if(!have){
+    R51_PARTY_N=0; PARTY_SHOWN_N=0; if(an) an.textContent='';
+    host.innerHTML='<div class="pempty"><b>파티 자동완성</b> — 아래 보유 캐릭터에서 캐릭터를 체크하면 여기에 <b>OO 파티</b>가 나옵니다.</div>';
+    return;
+  }
   var allList=partyList();
   var baseList=allList;
   if(OV.tags && OV.tags.length) baseList=baseList.filter(partyTagOk);
-  host.hidden=false;
-  /* r51 — LEGACY 는 r50 그대로 하단 접힘 / 나머지는 계열 묶음(세트 1·2·3·4 카드)으로 묶는다 */
-  var _legacyBase=baseList.filter(function(b){ return !!(b && b.p && b.p.__v6 && b.p.__v6.legacy); });
-  var _nonLegBase=baseList.filter(function(b){ return !(b && b.p && b.p.__v6 && b.p.__v6.legacy); });
-  var _cardsBase=[]; try{ _cardsBase=r51GroupCards(_nonLegBase); }catch(e){ _cardsBase=[]; }
-  var _archCounts={}; _cardsBase.forEach(function(c){ if(c.arch) _archCounts[c.arch]=(_archCounts[c.arch]||0)+1; });
-  var cards = V6_ARCH_FILTER ? _cardsBase.filter(function(c){ return c.arch===V6_ARCH_FILTER; }) : _cardsBase;
-  var _legacyList = V6_ARCH_FILTER ? _legacyBase.filter(function(b){ return archOfParty(b && b.p) === V6_ARCH_FILTER; }) : _legacyBase;
-  var _have=0; try{ _have=(OWN.chars||[]).filter(function(c){ return ownOn(c.id); }).length; }catch(e){ _have=0; }
-  function _legacyCard(b){ return { id:'', arch:archOfParty(b && b.p)||'', sets:[{ b:b, pid:String((b&&b.p&&(b.p.id||b.p.name))||'') }], single:1 }; }
-  if(!cards.length && !_legacyList.length){
-    PARTY_SHOWN_N=0; R51_PARTY_N=0;
-    if(V6_ARCH_FILTER && archData()){
-      host.innerHTML=archChipsHTML(_archCounts)+'<div class="pempty"><b>파티 자동완성</b> — <b>'+esc(archLabelOf(V6_ARCH_FILTER))+'</b> 계열에서 지금 조건으로 완성되는 파티가 없습니다. 다른 계열을 골라 보세요.</div>';
-      r51OwnSum(_have, 0);
-      return;
-    }
-    if(!_have){
-      host.innerHTML=(archData()? archChipsHTML(_archCounts):'')+'<div class="pempty"><b>파티 자동완성</b> — 보유로 체크한 캐릭터가 한 파티에 3명 이상 모이면 여기에 <b>OO 파티</b>로 나오고, 편성된 캐릭터는 아래 목록에서 빠집니다.</div>';
-      r51OwnSum(_have, 0);
-      return;
-    }
-    var _near=null;
-    try{
-      partyDefs().forEach(function(def){
-        var b=partyBuild(def);
-        if(!b) return;
-        var mem=[];
-        (b.core||[]).forEach(function(c){ if(c && c.name) mem.push(c.name); });
-        (b.slots||[]).forEach(function(sl){ var o=(sl.opts||[])[sl.pick]; if(o && o.name) mem.push(o.name); });
-        if(mem.length!==4) return;
-        var miss=[];
-        mem.forEach(function(nm){ var id=ownIdOf(nm); if(!(id && ownOn(id))) miss.push(koName(nm)||partyName(nm)||nm); });
-        if(!_near || miss.length<_near.miss.length){
-          _near={ name:(def&&(def.name||def.id))||'', mem:mem, miss:miss };
-        }
-      });
-    }catch(e){ _near=null; }
-    var _h='<div class="pempty"><b>파티 자동완성</b> — 지금은 <b>완성된 파티 0개</b>입니다.</div>';
-    _h+='<ul class="pempty-l">';
-    _h+='<li>보유 캐릭터 <b>'+_have+'명</b> · 완성 파티 <b>0개</b></li>';
-    if(_near && _near.miss.length){
-      _h+='<li>가장 가까운 조합은 <b>'+esc(_near.name||'—')+'</b> — 4명 중 <b>'+_near.miss.length+'명 부족</b></li>';
-      _h+='<li>부족한 후보: <b>'+esc(_near.miss.slice(0,4).join(' · '))+'</b></li>';
-      var _loan=(typeof PT!=='undefined' && PT.loan!==false);
-      var _after=Math.max(0,_near.miss.length-1);
-      _h+='<li>친구 대여 포함이 '+(
-        _loan
-          ? ( _after? ('켜져 있어 1명은 대여로 채울 수 있습니다 — 대여까지 쓰면 <b>'+_after+'명</b>이 더 필요합니다')
-                    : ('켜져 있어 1명을 대여로 채우면 이 조합이 바로 완성됩니다') )
-          : ( _after? ('꺼져 있습니다 — 켜면 1명을 대여로 채워 <b>'+_after+'명</b>까지 줄일 수 있습니다')
-                    : ('꺼져 있습니다 — 켜면 남은 1명을 대여로 채워 이 조합이 바로 완성됩니다') )
-      )+'</li>';
-    }else if(_near){
-      _h+='<li>부족한 캐릭터가 없는데 완성되지 않았습니다 — 편성 중인 캐릭터가 이 조합을 막고 있는지 확인해 주세요.</li>';
-    }
-    _h+='<li>다음 행동: 위 <b>01 보유 캐릭터</b>에서 이름을 검색해 체크하거나, 가진 캐릭터를 모두 등록한 뒤 다시 눌러 주세요.</li>';
-    _h+='</ul>';
-    host.innerHTML=_h+(function(){ try{ return ownRefPoolHTML(); }catch(e){ return ''; } })();
-    r51OwnSum(_have, 0);
-    return;
-  }
-  /* r52 — 비중복 그리디 제거. 정렬: ① 계열 사이클(각 계열 최상위 1개씩 → 2사이클 …) ② 보유 인원수(4>3>2>1) ③ 점수 높은 순 */
-  function _r52ActiveSet(cd){
-    var P0=cd.sets[0].pid, setNo=1;
-    if(cd.sets.length>1){
-      var wantSet=Number(PT.activeSetByPid && PT.activeSetByPid[P0])||0;
-      if(wantSet>=1 && wantSet<=cd.sets.length) setNo=wantSet;
-      else { var _le=partyLineupOf(P0); if(_le && Number(_le.set)>=1 && Number(_le.set)<=cd.sets.length) setNo=Number(_le.set); }
-    }
-    return setNo||1;
-  }
-  function _r52CardInfo(cd){
-    var setNo=_r52ActiveSet(cd);
-    var entry=cd.sets[setNo-1]||cd.sets[0];
-    var pp=entry.b.p, owned=0;
-    try{ (pp.members||[]).forEach(function(nm){ var id=ownIdOf(nm); if(id && ownOn(id)) owned++; }); }catch(e){}
-    var st=null; try{ st=v6CardState(pp); }catch(e){ st=null; }
-    var score=-1, rk=99999;
-    if(st){ var sc=v6Score1000(st.lcb, v6ToggleOn()); if(sc!=null) score=sc; if(st.rk!=null) rk=Number(st.rk); }
-    return { cd:cd, arch:cd.arch||'', owned:owned, score:score, rk:rk, ii:(cd.sets[0]&&cd.sets[0].ii)||0 };
-  }
-  var _r52Infos=cards.map(_r52CardInfo);
-  var _r52ByArch={}, _r52ArchOrder=[];
-  _r52Infos.forEach(function(inf){ if(!_r52ByArch[inf.arch]){ _r52ByArch[inf.arch]=[]; _r52ArchOrder.push(inf.arch); } _r52ByArch[inf.arch].push(inf); });
-  function _r52Cmp(a,b){ return (b.owned-a.owned) || (b.score-a.score) || (a.rk-b.rk) || (a.ii-b.ii); }
-  _r52ArchOrder.forEach(function(a){ _r52ByArch[a].sort(_r52Cmp); });
-  var _r52Ordered=[], _r52Round=0;
-  function _r52Left(){ var n=0; _r52ArchOrder.forEach(function(a){ n+=_r52ByArch[a].length; }); return n; }
-  while(_r52Left()>0 && _r52Round<100){
-    var _r52MinOwned = (_r52Round===0)? 3 : ((_r52Round===1)? 2 : 0);
-    var _r52Cyc=[];
-    _r52ArchOrder.forEach(function(a){
-      var g=_r52ByArch[a];
-      for(var _i=0;_i<g.length;_i++){ if(g[_i].owned>=_r52MinOwned){ _r52Cyc.push(g.splice(_i,1)[0]); break; } }
-    });
-    if(_r52Cyc.length){
-      _r52Cyc.sort(_r52Cmp);
-      _r52Cyc.forEach(function(x){ _r52Ordered.push(x.cd); });
-    }
-    _r52Round++;
-  }
-  cards=_r52Ordered;
-  PARTY_SHOWN_N=cards.length;
-  R51_PARTY_N=cards.length;
+  var _cardsAll=[]; try{ _cardsAll=r56GroupCards(baseList); }catch(e){ _cardsAll=[]; }
+  var _archCounts={}; _archCounts.__total=_cardsAll.length;
+  _cardsAll.forEach(function(c){ _archCounts[c.arch]=(_archCounts[c.arch]||0)+1; });
+  var _lovCards=[]; try{ _lovCards=r56GroupCards(baseList.filter(r56HasLoved)); }catch(e){ _lovCards=[]; }
+  _archCounts['애정캐']=_lovCards.length;
+  var filter=V6_ARCH_FILTER||'';
+  var cards0;
+  if(filter==='애정캐') cards0=_lovCards.slice();
+  else if(filter && archData()) cards0=_cardsAll.filter(function(c){ return c.arch===filter; });
+  else cards0=_cardsAll.slice();
+  var cards=[]; try{ cards=r56OrderCards(cards0); }catch(e){ cards=cards0; }
   var h='';
   if(archData()) h+=archChipsHTML(_archCounts);
-  var OCC = partyOccupiedIds(null);
-  /* 세트 전환·편성 재렌더에도 LEGACY 펼침 상태 유지 */
-  var _prevLegOpen=false;
-  try{ var _pl0=document.getElementById('own-legacy'); if(_pl0) _prevLegOpen=!!_pl0.open; }catch(e){}
-
-  function r50PartyCard(c0){
-    var card = (c0 && c0.sets) ? c0 : _legacyCard(c0);
-    var isGroup = !!(card.sets && card.sets.length>1);
-    var P0 = card.sets[0].pid;
-    var lEnt0 = partyLineupOf(P0);
-    var cardSet = 1;
-    if(isGroup){
-      var wantSet = Number(PT.activeSetByPid && PT.activeSetByPid[P0]) || 0;
-      if(wantSet>=1 && wantSet<=card.sets.length) cardSet = wantSet;
-      else if(lEnt0 && Number(lEnt0.set)>=1 && Number(lEnt0.set)<=card.sets.length) cardSet = Number(lEnt0.set);
-    }
-    var entry = card.sets[cardSet-1] || card.sets[0];
-    var b0 = entry.b || null;
-    var p=null, b=null;
-    if(isGroup){
-      try{ p = r51ViewDef(card, cardSet, card.sets[0].b); b = partyBuild(p); }catch(e){ p=null; b=null; }
-      if(!p || !b){ p=b0.p; b=b0; }
-      try{ b.cycle=b0.cycle; b.cycleTag=b0.cycleTag; }catch(e){}
-    } else { p=b0.p; b=b0; }
-    var _src42=(p && String(p.partyVer||p.ver||'')==='4.2')? partySrcOf(p) : null;
-    var pid=String(p.id||p.name);
-    var lEntry=partyLineupOf(pid), isLineup=!!lEntry;
-    var fixed=!!p.id && !!p.isFixedLineup;
-    PT_CARD_DEFS[pid]=p;
-    (function(){
-      var mem=[null,null,null,null], rl=[null,null,null,null], got=0;
-      b.core.forEach(function(c){ var i=(Number(c.no)||0)-1; if(i<0||i>3) return; mem[i]=c.name; rl[i]=c.role; got++; });
-      b.slots.forEach(function(sl){ var o=sl.opts[sl.pick]; if(!o) return; var i=(Number(sl.no)||0)-1; if(i<0||i>3) return; mem[i]=o.name; rl[i]=sl.roleReal||sl.role; got++; });
-      if(got==4){ PT_CARD_MEM[pid]={ mem:mem, roles:rl }; } else { delete PT_CARD_MEM[pid]; }
-    })();
-    var setNums= fixed? [] : (p.lineups||[]).map(function(l){ return Number(l.set)||1; })
-      .filter(function(n,i,arr){ return n>=1 && n<=PSET_MAX && arr.indexOf(n)===i; });
-    var exSetNums=[];
-    (p.lineups||[]).forEach(function(l){
-      if(partyExclOf(l.members||[])){ var _n=Number(l.set)||1; if(exSetNums.indexOf(_n)<0) exSetNums.push(_n); }
-    });
-    var activeSet=isLineup? (Number(lEntry.set)||1)
-      : (isGroup? cardSet : (Number(b.activeSet)||Number(PT.activeSetByPid&&PT.activeSetByPid[pid])||setNums[0]||1));
-    var occOthers=isLineup? partyOccupiedIds(pid) : OCC;
-    var curIds=partySetOwnedIds(p, activeSet);
-    var curConflict=curIds.some(function(id){ return occOthers.indexOf(id)>=0; });
-    var _v6st = v6CardState(p);
-    var _v6old = !!(_v6st && v6IsOldCombo(p)), _v6ow = _v6old? v6OldWhy(p) : null;
-    var _arch = archOfParty(p);
-    var _gid = isGroup ? (card.id||('g'+P0)) : '';
-    h+='<article class="pcard'+(isLineup?' is-lineup':'')+((!isLineup && curConflict)?' is-blocked':'')+'" data-party="'+esc(pid)+'" data-cycle="'+(b.cycle||1)+'" data-done="'+(b.complete?'1':'0')+'" data-cycle-tag="'+esc(b.cycleTag||'')+'"'+(_arch? ' data-arch="'+esc(_arch)+'"' : '')+(_gid? ' data-arch-group="'+esc(_gid)+'" data-set-n="'+card.sets.length+'" data-set-active="'+cardSet+'" data-set-chars="'+esc(r51CardChars(card).join('|'))+'"' : '')+(_v6st? ' data-v6="'+_v6st.cls+'" data-v6-rank="'+_v6st.rk+'" data-v6-combo="'+esc((p.members||[]).join('|'))+'"' : '')+((p&&p.__v6&&p.__v6.party_key)? ' data-party-key="'+esc(p.__v6.party_key)+'"':'')+((p&&p.__v6&&p.__v6.legacy)? ' data-legacy="1"':'')+(_v6old? ' data-old="1"' : '')+'>';
-
-    var _v6st0 = null; try{ _v6st0 = v6CardState(p); }catch(e){ _v6st0 = null; }
-    var _v6sc = _v6st0? v6ScoreTxt(_v6st0.lcb, v6ToggleOn()) : '';
-    var _alab = (_arch==='추가 행동')? '추가 행동' : ((_arch && _arch!=='기타/혼합' && _arch!=='범용')? _arch : '');
-    h+='<div class="pcard-h">'
-      + '<span class="pleft">'
-      + (_alab? '<span class="ptag" data-arch-tag="'+esc(_alab)+'" title="'+esc(b.dispName||p.name)+'">'+esc(_alab)+'</span>' : '')
-      + (_v6sc? '<b class="pscore">'+esc(_v6sc)+'</b>' : '')
-      + '</span>'
-      +'<span class="phact">'
-      + (setNums.length>1? '<span class="psetbtns">'+setNums.map(function(n){
-          var conf=partySetConflict(p, n, isLineup? pid : null), on=(n===activeSet);
-          return '<button type="button" class="psbtn'+(on?' on':'')+(exSetNums.indexOf(n)>=0?' unrev':'')+'" data-set-btn="'+n+'" data-pid="'+esc(pid)+'" aria-pressed="'+(on?'true':'false')+'"'
-            + (conf? ' disabled aria-disabled="true" title="다른 편성 파티와 캐릭터가 겹치는 세트"' : ' title="세트 '+n+' 조합으로 고정"')
-            + '>'+n+'</button>';
-        }).join('')+'</span>' : '')
-      + '<button type="button" class="plbtn'+(isLineup?' on':'')+'" data-party-toggle data-pid="'+esc(pid)+'" aria-pressed="'+(isLineup?'true':'false')+'"'
-      + ((!isLineup && curConflict)? ' disabled aria-disabled="true" title="이미 편성된 파티와 캐릭터가 겹칩니다"' : ' title="'+(isLineup?'누르면 편성을 해제합니다':'이 파티를 편성합니다')+'"')
-      + '>'+(isLineup? '편성됨 ✓' : (curConflict? '캐릭터 중복' : '편성'))+'</button>'
-      + '</span>'
-      + '</div>';
-    if(!isLineup && PARTY_FAIL[pid]) h+='<div class="plwarn" role="status">편성되지 않음 — '+esc(PARTY_FAIL[pid])+'</div>';
-
-    var multi=(!fixed && (b.variants||1)>1);
-    function partSets(sets, name){
-      if(sets && sets.length) return sets;
-      var n=partyPartSet(b, name); return [n];
-    }
-    function setAttr(sets){ return multi? ' data-set="'+(Math.min.apply(null, sets)||1)+'"' : ''; }
-    function setsHTML(sets){
-      if(!multi || !sets || !sets.length) return '';
-      if(sets.length >= b.variants) return '';
-      return '<span class="psets">' + normalizeBadgeItems(sets).map(function(it){
-        if(it.type === 'more') return '<i class="pset more" title="' + esc('나머지 ' + (sets.length - 2) + '세트') + '">' + esc(it.n) + '</i>';
-        return '<i class="pset' + (it.n===b.activeSet? ' on':'') + '" data-set="' + it.n + '">' + it.n + '</i>';
-      }).join('') + '</span>';
-    }
-    function setTitle(sets){ return '세트 ' + (sets||[]).join('·'); }
-    var groups=[], hasOver=false;
-    function groupOf(no){
-      no=no||9;
-      var g=groups.filter(function(x){ return x.no===no; })[0];
-      if(!g){ g={no:no, cells:[], alts:[]}; groups.push(g); }
-      return g;
-    }
-    b.core.forEach(function(c){
-      var _cs=partSets(c.sets, c.name);
-      groupOf(c.no).cells.push(
-        '<span class="popt pmain core" data-role="'+esc(c.role||'')+'" data-owned="'+(c.owned?'1':'0')+'" data-core="'+esc(c.id||c.name)+'"'+setAttr(_cs)+
-        ' aria-pressed="'+(c.owned?'true':'false')+'" title="'+esc(c.disp+' · '+c.no+'번 '+c.role+partyOwnLab(c.owned))+(multi? ' · '+setTitle(_cs):'')+'">'
-        + setsHTML(_cs)+pmFace(c.name, p)+((p&&p.__v6&&p.__v6.v61)? v61StageBadge(p, c.name) : euphBadge(c.name, (p.tags||[])[0], null))
-        + ((c.id && occOthers.indexOf(c.id)>=0)? '<span class="pdup">편성중</span>':'')
-        + '<span class="pnm">'+esc(narrowName(c.disp))+'</span><span class="prole">'+c.no+'번 '+esc(c.role)+partyOwnLab(c.owned)+'</span></span>');
-    });
-    b.slots.forEach(function(s,si){
-      var g=groupOf(s.no);
-      var order=[s.pick].concat(s.opts.map(function(o,oi){ return oi; }).filter(function(oi){ return oi!==s.pick; }));
-      order.forEach(function(oi,k){
-        var o=s.opts[oi], alt=(k>0), on=(k===0 && o.owned);
-        var tip=o.disp+' · '+s.role+partyOwnLab(o.owned)+((alt&&o.owned)?' — 눌러서 이 캐릭터로 편성':'');
-        if(alt && o.id && OCC.indexOf(o.id) >= 0) return;
-        if(alt && isLineup) return;
-        if(alt && fixed) return;
-        if(alt){
-          var _as=partSets(o.sets, o.name), _ovAll=false, _ovPlay=[], _ovOver=[];
-          if(!o.owned){
-            if(multi){
-              _as.forEach(function(nn){ if(partySetMissOf(b,nn)>=2) _ovOver.push(nn); else _ovPlay.push(nn); });
-              _ovAll=(_ovOver.length>0 && !_ovPlay.length);
-            } else {
-              if(b.lineMiss>0){ _ovAll=true; _ovOver=_as.slice(); } else { _ovPlay=_as.slice(); }
-            }
-          }
-          var _ovTip=(_ovAll? ' · 대여 1명 초과 — 이 세트는 편성할 수 없습니다'
-                     : (_ovPlay.length? ((typeof PT!=='undefined' && PT.loan===false)? ' · 미보유 — 세트 ' : ' · 대여 — 세트 ')+_ovPlay.join('·')+'에서 이 캐릭터로 편성됩니다'
-                        + (_ovOver.length? ' (세트 '+_ovOver.join('·')+'는 대여 1명 초과)':'') : ''));
-          if(_ovAll) hasOver=true;
-          g.alts.push('<span class="palt'+(_ovAll?' is-over':'')+'"'+(alt&&_ovAll?' data-rent="over"':'')+' data-owned="'+(o.owned?'1':'0')+'" data-set="'+(Math.min.apply(null, _as)||1)+'" title="'+esc(o.disp+' · '+s.role+partyOwnLab(o.owned)+_ovTip)+(multi? ' · '+setTitle(_as):'')+'">'
-            + setsHTML(_as)
-            + partyFaceHTML(o.name)+'</span>');
-          return;
-        }
-        var _ms=partSets(o.sets, o.name);
-        g.cells.push('<button type="button" class="popt pmain" data-role="'+esc(s.roleReal||s.role||'')+'" data-party="'+esc(p.id||p.name)+'" data-slot="'+si+'" data-opt="'+oi+'" data-owned="'+(o.owned?'1':'0')+'" data-alt="0" aria-pressed="'+(on?'true':'false')+'"'+setAttr(_ms)+' title="'+esc(tip)+(multi? ' · '+setTitle(_ms):'')+'">'
-          + setsHTML(_ms)+pmFace(o.name, p)+((p&&p.__v6&&p.__v6.v61)? v61StageBadge(p, o.name) : euphBadge(o.name, (p.tags||[])[0], null))
-          + ((o.id && occOthers.indexOf(o.id)>=0)? '<span class="pdup">편성중</span>':'')
-          + '<span class="pnm">'+esc(narrowName(o.disp))+'</span><span class="prole">'+s.no+'번 '+esc(s.roleReal||s.role)+partyOwnLab(o.owned)+'</span></button>');
-      });
-    });
-    var _varNo=0;
-    if(isGroup) _varNo=r51VarSlotNo(card, b, cardSet);
-    h+='<div class="pline">';
-    groups.sort(function(x,y){ return x.no-y.no; }).slice(0,4).forEach(function(g){
-      if(isGroup && _varNo && g.no===_varNo){
-        h+='<div class="pslot has-var">'+g.cells.join('')
-          +'<span class="palts pvarrow" data-arch-vars="'+esc(_gid)+'">'+r51SetChipsHTML(card, cardSet, p, isLineup? pid : null)+'</span></div>';
-      } else {
-        h+='<div class="pslot">'+g.cells.join('')
-          +(g.alts.length? '<span class="palts">'+g.alts.join('')+'</span>':'')+'</div>';
-      }
-    });
-    h+='</div>';
-    h+='</article>';
+  if(!cards.length){
+    R51_PARTY_N=0; PARTY_SHOWN_N=0; if(an) an.textContent='';
+    if(filter==='애정캐') h+='<div class="pempty"><b>♥ 애정캐</b> — 애정캐가 들어간 파티가 없습니다. 보유 캐릭터 카드의 <b>♥</b>를 눌러 애정캐를 지정해 주세요.</div>';
+    else if(filter) h+='<div class="pempty"><b>'+esc(filter)+'</b> 계열에서 지금 조건으로 완성되는 파티가 없습니다. 다른 계열을 골라 보세요.</div>';
+    else h+='<div class="pempty"><b>파티 자동완성</b> — 보유로 체크한 캐릭터가 한 파티에 3명 이상 모이면 여기에 <b>OO 파티</b>로 나옵니다.</div>';
+    host.innerHTML=h;
+    return;
   }
-  if(!cards.length && _legacyList.length){
-    h+='<p class="pempty" id="own-legacy-only">조건에 맞는 최신 메타(3.2~4.2) 파티는 없고 <b>구버전·저표본(LEGACY)</b>만 있습니다 — 아래 접힘을 펼쳐 보세요.</p>';
-  }
-  cards.forEach(function(cd){ r50PartyCard(cd); });
-  if(_legacyList.length){
-    h+='<details class="plegacy" id="own-legacy" data-legacy-n="'+_legacyList.length+'"'+(_prevLegOpen?' open':'')+'><summary>구버전·저표본 (LEGACY) — '+_legacyList.length+'개 파티 · 기본 접힘</summary><div class="plegacybody">';
-    _legacyList.forEach(function(b){ r50PartyCard(_legacyCard(b)); });
-    h+='</div></details>';
-  }
-  try{ h+=ownRefPoolHTML(); }catch(e){}
+  cards.forEach(function(cd){ h+=r56PartyCardHTML(cd); });
   host.innerHTML=h;
-  r51OwnSum(_have, cards.length);
+  R51_PARTY_N=cards.length; PARTY_SHOWN_N=cards.length;
+  if(an) an.textContent=cards.length+'개 파티'+(allList.length>cards.length? ' / 전체 '+allList.length+'개':'');
 }
-
 function mainTagChips(n){
   var c=charOf(n); if(!c) return '';
   var tags=(c.rep && c.rep.length)? c.rep : (c.main||[]).filter(function(t){ return MAIN_TAGS.indexOf(t)>=0; });
@@ -12299,8 +12216,8 @@ function ownTagHint(){
   var hi=$('#own-taghint'); if(!hi) return;
   var sel=OV.tags||[];
   hi.innerHTML = sel.length
-    ? ('필터 <b>'+sel.map(esc).join('·')+'</b> — 계열 v2.4 정본 기준 · 광상 캐릭터는 <b>1광·2광 단계별로 나눠</b> 보여 줍니다(기본 태그 없음 · 중복 0) · 카드 뱃지 = 단계 태그 최대 2개')
-    : '카드 뱃지 = 계열 v2.4 단계 태그(최대 2개) · 태그를 누르면 광상 캐릭터는 1광·2광 단계별로 나눠 보여 줍니다';
+    ? ('필터 <b>'+sel.map(esc).join('·')+'</b> — 계열 v2.4 정본 기준 · 광상 캐릭터는 <b>1광상·2광상 단계별로 나눠</b> 보여 줍니다(기본 태그 없음 · 중복 0) · 카드 뱃지 = 단계 태그 최대 2개')
+    : '카드 뱃지 = 계열 v2.4 단계 태그(최대 2개) · 태그를 누르면 광상 캐릭터는 1광상·2광상 단계별로 나눠 보여 줍니다';
 }
 function ownStageTagChips(c, stage, si){
   if(si && si.tags){
@@ -12336,7 +12253,7 @@ function ownCardHTML(c, stage, si, out){
     +(free? ' data-free="1" title="배포 캐릭터 — 항상 보유"':'')+' aria-pressed="'+(on?'true':'false')+'">';
   if(ai) s+='<img class="affi" src="'+ai+'" alt="'+esc((c.attr||[]).join('/'))+'" title="'+esc((c.attr||[]).join('·'))+'" draggable="false">';
   var stBadge='';
-  if(stg) stBadge='<i class="oeuph v61st '+v61StageCls(stg)+'" data-oeuph="'+stg+'" title="'+esc(nm+' — '+stg+'광상'+(si&&si.def_basis? ' · '+si.def_basis : '')+' · 보유 1개 체크 = 1광·2광 모두 보유')+'">'+stg+'광</i>';
+  if(stg) stBadge='<i class="oeuph v61st '+v61StageCls(stg)+'" data-oeuph="'+stg+'" title="'+esc(nm+' — '+stg+'광상'+(si&&si.def_basis? ' · '+si.def_basis : '')+' · 보유 1개 체크 = 1광상·2광상 모두 보유')+'">'+esc(v61StageLabel(stg))+'</i>';
   s+='<span class="ophw"><span class="oph'+(bg?'':' unk')+'">'+(bg? ('<span class="ig" style="'+bg+'"></span>') : ('<i>'+esc(nm.charAt(0))+'</i>'))+'</span>'+stBadge+'</span>';
   s+='<span class="oname">'+esc(nm)+'</span>';
   s+='<span class="ometa">'+esc(verLab(c.ver))+(PT.on? ' · '+esc((c.attr||[]).join('·')) : '')+'</span>';
@@ -12346,12 +12263,12 @@ function ownCardHTML(c, stage, si, out){
     OV.tags.forEach(function(t){
       if(si && si.tags){
         var tg=(si.tags[String(stg)]||[]);
-        if(tg.indexOf(canonTag(t))>=0) _hs.push(t+(stg? '·'+stg+'광' : '·기본'));
+        if(tg.indexOf(canonTag(t))>=0) _hs.push(t+(stg? '·'+stg+'광상' : '·기본'));
       } else {
         var r=tagHitLabel(c,t); if(r) _hs.push(t+'·'+r);
       }
     });
-    if(_hs.length) s+='<span class="otaghit" title="태그 필터에 걸린 이유 — 계열 v2.4 단계 태그 기준 · 광상 캐릭터는 1광·2광 단계별 카드로 분리">'+esc(_hs.join(' '))+'</span>';
+    if(_hs.length) s+='<span class="otaghit" title="태그 필터에 걸린 이유 — 계열 v2.4 단계 태그 기준 · 광상 캐릭터는 1광상·2광상 단계별 카드로 분리">'+esc(_hs.join(' '))+'</span>';
   }
   s+=(PT.on? '' : avLab(c));   
   s+=(free? '<span class="ofree">배포</span>' : '');
@@ -12381,7 +12298,7 @@ function ownLightSync(){
    빼 버리면 그 캐릭터의 ♥를 켜고 끌 화면상 수단이 사라진다(에지오·루시·울리히는 파티 편성 상태).
    검색이 없을 때의 '파티에 쓰는 N명은 위에' 동작은 그대로다. */
 function ownSearching(){ return !!String(OV.q||'').trim(); }
-function ownExcludeOn(){ return !!(PT.on && OV.view!=='none' && !ownSearching()); }
+function ownExcludeOn(){ return false; }   /* r56 — 파티에 편성돼도 하단 선택창에서 사라지지 않게 유지 */
 function ownShownList(){
   var f=ownFiltered();
   if(!ownExcludeOn()) return f;
@@ -12461,8 +12378,6 @@ function renderOwn(){
   lovItems=ownSortItems(lovItems).sort(function(a,b){ return lovOf(a.c.id)-lovOf(b.c.id); });
   var lovOff=lovItems.filter(function(it){ return !shownSet[it.c.id+':'+String(it.stage||0)]; }).length;
   var h='';
-  if(PT.on && exclude && used.length) h+='<div class="owndiv">파티에 쓰는 '+used.length+'명은 위에</div>';
-  else if(PT.on && ownSearching() && used.length) h+='<div class="owndiv">검색 중 — 파티에 편성된 캐릭터도 함께 보입니다</div>';
   if(lovItems.length){
     h+='<div class="owndiv">♥ 애정캐 '+lovItems.length+(lovOff? ' <em>· 필터 밖 '+lovOff+'명 흐리게</em>':'')+'</div>';
     h+=lovItems.map(function(it){ return ownCardHTML(it.c, it.stage, it.si, !!it.out); }).join('');
@@ -12476,9 +12391,8 @@ function renderOwn(){
         ? '<p><b>'+esc(_kw)+'</b> 검색 결과 0명 — 일치하는 캐릭터가 없습니다.</p>'
         : '<p>조건에 맞는 캐릭터가 없습니다.</p>')
       +((!PT.on && OV.view!=='all')? '<p>보기·태그·속성 필터가 걸려 있습니다 — 필터를 풀면 다시 보입니다.</p>':'')
-      +((PT.on && !_kw)? '<p>자동완성이 켜져 있어 파티에 쓰는 '+used.length+'명은 위쪽 파티 카드에만 있습니다.</p>':'')
       +'<button type="button" class="fbtn" id="own-empty-reset">'+(_kw? '검색어 지우기':'필터 초기화')+'</button>'
-      +(PT.on? '<button type="button" class="fbtn" id="own-empty-poff">자동완성 끄기</button>':'')+'</div>';
+      +'</div>';
   }
   $('#own-grid').innerHTML=h;
   partyHTML();
@@ -12492,11 +12406,10 @@ function renderOwn(){
   var nloved=OWN.chars.filter(function(c){ return lovOf(c.id)>0; }).length;
   /* r51 — 상단 요약 1줄: 보유 N명 · 파티 M개 (내부 표기 삭제) */
   r51OwnSum(have, PT.on? R51_PARTY_N : null);
-  $('#own-count').textContent='';   /* r51 — 헷갈리는 '파티 사용 N명 제외' 표기 삭제(아래 구분선이 안내) */
-  $('#own-lov').textContent='';
+  try{ var _oc=$('#own-count'); if(_oc) _oc.textContent=''; var _ol=$('#own-lov'); if(_ol) _ol.textContent=''; }catch(e){}
   try{ var _bn=$('#own-bulk-note'); if(_bn) _bn.textContent='보유 '+have+' / '+total+'명'; }catch(e){}
   if(OWN_RESTORED && (OWN_RESTORED.own || OWN_RESTORED.lov)){
-    $('#own-lov').textContent='저장 사본에서 '+(OWN_RESTORED.own? '보유 '+OWN_RESTORED.own+'명 ':'')+(OWN_RESTORED.lov? '애정캐 '+OWN_RESTORED.lov+'명 ':'')+'복구 — 새 판본에도 유지됩니다';
+    var _ol2=$('#own-lov'); if(_ol2) _ol2.textContent='저장 사본에서 '+(OWN_RESTORED.own? '보유 '+OWN_RESTORED.own+'명 ':'')+(OWN_RESTORED.lov? '애정캐 '+OWN_RESTORED.lov+'명 ':'')+'복구 — 새 판본에도 유지됩니다';
   }
 
   var counts={};
@@ -12761,27 +12674,18 @@ function ownPhotoCanvas(opts, page){
   var PARTY_PER=Math.max(1, Math.floor((PHOTO_PAGE_H-PAD-HD-FOOT)/Math.max(1,_blk)));
   var _pw0=PW0, _cell0=_pw0+Math.round(_pw0*0.18)+Math.round(_pw0*0.12)+(PT.on?4:14);
   var ROWS_PER=Math.max(1, Math.floor((PHOTO_PAGE_H-PAD-HD-FOOT)/Math.max(1,_cell0)));
-  var _nPartyPages=PB.length? Math.ceil(PB.length/PARTY_PER) : 0;
-  var _nGridPages=rest.length? Math.ceil(rest.length/ROWS_PER) : 0;
-  var _one=false;
-  (function(){
-    
-    var f=1;
-    var pw=Math.max(56,Math.round(PW0*f));
-    var cellH=pw+Math.round(pw*0.18)+Math.round(pw*0.12)+(PT.on?4:14);
-    var pf=Math.max(PCOL>1? 40:48,Math.round(PF0*f));
-    var block=pf+Math.round(pf*0.34)+Math.round(pf*0.19)+4;
-    var _prows=Math.max(1,Math.ceil(PB.length/PCOL));
-    var partyH=PB.length? (24+_prows*block+(rest.length?54:16)) : 0;
-    var rows=rest.length? Math.ceil(rest.length/COLS) : 1;
-    _one = (PAD+HD+partyH+rows*cellH+FOOT) <= MAXH;
-  })();
-  var _pages=_one? 1 : Math.max(1, _nPartyPages+_nGridPages);
+  /* r56 — 사진저장 3페이지 분리: ① 파티 자동완성 ② 애정캐 상단 고정 + 6성 ③ 5성 이하 */
+  var _lovIds={}; try{ (L.lov||[]).forEach(function(ch){ if(ch && ch.id) _lovIds[ch.id]=1; }); }catch(e){}
+  var _p1=[], _p2=[];
+  (L.all||[]).forEach(function(ch){
+    if(_lovIds[ch.id] || (Number(ch.r)||0)>=6) _p1.push(ch); else _p2.push(ch);
+  });
+  var _pages=3;
   page=Math.min(Math.max(0, page|0), _pages-1);
   PHOTO_PAGES=_pages;
-  var PBp = _one? PB : (page<_nPartyPages ? PB.slice(page*PARTY_PER, (page+1)*PARTY_PER) : []);
-  var _gridPage = _one? 0 : page-_nPartyPages;
-  var restP = _one? rest : (_gridPage>=0 ? rest.slice(_gridPage*ROWS_PER, (_gridPage+1)*ROWS_PER) : []);
+  var PBp = (page===0)? PB.slice() : [];
+  var restP = (page===1)? _p1.slice() : ((page===2)? _p2.slice() : []);
+  var SECTION=(page===0)? '① 파티 자동완성' : ((page===1)? '② 애정캐 상단 고정 + 6성' : '③ 5성 이하');
   
   function geo(f){
     var pw=Math.max(56,Math.round(PW0*f));
@@ -12822,14 +12726,17 @@ function ownPhotoCanvas(opts, page){
   
   g.textAlign='left'; g.textBaseline='alphabetic';
   g.fillStyle=GOLD; g.font='700 44px '+FONT;
-  g.fillText('리버스: 1999 보유 캐릭터', PAD, PAD+42);
+  g.fillText('리버스: 1999 · '+SECTION, PAD, PAD+42);
   g.fillStyle=DIM; g.font='500 24px '+FONT;
-  g.fillText(PB.length
-      ? ('버전 '+REGION+' 기준 · ')+('파티 '+PB.length+'개'+(LU_N? '(편성 '+LU_N+'개)':'')+(PBALL.length>PB.length? ' / 전체 '+PBALL.length+'개 (상한 '+PB.length+'개 · '+(PBALL.length-PB.length)+'개는 아래 보유 목록)' : '')+' · 나머지 보유 '+rest.length+'명'+(PHOTO_PAGES>1? ' · '+(page+1)+'/'+PHOTO_PAGES+'쪽':''))
-      : ('총 '+L.all.length+'명 보유 · 애정캐 '+L.lov.length+'명'), PAD, PAD+86);
-  if(PB.length){
+  g.fillText((page===0
+      ? ('파티 '+PB.length+'개'+(LU_N? '(편성 '+LU_N+'개)':'')+(PBALL.length>PB.length? ' / 전체 '+PBALL.length+'개' : '')+' · 3쪽 중 '+(page+1)+'쪽')
+      : ((page===1
+          ? ('애정캐 '+L.lov.length+'명 상단 고정 · 6성 '+_p1.length+'명')
+          : ('5성 이하 '+_p2.length+'명'))
+         + ' · 3쪽 중 '+(page+1)+'쪽')), PAD, PAD+86);
+  if(page===0 && PB.length){
     g.fillStyle=FAINT; g.font='400 17px '+FONT; g.textAlign='right';
-    g.fillText('작은 얼굴 = 교체 파츠'+(PB.some(function(b){ return (b.variants||1)>1; })? ' · 숫자 배지 = 변형 세트' : ''), W-PAD, PAD+86);
+    g.fillText('작은 얼굴 = 교체 후보 · ★ = 현재 세트 포함', W-PAD, PAD+86);
     g.textAlign='left';
   }
   g.fillStyle=FAINT; g.font='400 20px '+MONO; g.textAlign='right';
@@ -12839,7 +12746,7 @@ function ownPhotoCanvas(opts, page){
   g.beginPath(); g.moveTo(PAD,PAD+116); g.lineTo(W-PAD,PAD+116); g.stroke();
   g.fillStyle=GOLD; g.fillRect(PAD,PAD+115,72,2);
   
-  if(PB.length){
+  if(page===0 && PB.length){
     g.fillStyle=GOLDHI; g.font='600 21px '+FONT; g.textAlign='left';
     g.fillText('추천 편성은 1번 → 2번 → 3번 → 4번 자리 순', PAD, PAD+146);
     g.textAlign='left';
@@ -13577,17 +13484,7 @@ function bindOwn(){
 
 
 function partyApply(){
-  var cb=$('#own-party'), lab=$('#own-party-lab');
-  if(cb) cb.checked=!!PT.on;
-  if(lab) lab.setAttribute('data-on', PT.on?'1':'0');
-  if(cb) cb.setAttribute('aria-checked', PT.on?'true':'false');
-  var ocb0=$('#own-old'), olab0=$('#own-old-lab'), _oldon=v6OldIncludeOn();
-  if(ocb0) ocb0.checked=_oldon;
-  if(olab0) olab0.setAttribute('data-on', _oldon?'1':'0');
-  var note=$('#own-photo-note');
-  if(note) note.textContent = PT.on
-    ? '파티로 묶인 캐릭터를 상단에, 나머지 보유 캐릭터만 아래에 담습니다'
-    : '보유로 체크한 캐릭터만 한 장에 담습니다';
+  PT.on=true; PT.loan=true;   /* r56 — 자동완성·대여는 항상 켜짐(토글 UI 제거, 로직 유지) */
   try{ renderOwn(); }catch(e){}
   try{ reapplyAll(); }catch(e){}
 }
@@ -13663,7 +13560,20 @@ function bindParty(){
     if(tb){
       if(tb.getAttribute('aria-disabled')==='true' || tb.disabled) return;
       var tpid=tb.getAttribute('data-pid');
-      if(tpid){ partyDefCacheBust(); partyLineupToggle(tpid); }
+      if(tpid){
+        partyDefCacheBust();
+        var wasLu=!!partyLineupOf(tpid);
+        partyLineupToggle(tpid);
+        var nowLu=!!partyLineupOf(tpid);
+        if(!wasLu && nowLu){
+          var _ce=null;
+          try{
+            var _cs=document.querySelectorAll('#own-parties .pcard');
+            for(var _ci=0;_ci<_cs.length;_ci++){ if(_cs[_ci].getAttribute('data-party')===tpid){ _ce=_cs[_ci]; break; } }
+          }catch(e2){ _ce=null; }
+          if(_ce && _ce.scrollIntoView){ try{ _ce.scrollIntoView({behavior:'smooth', block:'start'}); }catch(e3){ _ce.scrollIntoView(); } }
+        }
+      }
       return;
     }
     var b=e.target.closest('.popt'); if(!b) return;
@@ -19034,7 +18944,7 @@ button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible,
     }
     return {names:names, stages:stages};
   }
-  function r5StageLabel(st){ if(st===1) return '1광'; if(st===2) return '2광'; return ''; }
+  function r5StageLabel(st){ if(st===1) return '1광상'; if(st===2) return '2광상'; return ''; }
   function r5StageCls(st){ return st==='U'?'eN':(st===1?'e1':(st===2?'e2':'')); }
   function r5StageSpan(st, nm, cls){
     var lab=r5StageLabel(st); if(!lab) return '';
@@ -21104,6 +21014,81 @@ nav.subnav .subtab2:focus-visible{outline:1px solid var(--gold);outline-offset:2
    ═══════════════════════════════════════════════════════════════════════════ */
 #raid-v6 .r6bossbar{min-height:40px;padding:4px 8px;gap:6px}
 #panel-b .subtabs .subtab{padding:4px 6px 5px}
+</style>
+<style id="r56css">
+/* ═══════════════════════════════════════════════════════════════════════════
+   r56 — 01 보유 탭 전면 정리 · 윈드송 추가 행동 · 4슬롯 변동 · 컴팩트 카드
+   ═══════════════════════════════════════════════════════════════════════════ */
+/* 상단 바 1줄: 좌 본계/부계/테스트 · 중앙 불러오기 · 우 사진저장 */
+#panel-o .o-topbar{position:relative;display:flex;align-items:center;justify-content:space-between;gap:4px;margin:0 0 5px;padding:5px 6px;min-width:0;max-width:100%;overflow:hidden;box-sizing:border-box;min-height:38px}
+#panel-o .o-topbar .otop-left{display:flex;align-items:center;gap:3px;justify-content:flex-start;min-width:0;flex:0 0 auto}
+#panel-o .o-topbar .profbtn{min-height:26px;padding:2px 5px;font-size:11px;line-height:1;white-space:nowrap;flex:0 0 auto}
+#panel-o .o-topbar .otop-btn{display:inline-flex;align-items:center;justify-content:center;min-height:26px;padding:0 6px;border:1px solid var(--line);border-radius:5px;background:var(--panel2);color:var(--gold-hi);font-family:var(--f-body);font-size:11px;font-weight:600;line-height:1;white-space:nowrap;cursor:pointer}
+#panel-o .o-topbar .otop-center{position:absolute;left:0;right:0;top:50%;margin:-13px auto 0;width:max-content;z-index:2}
+#panel-o .o-topbar .otop-right{margin-left:auto;flex:0 0 auto}
+#panel-o .o-topbar .otop-btn:active{transform:translateY(1px)}
+#panel-o .photonote{display:block;font-size:10.5px;line-height:1.4;color:var(--tx-faint);margin:0 2px 4px}
+#panel-o .photonote:empty{display:none}
+/* 파티 자동완성 접기/펼치기 · 점선 테두리 */
+#panel-o details.autofold{margin:0 0 6px;border:1px dashed var(--line-hard);border-radius:8px;background:var(--panel3);padding:2px 5px 4px;min-width:0}
+#panel-o details.autofold>summary{display:flex;align-items:center;gap:6px;min-height:28px;padding:3px 4px;cursor:pointer;list-style:none;font-size:12px;color:var(--tx)}
+#panel-o details.autofold>summary::-webkit-details-marker{display:none}
+#panel-o details.autofold>summary::after{content:"▾";margin-left:auto;font-family:var(--f-mono);font-size:11px;color:var(--tx-faint)}
+#panel-o details.autofold[open]>summary::after{transform:rotate(180deg)}
+#panel-o details.autofold>summary .af-title{font-family:var(--f-disp);font-weight:700;color:var(--gold-hi);font-size:12px}
+#panel-o details.autofold>summary .af-n{font-family:var(--f-mono);font-size:10px;color:var(--tx-dim)}
+#panel-o details.autofold .af-body{padding-top:2px;min-width:0}
+#panel-o .dmode-slot{display:none}
+#panel-o .ownparties{gap:6px;margin:0}
+#panel-o .archbar{margin:2px 0 4px}
+/* 파티 카드 컴팩트 */
+#panel-o .pcard{padding:5px 6px 6px;border-radius:6px}
+#panel-o .pcard-h{gap:4px;margin:0 0 3px;flex-wrap:nowrap}
+#panel-o .pcard-h .ptag{display:inline-flex;align-items:center;justify-content:center;padding:0 5px;font-size:11px;line-height:1.5;border-radius:3px}
+#panel-o .pcard-h .pscore{font-size:11px;line-height:1.4}
+#panel-o .pcard .psbtn{min-width:20px;min-height:20px;height:20px;padding:0 3px;font-size:10.5px;border-radius:3px;display:inline-flex;align-items:center;justify-content:center;line-height:1}
+#panel-o .pcard .plbtn{min-height:20px;height:20px;padding:0 6px;font-size:10.5px;border-radius:3px;display:inline-flex;align-items:center;justify-content:center;line-height:1}
+/* 4슬롯 라인 */
+#panel-o .pline{display:flex;gap:2px;align-items:flex-start;min-width:0}
+#panel-o .pslot{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:1px;position:relative}
+#panel-o .pslot .pmain{display:flex;flex-direction:column;align-items:center;gap:1px;width:100%;padding:1px 0 0;position:relative;border:0;background:transparent;cursor:default;min-width:0}
+#panel-o .pslot .pmain .pf{width:44px;height:44px;border-radius:50%;border-width:2px;border-style:solid;box-sizing:border-box}
+#panel-o .pcard .pmain[data-role="딜러"] .pf{border-color:#e05555;border-width:2px}
+#panel-o .pcard .pmain[data-role="탱커"] .pf,#panel-o .pcard .pmain[data-role="힐러"] .pf{border-color:#2e8b7d;border-width:2px}
+#panel-o .pcard .pmain[data-role="서브딜러"] .pf{border-color:#d98b6a;border-width:2px}
+#panel-o .pcard .pmain[data-role="서폿"] .pf{border-color:var(--line);border-width:2px}
+#panel-o .pslot .pmain .pnm{font-size:10px;line-height:1.18;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;text-align:center;font-weight:600;color:var(--tx)}
+/* 슬롯 우상단 ★ 별 배지 (현재 선택 세트 포함 캐릭터) */
+#panel-o .pslot .pmain .slotstar{position:absolute;top:-1px;right:1px;z-index:4;display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;border-radius:3px;background:var(--gold);color:#16130f;font-family:var(--f-mono);font-size:11px;font-weight:700;line-height:1;text-align:center;border:1px solid rgba(0,0,0,.25);box-sizing:border-box;pointer-events:none}
+/* 광상 배지: 1광상/2광상 — 얼굴 우하단, ★·숫자 버튼과 겹침 0 */
+#panel-o .pslot .pmain .euphb.v61st{position:absolute;left:auto;right:-2px;top:auto;bottom:-2px;max-width:46px;padding:0 3px;font-size:9.5px;line-height:1.25;border-radius:4px;z-index:5;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;text-align:center}
+/* 대기/교체 후보: 네모 테두리(radius ≤4px) + 우측 1·2·3 버튼 */
+#panel-o .pslot .palts{display:flex;flex-wrap:wrap;gap:3px 2px;justify-content:center;align-items:flex-start;min-height:0;margin-top:1px;padding:0;max-width:100%}
+#panel-o .palt.altcand{display:inline-flex;align-items:center;gap:1px;width:auto;height:auto;padding:0;margin:0;border:0;border-radius:0;background:transparent;position:relative;overflow:visible;flex:none}
+#panel-o .palt.altcand .altface{position:relative;display:block;width:24px;height:24px;padding:0;margin:0;border:1px solid var(--line-soft);border-radius:3px;background:var(--panel2);overflow:visible;cursor:pointer;flex:none}
+#panel-o .palt.altcand .altface .pf{display:block;width:22px;height:22px;border-radius:2px;overflow:hidden;border:0;position:relative;background:var(--panel2)}
+#panel-o .palt.altcand .altface .pf .ig{position:absolute;inset:0;background-repeat:no-repeat}
+#panel-o .palt.altcand .altface[data-owned="0"]{opacity:.5}
+#panel-o .palt.altcand .altface .cstage{position:absolute;left:auto;right:-2px;bottom:-3px;z-index:4;display:inline-flex;align-items:center;justify-content:center;padding:0 2px;border:1px solid var(--line-hard);border-radius:3px;background:var(--panel3);font-family:var(--f-mono);font-size:8px;line-height:1.2;font-weight:700;white-space:nowrap;pointer-events:none}
+#panel-o .palt.altcand .altface .cstage.e1{color:var(--clr-normal);border-color:var(--clr-normal)}
+#panel-o .palt.altcand .altface .cstage.e2{color:var(--gold-hi);border-color:var(--gold)}
+#panel-o .palt.altcand .altnos{display:inline-flex;align-items:center;gap:1px;flex:none}
+#panel-o .palt.altcand .altno{display:inline-flex;align-items:center;justify-content:center;width:13px;height:15px;padding:0;border:0;border-radius:2px;background:var(--gold);color:#16130f;font-family:var(--f-mono);font-size:9px;font-weight:700;line-height:1;text-align:center;cursor:pointer}
+#panel-o .palt.altcand .altno[data-set="2"]{background:#5fd0c0}
+#panel-o .palt.altcand .altno[data-set="3"]{background:#b79cff}
+#panel-o .palt.altcand .altno[data-set="4"]{background:#e98a6a}
+#panel-o .palt.altcand .altno[disabled]{opacity:.35;cursor:not-allowed}
+#panel-o .palt.altcand .altno:active{transform:translateY(1px)}
+#panel-o .pcard .pmain .pfwrap{position:relative;display:inline-flex}
+/* 배지 글자/아이콘 수평·수직 정중앙 */
+#panel-o .slotstar,#panel-o .altno,#panel-o .ptag,#panel-o .pcard .psbtn,#panel-o .pcard .plbtn,
+#panel-o .palt.altcand .cstage,#panel-o .pslot .pmain .euphb.v61st,
+#panel-o .archchip,#panel-o .archchip .n,#panel-o .pcard .pcyc{
+  display:inline-flex;align-items:center;justify-content:center;line-height:1;text-align:center}
+#panel-o .archchip{white-space:nowrap}
+#panel-o .archchip .n{line-height:1}
+/* 파티 카드 내부 여백 축소 */
+#panel-o .pcard[data-done="1"] .pcard-h .pstat{border-color:var(--gold)}
 </style>
 </body>
 </html>
