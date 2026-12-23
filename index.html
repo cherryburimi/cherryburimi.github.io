@@ -3865,7 +3865,7 @@ body[data-view="graphinline"] #v85-list,body[data-view="graphinline"] .v85auto,b
 
 <footer class="pfoot">
   <p class="sig">Reverse : 1999 · DPR Archive</p>
-  <p class="sigmeta" id="deploy-meta">데이터 v10.6-r43 · MMR v6 · 콘텐츠 커밋 b7f1ca2 · 화면 갱신 2026-12-23</p>
+  <p class="sigmeta" id="deploy-meta">데이터 v10.6-r43 · MMR v6 · 콘텐츠 커밋 PENDING · 화면 갱신 2026-12-23</p>
 </footer>
 
 </div>
@@ -3934,6 +3934,7 @@ body[data-view="graphinline"] #v85-list,body[data-view="graphinline"] .v85auto,b
 <script src="data/inline/damage_share_map.js"></script>
 <script src="data/inline/oldver_map.js"></script>
 <script src="data/inline/euphoria_map.js"></script>
+<script src="data/inline/party_archetypes_v2.js"></script>
 <script>
 (function(){
 'use strict';
@@ -9627,6 +9628,103 @@ function v6CardBarHTML(p, b){
     + '<i>' + esc(pre + '표본 ' + (v.nSamples == null ? '—' : v.nSamples) + ' · n_eff ' + fx(v.nEff, 2) + ' · 결측 ' + (v.missing == null ? '—' : v.missing) + ' · 딜러 ' + (v.dealer || '미상')) + '</i>'
     + '</div>';
 }
+/* ═══════════ r46 — 01 파티 계열(아키타입) v2 · 계열 필터 · 1·2·3·4 변동 파츠 ═══════════
+   데이터: data/inline/party_archetypes_v2.js (window.PARTY_ARCH_V2.combos — MMR v6 416/1,471 콤보키→계열)
+   같은 계열·같은 등급(p0/ref/un) 안에서 3인 고정 + 1자리 교체가 되는 조합은 대표 카드 1장 +
+   교체 슬롯의 변동 파츠 칩(.pslot .palts .palt.archvar)으로 묶고, 다른 조합 카드는 DOM에 둔 채 숨긴다. */
+var V6_ARCH_FILTER = '';
+var PARTY_ARCH_CHIPS = [['','전체'],['전력','전력'],['신혈','신혈'],['여광','여광'],['간파','간파'],['중독','중독'],['술식','술식'],['계시','계시'],['승급','승급'],['마도구','마도구'],['변위','변위'],['추가 행동','추공'],['기타/혼합','기타']];
+function archData(){ return (window.PARTY_ARCH_V2 && window.PARTY_ARCH_V2.combos) ? window.PARTY_ARCH_V2 : null; }
+function archLabelOf(a){
+  if(a==='추가 행동') return '추공';
+  if(a==='기타/혼합') return '기타';
+  return String(a||'');
+}
+function archComboKey(mem){
+  return (mem||[]).map(function(n){ n=String(n==null?'':n); return n==='실버윙 이글'? '은빛 이글' : n; }).sort().join('|');
+}
+function archOfParty(p){
+  var A=archData(); if(!A || !p) return '';
+  return A.combos[archComboKey(p.members||[])] || '';
+}
+function archChipsHTML(){
+  var A=archData(); if(!A) return '';
+  var cur=V6_ARCH_FILTER||'';
+  var h='<div class="archbar" id="own-arch" role="group" aria-label="파티 계열 필터"><span class="archlab">계열</span><div class="chips archchips">';
+  PARTY_ARCH_CHIPS.forEach(function(it){
+    h+='<button type="button" class="chip archchip" data-arch-f="'+esc(it[0])+'" aria-pressed="'+(cur===it[0]?'true':'false')+'">'+esc(it[1])+'</button>';
+  });
+  return h+'</div></div>';
+}
+function v6ArchSet(f){
+  f=String(f==null?'':f); V6_ARCH_FILTER=f;
+  try{ if($('#own-parties')) partyHTML(); }catch(e){}
+}
+function archGroupList(list){
+  var A=archData(); if(!A || !list || !list.length) return null;
+  var items=[], idx={};
+  list.forEach(function(b){
+    var p=b&&b.p; if(!p || !p.__v6) return;
+    var arch=archOfParty(p); if(!arch || arch==='기타/혼합') return;
+    var st=v6CardState(p); if(!st) return;
+    var mem=(p.members||[]).map(partyBaseKey);
+    if(mem.length!==4) return;
+    items.push({ pid:String(p.id||p.name), arch:arch, tier:st.cls, mem:mem, disp:(p.members||[]).slice() });
+  });
+  items.forEach(function(it,ii){
+    for(var k=0;k<4;k++){
+      var trio=it.mem.slice(0,k).concat(it.mem.slice(k+1)).slice().sort().join('|');
+      var key=it.arch+'§'+it.tier+'§'+trio;
+      (idx[key]=idx[key]||[]).push(ii);
+    }
+  });
+  var cands=[];
+  for(var kk in idx){ if(idx[kk].length>=2) cands.push({key:kk, v:idx[kk]}); }
+  cands.sort(function(a,b){ return (b.v.length-a.v.length) || (a.key<b.key?-1:(a.key>b.key?1:0)); });
+  var assigned={}, groups=[];
+  cands.forEach(function(c){
+    var free=c.v.filter(function(ii){ return assigned[ii]===undefined; });
+    if(free.length<2) return;
+    free.sort(function(x,y){ return x-y; });
+    var trio=c.key.split('§')[2].split('|');
+    var g={ id:'ag'+(groups.length+1), trio:trio, members:[], vars:{}, disps:{} };
+    free.forEach(function(ii){
+      var it=items[ii], vn='';
+      for(var q=0;q<4;q++){ if(trio.indexOf(it.mem[q])<0){ vn=it.mem[q]; break; } }
+      if(!vn) vn=it.mem[0];
+      g.members.push(it.pid); g.vars[it.pid]=vn; g.disps[it.pid]=it.disp[it.mem.indexOf(vn)] || vn;
+      assigned[ii]=groups.length;
+    });
+    groups.push(g);
+  });
+  if(!groups.length) return null;
+  var byPid={};
+  groups.forEach(function(g){ g.members.forEach(function(pid,i){ byPid[pid]={ g:g, rep:(i===0) }; }); });
+  var hiddenN=0; groups.forEach(function(g){ hiddenN+=g.members.length-1; });
+  return { groups:groups, byPid:byPid, hiddenN:hiddenN };
+}
+function archVarChipsHTML(g, curPid, arch){
+  var h='';
+  g.members.forEach(function(pid2){
+    var nm=g.disps[pid2]||g.vars[pid2]||pid2, on=(pid2===curPid);
+    h+='<button type="button" class="palt archvar" data-arch-to="'+esc(pid2)+'" aria-pressed="'+(on?'true':'false')+'" aria-label="'+esc(nm)+' — 이 변동 조합으로 전환" title="'+esc(nm+' — '+archLabelOf(arch)+' 변동 조합으로 전환')+'">'
+      + partyFaceHTML(g.disps[pid2]||g.vars[pid2]) + '</button>';
+  });
+  return h;
+}
+function archSwitchCard(toPid){
+  var host=$('#own-parties'); if(!host || !toPid) return;
+  var tgt=null, gid='', cards=host.querySelectorAll('.pcard');
+  for(var i=0;i<cards.length;i++){
+    if(cards[i].getAttribute('data-party')===String(toPid)){ tgt=cards[i]; gid=cards[i].getAttribute('data-arch-group')||''; break; }
+  }
+  if(!tgt || !gid) return;
+  for(var j=0;j<cards.length;j++){
+    if(cards[j].getAttribute('data-arch-group')===gid) cards[j].classList.add('arch-hidden');
+  }
+  tgt.classList.remove('arch-hidden');
+  try{ tgt.scrollIntoView({ block:'nearest' }); }catch(e){}
+}
 function v6FeasiblePool(){
   try{ partyLockRefresh(); }catch(e){}
   var out = [], uni = partyUniverse();
@@ -9654,6 +9752,7 @@ function v6FeasiblePool(){
 function v6PartyCycle(){
   var on = v6ToggleOn();
   var pool = v6FeasiblePool();
+  if (V6_ARCH_FILTER) pool = pool.filter(function(p){ return archOfParty(p) === V6_ARCH_FILTER; });
   pool.sort(function(a, b){
     var ta = v6TierOf(a, on), tb = v6TierOf(b, on);
     if (ta !== tb) return ta - tb;
@@ -11389,16 +11488,21 @@ function partyHTML(){
   var allList=partyList();
   var list=allList;
   if(OV.tags && OV.tags.length) list=list.filter(partyTagOk);
+  if(V6_ARCH_FILTER) list=list.filter(function(b){ return archOfParty(b && b.p) === V6_ARCH_FILTER; });
   host.hidden=false;
   if(!list.length){
     PARTY_SHOWN_N=0;
+    if(V6_ARCH_FILTER && archData()){
+      host.innerHTML=archChipsHTML()+'<div class="pempty"><b>파티 자동완성</b> — <b>'+esc(archLabelOf(V6_ARCH_FILTER))+'</b> 계열에서 지금 조건으로 완성되는 파티가 없습니다. 다른 계열을 골라 보세요.</div>';
+      return;
+    }
     /* T-A3(P1-9) — 완성 0개일 때: 보유 N명 · 완성 0개 · 가장 가까운 조합까지 몇 명 부족 ·
        부족 후보 이름 · 친구 대여 포함 시 부족 인원 · 다음 행동 한 줄 */
     var _ownN=0;
     /* P0-3 — 01 헤더의 보유 수와 같은 기준(배포 지급 포함)으로 센다. 그래야 보유 2명에서도 빈 결과 안내가 나온다. */
     try{ _ownN=(OWN.chars||[]).filter(function(c){ return ownOn(c.id); }).length; }catch(e){ _ownN=0; }
     if(!_ownN){
-      host.innerHTML='<div class="pempty"><b>파티 자동완성</b> — 보유로 체크한 캐릭터가 한 파티에 3명 이상 모이면 여기에 <b>OO 파티</b>로 나오고, 편성된 캐릭터는 아래 목록에서 빠집니다.</div>';
+      host.innerHTML=(archData()? archChipsHTML():'')+'<div class="pempty"><b>파티 자동완성</b> — 보유로 체크한 캐릭터가 한 파티에 3명 이상 모이면 여기에 <b>OO 파티</b>로 나오고, 편성된 캐릭터는 아래 목록에서 빠집니다.</div>';
       return;
     }
     var _near=null;
@@ -11445,8 +11549,10 @@ function partyHTML(){
   var cycN=0; list.forEach(function(b){ if(b.cycle>cycN) cycN=b.cycle; });
   var _v6on=v6ToggleOn(), _v6refN=0;
   if(!_v6on) list.forEach(function(b){ if(b && b.p && b.p.__v6 && !b.p.__v6.p0) _v6refN++; });
-  var h='<div class="pphead"><b>파티 자동완성</b>'
-    + '<span>'+list.length+'개 파티 · 파티 사용 '+usedN+'명 · '+(v6DefsReady()
+  var AG=archGroupList(list);
+  var _archVisN=AG? (list.length-AG.hiddenN) : list.length;
+  var h=(archData()? archChipsHTML():'')+'<div class="pphead"><b>파티 자동완성</b>'
+    + '<span>'+list.length+'개 파티'+(AG? ' · 변동 파츠 묶음 '+AG.hiddenN+'조합 접힘 → '+_archVisN+'카드':'')+' · 파티 사용 '+usedN+'명 · '+(v6DefsReady()
         ? (_v6on ? 'MMR v6 명함 제한 없음 1,471조합' : ('MMR v6 CONFIRMED_P0 416조합 우선'+( _v6refN? ' + 참고 '+_v6refN+'개(비명함/미확인)':'')))
         : '')+'</span>'
     + '<span class="ptip">추천 편성은 1번 → 2번 → 3번 → 4번 자리 순</span>'
@@ -11491,11 +11597,14 @@ function partyHTML(){
     var curConflict=curIds.some(function(id){ return occOthers.indexOf(id)>=0; });
     var _v6st = v6CardState(p);
     var _v6old = !!(_v6st && v6IsOldCombo(p)), _v6ow = _v6old? v6OldWhy(p) : null;
-    h+='<article class="pcard'+(isLineup?' is-lineup':'')+((!isLineup && curConflict)?' is-blocked':'')+'" data-party="'+esc(pid)+'" data-cycle="'+(b.cycle||1)+'" data-done="'+(b.complete?'1':'0')+'" data-cycle-tag="'+esc(b.cycleTag||'')+'"'+(_v6st? ' data-v6="'+_v6st.cls+'" data-v6-rank="'+_v6st.rk+'" data-v6-combo="'+esc((p.members||[]).join('|'))+'"' : '')+(_v6old? ' data-old="1"' : '')+'>';
+    var _arch = archOfParty(p);
+    var _ag = (AG && AG.byPid[pid]) ? AG.byPid[pid] : null;
+    h+='<article class="pcard'+(isLineup?' is-lineup':'')+((!isLineup && curConflict)?' is-blocked':'')+((_ag && !_ag.rep)?' arch-hidden':'')+'" data-party="'+esc(pid)+'" data-cycle="'+(b.cycle||1)+'" data-done="'+(b.complete?'1':'0')+'" data-cycle-tag="'+esc(b.cycleTag||'')+'"'+(_arch? ' data-arch="'+esc(_arch)+'"' : '')+(_ag? ' data-arch-group="'+esc(_ag.g.id)+'"' : '')+(_v6st? ' data-v6="'+_v6st.cls+'" data-v6-rank="'+_v6st.rk+'" data-v6-combo="'+esc((p.members||[]).join('|'))+'"' : '')+(_v6old? ' data-old="1"' : '')+'>';
     
     h+='<div class="pcard-h">'
       +'<b class="pname" title="'+esc(b.dispName||p.name)+'">'+esc(b.dispName||p.name)+'</b>'
       +(_v6st? '<span class="v6bg '+_v6st.cls+'" data-v6-badge="'+_v6st.cls+'" title="'+esc(_v6st.tip)+'">'+esc(_v6st.txt)+'</span>' : '')
+      +(_arch? '<span class="archb" data-arch-badge="'+esc(_arch)+'" title="'+esc('파티 계열 — '+archLabelOf(_arch))+'">'+esc(archLabelOf(_arch))+'</span>' : '')
       +(_v6old? '<span class="pextb old" data-old-badge="1" title="'+esc('구버전 — '+( _v6ow.basis==='clear_time' ? ('대표 표본 clear_time '+_v6ow.date) : ('버전 출시일 '+_v6ow.date))+' < 오늘−1년 컷오프 '+_v6ow.cutoff)+'">구버전</span>' : '')
       +(p.is_extended? '<span class="pextb" title="실측 확장 84조합(Gate-B) — 정식 98·참고 10과 구분되는 실측 참고 파티">실측참고</span>'
         +(p.tag_imputed? '<span class="pextb est" title="파티명에 태그가 없어 딜러·구성원 태그를 상속한 추정 태그">태그추정</span>':'')
@@ -11583,10 +11692,23 @@ function partyHTML(){
           + '<span class="pnm">'+esc(narrowName(o.disp))+'</span><span class="prole">'+s.no+'번 '+esc(s.roleReal||s.role)+partyOwnLab(o.owned)+'</span></button>');
       });
     });
+    var _varNo=0;
+    if(_ag){
+      var _trio=_ag.g.trio||[];
+      var _vc=null;
+      b.core.forEach(function(c){ if(!_vc && _trio.indexOf(partyBaseKey(c.name))<0) _vc=c; });
+      if(!_vc){ b.core.forEach(function(c){ if(!_vc && partyBaseKey(c.name)===_ag.g.vars[pid]) _vc=c; }); }
+      if(_vc) _varNo=Number(_vc.no)||0;
+    }
     h+='<div class="pline">';
     groups.sort(function(x,y){ return x.no-y.no; }).slice(0,4).forEach(function(g){
-      h+='<div class="pslot">'+g.cells.join('')
-        +(g.alts.length? '<span class="palts">'+g.alts.join('')+'</span>':'')+'</div>';
+      if(_ag && _varNo && g.no===_varNo){
+        h+='<div class="pslot has-var">'+g.cells.join('')
+          +'<span class="palts pvarrow" data-arch-vars="'+esc(_ag.g.id)+'">'+archVarChipsHTML(_ag.g, pid, _arch)+'</span></div>';
+      } else {
+        h+='<div class="pslot">'+g.cells.join('')
+          +(g.alts.length? '<span class="palts">'+g.alts.join('')+'</span>':'')+'</div>';
+      }
     });
     h+='</div>';
     h+='</article>';
@@ -12989,7 +13111,10 @@ function bindParty(){
   try{ partyApply(); }catch(e){}
   var host=$('#own-parties');
   if(host) host.onclick=function(e){
-    
+    var _ach=e.target.closest('[data-arch-f]');
+    if(_ach){ v6ArchSet(_ach.getAttribute('data-arch-f')||''); return; }
+    var _avt=e.target.closest('[data-arch-to]');
+    if(_avt){ archSwitchCard(_avt.getAttribute('data-arch-to')); return; }
     var sb=e.target.closest('[data-set-btn]');
     if(sb){
       if(sb.getAttribute('aria-disabled')==='true' || sb.disabled) return;
@@ -19927,6 +20052,25 @@ footer.pfoot .sig,.pfoot .sigmeta{font-size:11px}
 /* r45c — 정적 목록 안내(pagenav, GitHub Pages에서만 보임): 글자 ≥11px · 링크 터치 ≥36px */
 .pagenav{font-size:11px}
 .pagenav a{display:inline-flex;align-items:center;min-height:36px;padding:0 4px}
+</style>
+<style id="r46archcss">
+/* ═══════════════════════════════════════════════════════════════════════════
+   r46 — 01 파티 자동완성 계열(아키타입) v2 · 계열 필터 칩 · 1·2·3·4 변동 파츠
+   (2026-12-23) data/inline/party_archetypes_v2.js 연결 · 기존 .pslot .palts 스타일 재사용.
+   ═══════════════════════════════════════════════════════════════════════════ */
+#own-arch.archbar{display:flex;align-items:flex-start;gap:6px;flex-wrap:wrap;margin:8px 0 4px;min-width:0;max-width:100%}
+#own-arch .archlab{flex:none;font-family:var(--f-disp);font-size:11px;line-height:36px;color:var(--tx-dim);letter-spacing:.02em}
+#own-arch .archchips{display:flex;flex-wrap:wrap;gap:4px;padding:0;margin:0;flex:1 1 200px;min-width:0;max-width:100%}
+#own-arch .archchip{flex:none;display:inline-flex;align-items:center;min-height:36px;padding:0 10px;font-size:11px;line-height:1.2;border-radius:999px;white-space:nowrap}
+.archb{flex:none;display:inline-block;padding:0 6px;border:1px solid rgba(201,168,108,.45);border-radius:4px;font-family:var(--f-disp);font-size:11px;line-height:1.5;color:var(--gold-hi);background:rgba(201,168,108,.10);white-space:nowrap}
+.pcard.arch-hidden{display:none !important}
+.pslot.has-var{height:auto;min-height:112px;padding-bottom:2px;overflow:visible}
+.pslot .palts.pvarrow{position:static;height:auto;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px;margin-top:3px;overflow:visible;pointer-events:auto}
+.palt.archvar{pointer-events:auto;cursor:pointer;width:36px;height:36px;min-width:36px;min-height:36px;padding:0;margin-bottom:0;border-radius:50%;overflow:hidden;background:var(--panel2);border:1px solid var(--line-soft)}
+.palt.archvar .pf{width:30px;height:30px;margin:auto}
+.palt.archvar[aria-pressed="true"]{border-color:var(--gold);box-shadow:0 0 0 2px rgba(201,168,108,.35);opacity:1}
+.palt.archvar[data-owned="0"]{opacity:.5}
+.palt.archvar:active{transform:translateY(1px)}
 </style>
 </body>
 </html>
