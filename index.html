@@ -9544,7 +9544,6 @@ function affIcon(a){
 function v61StageLabel(st){
   if(st===1) return '1광';
   if(st===2) return '2광';
-  if(st==='U') return '미확인';
   return '';
 }
 function v61StageCls(st){ return st==='U'?'eN':(st===1?'e1':(st===2?'e2':'')); }
@@ -19069,7 +19068,7 @@ button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible,
     }
     return {names:names, stages:stages};
   }
-  function r5StageLabel(st){ if(st===1) return '1광'; if(st===2) return '2광'; if(st==='U') return '미확인'; return ''; }
+  function r5StageLabel(st){ if(st===1) return '1광'; if(st===2) return '2광'; return ''; }
   function r5StageCls(st){ return st==='U'?'eN':(st===1?'e1':(st===2?'e2':'')); }
   function r5StageSpan(st, nm, cls){
     var lab=r5StageLabel(st); if(!lab) return '';
@@ -19708,7 +19707,7 @@ button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible,
     else if (b === 'MISS_PENALTY') { cls += ' miss'; }
     else if (b === 'LOW_N') { cls += ' low'; }
     else if (b === 'LEGACY') { cls += ' legacy'; }
-    else if (b === 'EUPH_UNKNOWN') { cls += ' unk'; txt = '미확인'; }
+    else if (b === 'EUPH_UNKNOWN') { return ''; }
     return '<span class="' + cls + '">' + esc(txt) + '</span>';
   }
 
