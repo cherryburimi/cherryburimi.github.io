@@ -3141,6 +3141,7 @@ body[data-view="graphinline"] #v85-list,body[data-view="graphinline"] .v85auto,b
   <div class="dmode-slot" data-slot="n"></div>
   <div id="sfind"></div>
   <div class="sflt" id="sflt"></div>
+  <div class="dscbar" id="dsbar"></div>
   <details class="sidx" id="sidx">
     <summary>레이드 인덱스 · 4.1부터 상시 10종(확정) · 3.9 공동 보도 분리 · 29묶음</summary>
     <p class="sidnote"><b>4.1부터 아래 10종이 상시</b>입니다(사용자 확인 2026-12-12). <b>신화의 유문·생명의 기근은 4.1 로테이션이 아니라 4.2 통상 재개방</b>입니다(위키 4.2 표 12/17·12/24). 4.1 이전 구간은 상시로 표기하지 않고, <b>3.9 공동 보도</b>는 상시와 분리해 따로 적습니다.</p>
@@ -3816,7 +3817,7 @@ body[data-view="graphinline"] #v85-list,body[data-view="graphinline"] .v85auto,b
 
 <footer class="pfoot">
   <p class="sig">Reverse : 1999 · DPR Archive</p>
-  <p class="sigmeta" id="deploy-meta">데이터 v10.6-r43 · MMR v6 · 콘텐츠 커밋 a2afebb · 화면 갱신 2026-12-23</p>
+  <p class="sigmeta" id="deploy-meta">데이터 v10.6-r43 · MMR v6 · 콘텐츠 커밋 PENDING · 화면 갱신 2026-12-23</p>
 </footer>
 
 </div>
@@ -3882,6 +3883,7 @@ body[data-view="graphinline"] #v85-list,body[data-view="graphinline"] .v85auto,b
 <script src="data/inline/mmr_v6.js"></script>
 <script src="data/inline/mmr_v6_unrestricted.js"></script>
 <script src="data/inline/tab02_v6.js"></script>
+<script src="data/inline/damage_share_map.js"></script>
 <script>
 (function(){
 'use strict';
@@ -15749,7 +15751,7 @@ function notePhotoCanvas(page) {
 (function () {
   'use strict';
   var S = null, EVK = null;
-  var SEL = { ver: '', boss: '', mode: '수동', status: '', dedup: '0', sort: 'score', dir: -1, plat: '', card: '', ch: ['', '', '', ''] };
+  var SEL = { ver: '', boss: '', mode: '수동', status: '', dedup: '0', sort: 'score', dir: -1, plat: '', card: '', ds: '', ch: ['', '', '', ''] };
   var LIMIT = 60;
   /* T-C12 — 해시로 06 필터·정렬을 실을 수 있게 상태와 재렌더를 노출한다(읽기·적용 전용) */
   try{
@@ -15815,6 +15817,7 @@ function notePhotoCanvas(page) {
     if(SEL.dedup==='1'&&r[12])return false;
     if(SEL.ver&&r[1]!==SEL.ver||SEL.boss&&r[2]!==SEL.boss||SEL.mode&&r[3]!==SEL.mode||SEL.status&&r[7]!==SEL.status)return false;
     if(SEL.plat&&platOf(r)!==SEL.plat||SEL.card!==''&&String(r[14]||0)!==SEL.card)return false;
+    if(SEL.ds==='1'&&!(window.DAMAGE_SHARE&&window.DAMAGE_SHARE[r[0]]))return false;
     if(SEL.ch[0]||SEL.ch[1]||SEL.ch[2]||SEL.ch[3]){var mm=String(r[8]||'').split('|').map(function(x){return x.trim()});for(var i=0;i<4;i++){var c=SEL.ch[i];if(c&&mm.indexOf(c)<0)return false}}
     return true
   }
@@ -15967,6 +15970,22 @@ function notePhotoCanvas(page) {
     }
     return '<span class="sfaces">' + h + '</span>';
   }
+  function dsOf(r){ return (window.DAMAGE_SHARE && r && r[0] && window.DAMAGE_SHARE[r[0]]) ? r[0] : ''; }
+  function dsHTML(r){ try { return (window.DSKit && window.DSKit.html) ? window.DSKit.html(r[0], { omitMissing: false }) : ''; } catch (e) { return ''; } }
+  function dsCount(){ var sv = SEL.ds; SEL.ds = ''; var l = sel(), n = 0; SEL.ds = sv; for (var i = 0; i < l.length; i++) { if (dsOf(l[i])) n++; } return n; }
+  function buildDsBar(){
+    var host = document.getElementById('dsbar'); if (!host) return;
+    var on = SEL.ds === '1', n = dsCount();
+    host.innerHTML = '<button type="button" class="sfchip dschip" id="ds-only" aria-pressed="' + (on ? 'true' : 'false') + '" title="전투 통계(데이터 전체 보기)의 4인 딜 비중이 기록된 표본만 봅니다">딜 비중 있음만 <span class="n">' + num(n) + '</span></button>'
+      + '<span class="dsnote">딜 비중 = 전투 통계의 4인 치명상 비율 · 현재 필터 기준 <b>' + num(n) + '건</b></span>';
+    if (host.getAttribute('data-b') === '1') return;
+    host.setAttribute('data-b', '1');
+    host.addEventListener('click', function (e) {
+      var b = e.target && e.target.closest ? e.target.closest('#ds-only') : null; if (!b) return;
+      SEL.ds = (SEL.ds === '1') ? '' : '1'; LIMIT = 60; render();
+      if (window.__hashRecord) window.__hashRecord();
+    });
+  }
   function rowHTML(r) {
     var fl = (r[9] || '').split('').map(function (c) {
       if (!FLAG[c]) return '';
@@ -15984,7 +16003,7 @@ function notePhotoCanvas(page) {
     var _du = r[12] ? '<i class="sflag dup6" title="같은 출처·4인·총피해 2건 등재(' + dupOf(r) + ' 기준)">중복 등재</i>' : '';
     return '<article class="srow"><span class="ssc">' + fmtMan(r[4]) + '<em>만</em></span><span class="smain">'
       + sfacesHTML(mm) + pnameHTML(r) + '<b>' + (window.SSOTD ? SSOTD : function(x){return x;})(String(r[8] || '').split('|').filter(Boolean).join(' · '))/*SSOT1-disp06*/ + '</b><span>' + esc(r[1]) + ' · ' + esc(r[2]) + ' · ' + esc(r[3])
-      + ' · ' + esc(r[6]) + src + '</span>' + psyLine(r) + _plb + _cd + st + fl + (_bd || '') + _du + '</span></article>';
+      + ' · ' + esc(r[6]) + src + '</span>' + psyLine(r) + _plb + _cd + st + fl + (_bd || '') + _du + dsHTML(r) + '</span></article>';
   }
   
   function psyLine(r) {
@@ -16152,7 +16171,7 @@ function notePhotoCanvas(page) {
 
   function render() {
     if (!data()) return;
-    buildFilters(); renderGroups(); renderIndex();
+    buildFilters(); buildDsBar(); renderGroups(); renderIndex();
     var list = sel();
     syncSortBar(); syncFind();
     renderCards(list, list); renderList(list);
@@ -18051,7 +18070,9 @@ button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible,
       + '<div class="r6meta"><span class="r6ver" data-role="ver" title="대표 최고점 표본 version ' + esc(ver) + '">v' + esc(ver) + '</span>'
       + '<span class="r6st ' + r6StatusCls(s.card_p0_status) + '">' + esc(r6StatusTxt(s.card_p0_status)) + '</span>'
       + '<span class="r6sid">' + esc(s.sample_id || '') + '</span>'
-      + '<span class="r6links">' + src + vid + '</span></div></div>'
+      + '<span class="r6links">' + src + vid + '</span></div>'
+      + ((window.DSKit && window.DSKit.html) ? window.DSKit.html(s.sample_id || '', { omitMissing: true, cls: 'r6ds' }) : '')
+      + '</div>'
       + '<span class="r6score">' + esc(scTxt(s.score_10k)) + '<small>만</small></span>'
       + '<span class="r6bar" data-role="bar" title="' + esc(tip + ' · 그래프') + '"><i style="width:' + w + '%"></i></span>'
       + '</div>';
@@ -18175,7 +18196,7 @@ button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible,
       + (R6.on
         ? 'valid06 전체 최고점 + 대표 표본 출처 + 실플레이 영상. OFF에서 보이지 않던 전용 번들 ' + intTxt(u.bundles_on_only) + '개가 새로 표시됩니다.'
         : '명함 확인(CONFIRMED_P0) 최고점 + 대표 표본 출처 + 실플레이 영상. OFF→ON 전환 시 대표 표본 변경 ' + intTxt(cs.changed_sample_bundles) + '번들 · 출처 URL 변경 ' + intTxt(cs.changed_source_primary_bundles) + ' · 영상 링크 변경 ' + intTxt(cs.changed_video_link_bundles) + '.')
-      + ' <b>모든 값은 valid06 실측 표본의 총피해</b>이며, 대표 최고점은 <b>(조합, 보스, 전투방식) 버전 통합</b> 기준입니다. 툴팁·카드에 대표 표본의 <b>version</b>을 함께 적습니다.</p>';
+      + ' <b>모든 값은 valid06 실측 표본의 총피해</b>이며, 대표 최고점은 <b>(조합, 보스, 전투방식) 버전 통합</b> 기준입니다. 툴팁·카드에 대표 표본의 <b>version</b>을 함께 적습니다. 대표 표본에 전투 통계(딜 비중)가 기록돼 있으면 <b>딜 비중</b> 줄을 함께 표시합니다.</p>';
     if (R6.legacy) {
       h += '<p class="r6note"><b>랭킹 영상만</b> — 아래 기존 02 레이드 랭킹 표는 07/06과 별개인 영상 전용 참고 표입니다.</p>';
     } else {
@@ -18336,6 +18357,52 @@ button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible,
 .v6bar i{font-style:normal;color:var(--tx-faint)}
 .v6note01{margin:4px 0 6px;font-size:10px;line-height:1.6;color:var(--tx-faint);word-break:keep-all;overflow-wrap:anywhere}
 .v6note01 b{color:var(--tx-dim)}
+</style>
+<style id="dsuicss">
+/* 2026-12-23 — 06·02 딜 비중(damage_share) UI — 전투 통계(데이터 전체 보기) 4인 치명상 비율 */
+.dscbar{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:2px 0 8px}
+.dscbar .dschip{display:inline-flex;align-items:center;gap:4px;min-height:36px}
+.dscbar .dschip .n{font-family:var(--f-mono);font-size:10px;color:var(--tx-dim)}
+.dscbar .dschip[aria-pressed="true"] .n{color:var(--gold-hi)}
+.dscbar .dsnote{font-size:10px;line-height:1.5;color:var(--tx-faint);word-break:keep-all;overflow-wrap:anywhere}
+.dscbar .dsnote b{color:var(--tx-dim)}
+.srow .smain .dsline{display:block;margin-top:3px;font-size:10.5px;line-height:1.5;color:var(--tx-dim)}
+.srow .smain .dsline b{display:inline;font-size:inherit;font-weight:600;line-height:inherit;color:var(--tx);margin:0}
+.srow .smain .dsline.none,.srow .smain .dsline.none b{color:var(--tx-faint);font-weight:400}
+.dsd{display:block;margin:3px 0 0;min-width:0}
+.dsd>summary.dss{display:flex;flex-wrap:wrap;align-items:center;gap:3px 6px;cursor:pointer;list-style:none;min-height:24px;font-size:10.5px;line-height:1.5;color:var(--tx-dim)}
+.dsd>summary.dss::-webkit-details-marker{display:none}
+.dsd>summary.dss::before{content:'▸';font-size:9px;color:var(--tx-faint);flex:none}
+.dsd[open]>summary.dss::before{content:'▾'}
+.srow .smain .dsd .dslb,.r6mid .dsd .dslb{flex:none;display:inline-block;font-size:9px;font-weight:700;line-height:1.6;color:var(--gold);border:1px solid var(--line-hard);border-radius:4px;padding:0 4px;margin:0;white-space:nowrap}
+.srow .smain .dsd .dstx,.r6mid .dsd .dstx{display:inline;font-family:var(--f-mono);font-size:10px;font-weight:700;line-height:1.5;color:var(--tx);margin:0;word-break:keep-all;overflow-wrap:anywhere}
+.dsd .dsmini{display:inline-flex;flex:none;width:58px;height:5px;border-radius:2px;overflow:hidden;background:rgba(0,0,0,.18);vertical-align:middle;margin:0}
+.dsd .dsmini i{display:block;height:100%;background:var(--tx-faint);opacity:.55}
+.dsd .dsmini i.t{background:var(--gold);opacity:1}
+.dsd .dsbody{margin:4px 0 2px;padding:5px 6px 4px;border:1px solid var(--line-soft);border-radius:6px;background:rgba(0,0,0,.06);min-width:0}
+.dsd .dsr{display:block;padding:2px 0 1px}
+.dsd .dsrt{display:flex;align-items:baseline;gap:6px;min-width:0}
+.srow .smain .dsd .dsn,.r6mid .dsd .dsn{flex:1 1 auto;display:block;min-width:0;margin:0;font-size:10px;line-height:1.45;font-weight:500;color:var(--tx-dim);word-break:keep-all;overflow-wrap:anywhere}
+.dsd .dsr.top .dsn{font-weight:700;color:var(--gold-hi)}
+.srow .smain .dsd .dsdmg,.r6mid .dsd .dsdmg{flex:none;display:block;margin:0;font-family:var(--f-mono);font-size:9px;line-height:1.45;color:var(--tx-faint);text-align:right;white-space:nowrap}
+.srow .smain .dsd .dsp,.r6mid .dsd .dsp{flex:none;display:block;min-width:46px;margin:0;font-family:var(--f-mono);font-size:9.5px;line-height:1.45;font-weight:700;color:var(--tx);text-align:right;white-space:nowrap}
+.dsd .dsbar2{display:block;height:5px;margin-top:2px;border-radius:2px;background:rgba(0,0,0,.16);overflow:hidden}
+.dsd .dsbar2 i{display:block;height:100%;border-radius:2px;background:var(--tx-faint);opacity:.6}
+.dsd .dsr.top .dsbar2 i{background:var(--gold);opacity:1}
+.srow .smain .dsd .dsm,.r6mid .dsd .dsm{display:block;margin:3px 0 0;padding-top:3px;border-top:1px dashed var(--line-soft);font-size:9.5px;line-height:1.6;color:var(--tx-faint);word-break:keep-all;overflow-wrap:anywhere}
+.srow .smain .dsd .dsm b.dsv,.r6mid .dsd .dsm b.dsv{display:inline;font-size:inherit;line-height:inherit;font-weight:700;color:var(--tx-dim);margin:0}
+.dsm .dsmis{display:inline-block;font-style:normal;font-size:9px;font-weight:700;line-height:1.6;color:#f0c37a;border:1px solid rgba(240,195,122,.55);border-radius:4px;padding:0 4px;margin-left:4px;white-space:nowrap}
+/* 02 대표 표본 행 */
+#raid-v6 .r6mid .dsd{margin-top:3px}
+#raid-v6 .r6mid .dsd>summary.dss{min-height:20px;font-size:9.5px;gap:2px 5px}
+#raid-v6 .r6mid .dsd .dslb{font-size:8px;line-height:1.55;padding:0 3px}
+#raid-v6 .r6mid .dsd .dstx{font-size:9.5px}
+#raid-v6 .r6mid .dsd .dsmini{width:46px;height:4px}
+#raid-v6 .r6mid .dsd .dsbody{padding:4px 6px 3px}
+@media (max-width:420px){
+  .dsd .dsmini{width:46px}
+  .srow .smain .dsd .dsdmg,.r6mid .dsd .dsdmg{font-size:8.5px}
+}
 </style>
 </body>
 </html>
