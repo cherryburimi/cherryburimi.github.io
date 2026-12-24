@@ -4186,7 +4186,7 @@ footer.pfoot .sig,.pfoot .sigmeta{font-size:11px}
 #mmr-v6 .mv6cchev{margin-left:auto;flex:none;font-size:12px;line-height:1;color:var(--tx-dim);transition:transform .15s}
 #mmr-v6 details.mv6card[open] .mv6cchev{transform:rotate(180deg)}
 #mmr-v6 .mv6cfaces{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-top:6px}
-#mmr-v6 .mv6cch{min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center}
+#mmr-v6 .mv6cch{min-width:0;display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center}
 #mmr-v6 .mv6cf{position:relative;display:block;width:46px;height:46px}
 #mmr-v6 .mv6cf .m7fi{width:100%;height:100%}
 #mmr-v6 .mv6cch.dealer .mv6cf::after{content:"";position:absolute;right:-2px;top:-2px;width:10px;height:10px;border-radius:50%;background:var(--gold);border:2px solid var(--panel);z-index:2}
@@ -4635,7 +4635,7 @@ nav.subnav .subtab2:focus-visible{outline:1px solid var(--gold);outline-offset:2
 .m7st.e1,.v61st.e1,.avst.e1{color:var(--clr-normal);border-color:var(--clr-normal);background:var(--clr-normal-soft)}
 .m7st.e2,.v61st.e2,.avst.e2{color:var(--gold-hi);border-color:var(--gold);background:var(--panel)}
 .m7st.eN,.v61st.eN,.avst.eN{color:var(--tx-dim);border-style:dashed}
-#mmr-v6 .mv6cf .m7st.ov{position:absolute;right:-5px;bottom:-5px;margin:0;z-index:2;box-shadow:0 0 0 1px var(--panel);pointer-events:none;padding:0 3px;border-radius:5px;border:1px solid var(--line-hard);background:var(--panel);font-size:11px}
+#mmr-v6 .mv6cf .m7st.ov{position:absolute;right:-3px;bottom:-1px;margin:0;z-index:2;box-shadow:0 0 0 1px var(--panel);pointer-events:none;padding:0 3px;border-radius:5px;border:1px solid var(--line-hard);background:var(--panel);font-size:11px}
 #mmr-v6 .mv6cf .m7st.ov.e1{color:var(--clr-normal);border-color:var(--clr-normal);background:var(--panel)}
 #mmr-v6 .mv6cf .m7st.ov.e2{color:var(--gold-hi);border-color:var(--gold);background:var(--panel)}
 #mmr-v6 .mv6cf .m7st.ov.eN{color:var(--tx-dim);border-style:dashed;background:var(--panel)}
@@ -5152,7 +5152,6 @@ html.booting body{visibility:hidden}
       <button type="button" data-mode="auto" aria-pressed="false">자동</button>
     </div>
     <button type="button" class="r6sw" id="r6-ownonly" aria-pressed="false">내 캐릭터만</button>
-    <button type="button" class="r6sw" id="r6-loan" aria-pressed="false">1명 대여</button>
     <button type="button" class="r6sw r6fbtn" id="r6-filterbtn" aria-haspopup="dialog" aria-expanded="false">필터 ⚙<span class="r6fbadge" id="r6-fcount" hidden>0</span></button>
   </div>
   <p class="r6ownhint" id="r6-ownhint" hidden>01에서 내 캐릭터를 선택하면 만들 수 있는 파티를 골라 드려요</p>
@@ -5184,7 +5183,6 @@ html.booting body{visibility:hidden}
     <div class="ctrl-row"><span class="ctrl-lab">조건</span>
       <div class="fbar" data-fbar="r">
     <button class="fbtn" data-f="own" aria-pressed="false">☐ 보유 캐릭터로 구성 가능한 조합만</button>
-    <button class="fbtn" data-f="borrow" aria-pressed="false">☐ 친구 대여 포함</button>
     <button class="fbtn lovtop" data-f="lovtop" aria-pressed="false">☐ ♥ 애정캐 최상단</button>
         <button class="fbtn freset2" data-f="reset">필터 초기화</button>
       </div>
@@ -5223,8 +5221,6 @@ html.booting body{visibility:hidden}
   </div>
   <div class="fbar" data-fbar="bm">
     <span class="vsortbar" data-vsbar="bm" role="group" aria-label="정렬 기준"><span class="vslab">정렬</span><button type="button" data-vs="tab" aria-pressed="true" title="표에 실린 환산 점수 순">표 기준</button><button type="button" data-vs="r06" aria-pressed="false" title="참고 순위 — 07 MMR 레거시 v14 정식 98팀 순위 기준(새 기본 보기는 MMR v6.1)">07 참고 순위</button></span>
-    <button class="fbtn" data-f="own" aria-pressed="false">☐ 보유 캐릭터로 구성 가능한 조합만</button>
-    <button class="fbtn" data-f="borrow" aria-pressed="false">☐ 친구 대여 포함</button>
     <button class="fbtn lovtop" data-f="lovtop" aria-pressed="false">☐ ♥ 애정캐 최상단</button>
     <button class="fbtn freset2" data-f="reset">필터 초기화</button>
   </div>
@@ -5252,8 +5248,6 @@ html.booting body{visibility:hidden}
   </div>
   <div class="fbar" data-fbar="br">
     <span class="vsortbar" data-vsbar="br" role="group" aria-label="정렬 기준"><span class="vslab">정렬</span><button type="button" data-vs="tab" aria-pressed="true" title="표에 실린 환산 점수 순">표 기준</button><button type="button" data-vs="r06" aria-pressed="false" title="참고 순위 — 07 MMR 레거시 v14 정식 98팀 순위 기준(새 기본 보기는 MMR v6.1)">07 참고 순위</button></span>
-    <button class="fbtn" data-f="own" aria-pressed="false">☐ 보유 캐릭터로 구성 가능한 조합만</button>
-    <button class="fbtn" data-f="borrow" aria-pressed="false">☐ 친구 대여 포함</button>
     <button class="fbtn lovtop" data-f="lovtop" aria-pressed="false">☐ ♥ 애정캐 최상단</button>
     <button class="fbtn freset2" data-f="reset">필터 초기화</button>
   </div>
@@ -5287,8 +5281,6 @@ html.booting body{visibility:hidden}
     <button class="onlyfav" id="onlyfav-b" aria-pressed="false"><span class="st">★</span>즐겨찾기</button>
   </div>
   <div class="fbar" data-fbar="b">
-    <button class="fbtn" data-f="own" aria-pressed="false">☐ 보유 캐릭터로 구성 가능한 조합만</button>
-    <button class="fbtn" data-f="borrow" aria-pressed="false">☐ 친구 대여 포함</button>
     <button class="fbtn lovtop" data-f="lovtop" aria-pressed="false">☐ ♥ 애정캐 최상단</button>
     <button class="fbtn freset2" data-f="reset">필터 초기화</button>
   </div>
@@ -5403,8 +5395,6 @@ html.booting body{visibility:hidden}
     <summary>필터·정렬</summary>
     <div class="fbar" data-fbar="mn">
     <span class="vsortbar" data-vsbar="mn" role="group" aria-label="정렬 기준"><span class="vslab">정렬</span><button type="button" data-vs="tab" aria-pressed="true" title="표에 실린 환산 점수 순">표 기준</button><button type="button" data-vs="r06" aria-pressed="false" title="참고 순위 — 07 MMR 레거시 v14 정식 98팀 순위 기준(새 기본 보기는 MMR v6.1)">07 참고 순위</button></span>
-    <button class="fbtn" data-f="own" aria-pressed="false">☐ 보유 캐릭터로 구성 가능한 조합만</button>
-    <button class="fbtn" data-f="borrow" aria-pressed="false">☐ 친구 대여 포함</button>
     <button class="fbtn lovtop" data-f="lovtop" aria-pressed="false">☐ ♥ 애정캐 최상단</button>
     <button class="onlyfav" id="onlyfav-mn" aria-pressed="false"><span class="st">★</span>즐겨찾기</button>
     <button class="fbtn freset2" data-f="reset">필터 초기화</button>
@@ -5442,8 +5432,6 @@ html.booting body{visibility:hidden}
     <summary>필터·정렬</summary>
     <div class="fbar" data-fbar="rd">
     <span class="vsortbar" data-vsbar="rd" role="group" aria-label="정렬 기준"><span class="vslab">정렬</span><button type="button" data-vs="tab" aria-pressed="true" title="표에 실린 환산 점수 순">표 기준</button><button type="button" data-vs="r06" aria-pressed="false" title="참고 순위 — 07 MMR 레거시 v14 정식 98팀 순위 기준(새 기본 보기는 MMR v6.1)">07 참고 순위</button></span>
-    <button class="fbtn" data-f="own" aria-pressed="false">☐ 보유 캐릭터로 구성 가능한 조합만</button>
-    <button class="fbtn" data-f="borrow" aria-pressed="false">☐ 친구 대여 포함</button>
     <button class="fbtn lovtop" data-f="lovtop" aria-pressed="false">☐ ♥ 애정캐 최상단</button>
     <button class="onlyfav" id="onlyfav-rd" aria-pressed="false"><span class="st">★</span>즐겨찾기</button>
     <button class="fbtn freset2" data-f="reset">필터 초기화</button>
@@ -5494,8 +5482,6 @@ html.booting body{visibility:hidden}
     <button class="onlyfav" id="onlyfav-d" aria-pressed="false"><span class="st">★</span>즐겨찾기</button>
   </div>
   <div class="fbar" data-fbar="d">
-    <button class="fbtn" data-f="own" aria-pressed="false">☐ 보유 캐릭터로 구성 가능한 조합만</button>
-    <button class="fbtn" data-f="borrow" aria-pressed="false">☐ 친구 대여 포함</button>
     <button class="fbtn lovtop" data-f="lovtop" aria-pressed="false">☐ ♥ 애정캐 최상단</button>
     <button class="fbtn freset2" data-f="reset">필터 초기화</button>
   </div>
@@ -6594,7 +6580,7 @@ function sgetJSON(k,d){
   return (v==null)? d : v;
 }
 function sset(k,v){ SMEM[k]=v; }   
-/* R1-3(원인 C) — 대여·자료 기준·01 보기/정렬은 프로필과 무관한 화면 설정이라 전역 키(ui.*)에 남긴다.
+/* R1-3(원인 C) — 보유 필터·자료 기준·01 보기/정렬은 프로필과 무관한 화면 설정이라 전역 키(ui.*)에 남긴다.
    태그·검색어는 의도적으로 세션에만 둔다(새로 열면 초기화). 기존 dv: 키·로컬 저장값은 건드리지 않는다. */
 function gget(k){ try{ var v=localStorage.getItem('ui.'+k); return v==null? null : String(v); }catch(e){ return null; } }
 function gset(k,v){ try{ localStorage.setItem('ui.'+k, String(v)); }catch(e){} }
@@ -7132,7 +7118,7 @@ function gChartHTML(spec){
   if(!spec) return '';
   if(spec.none) return '<div class="gwrap gnone"><b>'+esc(spec.none.title||'')+'</b><p>'+esc(spec.none.body||'')+'</p></div>';
   var rows=(spec.rows||[]).filter(function(r){ return r && r.segs && (r.segs.length || (spec.keepEmpty && r.miss && r.miss.length)); });
-  if(!rows.length) return '<div class="gwrap gnone"><b>조건에 맞는 파티가 없습니다</b><p>검색 · 태그 · 보유 필터를 풀면 그래프가 다시 나옵니다.</p></div>';
+  if(!rows.length) return '<div class="gwrap gnone"><b>조건에 맞는 파티가 없습니다</b><p>검색 · 태그 필터를 풀면 그래프가 다시 나옵니다.</p></div>';
   
   if(spec.bosses && spec.bosses.length){
     try{ bossPhotoPreloadAll(spec.bosses); }catch(e){}
@@ -7273,7 +7259,7 @@ function gRangeHTML(spec){
   if(!spec) return '';
   var rows=(spec.rows||[]).filter(function(r){ return r && r.mid>0; });
   if(!rows.length) return '<div class="gwrap gnone"><b>조건에 맞는 파티가 없습니다</b>'
-    +'<p>검색 · 태그 · 보유 필터를 풀면 그래프가 다시 나옵니다.</p></div>';
+    +'<p>검색 · 태그 필터를 풀면 그래프가 다시 나옵니다.</p></div>';
   var AX=GRNG_MAX;
   function pct(v){ return Math.max(0,Math.min(100, v/AX*100)); }
   var h='<div class="gwrap grange">';
@@ -8508,7 +8494,7 @@ function renderOwnBanner(){
     + '<li>프로필은 <b>본계 · 부계 · 테스트</b> 세 가지입니다. 본계·부계는 이 기기에 각각 저장되고(새로고침·재접속에도 유지), 프로필을 바꾸면 01~06 탭의 보유 필터·파티 자동완성·애정캐가 그 프로필 기준으로 바뀝니다. <b>테스트</b>는 저장하지 않아 앱을 새로 열면 항상 0명이며, 테스트에서 눌러 본 것은 본계·부계 기록을 건드리지 않습니다.</li>'
     + '<li>보유 여부와 애정캐는 이 기기에만 저장됩니다. 다른 사람이나 공유 링크로 처음 열면 빈 목록으로 시작하며, [보유 내보내기]·[보유 불러오기]로 옮길 수 있습니다.</li>'
     + '<li>[현재 프로필 보유·즐겨찾기 전체 지우기]를 두 번 누르면 <b>지금 고른 프로필(본계·부계·테스트)</b>의 보유·애정캐·즐겨찾기가 지워져 <b>보유 0명 · 애정캐 0명 · 즐겨찾기 0개</b>가 됩니다. 다른 프로필과 다른 기기는 그대로입니다.</li>'
-    + '<li>「보유 캐릭터로 구성 가능한 조합만」을 켜면 03~05 탭 목록에도 함께 적용됩니다. 「친구 대여 포함」은 파티에 없는 인원이 딱 1명일 때 대여로 완성 가능한 조합으로 봅니다(04 합산 랭킹은 방마다 따로 판정).</li>'
+    + '<li>「보유 캐릭터로 구성 가능한 조합만」 필터는 02 레이드의 레거시 랭킹 보기에만 남아 있습니다. 01 파티 추천은 내 캐릭터가 1명 이상 포함된 조합(미보유 최대 3명 — 1사이클 3·4보유 / 2사이클 2·3·4보유 / 3사이클~ 1·2·3·4보유)을 보여 주고, 02 레이드의 「내 캐릭터만」은 미보유 1명까지 대여 허용 기준입니다. 03 DPR·04 비고 탭에는 보유 필터가 없습니다.</li>'
     + '<li>초상화 : 리버스: 1999 공식 캐릭터 일러스트(위키 Icon Large).</li>';
 }
 function buildP5(){
@@ -10646,9 +10632,9 @@ function sumView() {
   M.rows = raidSortRows(M.rows);
   var h = '<p class="count"><span>' + esc(RV.ver) + ' · '
     + (rvVirtual() && M.nVirt ? (M.nReal + '개 조합 + 가상 ' + M.nVirt + '개 = ' + M.rows.length + '개 · 합산') : ((list.length + '개 조합') + ' · ' + raidCountLabel(M.rows) + ' · 합산'))
-    + (oOn('r') ? (' · 보유 기준' + (oBorrow('r') ? ' · 대여 1명까지' : '')) : '') + '</span><span>' + (RV.mode === 'manual' ? '수동' : '자동') + '</span></p>';
+    + (oOn('r') ? ' · 보유 기준' : '') + '</span><span>' + (RV.mode === 'manual' ? '수동' : '자동') + '</span></p>';
   if (!all.length) return h + '<p class="empty-note">이 버전·모드 기록이 없습니다.</p>';
-  if (!list.length) return h + '<p class="empty-note">보유 캐릭터로 구성할 수 있는 조합이 없습니다.<br>「친구 대여 포함」을 켜거나 보유 캐릭터를 늘려 보세요.</p>';
+  if (!list.length) return h + '<p class="empty-note">보유 캐릭터로 구성할 수 있는 조합이 없습니다.<br>보유 캐릭터를 늘려 보세요.</p>';
   if (rvVirtual() && M.nVirt) h += raidRowsNoteHTML();
   
   var _nwS = nwRule(M.rows.map(function(r){ return {v:(r.kind === 'virt' ? r.total : r.e.total), virt:(r.kind === 'virt')}; }),
@@ -11170,17 +11156,22 @@ var OWN = D.own || {chars:[], alias:{}, ko2en:{}};
 
 var OVF = {tabs:{}};
 function ovfTab(k){
-  if(!OVF.tabs[k]) OVF.tabs[k]={on:sget('ownf.'+k+'.on','0')==='1', borrow:sget('ownf.'+k+'.borrow','1')==='1', lovtop:false};
+  if(!OVF.tabs[k]) OVF.tabs[k]={on:sget('ownf.'+k+'.on','0')==='1', lovtop:false};
   return OVF.tabs[k];
 }
 
 function oLove(k){ return !!ovfTab(k).lovtop; }
-function oOn(k){ return ovfTab(k).on; }
-function oBorrow(k){ return ovfTab(k).borrow; }
-function ovfAll(on, borrow){
+/* r62c — 보유 캐릭터 필터는 01(파티 추천 자체 규칙)과 02 레이드(레거시 보유 기준)에만 남긴다. 03 DPR·04 비고 등 다른 탭은 비활성화(항상 전체 표시). */
+function oOn(k){ return k==='r' ? ovfTab(k).on : false; }
+/* r62 — 보유 필터는 내 캐릭터 1명 이상(미보유 최대 3명)을 허용한다. */
+var OWN_MISS_ALLOW = window.OWN_MISS_ALLOW = 3;
+/* r62b — 02 레이드만 친구 대여 1명 포함이 항상 켜진 상태로 고정: 내 캐릭터만 필터에서 미보유 1명까지(have>=3) 허용. 다른 탭은 OWN_MISS_ALLOW=3 유지. */
+var R6_MISS_ALLOW = window.R6_MISS_ALLOW = 1;
+function ownMissAllow(key){ return key==='r' ? R6_MISS_ALLOW : OWN_MISS_ALLOW; }
+function ovfAll(on){
   ['a','b','bm','br','mn','rd','d','r'].forEach(function(k){
-    var t=ovfTab(k); t.on=!!on; t.borrow=!!borrow;
-    sset('ownf.'+k+'.on', t.on?'1':'0'); sset('ownf.'+k+'.borrow', t.borrow?'1':'0');
+    var t=ovfTab(k); t.on=!!on;
+    sset('ownf.'+k+'.on', t.on?'1':'0');
   });
   syncFBars();
 }
@@ -11203,7 +11194,6 @@ var OATTR = ['야수','천체','나무','암석','영혼','지능'];
 var PT_TIMER = 0;   
 var PT = {
   on: true,   /* r56 — 01 파티 자동완성 항상 켜짐(토글 UI 제거) */
-  loan: true, /* r56 — 친구 대여 포함 토글 제거: 대여 로직 유지(1명 대여 허용) */
   ext: (function(){ try{ return gget('auto_ext')!=='0'; }catch(e){ return true; } })(),
   undo: null,
   pick: {},                       
@@ -11707,12 +11697,12 @@ function teamOwn(names, key){
   if (typeof G_FREE_OWN === 'boolean' && G_FREE_OWN) return {ok:true, miss:[], ids:[]};
   var k=key||'a', r=ownMissOf(names);
   if(!oOn(k)) return {ok:true, miss:[], ids:r.ids};
-  return {ok:(r.miss.length===0 || (oBorrow(k) && r.miss.length===1)), miss:r.miss, ids:r.ids};
+  return {ok:(r.miss.length<=ownMissAllow(k)), miss:r.miss, ids:r.ids};
 }
 function ownMissText(ids, key){
   if(!ids || !ids.length) return '';
   var nm=ids.map(function(id){ var c=ownById(id); return c? ownName(c) : id; });
-  return '미보유 <b>'+nm.map(esc).join(' · ')+'</b>'+(oBorrow(key||'a')&&ids.length===1? ' · 친구 대여로 완성':'')+'';
+  return '미보유 <b>'+nm.map(esc).join(' · ')+'</b>'+((key==='r' && ids.length===1)? ' · 대여':'');
 }
 function ownMissHTML(ids, key){
   var t=ownMissText(ids, key);
@@ -11727,7 +11717,7 @@ function entryOwn(e, key){
   arrs.forEach(function(t){
     var r=ownMissOf(t);
     r.miss.forEach(function(id){ if(miss.indexOf(id)<0) miss.push(id); });
-    if(r.miss.length > (oBorrow(k)?1:0)) bad=true;
+    if(r.miss.length > ownMissAllow(k)) bad=true;
   });
   return {ok:!bad, miss:miss};
 }
@@ -12487,7 +12477,7 @@ function v6FeasiblePool(){
   try{ partyLockRefresh(); }catch(e){}
   var out = [], uni = partyUniverse();
   /* r58 — 사이클별 포함 허용(규칙 4): 1사이클 3·4명 / 2사이클 2·3·4명 / 3사이클~ 1·2·3·4명 보유 파티 · 보유 0명 파티는 제외(miss<=3) */
-  var cap = (typeof PT !== 'undefined' && PT.loan === false) ? 0 : 3;
+  var cap = OWN_MISS_ALLOW; /* r62 — 01 사이클별 허용(1사이클 3·4명 / 2사이클 2·3·4명 / 3사이클~ 1·2·3·4명 보유 = 미보유 최대 3명) 그대로 보존 */
   for (var i = 0; i < uni.length; i++){
     var p = uni[i];
     var mem = p.members || [];
@@ -12802,11 +12792,11 @@ function partyMissCount(b){
   b.slots.forEach(function(sl){ var o=sl.opts[sl.pick]; if(!o || !o.owned) n++; });
   return n;
 }
-/* r24 요구 1 — 미보유 허용 수는 대여 상태 하나로만 정한다(대여 끔 0 · 대여 켬 1). partyPool·partyNearRows와 같은 규칙. */
-function partyMissCap(){ return (typeof PT!=='undefined' && PT.loan===false)? 0 : 1; }
+/* r62 — 미보유 허용 수는 모든 탭 공통으로 최대 3명(내 캐릭터 1명 이상). partyPool·partyNearRows와 같은 규칙. */
+function partyMissCap(){ return OWN_MISS_ALLOW; }
 function partyCandidates(){
   return partyDefs().map(partyBuild).filter(function(b){
-    if(b.have<3) return false;
+    if(b.have<1) return false;
     
     return partyMissCount(b)<=partyMissCap();
   });
@@ -12925,7 +12915,7 @@ function partyPool(){
     if (!partyEuphOk(mem, _tg0)) return;         
     var miss = 0;
     for (var i = 0; i < 4; i++) { var id = ownIdOf(mem[i]); if (!(id && ownOn(id))) miss++; }
-    if (PT.loan===false ? (miss > 0) : (miss > 1)) return;
+    if (miss > OWN_MISS_ALLOW) return;
     out.push({ src: p, members: mem, roles: (p.roles || []).slice(0, 4), tags: partySeriesTags(mem, p.tags), score: apScoreOf(p).score });
   });
   if(PARTY_LOCK_N > 0){
@@ -13415,7 +13405,7 @@ function partyCycle(){
       var mk=partyMemberKey(mem);
       if(mk && seenK[mk]) return;
       var miss=0; mem.forEach(function(n){ var id=ownIdOf(n); if(!(id && ownOn(id))) miss++; });
-      if(PT.loan===false ? (miss>0) : (miss>1)) return;
+      if(miss > OWN_MISS_ALLOW) return;
       var b=null; try{ b=partyBuild(p); }catch(e){ b=null; }
       if(!b) return;
       if(seenK[partyBuiltKey(b)]) return;
@@ -13618,7 +13608,6 @@ function partyLineupLoad(prof){
   PT.activeSetByPid = {};
   var _gauto=null; try{ _gauto=gget('auto'); }catch(e){ _gauto=null; }
   PT.on = true;   /* r56 — 파티 자동완성 토글 제거: 항상 켜짐 */
-  PT.loan = true; /* r56 — 친구 대여 포함 토글 제거: 대여 로직 유지 */
   return out;
 }
 function partyLineupOf(pid){
@@ -13854,10 +13843,6 @@ function partyLineupToggle(pid){
   for(var qi=0; qi<cands.length; qi++){ if(idx && idx[cands[qi].mem ? partyMemberKey(cands[qi].mem) : '']){ chosen = cands[qi]; break; } }
   if(!chosen){ partyLineupFail(pid, '자료에 없는 조합입니다'); return null; }
   var mem = chosen.mem, roles = chosen.roles;
-  /* r24 요구 1 — 대여를 끄면 미보유 캐릭터는 편성할 수 없다(방어). */
-  if (typeof PT!=='undefined' && PT.loan===false) {
-    for (var _mi = 0; _mi < mem.length; _mi++) { var _mid = ownIdOf(mem[_mi]); if (!(_mid && ownOn(_mid))) return partyLineupFail(pid, '친구 대여를 끄면 미보유 캐릭터는 편성할 수 없습니다'); }
-  }
   var setUse = chosen.set || setNo;
   var fdef = partyFixedDef({ pid:pid, set:setUse, seq:0, mem:mem, roles:roles }, def);
   if(!fdef){ partyLineupFail(pid, '편성 정보를 만들지 못했습니다'); return null; }
@@ -13878,12 +13863,6 @@ function partySelectSet(pid, setNo){
   var def = PT_CARD_DEFS[pid] || partyDefByPid(pid); if(!def) return null;
   var it = partyLineupOf(pid);
   if(partySetConflict(def, setNo, it? pid : null)) return null;
-  /* r24 요구 1 — 대여를 끄면 미보유 캐릭터가 든 세트는 고를 수 없다(방어). */
-  if (typeof PT!=='undefined' && PT.loan===false) {
-    var _sm = [];
-    try{ _sm = partySetMembers(def, setNo) || []; }catch(e){ _sm = []; }
-    for (var _si = 0; _si < _sm.length; _si++) { var _sid = ownIdOf(_sm[_si]); if (!(_sid && ownOn(_sid))) return partyLineupFail(pid, '친구 대여를 끄면 미보유 캐릭터가 든 세트는 고를 수 없습니다'); }
-  }
   partyPickSyncSet(def, setNo);
   PT.activeSetByPid = PT.activeSetByPid || {};
   PT.activeSetByPid[pid] = Number(setNo)||1;
@@ -14034,11 +14013,10 @@ function partyUnrevBarHTML(p, b){
     +'<b>'+esc(lab)+'</b><i>'+esc(where)+' · 참고 MMR은 정식 순위·등급에는 미포함, 01 참고 풀 정렬 및 07 참고 토글에는 사용</i></div>';
 }
 /* P1-9(2차) — 01 보유 탭: 자동완성 목록에는 올라오지 않는 '조금 모자란' 조합을 센다.
-   목록과 같은 조건(지역·광상·잠금)을 쓰고, 친구 대여 포함이 켜져 있으면 2~3명,
-   꺼져 있으면 1~3명 부족 조합을 안내한다. 저장값은 건드리지 않는다. */
+   r62 — 목록이 미보유 최대 3명(내 캐릭터 1명 이상)까지 포함하므로 안내 대상은 4명 모두 미보유(보유 0명) 조합뿐이다. 저장값은 건드리지 않는다. */
 function partyNearRows(){
-  var info={loan:!(typeof PT!=='undefined' && PT.loan===false), n:{1:0,2:0,3:0}, rows:{1:[],2:[],3:[]}, total:0};
-  var minMiss=info.loan? 2 : 1;
+  var info={n:{1:0,2:0,3:0}, rows:{1:[],2:[],3:[]}, total:0};
+  var minMiss=4;
   var seen={};
   var _v6on=v6ToggleOn();
   (partyUniverse()||[]).forEach(function(p){
@@ -14096,11 +14074,6 @@ function partyNearHTML(listed){
     [1,2,3].forEach(function(m){ if(info.n[m]) _parts.push(m+'명 '+shown[m]+'/'+info.n[m]); });
     act.push('<li class="act">위에는 단계별 최대 3개·모두 6줄까지만 실었습니다 — 표시 <b>'+rows.length+'</b>개 / 부족 조합 <b>'+info.total+'</b>개 ('+_parts.join(' · ')+')</li>');
   }
-  if(info.loan){
-    act.push('<li class="act">친구 대여 포함이 켜져 있어 1명 부족 조합은 '+(listed? '위 목록에서 대여 1명으로 채워 보여 줍니다' : '여기 세지 않습니다')+'.</li>');
-  }else if(info.n[1]){
-    act.push('<li class="act">친구 대여 포함이 꺼져 있어 1명 부족 <b>'+info.n[1]+'</b>개는 완성 추천에 오르지 않고 이 안내에만 표시됩니다 — 켜면 대여 1명으로 바로 완성됩니다.</li>');
-  }
   act.push('<li class="act">다음 행동: 아래 01 보유 캐릭터에서 이름을 검색해 체크하면 이 안내에서 빠지고 위 목록으로 올라갑니다.</li>');
   return '<details class="pnear" id="own-near">'
     + '<summary><b>부족 인원 안내</b><em>'+esc(head.join(' · '))+'</em>'
@@ -14108,7 +14081,7 @@ function partyNearHTML(listed){
     + '<ul class="pnear-l">'+rows.join('')+act.join('')+'</ul></details>';
 }
 /* r24 요구 1·4 — 저장 편성 보호 안내와 ♥ 미반영 사유. 저장값은 쓰지 않는다. */
-function partyOwnLab(owned){ return owned ? '' : ((typeof PT!=='undefined' && PT.loan===false)? ' · 미보유' : ' · 대여'); }
+function partyOwnLab(owned){ return owned ? '' : ' · 미보유'; }
 function partySavedMissCount(){
   var n = 0;
   (PT.lineup || []).forEach(function(it){
@@ -14153,16 +14126,15 @@ function partyLovIssues(list){
   var ids = [];
   try{ ids = lovIdsInOrder(); }catch(e){ ids = []; }
   if (!ids.length) return [];
-  var shown = partyCardPickedIds(list), loan = !(typeof PT!=='undefined' && PT.loan===false), out = [];
+  var shown = partyCardPickedIds(list), out = [];
   ids.forEach(function(id){
     if (shown[id]) return;
     var nm = id;
     try{ var c = ownById(id); if (c) nm = ownName(c); }catch(e){}
     var why = '';
     var reg = partyRegHasChar(id) || { has: false, fillable: false };
-    if (!ownOn(id) && !loan) why = '보유하지 않아 추천에 넣지 못했습니다 — 보유로 체크하거나 친구 대여를 켜면 들어갑니다';
-    else if (!reg.has) why = '이 캐릭터가 포함된 추천 파티가 아직 없습니다';
-    else if (!reg.fillable) why = '이 캐릭터가 포함된 파티는 있지만 지금 보유' + (loan ? '·대여' : '') + '로는 인원이 모자라 추천에 넣지 못했습니다';
+    if (!reg.has) why = '이 캐릭터가 포함된 추천 파티가 아직 없습니다';
+    else if (!reg.fillable) why = '이 캐릭터가 포함된 파티는 있지만 미보유 3명을 넘어 추천에 넣지 못했습니다';
     else why = '카드 상한('+_capN+'개)에 밀려 표시되지 않았습니다';
     out.push({ name: nm, why: why });
   });
@@ -14172,12 +14144,8 @@ function partyNoticeHTML(list){
   var h = '';
   var n = partySavedMissCount();
   if (n) {
-    var loan = !(typeof PT!=='undefined' && PT.loan===false);
     h += '<div class="plovnote keep"><b>저장된 편성 안내</b>'
-      + '<span>편성 <b>' + n + '</b>개에 미보유 캐릭터가 있습니다 — '
-      + (loan ? '친구 대여로 채워집니다(대여 켬).'
-              : '이 편성은 그대로 유지됩니다. 새로 고정하려면 친구 대여를 켜거나 카드의 <b>편성됨 ✓</b>를 눌러 해제하세요.')
-      + '</span></div>';
+      + '<span>편성 <b>' + n + '</b>개에 미보유 캐릭터가 있습니다 — 미보유 최대 3명까지 추천에 포함됩니다.</span></div>';
   }
   var iss = [];
   try{ iss = partyLovIssues(list); }catch(e){ iss = []; }
@@ -14216,21 +14184,20 @@ function ownRefCardHTML(u,idx){
 }
 var OWN_REF_ALIAS={'사냥 서약의 마녀 릴리아':'사냥 서약의 마녀 릴리아','은빛 이글':'실버윙 이글','에지오 아디토레':'에지오'};
 function ownRefResolve(n){ return OWN_REF_ALIAS[n]||n; }
-function ownRefFeasible(u, loanAllowed){
+function ownRefFeasible(u, missCap){
   var miss=0, mem=(u.m||[]);
   for(var i=0;i<mem.length;i++){
     var nm=ownRefResolve(mem[i]);
     var id=ownIdOf(mem[i])||ownIdOf(nm); if(!(id && ownOn(id))) miss++;
   }
-  return miss<=loanAllowed;
+  return miss<=missCap;
 }
 function ownRefPoolHTML(){
   /* r43 v6 — 01 자동완성은 MMR v6(416/1,471) 참고 tier로 전환. r26 참고 풀(옛 r29 대리값)은 v6 참고와 중복이라 숨긴다(코드·R26_REF 데이터는 보존). */
   if(v6DefsReady()) return '';
   var band=ownRefBand(); if(!band) return '';
   var all=(band.refList||[]);
-  var loanAllowed=(typeof PT!=='undefined' && PT.loan!==false) ? 1 : 0;
-  var list=all.filter(function(u){ return ownRefFeasible(u, loanAllowed); });
+  var list=all.filter(function(u){ return ownRefFeasible(u, OWN_MISS_ALLOW); });
   if(!list.length) return '';
   var h='<div class="prefhead" id="own-refpool-head"><b>참고 풀</b><span>요구 2 편입 참고 파티 '+list.length+'단위 · 대리값 숨김 · 순위 그룹 내 참고 순서</span>'
     +'<button type="button" class="fbtn" id="own-ref-proxy-toggle" aria-pressed="'+(OWN_PROXY_HIDE?'true':'false')+'">'+(OWN_PROXY_HIDE?'☑':'☐')+' 대리값 숨김 (C안)</button>';
@@ -16237,7 +16204,7 @@ function bindOwn(){
 
 
 function partyApply(){
-  PT.on=true; PT.loan=true;   /* r56 — 자동완성·대여는 항상 켜짐(토글 UI 제거, 로직 유지) */
+  PT.on=true;   /* r56 — 자동완성은 항상 켜짐(토글 UI 제거) */
   try{ renderOwn(); }catch(e){}
   try{ reapplyAll(); }catch(e){}
 }
@@ -16262,19 +16229,10 @@ function bindRegion(){
 }
 function bindParty(){
   var cb=$('#own-party'), lab=$('#own-party-lab');
-  var lcb=$('#own-loan'), llab=$('#own-loan-lab');
-  function paintLoan(){ var on=(PT.loan!==false); if(lcb) lcb.checked=on; if(llab) llab.setAttribute('data-on', on?'1':'0'); }
-  paintLoan();
   var ocbO=$('#own-old'), olabO=$('#own-old-lab');
   function paintOldVer(){ var on=v6OldIncludeOn(); if(ocbO) ocbO.checked=on; if(olabO) olabO.setAttribute('data-on', on?'1':'0'); }
   paintOldVer();
   if(ocbO) ocbO.onchange=function(){ v6OldIncludeSet(!!ocbO.checked); };
-  if(lcb) lcb.onchange=function(){
-    PT.loan=!!lcb.checked; sset('own_loan', PT.loan?'1':'0'); gset('loan', PT.loan?'1':'0'); paintLoan();
-    try{ partyDefCacheBust(); }catch(e){}
-    try{ renderOwn(); }catch(e){}
-    try{ reapplyAll(); }catch(e){}
-  };
   
   if(lab){
     lab.onclick=function(e){
@@ -16367,10 +16325,6 @@ function syncFBars(){
       if(f==='own'){
         b.setAttribute('aria-pressed', oOn(id)?'true':'false');
         b.innerHTML=(oOn(id)?'☑':'☐')+' 보유 캐릭터로 구성 가능한 조합만';
-      } else if(f==='borrow'){
-        b.setAttribute('aria-pressed', oBorrow(id)?'true':'false');
-        b.innerHTML=(oBorrow(id)?'☑':'☐')+' 친구 대여 포함';
-        b.setAttribute('aria-disabled','false');
       } else if(f==='lovtop'){
         b.setAttribute('aria-pressed', oLove(id)?'true':'false');
         b.innerHTML=(oLove(id)?'☑':'☐')+' ♥ 애정캐 최상단';
@@ -16397,7 +16351,6 @@ function bindFBars(){
       var b=e.target.closest('.fbtn'); if(!b) return;
       var f=b.getAttribute('data-f');
       if(f==='own'){ var t=ovfTab(id); t.on=!t.on; sset('ownf.'+id+'.on',t.on?'1':'0'); }
-      else if(f==='borrow'){ var t2=ovfTab(id); t2.borrow=!t2.borrow; sset('ownf.'+id+'.borrow',t2.borrow?'1':'0'); }
       else if(f==='lovtop'){ var t3=ovfTab(id); t3.lovtop=!t3.lovtop; }
       else if(f==='virtual'){ try{ REC.rv=rvVirtual()?0:1; recSave(); }catch(e){} try{ syncHash(); }catch(e){} }
       else if(f==='vt'){ /* 2026-12-23 — 02~05 가상값 토글 제거: VT_ON 고정 false */ }
@@ -16422,7 +16375,7 @@ function reapplyAll(){
 }
 
 function resetTab(id){
-  /* P1-2: 보유·대여·애정캐 필터도 기본값으로 되돌린다(예전에는 q/chips/only만 초기화해 0/24에서 빠져나올 수 없었다) */
+  /* P1-2: 보유·애정캐 필터도 기본값으로 되돌린다(예전에는 q/chips/only만 초기화해 0/24에서 빠져나올 수 없었다) */
   /* A8 — 필터 초기화는 보이는 필터만 되돌리지 않는다. 가상값(VT_ON)·02 가상값(REC.rv)·
      정렬(VSORT·RV.sort·OV.sort)·보기까지 같이 기본값으로 돌려야 '초기화'라는 말과 동작이 같아진다. */
   try{ VT_ON=false; sset('virt_sort','tab'); VSORT='tab'; }catch(e){}
@@ -16430,8 +16383,8 @@ function resetTab(id){
   try{ RV.sort='score'; sset('raid_sort','score'); }catch(e){}
   try{ if(id==='o'){ OV.sort='base'; sset('own_sort','base'); } }catch(e){}
   if(['a','b','bm','br','mn','rd','d','r'].indexOf(id)>=0){
-    var _rx=ovfTab(id); _rx.on=false; _rx.borrow=true; _rx.lovtop=false;
-    sset('ownf.'+id+'.on','0'); sset('ownf.'+id+'.borrow','1');
+    var _rx=ovfTab(id); _rx.on=false; _rx.lovtop=false;
+    sset('ownf.'+id+'.on','0');
   }
   function clearSearch(env){
     var qi=$('#q-'+env); if(qi) qi.value='';
@@ -20948,7 +20901,6 @@ function notePhotoCanvas(page) {
     ver: lsGet('r6_ver', '4.1'),
     dealer: lsGet('r6_dealer', '0') === '1',
     ownOnly: lsGet('r6_ownonly', '0') === '1',
-    loan: lsGet('r6_loan', '0') === '1',
     open: {},
     sheet: ''
   };
@@ -21295,13 +21247,12 @@ function notePhotoCanvas(page) {
     var byState = T.sum_ranking[state] || {};
     var oldOn = ctx.oldOn, owned = ctx.owned;
     var ownActive = R6.ownOnly && owned.size > 0;
-    var loanActive = ownActive && R6.loan;
     function allow(r) {
       var names = r5ParseKey(r.party_key || '').names;
       if (!oldOn && r6IsOld(names)) return false;
       if (ownActive) {
         var miss = r6Missing(names, owned);
-        if (loanActive ? (miss > 1) : (miss > 0)) return false;
+        if (miss > R6_MISS_ALLOW) return false; /* 02 전용 — 미보유 1명까지 대여 허용 고정 */
       }
       return true;
     }
@@ -21369,7 +21320,6 @@ function notePhotoCanvas(page) {
     var owned = r6Owned();
     var hasOwned = owned.size > 0;
     var ownActive = R6.ownOnly && hasOwned;
-    var loanActive = ownActive && R6.loan;
     var oldOn = r6OldOn();
 
     var mb = document.getElementById('r6-mode');
@@ -21380,12 +21330,7 @@ function notePhotoCanvas(page) {
     var ob = document.getElementById('r6-ownonly');
     if (ob) {
       ob.setAttribute('aria-pressed', ownActive ? 'true' : 'false');
-      ob.title = hasOwned ? '01에서 보유로 표시한 내 캐릭터 4명으로 구성된 파티만 보기' : '01에서 내 캐릭터를 먼저 선택하세요';
-    }
-    var lb = document.getElementById('r6-loan');
-    if (lb) {
-      lb.setAttribute('aria-pressed', loanActive ? 'true' : 'false');
-      lb.title = '내 캐릭터 3명 + 1명 대여로 완성되는 파티도 표시';
+      ob.title = hasOwned ? '01에서 보유로 표시한 내 캐릭터 3~4명으로 구성된 파티만 보기 (미보유 1명까지 대여 허용)' : '01에서 내 캐릭터를 먼저 선택하세요';
     }
     var activeN = (R6.on ? 1 : 0) + (R6.legacy ? 1 : 0) + (!oldOn ? 1 : 0) + (R6.dealer ? 1 : 0);
     var fb = document.getElementById('r6-filterbtn');
@@ -21431,7 +21376,7 @@ function notePhotoCanvas(page) {
       if (!oldOn && r6IsOld(names)) return false;
       if (ownActive) {
         var miss = r6Missing(names, owned);
-        if (loanActive ? (miss > 1) : (miss > 0)) return false;
+        if (miss > R6_MISS_ALLOW) return false; /* 02 전용 — 미보유 1명까지 대여 허용 고정 */
       }
       return true;
     });
@@ -21442,7 +21387,7 @@ function notePhotoCanvas(page) {
 
     var h = r6BossBarHtml(cur, shown.length);
     if (!shown.length) {
-      h += '<p class="r6empty" id="r6-empty">' + (ownActive ? '내 캐릭터로 만들 수 있는 파티가 이 보스에 없습니다. 「1명 대여」를 켜거나 필터를 풀어 보세요.' : '표시할 4인 파티가 없습니다.') + '</p>';
+      h += '<p class="r6empty" id="r6-empty">' + (ownActive ? '내 캐릭터로 만들 수 있는 파티가 이 보스에 없습니다. (미보유 1명까지 대여 허용 기준) 필터를 풀어 보세요.' : '표시할 4인 파티가 없습니다.') + '</p>';
     } else {
       h += '<div class="r6list2" id="r6-list">' + listHtml + '</div>';
     }
@@ -21469,15 +21414,6 @@ function notePhotoCanvas(page) {
       if (r6Owned().size === 0) { r6FlashHint(); return; }
       R6.ownOnly = !R6.ownOnly;
       lsSet('r6_ownonly', R6.ownOnly ? '1' : '0');
-      r6Render();
-    };
-    var lb = document.getElementById('r6-loan');
-    if (lb) lb.onclick = function () {
-      if (r6Owned().size === 0) { r6FlashHint(); return; }
-      if (!R6.ownOnly) { R6.ownOnly = true; R6.loan = true; }
-      else { R6.loan = !R6.loan; }
-      lsSet('r6_ownonly', R6.ownOnly ? '1' : '0');
-      lsSet('r6_loan', R6.loan ? '1' : '0');
       r6Render();
     };
     var fb = document.getElementById('r6-filterbtn');
@@ -21538,7 +21474,7 @@ function notePhotoCanvas(page) {
   }
 
   window.RAIDV6 = {
-    state: function () { return { on: R6.on, legacy: R6.legacy, mode: R6.mode, boss: R6.boss, ver: R6.ver, dealer: R6.dealer, ownOnly: R6.ownOnly, loan: R6.loan }; },
+    state: function () { return { on: R6.on, legacy: R6.legacy, mode: R6.mode, boss: R6.boss, ver: R6.ver, dealer: R6.dealer, ownOnly: R6.ownOnly }; },
     render: r6Render,
     sync: function () { r6Render(); },
     onShow: function () { r6Render(); }
