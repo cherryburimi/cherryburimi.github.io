@@ -14350,6 +14350,103 @@ function r56OrderCards(cards){
   pin.sort(function(a,b){ return (a._luSeq||0)-(b._luSeq||0); });
   return pin.concat(rest);
 }
+/* ═══════════ r63 — 01 파티 자동완성: 기준 파티(앵커) 우선 → 1·2·3·4 사후 부여 ═══════════
+   사용자 설계(#52723): 사이클별로 기준 파티(대표 1개)를 먼저 뽑고, 그 다음에 같은 계열에서 ≥2명 겹치는
+   파티(미보유 포함)를 점수 순으로 최대 4개 묶어 1·2·3·4 번호를 나중에 붙인다.
+   - 기준 파티 조건: 1사이클 4명 보유 / 2사이클 ≥3 / 3사이클 ≥2 / 4사이클~ ≥1 (0명 보유 제외) · 계열별 순환 · 같은 조건이면 점수 높은 순.
+   - 세트 번호 = 점수 내림차순(1번이 가장 높은 점수) · 초기 선택(defSet) = 기준 파티 세트.
+   - used: 한 카드에 들어간 파티는 다른 카드에서 다시 쓰지 않는다(기준 파티 중복 대표 0 · 세트 중복 0).
+   - r58 의 v6PartyCycle 60/36개 절단 때문에 넓은 로스터에서 미보유(3/4 이하) 파티가 통째로 잘리던 문제를 없앤다. */
+var R63_CARD_MAX = PARTY_CYCLE_MAX_EXT;
+function r63PoolDefs(){
+  var pool = []; try{ pool = v6FeasiblePool(); }catch(e){ pool = []; }
+  var out = [];
+  for (var i=0;i<pool.length;i++){ var p=pool[i]; if(p && p.__v6) out.push(p); }
+  return out;
+}
+function r63AnchorCards(poolDefs){
+  var on = v6ToggleOn();
+  var items = [], byPid = {};
+  for (var i=0;i<(poolDefs||[]).length;i++){
+    var p = poolDefs[i]; if(!p) continue;
+    var pid = String(p.id||p.name||''); if(!pid || byPid[pid]) continue;
+    var st = null; try{ st = v6CardState(p); }catch(e){ st=null; }
+    if(!st) continue;
+    var sc = -1;
+    if(st.lcb!=null){ try{ var x = v6Score1000(st.lcb, on); if(x!=null) sc=x; }catch(e){} }
+    var it = { p:p, pid:pid, arch:(archOfParty(p) || '기타/혼합'), have:v6OwnedOf(p), score:sc,
+               rk:(st.rk!=null? Number(st.rk):99999), ii:i, mem:(p.members||[]).slice(0,4).map(partyBaseKey) };
+    items.push(it); byPid[pid]=it;
+  }
+  var byArch = {}, aord = [];
+  items.forEach(function(it){ if(!byArch[it.arch]){ byArch[it.arch]=[]; aord.push(it.arch); } byArch[it.arch].push(it); });
+  var pref = {}; PARTY_ARCH_CHIPS.forEach(function(it,i){ if(it[0] && it[0]!=='애정캐') pref[it[0]]=i; });
+  aord.sort(function(a,b){
+    var pa=(pref[a]!=null? pref[a] : 98), pb=(pref[b]!=null? pref[b] : 98);
+    return (pa-pb) || (a<b?-1:(a>b?1:0));
+  });
+  function cmpScore(x,y){ return (y.score-x.score) || (x.rk-y.rk) || (x.ii-y.ii); }
+  aord.forEach(function(a){ byArch[a].sort(cmpScore); });
+  function share2(x,y){ var sh=0; for(var k=0;k<4;k++){ if(y.mem.indexOf(x.mem[k])>=0) sh++; } return sh>=2; }
+  var used = {}, out = [], cardN = 0;
+  for (var cyc=1; cyc<=60 && out.length<R63_CARD_MAX; cyc++){
+    var thr = (cyc===1)? 4 : ((cyc===2)? 3 : ((cyc===3)? 2 : 1));
+    var picked = [];
+    for (var ai=0; ai<aord.length && (out.length+picked.length)<R63_CARD_MAX; ai++){
+      var g = byArch[aord[ai]], anchor = null;
+      for (var gi=0; gi<g.length; gi++){ var it=g[gi]; if(used[it.pid]) continue; if(it.have>=thr){ anchor=it; break; } }
+      if(!anchor) continue;
+      var chosen = [anchor];
+      for (var gj=0; gj<g.length && chosen.length<PSET_MAX; gj++){
+        var cj = g[gj]; if(used[cj.pid] || cj.pid===anchor.pid) continue;
+        if(share2(anchor, cj)) chosen.push(cj);
+      }
+      chosen.sort(cmpScore);
+      var sets = [], ok = true;
+      for (var ci=0; ci<chosen.length; ci++){
+        var itc=chosen[ci], bc=null; try{ bc=partyBuild(itc.p); }catch(e){ bc=null; }
+        if(!bc){ if(itc.pid===anchor.pid){ ok=false; break; } continue; }
+        sets.push({ b:bc, pid:itc.pid, ii:itc.ii, set:sets.length+1, have:itc.have, score:itc.score, rk:itc.rk });
+      }
+      if(!ok || !sets.length) continue;
+      var defSet = 1;
+      for (var di=0; di<sets.length; di++){ if(String(sets[di].pid)===String(anchor.pid)){ defSet=di+1; break; } }
+      chosen.forEach(function(it){ used[it.pid]=1; });
+      picked.push({ id:'r63c'+(++cardN), arch:aord[ai], sets:sets, defSet:defSet,
+                    have:sets[defSet-1].have, score:sets[defSet-1].score, rk:sets[defSet-1].rk, ii:sets[defSet-1].ii,
+                    defHave:anchor.have, cycle:cyc, anchorPid:anchor.pid });
+    }
+    if(!picked.length){ if(cyc>=4) break; continue; }
+    picked.sort(function(x,y){ return (y.defHave-x.defHave) || (y.score-x.score) || (x.rk-y.rk) || (x.ii-y.ii); });
+    picked.forEach(function(c){ out.push(c); });
+  }
+  var luSeq = {};
+  (PT.lineup||[]).forEach(function(it){ if(it && it.pid) luSeq[String(it.pid)]=Number(it.seq)||0; });
+  var inCard = {};
+  out.forEach(function(c){ (c.sets||[]).forEach(function(s){ inCard[String(s.pid)]=1; }); });
+  Object.keys(luSeq).forEach(function(lpid){
+    if(!lpid || inCard[lpid]) return;
+    var it = byPid[lpid]; if(!it) return;
+    var b = null; try{ b=partyBuild(it.p); }catch(e){ b=null; } if(!b) return;
+    var sets = [{ b:b, pid:it.pid, ii:it.ii, set:1, have:it.have, score:it.score, rk:it.rk }];
+    out.unshift({ id:'r63c'+(++cardN), arch:it.arch, sets:sets, defSet:1, have:it.have, score:it.score, rk:it.rk, ii:it.ii,
+                  defHave:it.have, cycle:0, anchorPid:it.pid });
+    inCard[lpid] = 1;
+  });
+  var pin = [], rest = [];
+  out.forEach(function(c){
+    var q = 0;
+    (c.sets||[]).forEach(function(s){ var v=luSeq[String(s.pid)]; if(v!=null && v>0 && !q) q=v; });
+    if(q>0){ c._luSeq=q; pin.push(c); } else rest.push(c);
+  });
+  pin.sort(function(a,b){ return (a._luSeq||0)-(b._luSeq||0); });
+  return pin.concat(rest);
+}
+function r63CardsAll(){
+  var defs = r63PoolDefs();
+  if(OV.tags && OV.tags.length) defs = defs.filter(partyTagOk);
+  return r63AnchorCards(defs);
+}
 function r56PartyCardHTML(card){
   var pid0=card.sets[0].pid, n=card.sets.length;
   var wantSet=Number(PT.activeSetByPid && PT.activeSetByPid[pid0])||0;
@@ -14491,19 +14588,22 @@ function partyHTML(){
     return;
   }
   var allList=partyList();
-  var baseList=allList;
-  if(OV.tags && OV.tags.length) baseList=baseList.filter(partyTagOk);
-  var _cardsAll=[]; try{ _cardsAll=r56GroupCards(baseList); }catch(e){ _cardsAll=[]; }
+  var _cardsAll=[]; try{ _cardsAll=r63CardsAll(); }catch(e){ _cardsAll=[]; }
+  if(!_cardsAll.length){
+    var baseList=allList;
+    if(OV.tags && OV.tags.length) baseList=baseList.filter(partyTagOk);
+    try{ _cardsAll=r56OrderCards(r56GroupCards(baseList)) || []; }catch(e){ _cardsAll=[]; }
+  }
   var _archCounts={}; _archCounts.__total=_cardsAll.length;
   _cardsAll.forEach(function(c){ _archCounts[c.arch]=(_archCounts[c.arch]||0)+1; });
-  var _lovCards=[]; try{ _lovCards=r56GroupCards(baseList.filter(r56HasLoved)); }catch(e){ _lovCards=[]; }
+  var _lovCards=[]; try{ _lovCards=_cardsAll.filter(function(c){ return (c.sets||[]).some(function(s){ return r56HasLoved(s.b); }); }); }catch(e){ _lovCards=[]; }
   _archCounts['애정캐']=_lovCards.length;
   var filter=V6_ARCH_FILTER||'';
   var cards0;
   if(filter==='애정캐') cards0=_lovCards.slice();
   else if(filter && archData()) cards0=_cardsAll.filter(function(c){ return c.arch===filter; });
   else cards0=_cardsAll.slice();
-  var cards=[]; try{ cards=r56OrderCards(cards0); }catch(e){ cards=cards0; }
+  var cards=cards0;
   var h='';
   if(archData()) h+=archChipsHTML(_archCounts);
   if(!cards.length){
@@ -14517,7 +14617,7 @@ function partyHTML(){
   cards.forEach(function(cd){ h+=r56PartyCardHTML(cd); });
   host.innerHTML=h;
   R51_PARTY_N=cards.length; PARTY_SHOWN_N=cards.length;
-  if(an) an.textContent=cards.length+'개 파티'+(allList.length>cards.length? ' / 전체 '+allList.length+'개':'');
+  if(an) an.textContent=cards.length+'개 파티'+(cards0.length>cards.length? ' / 전체 '+cards0.length+'개':'');
 }
 function mainTagChips(n){
   var c=charOf(n); if(!c) return '';
@@ -15121,8 +15221,12 @@ function ownPhotoCanvas(opts, page){
   /* r59 — 사진 저장 ①도 01 파티 자동완성과 같은 r56 그룹 카드(1·2·3·4 세트)로 그린다.
      r43 MMR v6 뒤 partyList()는 세트 없는 단일 4인 파티만 돌려줘(variants=1) 사진에 세트 배지·1·2·3·4번 파티가 빠졌다. */
   var PCARDS = [];
-  if (PBALL.length){
-    try{ PCARDS = r56OrderCards(r56GroupCards(PBALL)) || []; }catch(e){ PCARDS = []; }
+  if (partyOn){
+    /* r63 — 01 파티 자동완성과 같은 기준 파티 우선 카드(전체 로스터)로 그린다 */
+    try{ PCARDS = r63AnchorCards(r63PoolDefs()) || []; }catch(e){ PCARDS = []; }
+    if (!PCARDS.length && PBALL.length){
+      try{ PCARDS = r56OrderCards(r56GroupCards(PBALL)) || []; }catch(e){ PCARDS = []; }
+    }
   }
   /* r60 — ① 페이지는 카드 1개 = 가로 1줄. 주전 세트는 01 카드가 열고 있는 세트(PT.activeSetByPid → 편성 세트 → 카드 기본 세트) */
   function photoCardSet(cd){
