@@ -4999,6 +4999,74 @@ nav.subnav .subtab2:focus-visible{outline:1px solid var(--gold);outline-offset:2
 /* r61 — 첫 렌더 FOUC 제거: 초기화가 끝나기 전에는 본문을 가리고(html.booting), 끝나거나 안전 타이머(4초)에 한 번에 표시 */
 html.booting body{visibility:hidden}
 </style>
+<style id="r64css">
+/* ═══════════════════════════════════════════════════════════════════════════
+   r64 — 01 보유 · 04 비고>MMR 유튜브·비리비리 영상 버튼 + 04 역할 테두리색
+   · 영상 버튼 고정 슬롯(51px = 24+3+24): 점수 자릿수·1·2·3·4 개수와 무관하게 위치 고정
+   · 영상 없음 = 흐리게 비활성(disabled, 자리 유지) · 1개 = 바로 새 탭 · 2개 이상 = 바텀시트 목록
+   · 04 역할 테두리색은 01 파티 조합 추천과 같은 색(#d94b4b 딜러 · #2e8b7d 탱커/힐러 · #d98b6a 서브딜러 · --line 서폿)
+   ═══════════════════════════════════════════════════════════════════════════ */
+.r64vslot{display:inline-flex;align-items:center;justify-content:flex-end;gap:3px;width:51px;flex:none;vertical-align:middle}
+.r64vslot .r64vb{display:inline-flex;align-items:center;justify-content:center;width:24px;height:20px;padding:0;border:0;border-radius:4px;line-height:1;box-sizing:border-box;cursor:pointer;text-decoration:none;flex:none}
+.r64vslot .r64vb svg{display:block;width:14px;height:14px}
+.r64vslot .r64vb.yt{background:#e12e2e;color:#fff}
+.r64vslot .r64vb.bili{background:#00a1d6;color:#fff}
+.r64vslot .r64vb:active{transform:translateY(1px)}
+.r64vslot .r64vb.off,.r64vslot .r64vb[disabled]{background:var(--line-soft);border:0;color:var(--tx-faint);opacity:.62;cursor:not-allowed}
+/* 01 보유 — 카드 헤더 3열 고정 그리드: [계열·점수 104px] [영상 버튼 51px] [1 2 3 4 · 편성 나머지] */
+#panel-o .pcard-h{display:grid;grid-template-columns:104px 51px minmax(0,1fr);gap:4px;align-items:center}
+#panel-o .pcard-h .pleft{min-width:0;overflow:hidden}
+#panel-o .pcard-h .r64vslot{justify-self:center}
+#panel-o .pcard-h .phact{margin-left:0;justify-self:end;min-width:0;max-width:100%}
+#panel-o .pcard .psetbtns{gap:2px}
+#panel-o .pcard .plbtn{padding:0 4px}
+/* 04 비고>MMR 모바일 카드 — 상단 우측 고정 슬롯: [순위][점수 나머지][영상 51px][▾ 12px] */
+#mmr-v6 .mv6ctop{display:grid;grid-template-columns:auto minmax(0,1fr) 51px 12px;align-items:center;gap:8px}
+#mmr-v6 .mv6ctop .mv6cchev{margin-left:0;justify-self:end}
+#mmr-v6 .mv6ctop .r64vslot{justify-self:end}
+/* 04 비고>MMR 표(PC) — 영상 열 우측 정렬 고정 */
+#mmr-v6 table.mv6tbl th.mv6vh{width:58px;min-width:58px;text-align:right}
+#mmr-v6 table.mv6tbl td.mv6vcell{width:58px;min-width:58px;text-align:right;white-space:nowrap;vertical-align:top;padding-top:10px}
+/* 04 비고>MMR — 역할별 초상화 테두리색 (01 파티 조합 추천과 동일 규칙) */
+#mmr-v6 .m7fi[data-role="딜러"]{border-color:#d94b4b;border-width:2px}
+#mmr-v6 .m7fi[data-role="탱커"],#mmr-v6 .m7fi[data-role="힐러"]{border-color:#2e8b7d;border-width:2px}
+#mmr-v6 .m7fi[data-role="서브딜러"]{border-color:#d98b6a;border-width:2px}
+#mmr-v6 .m7fi[data-role="서폿"]{border-color:var(--line);border-width:2px}
+#mmr-v6 .m7fi.dealer{box-shadow:none}
+/* 04 표 헤더의 상세 열 폭이 줄지 않게 */
+#mmr-v6 table.mv6tbl th:last-child,#mmr-v6 table.mv6tbl td.mv6xcell{min-width:34px}
+/* r64 — 영상 목록 바텀시트/모달 */
+html.r64open,html.r64open body{overflow:hidden}
+.r64ovl{position:fixed;inset:0;z-index:9999;display:flex;align-items:flex-end;justify-content:center}
+.r64ovl[hidden]{display:none}
+.r64bd{position:absolute;inset:0;background:rgba(11,14,20,.55)}
+.r64sh{position:relative;z-index:1;width:100%;max-width:520px;max-height:72vh;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line-hard);border-bottom:0;border-radius:14px 14px 0 0;box-shadow:0 -12px 30px -18px #000;padding:10px 12px calc(10px + env(safe-area-inset-bottom));box-sizing:border-box}
+.r64shh{display:flex;align-items:center;gap:8px;min-width:0;padding:0 0 8px;border-bottom:1px solid var(--line-soft)}
+.r64shh b{flex:1 1 auto;min-width:0;font-size:13px;line-height:1.35;font-weight:700;color:var(--tx);word-break:keep-all;overflow-wrap:anywhere}
+.r64shx{flex:none;width:28px;height:28px;border:1px solid var(--line-soft);border-radius:50%;font-size:12px;line-height:1;color:var(--tx-dim);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.r64shl{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:6px 0 0;display:flex;flex-direction:column;gap:4px}
+.r64row{display:grid;grid-template-columns:auto auto auto auto auto 1fr;align-items:center;gap:6px;min-height:38px;padding:4px 8px;border:1px solid var(--line-soft);border-radius:8px;background:var(--panel3);color:var(--tx);text-decoration:none;font-family:var(--f-mono);font-size:12px;line-height:1.2}
+.r64row:active{transform:translateY(1px);border-color:var(--gold)}
+.r64row .r64rv{color:var(--gold-hi);font-weight:700;white-space:nowrap}
+.r64row .r64rs{color:var(--clr-raid);font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.r64row .r64rsv{color:var(--tx-dim);white-space:nowrap}
+.r64row .r64rsp{font-style:normal;color:var(--line-hard);font-size:11px;line-height:1}
+.r64row .r64rgo{justify-self:end;color:var(--gold);font-size:10px;line-height:1}
+@media (min-width:641px){.r64ovl{align-items:center}.r64sh{border-radius:14px;border-bottom:1px solid var(--line-hard)}}
+</style>
+<style id="r64bcss">
+/* ═══════════════════════════════════════════════════════════════════════════
+   r64b — 04 비고>MMR 계열 배지 (01 보유 .ptag와 같은 색·모양 · PARTY_ARCH_V61.combos_map 분류 재사용)
+   · 모바일 카드 상단: [순위][계열][점수 1fr][영상 51px][▾ 12px] — 영상 버튼 우측 정렬 고정 유지
+   · PC 표: 4인 조합 옆 「계열」 칸 (main / legacy / unk 3개 표 공통 · 상세 행 colspan 7)
+   ═══════════════════════════════════════════════════════════════════════════ */
+#mmr-v6 .mv6arch{display:inline-flex;align-items:center;justify-content:center;flex:none;padding:0 5px;border:1px solid rgba(201,168,108,.45);border-radius:3px;font-family:var(--f-disp);font-size:11px;line-height:1.5;font-weight:700;color:var(--gold-hi);background:rgba(201,168,108,.10);white-space:nowrap}
+#mmr-v6 .mv6arch.mv6arch-none{border-style:dashed;color:var(--tx-faint);background:transparent;font-weight:400}
+#mmr-v6 .mv6ctop{grid-template-columns:auto auto minmax(0,1fr) 51px 12px;gap:6px}
+#mmr-v6 .mv6ctop .mv6csc{min-width:0}
+#mmr-v6 table.mv6tbl th.mv6ah{width:62px;min-width:62px;text-align:center}
+#mmr-v6 table.mv6tbl td.mv6acell{width:62px;min-width:62px;text-align:center;white-space:nowrap;vertical-align:top;padding-top:9px}
+</style>
 <script>/* r61 — FOUC 제거: 본문 파싱 전에 가림 클래스를 즉시 붙이고, 초기화 완료 시 제거. 4초 안전 해제. */
 (function(){var d=document.documentElement;if(!d||!d.classList)return;d.classList.add('booting');setTimeout(function(){try{d.classList.remove('booting');}catch(e){}},4000);})();
 </script>
@@ -5577,14 +5645,14 @@ html.booting body{visibility:hidden}
   <label class="mv6search"><span class="mv6slab">검색</span><input id="mv6-q" type="search" inputmode="search" autocomplete="off" spellcheck="false" placeholder="파티 · 캐릭터 이름 검색 (예: 릴리아)"></label>
   <div class="mv6cards" id="mv6-cards"></div>
   <div class="mv6wrap"><table class="mv6tbl" id="mv6-tbl">
-    <thead><tr><th>#</th><th>4인 조합</th><th title="1,000점 만점 환산 점수 — 엔진 최저 0점·최고 1,000점 선형 환산 (순위·정렬은 원래 신뢰 하한 점수 기준으로 불변)">점수</th><th title="이 조합의 유효 표본 수">표본</th><th title="행을 누르면 상세(θ̂·SE·n_eff·배지)가 열립니다">상세</th></tr></thead>
+    <thead><tr><th>#</th><th>4인 조합</th><th class="mv6ah" title="파티 계열 — 01 보유 탭 파티 카드와 같은 분류">계열</th><th title="1,000점 만점 환산 점수 — 엔진 최저 0점·최고 1,000점 선형 환산 (순위·정렬은 원래 신뢰 하한 점수 기준으로 불변)">점수</th><th title="이 조합의 유효 표본 수">표본</th><th class="mv6vh">영상</th><th title="행을 누르면 상세(θ̂·SE·n_eff·배지)가 열립니다">상세</th></tr></thead>
     <tbody id="mv6-body"></tbody>
   </table></div>
   <details class="mv6sec" id="mv6-legacy" data-legacy-closed="1">
     <summary id="mv6-legacy-sum">구버전·저표본 (LEGACY) — 기본 접힘 (최신 메타 3.2~4.2와 분리)</summary>
     <div class="mv6cards" id="mv6-legacy-cards"></div>
     <div class="mv6wrap"><table class="mv6tbl">
-      <thead><tr><th>#</th><th>4인 조합</th><th title="1,000점 만점 환산 점수 — 엔진 최저 0점·최고 1,000점 선형 환산 (순위·정렬은 원래 신뢰 하한 점수 기준으로 불변)">점수</th><th title="이 조합의 유효 표본 수">표본</th><th>상세</th></tr></thead>
+      <thead><tr><th>#</th><th>4인 조합</th><th class="mv6ah" title="파티 계열 — 01 보유 탭 파티 카드와 같은 분류">계열</th><th title="1,000점 만점 환산 점수 — 엔진 최저 0점·최고 1,000점 선형 환산 (순위·정렬은 원래 신뢰 하한 점수 기준으로 불변)">점수</th><th title="이 조합의 유효 표본 수">표본</th><th class="mv6vh">영상</th><th>상세</th></tr></thead>
       <tbody id="mv6-legacy-body"></tbody>
     </table></div>
   </details>
@@ -5592,7 +5660,7 @@ html.booting body{visibility:hidden}
     <summary id="mv6-unk-sum">광상 미확인 — 순위 미집계 (별도)</summary>
     <div class="mv6cards" id="mv6-unk-cards"></div>
     <div class="mv6wrap"><table class="mv6tbl">
-      <thead><tr><th>#</th><th>4인 조합</th><th title="1,000점 만점 환산 점수 — 엔진 최저 0점·최고 1,000점 선형 환산 (순위·정렬은 원래 신뢰 하한 점수 기준으로 불변)">점수</th><th title="이 조합의 유효 표본 수">표본</th><th>상세</th></tr></thead>
+      <thead><tr><th>#</th><th>4인 조합</th><th class="mv6ah" title="파티 계열 — 01 보유 탭 파티 카드와 같은 분류">계열</th><th title="1,000점 만점 환산 점수 — 엔진 최저 0점·최고 1,000점 선형 환산 (순위·정렬은 원래 신뢰 하한 점수 기준으로 불변)">점수</th><th title="이 조합의 유효 표본 수">표본</th><th class="mv6vh">영상</th><th>상세</th></tr></thead>
       <tbody id="mv6-unk-body"></tbody>
     </table></div>
   </details>
@@ -6183,6 +6251,98 @@ html.booting body{visibility:hidden}
 <script src="data/inline/oldver_map.js"></script>
 <script src="data/inline/euphoria_map.js"></script>
 <script src="data/inline/party_archetypes_v61.js"></script>
+<script src="data/inline/r64_videos.js"></script>
+<script id="r64vidjs">
+/* r64 — 01 보유 · 04 비고>MMR 파티별 실제 플레이 레이드 영상 버튼(유튜브·비리비리) 공용 도우미.
+   데이터: data/inline/r64_videos.js (window.R64VIDEOS · MMR v6.2 party_key 1,518키 맵).
+   클릭: 영상 1개 → 바로 새 탭(target=_blank rel=noopener noreferrer) · 2개 이상 → 바텀시트/모달 목록(버전 | 00만점 | 서버 ▶). */
+(function(){
+  'use strict';
+  var PL_KO = { youtube: '유튜브', bilibili: '비리비리' };
+  function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function recs(pk, pl){
+    try{ var k = window.R64VIDEOS && window.R64VIDEOS.keys && window.R64VIDEOS.keys[pk]; return (k && k[pl]) || []; }catch(e){ return []; }
+  }
+  function sTxt(n){ var v = Number(n); if(!isFinite(v)) return '—'; return v.toLocaleString('ko-KR') + '만점'; }
+  function partyTitle(pk){ return String(pk||'').split('|').map(function(t){ return t.replace(/:(?:1|2|U)$/,''); }).join(' · '); }
+  function ico(pl){
+    if(pl === 'youtube') return '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8.6 6.6l9 5.4-9 5.4z" fill="currentColor"/></svg>';
+    return '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M7.2 3.2l2.9 2.9M16.8 3.2l-2.9 2.9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/><rect x="3" y="6.1" width="18" height="13" rx="3.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10.2 9.8l4.6 2.7-4.6 2.7z" fill="currentColor"/></svg>';
+  }
+  function html(pk){
+    pk = String(pk||'');
+    var h = '<span class="r64vslot" data-r64pk="' + esc(pk) + '">';
+    ['youtube','bilibili'].forEach(function(pl){
+      var arr = recs(pk, pl), lab = PL_KO[pl], cls = 'r64vb ' + (pl === 'youtube' ? 'yt' : 'bili');
+      if(arr.length === 1){
+        var r = arr[0], t1 = lab + ' 영상 1개 · ' + r.v + ' · ' + sTxt(r.s) + ' · ' + r.srv + ' — 새 탭에서 열기';
+        h += '<a class="' + cls + '" href="' + esc(r.u) + '" target="_blank" rel="noopener noreferrer" data-r64go="1" title="' + esc(t1) + '" aria-label="' + esc(t1) + '">' + ico(pl) + '</a>';
+      } else if(arr.length >= 2){
+        var t2 = lab + ' 영상 ' + arr.length + '개 — 눌러서 목록 보기';
+        h += '<button type="button" class="' + cls + '" data-r64vids="' + pl + '" data-r64pk="' + esc(pk) + '" title="' + esc(t2) + '" aria-label="' + esc(t2) + '">' + ico(pl) + '</button>';
+      } else {
+        var t3 = lab + ' 영상 없음';
+        h += '<button type="button" class="' + cls + ' off" disabled aria-disabled="true" title="' + esc(t3) + '" aria-label="' + esc(t3) + '">' + ico(pl) + '</button>';
+      }
+    });
+    return h + '</span>';
+  }
+  var sheet = null;
+  function ensureSheet(){
+    if(sheet) return sheet;
+    var d = document.createElement('div');
+    d.id = 'r64sheet'; d.className = 'r64ovl'; d.hidden = true;
+    d.innerHTML = '<div class="r64bd" data-r64close="1"></div>'
+      + '<div class="r64sh" role="dialog" aria-modal="true" aria-labelledby="r64sh-t">'
+      + '<div class="r64shh"><b id="r64sh-t"></b><button type="button" class="r64shx" data-r64close="1" aria-label="닫기">✕</button></div>'
+      + '<div class="r64shl" id="r64sh-l"></div></div>';
+    document.body.appendChild(d);
+    sheet = d;
+    return d;
+  }
+  function openSheet(pl, pk){
+    var arr = recs(pk, pl); if(arr.length < 2) return;
+    var d = ensureSheet();
+    d.querySelector('#r64sh-t').textContent = (pl === 'youtube' ? '유튜브 영상' : '비리비리 영상') + ' · ' + partyTitle(pk);
+    var h = '';
+    arr.forEach(function(r){
+      h += '<a class="r64row" href="' + esc(r.u) + '" target="_blank" rel="noopener noreferrer">'
+        + '<span class="r64rv">' + esc(r.v) + '</span><i class="r64rsp" aria-hidden="true">|</i>'
+        + '<span class="r64rs">' + esc(sTxt(r.s)) + '</span><i class="r64rsp" aria-hidden="true">|</i>'
+        + '<span class="r64rsv">' + esc(r.srv) + '</span><span class="r64rgo" aria-hidden="true">▶</span></a>';
+    });
+    d.querySelector('#r64sh-l').innerHTML = h;
+    d.hidden = false;
+    try{ document.documentElement.classList.add('r64open'); }catch(e){}
+    try{ var x = d.querySelector('.r64shx'); if(x) x.focus(); }catch(e2){}
+  }
+  function closeSheet(){
+    if(!sheet) return;
+    sheet.hidden = true;
+    try{ document.documentElement.classList.remove('r64open'); }catch(e){}
+  }
+  document.addEventListener('click', function(e){
+    var t = e.target;
+    if(!t || !t.closest) return;
+    var b = t.closest('[data-r64vids]');
+    if(b){
+      e.preventDefault(); e.stopPropagation();
+      openSheet(b.getAttribute('data-r64vids'), b.getAttribute('data-r64pk'));
+      return;
+    }
+    var go = t.closest('[data-r64go]');
+    if(go){ e.stopPropagation(); return; }
+    if(sheet && !sheet.hidden){
+      if(t.closest('[data-r64close]')){ closeSheet(); return; }
+      if(t.closest('a.r64row')){ closeSheet(); return; }
+    }
+  }, true);
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && sheet && !sheet.hidden) closeSheet();
+  });
+  window.R64V = { html: html, open: openSheet, close: closeSheet };
+})();
+</script>
 <script>
 (function(){
 'use strict';
@@ -7030,6 +7190,8 @@ function faceBgPx(name){
 }
 /* 2026-12-14 — 06 표본 행 초상화가 같은 아틀라스 계산식을 쓰도록 읽기 전용으로 노출 */
 try{ window.faceBgPx=faceBgPx; window.koNameOf=koName; }catch(e){}
+/* r64 — 04 비고>MMR 역할 테두리색이 01 파티 조합 추천과 같은 roleOf(이름)[0] 규칙을 쓰도록 전역 노출 */
+try{ window.roleOf=roleOf; }catch(e){}
 try{window.__lov06=function(){return lovIdsInOrder().map(function(id){var c=ownById(id);if(!c)return '';var n=c.ko;for(var k in OWN_REF_ALIAS)if(OWN_REF_ALIAS[k]===n){n=k;break}return n}).filter(Boolean)};}catch(e){}
 function gFacesHTML(names, opt){
   var arr=(names||[]).filter(function(n){ return !!n; }).slice(0,4);
@@ -14490,11 +14652,16 @@ function r56PartyCardHTML(card){
   var arch=archOfParty(p)||card.arch||'';
   var scTxt=(st.lcb!=null)? v6ScoreTxt(st.lcb, v6ToggleOn()) : '';
   var lineups=p.lineups||[];
+  var vpk=String(p.party_key || (p.__v6 && p.__v6.party_key) || '');
+  var vidsHtml=''; try{ vidsHtml=(window.R64V && window.R64V.html) ? window.R64V.html(vpk) : '<span class="r64vslot"></span>'; }catch(e){ vidsHtml='<span class="r64vslot"></span>'; }
   var h='<article class="pcard'+(isLu?' is-lineup':'')+((!isLu&&curConflict)?' is-blocked':'')+'" data-party="'+esc(pid)+'" data-cycle="'+((card.cycle!=null?card.cycle:(b.cycle||1)))+'" data-done="'+(b.complete?'1':'0')+'" data-arch="'+esc(arch)+'" data-arch-group="'+esc(card.id)+'" data-set-n="'+n+'" data-set-active="'+cardSet+'" data-def-set="'+((card.defSet||1))+'"'+(isLu?' data-lineup="1"':'')+'>';
   h+='<div class="pcard-h"><span class="pleft">';
   if(arch) h+='<span class="ptag" data-arch-tag="'+esc(arch)+'" title="'+esc(b.dispName||p.name||'')+'">'+esc(arch)+'</span>';
   if(scTxt) h+='<b class="pscore">'+esc(scTxt)+'</b>';
-  h+='</span><span class="phact">';
+  h+='</span>';
+  /* r64 — 영상 버튼 고정 슬롯(계열·점수와 1·2·3·4 사이). 현재 세트 party_key 기준으로 세트 전환 때 함께 갱신 */
+  h+=vidsHtml;
+  h+='<span class="phact">';
   if(n>1){
     h+='<span class="psetbtns">';
     for(var k=1;k<=n;k++){
@@ -21623,14 +21790,36 @@ function notePhotoCanvas(page) {
     } catch (e2) {}
     return null;
   }
-  function m6Face(nm, dealer) {
+  /* r64 — 04 비고>MMR 역할 테두리색: 01 파티 조합 추천(v6PartyDefs)과 같은 roleOf(이름)[0] · 없으면 '서폿' 규칙 */
+  function r64RoleOf(nm) {
+    try { var r = (typeof window.roleOf === 'function') ? window.roleOf(nm) : null; if (r && r.length) return String(r[0]); } catch (e) {}
+    try { if (window.SSOT && window.SSOT.role) { var x = window.SSOT.role(nm); if (x) return String(x); } } catch (e2) {}
+    return '서폿';
+  }
+  /* r64b — 04 비고>MMR 계열 배지: 01 보유 파티 카드(.ptag)와 같은 분류(PARTY_ARCH_V61.combos_map)를 그대로 재사용 */
+  function r64ArchOf(pk) {
+    try { var A = window.PARTY_ARCH_V61; if (A && A.combos_map && pk && A.combos_map[pk]) return String(A.combos_map[pk]); } catch (e) {}
+    return '';
+  }
+  function r64ArchHTML(pk) {
+    var a = r64ArchOf(String(pk || ''));
+    if (!a) return '<span class="mv6arch mv6arch-none" data-arch-tag="" title="파티 계열 미분류">—</span>';
+    return '<span class="mv6arch" data-arch-tag="' + esc(a) + '" title="파티 계열 — ' + esc(a) + '">' + esc(a) + '</span>';
+  }
+  /* r64 — 유튜브·비리비리 영상 버튼 슬롯(window.R64V.html). 없으면 빈 슬롯(자리 유지) */
+  function r64VidsHTML(pk) {
+    try { if (window.R64V && window.R64V.html) return window.R64V.html(String(pk || '')); } catch (e) {}
+    return '<span class="r64vslot"></span>';
+  }
+  function m6Face(nm, dealer, role) {
     var f = m6FaceInfo(nm);
     var dcls = dealer ? ' dealer' : '';
     var dattr = dealer ? ' data-dealer="1"' : '';
+    var rattr = role ? ' data-role="' + esc(role) + '"' : '';
     if (!f) {
-      return '<span class="m7fi unk' + dcls + '"' + dattr + ' role="img" aria-label="' + esc(nm) + '" title="' + esc(nm) + '">' + esc(String(nm).charAt(0)) + '</span>';
+      return '<span class="m7fi unk' + dcls + '"' + dattr + rattr + ' role="img" aria-label="' + esc(nm) + '" title="' + esc(nm) + '">' + esc(String(nm).charAt(0)) + '</span>';
     }
-    return '<span class="m7fi' + dcls + '"' + dattr + ' style="--cols:' + f.cols + ';--rows:' + f.rows + ';--c:' + f.c + ';--r:' + f.r + '">'
+    return '<span class="m7fi' + dcls + '"' + dattr + rattr + ' style="--cols:' + f.cols + ';--rows:' + f.rows + ';--c:' + f.c + ';--r:' + f.r + '">'
       + '<img loading="lazy" decoding="async" src="' + esc(f.src) + '" alt="" title="' + esc(nm) + '"></span>';
   }
   function m6ComboParts(r) {
@@ -21656,13 +21845,13 @@ function notePhotoCanvas(page) {
     for (var i = 0; i < arr.length; i++) {
       var nm = arr[i], isD = dk && dk !== '미상' && nm === dk;
       faces += '<span class="mv6cch' + (isD ? ' dealer' : '') + '"' + (isD ? ' data-dealer="1"' : '') + '>'
-        + '<span class="mv6cf">' + m6Face(nm, isD) + r5StageOverlay(stg[i], nm) + '</span>'
+        + '<span class="mv6cf">' + m6Face(nm, isD, r64RoleOf(nm)) + r5StageOverlay(stg[i], nm) + '</span>'
         + '<span class="mv6cfn">' + esc(nm) + '</span></span>';
     }
     var rk = (r.rank != null) ? r.rank : (r.unk_rank != null ? ('미' + r.unk_rank) : '—');
     var h = '<details class="mv6card" data-role="mv6card" data-combo="' + esc(r.party_key || '') + '" data-party-key="' + esc(r.party_key || '') + '" data-lcb="' + fx(r.lcb_pen) + '" data-badges="' + esc((r.badges || []).join(',')) + '">'
       + '<summary class="mv6csum" title="' + esc(tip) + '">'
-      + '<span class="mv6ctop"><span class="mv6crk">' + rk + '</span><span class="mv6csc">' + scTxt + '</span><span class="mv6cchev" aria-hidden="true">▾</span></span>'
+      + '<span class="mv6ctop"><span class="mv6crk">' + rk + '</span>' + r64ArchHTML(r.party_key) + '<span class="mv6csc">' + scTxt + '</span>' + r64VidsHTML(r.party_key) + '<span class="mv6cchev" aria-hidden="true">▾</span></span>'
       + '<span class="mv6cfaces">' + faces + '</span>'
       + '</summary>'
       + '<div class="mv6cdet">'
@@ -21709,17 +21898,19 @@ function notePhotoCanvas(page) {
       var tf = '';
       for (var k = 0; k < arr.length; k++) {
         var tn = arr[k], tD = dk && dk !== '미상' && tn === dk;
-        tf += m6Face(tn, tD);
+        tf += m6Face(tn, tD, r64RoleOf(tn));
       }
       var rk = (r.rank != null) ? r.rank : (r.unk_rank != null ? ('미' + r.unk_rank) : '—');
       return '<tr data-role="mv6row" data-party-key="' + esc(r.party_key || '') + '" data-lcb="' + fx(r.lcb_pen) + '" data-badges="' + esc((r.badges || []).join(',')) + '" title="' + esc(tip) + '" tabindex="0" aria-expanded="false">'
         + '<td class="mv6rk">' + rk + '</td>'
         + '<td class="mv6cmb"><span class="mv6cmbin"><span class="mv6tfaces">' + tf + '</span><span class="mv6tnames">' + combo + '<span class="mv6dl">딜러 ' + esc(dk || '미상') + '</span></span></span></td>'
+        + '<td class="mv6acell">' + r64ArchHTML(r.party_key) + '</td>'
         + '<td class="mv6m">' + scTxt + '</td>'
         + '<td>' + (r.n_samples == null ? '—' : r.n_samples) + '</td>'
+        + '<td class="mv6vcell">' + r64VidsHTML(r.party_key) + '</td>'
         + '<td class="mv6xcell"><span class="mv6xchev" aria-hidden="true">▾</span></td>'
         + '</tr>'
-        + '<tr class="mv6drow" hidden><td colspan="5"><div class="mv6dwrap">'
+        + '<tr class="mv6drow" hidden><td colspan="7"><div class="mv6dwrap">'
         + (function(){ var b2 = (r.badges || []).filter(function (x) { return x !== 'CONFIRMED_P0' && x !== 'UNRESTRICTED'; }).map(m6BadgeHtml).join(''); return b2 ? '<span class="mv6dbg">' + b2 + '</span>' : ''; })()
         + '<span class="mv6dmeta"><b class="mv6dstat">θ̂ ' + fx(r.theta) + ' · SE ' + fx(r.se) + ' · n_eff ' + neffTxt(r.n_eff) + '</b> · 결측 ' + (r.missing_boss_count == null ? '—' : r.missing_boss_count) + '</span>'
         + '</div></td></tr>';
@@ -21733,13 +21924,13 @@ function notePhotoCanvas(page) {
     var legRows = formal.filter(function (r) { return (r.badges || []).indexOf('LEGACY') >= 0; });
     var unkRows = filterRows(unkAll);
 
-    host.innerHTML = mainRows.length ? mainRows.map(rowHtml).join('') : '<tr class="mv6none"><td colspan="5">' + (toks.length ? '검색과 일치하는 파티가 없습니다.' : '표시할 조합이 없습니다.') + '</td></tr>';
+    host.innerHTML = mainRows.length ? mainRows.map(rowHtml).join('') : '<tr class="mv6none"><td colspan="7">' + (toks.length ? '검색과 일치하는 파티가 없습니다.' : '표시할 조합이 없습니다.') + '</td></tr>';
     if (cardHost) cardHost.innerHTML = mainRows.length ? cardsHtml(mainRows) : '<p class="mv6empty">' + (toks.length ? '검색과 일치하는 파티가 없습니다.' : '표시할 조합이 없습니다.') + '</p>';
     var lb = document.getElementById('mv6-legacy-body'), lc = document.getElementById('mv6-legacy-cards');
-    if (lb) lb.innerHTML = legRows.length ? legRows.map(rowHtml).join('') : '<tr class="mv6none"><td colspan="5">해당 조합이 없습니다.</td></tr>';
+    if (lb) lb.innerHTML = legRows.length ? legRows.map(rowHtml).join('') : '<tr class="mv6none"><td colspan="7">해당 조합이 없습니다.</td></tr>';
     if (lc) lc.innerHTML = legRows.length ? cardsHtml(legRows) : '<p class="mv6empty">해당 조합이 없습니다.</p>';
     var ub = document.getElementById('mv6-unk-body'), uc = document.getElementById('mv6-unk-cards');
-    if (ub) ub.innerHTML = unkRows.length ? unkRows.map(rowHtml).join('') : '<tr class="mv6none"><td colspan="5">해당 조합이 없습니다.</td></tr>';
+    if (ub) ub.innerHTML = unkRows.length ? unkRows.map(rowHtml).join('') : '<tr class="mv6none"><td colspan="7">해당 조합이 없습니다.</td></tr>';
     if (uc) uc.innerHTML = unkRows.length ? cardsHtml(unkRows) : '<p class="mv6empty">해당 조합이 없습니다.</p>';
     var lsum = document.getElementById('mv6-legacy-sum');
     if (lsum) lsum.textContent = '구버전·저표본 (LEGACY) — ' + legRows.length + '조합 · 기본 접힘 (최신 메타 3.2~4.2와 분리)';
