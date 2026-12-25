@@ -5067,6 +5067,35 @@ html.r64open,html.r64open body{overflow:hidden}
 #mmr-v6 table.mv6tbl th.mv6ah{width:62px;min-width:62px;text-align:center}
 #mmr-v6 table.mv6tbl td.mv6acell{width:62px;min-width:62px;text-align:center;white-space:nowrap;vertical-align:top;padding-top:9px}
 </style>
+<style id="r65css">
+/* ═══════════════════════════════════════════════════════════════════════════
+   r65 — 04 비고>MMR LEGACY 통합·상세보기(▾) 제거 + 01 사진 저장 한 페이지 보기·모든 페이지 저장
+   · 04 모바일 카드 상단 4열: [순위][계열][점수 1fr][영상 51px] — ▾·상세 없음
+   · 04 PC 표 6열: # · 4인 조합 · 계열 · 점수 · 표본 · 영상 (상세 열·펼침 행 없음)
+   · 01 사진 미리보기: 페이지 전체가 스크롤 없이 창 안에 들어오는 한 페이지 보기(fit-to-page) + ‹ › 쪽 넘김
+   · 저장 버튼 분리: 「이 페이지 저장」(1장) · 「모든 페이지 저장」(전체 N장 순차 저장)
+   ═══════════════════════════════════════════════════════════════════════════ */
+#mmr-v6 .mv6ctop{display:grid;grid-template-columns:auto auto minmax(0,1fr) 51px;align-items:center;gap:6px}
+#mmr-v6 .mv6ctop .r64vslot{justify-self:end}
+#mmr-v6 .mv6card>div.mv6csum{display:block;padding:7px 9px;min-height:44px;cursor:default}
+#mmr-v6 .mv6card>div.mv6csum .mv6cfaces{margin-top:6px}
+#mmr-v6 tr[data-role="mv6row"]{cursor:default}
+#mmr-v6 tr[data-role="mv6row"]:hover{background:transparent}
+/* 01 사진 저장 미리보기 — 한 페이지 보기 */
+#photo-modal[data-open="1"] .photobox{flex:1 1 auto;min-height:0;max-height:100%}
+#photo-modal .photoscroll{flex:1 1 auto;min-height:0;max-height:none;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:8px}
+#photo-modal .photoscroll img{width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;display:block;margin:0 auto}
+#photo-modal .photopager{gap:14px;padding:2px 0 4px}
+#photo-modal .photopager button{width:42px;height:32px;font-size:17px;line-height:1}
+#photo-modal #photo-pageno{font-size:12px}
+#photo-modal .photodlrow{display:flex;gap:8px;flex:1 1 100%;min-width:0}
+#photo-modal .photodlrow .photodl{flex:1 1 0;min-width:0;padding:11px 6px;font-size:12.5px;white-space:nowrap;cursor:pointer}
+#photo-modal .photodlrow #photo-dl-all{background:rgba(201,168,108,.06);color:var(--gold-hi);border-color:var(--line-hard)}
+#photo-modal .photodlrow #photo-dl-all[hidden]{display:none}
+#photo-modal .photodlrow #photo-dl-all:disabled{opacity:.55;cursor:progress}
+#photo-modal .photodlprog{flex:1 1 100%;font-family:var(--f-mono);font-size:11px;line-height:1.4;color:var(--gold-hi)}
+#photo-modal .photodlprog:empty{display:none}
+</style>
 <script>/* r61 — FOUC 제거: 본문 파싱 전에 가림 클래스를 즉시 붙이고, 초기화 완료 시 제거. 4초 안전 해제. */
 (function(){var d=document.documentElement;if(!d||!d.classList)return;d.classList.add('booting');setTimeout(function(){try{d.classList.remove('booting');}catch(e){}},4000);})();
 </script>
@@ -5645,22 +5674,14 @@ html.r64open,html.r64open body{overflow:hidden}
   <label class="mv6search"><span class="mv6slab">검색</span><input id="mv6-q" type="search" inputmode="search" autocomplete="off" spellcheck="false" placeholder="파티 · 캐릭터 이름 검색 (예: 릴리아)"></label>
   <div class="mv6cards" id="mv6-cards"></div>
   <div class="mv6wrap"><table class="mv6tbl" id="mv6-tbl">
-    <thead><tr><th>#</th><th>4인 조합</th><th class="mv6ah" title="파티 계열 — 01 보유 탭 파티 카드와 같은 분류">계열</th><th title="1,000점 만점 환산 점수 — 엔진 최저 0점·최고 1,000점 선형 환산 (순위·정렬은 원래 신뢰 하한 점수 기준으로 불변)">점수</th><th title="이 조합의 유효 표본 수">표본</th><th class="mv6vh">영상</th><th title="행을 누르면 상세(θ̂·SE·n_eff·배지)가 열립니다">상세</th></tr></thead>
+    <thead><tr><th>#</th><th>4인 조합</th><th class="mv6ah" title="파티 계열 — 01 보유 탭 파티 카드와 같은 분류">계열</th><th title="1,000점 만점 환산 점수 — 엔진 최저 0점·최고 1,000점 선형 환산 (순위·정렬은 원래 신뢰 하한 점수 기준으로 불변)">점수</th><th title="이 조합의 유효 표본 수">표본</th><th class="mv6vh">영상</th></tr></thead>
     <tbody id="mv6-body"></tbody>
   </table></div>
-  <details class="mv6sec" id="mv6-legacy" data-legacy-closed="1">
-    <summary id="mv6-legacy-sum">구버전·저표본 (LEGACY) — 기본 접힘 (최신 메타 3.2~4.2와 분리)</summary>
-    <div class="mv6cards" id="mv6-legacy-cards"></div>
-    <div class="mv6wrap"><table class="mv6tbl">
-      <thead><tr><th>#</th><th>4인 조합</th><th class="mv6ah" title="파티 계열 — 01 보유 탭 파티 카드와 같은 분류">계열</th><th title="1,000점 만점 환산 점수 — 엔진 최저 0점·최고 1,000점 선형 환산 (순위·정렬은 원래 신뢰 하한 점수 기준으로 불변)">점수</th><th title="이 조합의 유효 표본 수">표본</th><th class="mv6vh">영상</th><th>상세</th></tr></thead>
-      <tbody id="mv6-legacy-body"></tbody>
-    </table></div>
-  </details>
   <details class="mv6sec" id="mv6-unk" data-unk-closed="1">
     <summary id="mv6-unk-sum">광상 미확인 — 순위 미집계 (별도)</summary>
     <div class="mv6cards" id="mv6-unk-cards"></div>
     <div class="mv6wrap"><table class="mv6tbl">
-      <thead><tr><th>#</th><th>4인 조합</th><th class="mv6ah" title="파티 계열 — 01 보유 탭 파티 카드와 같은 분류">계열</th><th title="1,000점 만점 환산 점수 — 엔진 최저 0점·최고 1,000점 선형 환산 (순위·정렬은 원래 신뢰 하한 점수 기준으로 불변)">점수</th><th title="이 조합의 유효 표본 수">표본</th><th class="mv6vh">영상</th><th>상세</th></tr></thead>
+      <thead><tr><th>#</th><th>4인 조합</th><th class="mv6ah" title="파티 계열 — 01 보유 탭 파티 카드와 같은 분류">계열</th><th title="1,000점 만점 환산 점수 — 엔진 최저 0점·최고 1,000점 선형 환산 (순위·정렬은 원래 신뢰 하한 점수 기준으로 불변)">점수</th><th title="이 조합의 유효 표본 수">표본</th><th class="mv6vh">영상</th></tr></thead>
       <tbody id="mv6-unk-body"></tbody>
     </table></div>
   </details>
@@ -6056,13 +6077,16 @@ html.r64open,html.r64open body{overflow:hidden}
     <div class="photohead"><b id="photo-title">리버스: 1999 보유 캐릭터</b><button class="px" type="button" id="photo-close" aria-label="닫기">닫기</button></div>
     <div class="photoscroll"><img id="photo-img" alt="보유 캐릭터 목록 이미지"></div>
     <div class="photopager" id="photo-pager" hidden>
-      <button type="button" id="photo-prev" aria-label="이전 쪽">◀</button>
-      <span id="photo-pageno">1/2</span>
-      <button type="button" id="photo-next" aria-label="다음 쪽">▶</button>
-      <span class="photopagenote">쪽마다 따로 저장하세요</span>
+      <button type="button" id="photo-prev" aria-label="이전 페이지">‹</button>
+      <span id="photo-pageno">1 / 2</span>
+      <button type="button" id="photo-next" aria-label="다음 페이지">›</button>
     </div>
     <div class="photofoot">
-      <a class="photodl" id="photo-dl" href="#" download="리버스1999_보유캐릭터.png">📥 사진 저장</a>
+      <div class="photodlrow">
+        <a class="photodl" id="photo-dl" href="#" download="리버스1999_보유캐릭터.png">📥 이 페이지 저장</a>
+        <button class="photodl" id="photo-dl-all" type="button" hidden>📥 모든 페이지 저장</button>
+      </div>
+      <span class="photodlprog" id="photo-dl-prog" role="status" aria-live="polite"></span>
       <span class="photonote photonote-modal" id="photo-note-modal" role="status" aria-live="polite"></span>
       <span class="photohint photohint-app"><b>피클 앱</b> — 위 버튼을 누르면 저장·공유 화면이 열립니다.</span>
       <span class="photohint photohint-browser"><b>일반 브라우저</b> — 이미지를 꾹 눌러서 저장하세요. 카카오톡(나에게 보내기)·드라이브에 보관할 수 있어요.</span>
@@ -6127,7 +6151,7 @@ html.r64open,html.r64open body{overflow:hidden}
       <dt>04 명함 수동 DPR</dt><dd>아이스후드 판본(4.1~ / ~4.0) 카드·표 보기, 10턴·15턴 환산 값.</dd>
       <dt>05 풀형상 수동 DPR</dt><dd>기린Kt 판본, 전원 5형상 기준 상성·비상성 총딜(명함 표와 합치지 않음).</dd>
       <dt>06 실측 표본</dt><dd>공개 영상 결산 화면에서 판독한 레이드 표본 3,987행. 판본·보스·전투방식 필터, 점수·표본 수 정렬, 사진 저장.</dd>
-      <dt>07 MMR 부록</dt><dd>4인 고정 파티 MMR v6.1 — 명함 제한 없음(전체 표본 1,442조합 + 광상 미확인 226 · UNRESTRICTED 배지) 기준. LEGACY(구버전·저표본)는 기본 접힘.</dd>
+      <dt>07 MMR 부록</dt><dd>4인 고정 파티 MMR v6.2 — 명함 제한 없음(전체 표본 1,516조합 + 광상 미확인 2 · UNRESTRICTED 배지) 기준. 구버전·저표본도 접지 않고 한 목록으로 함께 보여 줍니다.</dd>
       <dt>08 비고</dt><dd>캐릭터 142명의 한·중·영·일 이름과 레이드 보스·명칭 대조표, 네 언어 검색·행별 복사.</dd>
     </dl>
     <h2>정적 요약 · 판본 v10.6-r43 · 일반 10턴 총피해 상위 8파티 (표 값은 2026-12-23 r43 스냅샷)</h2>
@@ -16061,7 +16085,10 @@ function ownPhotoShow(url, name, title){
   
   PHOTO_URLS = (Object.prototype.toString.call(url)==='[object Array]')? url.slice() : (url? [url] : []);
   PHOTO_PAGE=0;
+  PHOTO_DLALL_BUSY=false;
   PHOTO_NAME=name||'리버스1999_보유캐릭터.png';
+  var _dp=$('#photo-dl-prog'); if(_dp) _dp.textContent='';
+  var _da=$('#photo-dl-all'); if(_da){ _da.disabled=false; }
   var tt=$('#photo-title'); if(tt && title) tt.textContent=title;
   
   try{
@@ -16097,9 +16124,10 @@ function photoShowPage(i){
     a.setAttribute('data-href','1');
   }
   var pg=$('#photo-pager'); if(pg) pg.hidden=(n<=1);
-  var no=$('#photo-pageno'); if(no) no.textContent=(i+1)+'/'+n;
+  var no=$('#photo-pageno'); if(no) no.textContent=(i+1)+' / '+n;
   var pv=$('#photo-prev'); if(pv) pv.disabled=(i<=0);
   var nx=$('#photo-next'); if(nx) nx.disabled=(i>=n-1);
+  var da=$('#photo-dl-all'); if(da && !PHOTO_DLALL_BUSY) da.hidden=(n<=1);
   PHOTO_NAME_CUR=fn;
 }
 function photoPrev(){ photoShowPage(PHOTO_PAGE-1); }
@@ -16137,6 +16165,47 @@ function photoShare(){
     }
   }catch(e){ shared=false; }
   if(!shared) photoSaveFile();
+}
+/* r65 — 모든 페이지 저장: N장을 눌러 둔 간격으로 하나씩 PNG 저장(브라우저 다운로드 차단 회피) + 진행 표시 */
+var PHOTO_DLALL_BUSY=false;
+function photoSavePageAnchor(i){
+  var n=PHOTO_URLS.length;
+  var fn=photoPageFileName(i,n)||PHOTO_NAME;
+  try{
+    var a=document.createElement('a');
+    a.href=PHOTO_URLS[i];
+    a.setAttribute('download',fn);
+    try{ a.download=fn; }catch(e){}
+    a.style.display='none';
+    document.body.appendChild(a);
+    PHOTO_DL_PROG=true;
+    try{ a.click(); }catch(e){}
+    setTimeout(function(){ PHOTO_DL_PROG=false; }, 0);
+    setTimeout(function(){ try{ if(a.parentNode) a.parentNode.removeChild(a); }catch(e){} }, 3000);
+  }catch(e){}
+}
+function photoSaveAll(){
+  if(PHOTO_DLALL_BUSY) return;
+  var n=PHOTO_URLS.length; if(!n) return;
+  if(n<=1){ photoSaveFile(); return; }
+  PHOTO_DLALL_BUSY=true;
+  var btn=$('#photo-dl-all'), prog=$('#photo-dl-prog');
+  if(btn) btn.disabled=true;
+  var i=0, GAP=600;
+  (function step(){
+    var m=$('#photo-modal');
+    if(!m || m.getAttribute('data-open')!=='1'){ PHOTO_DLALL_BUSY=false; if(btn) btn.disabled=false; return; }
+    if(i>=n){
+      PHOTO_DLALL_BUSY=false;
+      if(btn) btn.disabled=false;
+      if(prog) prog.textContent=n+'장 모두 저장 완료';
+      return;
+    }
+    if(prog) prog.textContent='저장 중 ('+(i+1)+'/'+n+')…';
+    photoSavePageAnchor(i);
+    i++;
+    setTimeout(step, GAP);
+  })();
 }
 function ownPhotoHide(){
   var m=$('#photo-modal'); if(m) m.setAttribute('data-open','0');
@@ -16225,6 +16294,7 @@ function bindOwnPhoto(){
   var cls2=$('#photo-close2'); if(cls2) cls2.onclick=function(){ ownPhotoHide(); };
   var pv=$('#photo-prev'); if(pv) pv.onclick=photoPrev;
   var nx=$('#photo-next'); if(nx) nx.onclick=photoNext;
+  var dall=$('#photo-dl-all'); if(dall) dall.onclick=function(){ photoSaveAll(); };
   var mask=$('#photo-modal');
   if(mask) mask.onclick=function(e){ if(e.target===mask) ownPhotoHide(); };
   if(!btn) return;
@@ -19104,8 +19174,8 @@ function tabGraphPhoto(){
   var _gbi=PHOTO_BUILD_INFO||{};
   var _gpart=(_gbi.total && (r.urls||[]).length < _gbi.total)? (' — 총 '+_gbi.total+'쪽 중 '+(r.urls||[]).length+'쪽만 생성되었습니다'+(_gbi.capped? ' (앞 40쪽만)' : '')) : '';
   if(note) note.textContent = (fellback
-    ? '초상화 없이 막대그래프만으로 만들었습니다 — 미리보기에서 [📥 사진 저장]을 누르세요'
-    : '미리보기에서 [📥 사진 저장]을 누르세요 — 카카오톡(나에게 보내기)·드라이브에 보관할 수 있어요') + _gpart;
+    ? '초상화 없이 막대그래프만으로 만들었습니다 — 미리보기에서 [📥 이 페이지 저장]을 누르세요'
+    : '미리보기에서 [📥 이 페이지 저장](또는 [📥 모든 페이지 저장])을 누르세요 — 카카오톡(나에게 보내기)·드라이브에 보관할 수 있어요') + _gpart;
   return r.url;
 }
 function tabPhotoSave(){ return tabPhotoSaveNow(false); }
@@ -19184,12 +19254,12 @@ function tabPhotoSaveNow(waited){
       if(_bi.capped) _part=' — 총 '+_bi.total+'쪽 중 앞 40쪽만 만들었습니다(나머지 '+(_bi.total-40)+'쪽 생략)';
       else if(_bi.failedPage>=0) _part=' — 총 '+_bi.total+'쪽 중 '+urls.length+'쪽만 생성되었습니다 (누락: '+(_bi.failedPage+1)+'쪽'+(PHOTO_ERR? ' · '+PHOTO_ERR:'')+')';
     }
-    if(nn0 && CURTAB==='x') nn0.textContent='미리보기에서 [📥 사진 저장]을 누르세요 — 합산 MMR·등급·자동/수동 MMR 이 한 장에 담깁니다'+_part+_altNote;
+    if(nn0 && CURTAB==='x') nn0.textContent='미리보기에서 [📥 이 페이지 저장]을 누르세요 — 합산 MMR·등급·자동/수동 MMR 이 한 장에 담깁니다'+_part+_altNote;
     if(nn0 && CURTAB==='n'){
       var _tot=(T.rows.total!=null? T.rows.total : T.rows.length);
-      nn0.textContent='미리보기에서 [📥 사진 저장]을 누르세요 — 지금 필터·정렬 기준 '+_tot.toLocaleString('ko-KR')+'건(화면과 같은 순서)'+_part+_altNote;
+      nn0.textContent='미리보기에서 [📥 이 페이지 저장]을 누르세요 — 지금 필터·정렬 기준 '+_tot.toLocaleString('ko-KR')+'건(화면과 같은 순서)'+_part+_altNote;
     }
-    if(nn0 && CURTAB==='m') nn0.textContent='미리보기에서 [📥 사진 저장]을 누르세요 — 지금 검색·필터 기준 목록이 담깁니다'+_part+_altNote;
+    if(nn0 && CURTAB==='m') nn0.textContent='미리보기에서 [📥 이 페이지 저장]을 누르세요 — 지금 검색·필터 기준 목록이 담깁니다'+_part+_altNote;
     return urls[0];
   } finally { PHOTO_BUSY=false; photoBusyUI(false); }
 }
@@ -21837,9 +21907,7 @@ function notePhotoCanvas(page) {
   function m6CardHtml(r, useUn) {
     var cp = m6ComboParts(r), arr = cp.arr, stg = cp.stages, dk = cp.dk;
     var scTxt = v6ScoreTxt(r.lcb_pen, useUn);
-    var tip = '점수 ' + scTxt + ' · θ̂ ' + fx(r.theta) + ' · SE ' + fx(r.se)
-      + ' · n_eff ' + neffTxt(r.n_eff) + ' · 표본 ' + (r.n_samples == null ? '—' : r.n_samples)
-      + ' · 결측 ' + (r.missing_boss_count == null ? '—' : r.missing_boss_count)
+    var tip = '점수 ' + scTxt + ' · 표본 ' + (r.n_samples == null ? '—' : r.n_samples)
       + ' · 딜러 ' + (dk || '미상') + (useUn ? ' · 명함 제한 없음' : '');
     var faces = '';
     for (var i = 0; i < arr.length; i++) {
@@ -21849,24 +21917,12 @@ function notePhotoCanvas(page) {
         + '<span class="mv6cfn">' + esc(nm) + '</span></span>';
     }
     var rk = (r.rank != null) ? r.rank : (r.unk_rank != null ? ('미' + r.unk_rank) : '—');
-    var h = '<details class="mv6card" data-role="mv6card" data-combo="' + esc(r.party_key || '') + '" data-party-key="' + esc(r.party_key || '') + '" data-lcb="' + fx(r.lcb_pen) + '" data-badges="' + esc((r.badges || []).join(',')) + '">'
-      + '<summary class="mv6csum" title="' + esc(tip) + '">'
-      + '<span class="mv6ctop"><span class="mv6crk">' + rk + '</span>' + r64ArchHTML(r.party_key) + '<span class="mv6csc">' + scTxt + '</span>' + r64VidsHTML(r.party_key) + '<span class="mv6cchev" aria-hidden="true">▾</span></span>'
+    var h = '<div class="mv6card" data-role="mv6card" data-combo="' + esc(r.party_key || '') + '" data-party-key="' + esc(r.party_key || '') + '" data-lcb="' + fx(r.lcb_pen) + '" data-badges="' + esc((r.badges || []).join(',')) + '">'
+      + '<div class="mv6csum" title="' + esc(tip) + '">'
+      + '<span class="mv6ctop"><span class="mv6crk">' + rk + '</span>' + r64ArchHTML(r.party_key) + '<span class="mv6csc">' + scTxt + '</span>' + r64VidsHTML(r.party_key) + '</span>'
       + '<span class="mv6cfaces">' + faces + '</span>'
-      + '</summary>'
-      + '<div class="mv6cdet">'
-      + '<dl class="mv6kvs">'
-      + '<div><dt>θ̂</dt><dd>' + fx(r.theta) + '</dd></div>'
-      + '<div><dt>SE</dt><dd>' + fx(r.se) + '</dd></div>'
-      + '<div><dt>n_eff</dt><dd>' + neffTxt(r.n_eff) + '</dd></div>'
-      + '<div><dt>표본</dt><dd>' + (r.n_samples == null ? '—' : r.n_samples) + '</dd></div>'
-      + '<div><dt>결측</dt><dd>' + (r.missing_boss_count == null ? '—' : r.missing_boss_count) + '</dd></div>'
-      + '</dl>'
-      + '<p class="mv6cdl">딜러 ' + esc(dk || '미상') + '</p>'
-      + (function(){ var b2 = (r.badges || []).filter(function (x) { return x !== 'CONFIRMED_P0' && x !== 'UNRESTRICTED'; }).map(m6BadgeHtml).join(''); return b2 ? '<p class="mv6cbg">' + b2 + '</p>' : ''; })()
-      + '<p class="mv6csrc">출처 · 판본 — 이 탭 아래 「출처 · 판본」 펼치기 참고</p>'
       + '</div>'
-      + '</details>';
+      + '</div>';
     return h;
   }
 
@@ -21891,9 +21947,7 @@ function notePhotoCanvas(page) {
       var cp = m6ComboParts(r), arr = cp.arr, stg = cp.stages, dk = cp.dk;
       var combo = arr.map(function (x, xi) { return esc(x) + r5StageSpan(stg[xi], x); }).join(' · ');
       var scTxt = v6ScoreTxt(r.lcb_pen, useUn);
-      var tip = '점수 ' + scTxt + ' · θ̂ ' + fx(r.theta) + ' · SE ' + fx(r.se)
-        + ' · n_eff ' + neffTxt(r.n_eff) + ' · 표본 ' + (r.n_samples == null ? '—' : r.n_samples)
-        + ' · 결측 ' + (r.missing_boss_count == null ? '—' : r.missing_boss_count)
+      var tip = '점수 ' + scTxt + ' · 표본 ' + (r.n_samples == null ? '—' : r.n_samples)
         + ' · 딜러 ' + (dk || '미상') + (useUn ? ' · 명함 제한 없음' : '');
       var tf = '';
       for (var k = 0; k < arr.length; k++) {
@@ -21901,44 +21955,32 @@ function notePhotoCanvas(page) {
         tf += m6Face(tn, tD, r64RoleOf(tn));
       }
       var rk = (r.rank != null) ? r.rank : (r.unk_rank != null ? ('미' + r.unk_rank) : '—');
-      return '<tr data-role="mv6row" data-party-key="' + esc(r.party_key || '') + '" data-lcb="' + fx(r.lcb_pen) + '" data-badges="' + esc((r.badges || []).join(',')) + '" title="' + esc(tip) + '" tabindex="0" aria-expanded="false">'
+      return '<tr data-role="mv6row" data-party-key="' + esc(r.party_key || '') + '" data-lcb="' + fx(r.lcb_pen) + '" data-badges="' + esc((r.badges || []).join(',')) + '" title="' + esc(tip) + '">'
         + '<td class="mv6rk">' + rk + '</td>'
         + '<td class="mv6cmb"><span class="mv6cmbin"><span class="mv6tfaces">' + tf + '</span><span class="mv6tnames">' + combo + '<span class="mv6dl">딜러 ' + esc(dk || '미상') + '</span></span></span></td>'
         + '<td class="mv6acell">' + r64ArchHTML(r.party_key) + '</td>'
         + '<td class="mv6m">' + scTxt + '</td>'
         + '<td>' + (r.n_samples == null ? '—' : r.n_samples) + '</td>'
         + '<td class="mv6vcell">' + r64VidsHTML(r.party_key) + '</td>'
-        + '<td class="mv6xcell"><span class="mv6xchev" aria-hidden="true">▾</span></td>'
-        + '</tr>'
-        + '<tr class="mv6drow" hidden><td colspan="7"><div class="mv6dwrap">'
-        + (function(){ var b2 = (r.badges || []).filter(function (x) { return x !== 'CONFIRMED_P0' && x !== 'UNRESTRICTED'; }).map(m6BadgeHtml).join(''); return b2 ? '<span class="mv6dbg">' + b2 + '</span>' : ''; })()
-        + '<span class="mv6dmeta"><b class="mv6dstat">θ̂ ' + fx(r.theta) + ' · SE ' + fx(r.se) + ' · n_eff ' + neffTxt(r.n_eff) + '</b> · 결측 ' + (r.missing_boss_count == null ? '—' : r.missing_boss_count) + '</span>'
-        + '</div></td></tr>';
+        + '</tr>';
     }
     function cardsHtml(list) { return list.map(function (r) { return m6CardHtml(r, useUn); }).join(''); }
 
     var formalAll = (src.combos || []).slice().sort(function (a, b) { return (a.rank || 0) - (b.rank || 0); });
     var unkAll = (src.euph_unknown_combos || []).slice().sort(function (a, b) { return (a.unk_rank || 0) - (b.unk_rank || 0); });
-    var formal = filterRows(formalAll);
-    var mainRows = formal.filter(function (r) { return (r.badges || []).indexOf('LEGACY') < 0; });
-    var legRows = formal.filter(function (r) { return (r.badges || []).indexOf('LEGACY') >= 0; });
+    /* r65 — 구버전·저표본(LEGACY) 접힘 제거: 정식 조합 전체(1,516)를 점수(순위) 내림차순 단일 목록으로 */
+    var rowsAll = filterRows(formalAll);
     var unkRows = filterRows(unkAll);
 
-    host.innerHTML = mainRows.length ? mainRows.map(rowHtml).join('') : '<tr class="mv6none"><td colspan="7">' + (toks.length ? '검색과 일치하는 파티가 없습니다.' : '표시할 조합이 없습니다.') + '</td></tr>';
-    if (cardHost) cardHost.innerHTML = mainRows.length ? cardsHtml(mainRows) : '<p class="mv6empty">' + (toks.length ? '검색과 일치하는 파티가 없습니다.' : '표시할 조합이 없습니다.') + '</p>';
-    var lb = document.getElementById('mv6-legacy-body'), lc = document.getElementById('mv6-legacy-cards');
-    if (lb) lb.innerHTML = legRows.length ? legRows.map(rowHtml).join('') : '<tr class="mv6none"><td colspan="7">해당 조합이 없습니다.</td></tr>';
-    if (lc) lc.innerHTML = legRows.length ? cardsHtml(legRows) : '<p class="mv6empty">해당 조합이 없습니다.</p>';
+    host.innerHTML = rowsAll.length ? rowsAll.map(rowHtml).join('') : '<tr class="mv6none"><td colspan="6">' + (toks.length ? '검색과 일치하는 파티가 없습니다.' : '표시할 조합이 없습니다.') + '</td></tr>';
+    if (cardHost) cardHost.innerHTML = rowsAll.length ? cardsHtml(rowsAll) : '<p class="mv6empty">' + (toks.length ? '검색과 일치하는 파티가 없습니다.' : '표시할 조합이 없습니다.') + '</p>';
     var ub = document.getElementById('mv6-unk-body'), uc = document.getElementById('mv6-unk-cards');
-    if (ub) ub.innerHTML = unkRows.length ? unkRows.map(rowHtml).join('') : '<tr class="mv6none"><td colspan="7">해당 조합이 없습니다.</td></tr>';
+    if (ub) ub.innerHTML = unkRows.length ? unkRows.map(rowHtml).join('') : '<tr class="mv6none"><td colspan="6">해당 조합이 없습니다.</td></tr>';
     if (uc) uc.innerHTML = unkRows.length ? cardsHtml(unkRows) : '<p class="mv6empty">해당 조합이 없습니다.</p>';
-    var lsum = document.getElementById('mv6-legacy-sum');
-    if (lsum) lsum.textContent = '구버전·저표본 (LEGACY) — ' + legRows.length + '조합 · 기본 접힘 (최신 메타 3.2~4.2와 분리)';
     var usum = document.getElementById('mv6-unk-sum');
     if (usum) usum.textContent = '광상 미확인 — ' + unkRows.length + '조합 · 순위 미집계 (별도)';
-    var ldet = document.getElementById('mv6-legacy'), udet = document.getElementById('mv6-unk');
-    if (ldet) ldet.open = !!(toks.length && !mainRows.length && legRows.length);
-    if (udet) udet.open = !!(toks.length && !mainRows.length && !legRows.length && unkRows.length);
+    var udet = document.getElementById('mv6-unk');
+    if (udet) udet.open = !!(toks.length && !rowsAll.length && unkRows.length);
 
     var root = document.getElementById('mmr-v6');
     if (root) root.setAttribute('data-mv6', useUn ? 'on' : 'off');
@@ -21946,7 +21988,7 @@ function notePhotoCanvas(page) {
     var cnt = document.getElementById('mv6-count');
     var nAll = formalAll.length.toLocaleString('ko-KR');
     var nUnk = unkAll.length.toLocaleString('ko-KR');
-    var nTxt = formal.length.toLocaleString('ko-KR');
+    var nTxt = rowsAll.length.toLocaleString('ko-KR');
     var sumN = document.getElementById('m7-sum-n');
     if (sumN) sumN.textContent = formalAll.length;
     if (sub) sub.textContent = useUn
@@ -21954,7 +21996,7 @@ function notePhotoCanvas(page) {
       : '명함 확인 · ' + nAll + '조합 (+ 광상 미확인 ' + nUnk + ') · 1,302표본';
     if (cnt) cnt.textContent = toks.length
       ? ('검색 결과 ' + nTxt + '조합 / 전체 ' + nAll + '조합')
-      : ('전체 ' + nAll + '조합 (+ 광상 미확인 ' + nUnk + ' · LEGACY ' + legRows.length + ' 접힘) · 점수 높은 순');
+      : ('전체 ' + nAll + '조합 (+ 광상 미확인 ' + nUnk + ') · 점수 높은 순');
   }
 
   function m6Bind() {
@@ -21964,27 +22006,6 @@ function notePhotoCanvas(page) {
       qi.addEventListener('input', function () {
         if (qtm) clearTimeout(qtm);
         qtm = setTimeout(function () { M6.q = qi.value || ''; m6Render(); }, 100);
-      });
-    }
-    /* PC 표 — 행을 누르면 배지·상세 행이 열린다 */
-    var body = document.getElementById('mv6-body');
-    if (body && !body.__m6x) {
-      body.__m6x = true;
-      body.addEventListener('click', function (e) {
-        var tr = e.target && e.target.closest ? e.target.closest('tr[data-role="mv6row"]') : null;
-        if (!tr) return;
-        var nx = tr.nextElementSibling;
-        if (nx && nx.className.indexOf('mv6drow') >= 0) {
-          nx.hidden = !nx.hidden;
-          tr.setAttribute('aria-expanded', nx.hidden ? 'false' : 'true');
-        }
-      });
-      body.addEventListener('keydown', function (e) {
-        if (e.key !== 'Enter' && e.key !== ' ') return;
-        var tr = e.target && e.target.closest ? e.target.closest('tr[data-role="mv6row"]') : null;
-        if (!tr) return;
-        e.preventDefault();
-        tr.click();
       });
     }
   }
