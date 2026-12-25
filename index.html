@@ -5554,7 +5554,7 @@ html.booting body{visibility:hidden}
 <section class="panel" id="panel-x" role="tabpanel" aria-labelledby="tab-x">
   <div class="block">
     <h2 class="sec"><span>07</span>4인 고정 파티 MMR <em class="apnum">순위</em></h2>
-    <p class="m7sum" id="m7-sum">MMR v6.1 · 1,000 기준 · <b id="m7-sum-n">427</b>조합</p>
+    <p class="m7sum" id="m7-sum">MMR v6.2 · 1,000 기준 · <b id="m7-sum-n">427</b>조합</p>
     <details class="m7guide" id="m7-guide">
       <summary>설명</summary>
       <div class="m7guidebody">
@@ -5565,13 +5565,13 @@ html.booting body{visibility:hidden}
     <p class="sechint apcap" id="ap-incl"><b>표시·포함 기준</b> — 정식 98팀과 <b>검토불가</b>·<b>4.2 참고</b>(예: 갈라보나 2광상) 행을 함께 보여 주지만, 순위·등급 컷은 정식 98팀으로만 매깁니다. 자동 MMR이 0건인 행은 합산 대신 <b>수동만</b>, 수동이 0건이면 <b>자동만</b>으로 적습니다.</p>
     <p class="sechint apcap"><b>전면 유추(이 축 실측 0건)</b> = 07의 버전×보스 칸에 실측 기록이 없다는 뜻입니다. 바로 옆 <b>06 구성 N건</b>은 같은 4인 구성의 레이드 실측 표본으로, 07의 칸 기준과 달라 서로 다른 지표입니다.</p>
     <p class="tnote" id="ap-def">※ <b>칸</b> = 버전×보스 셀 수(최대 15칸) · <b>건(표본)</b> = 그 축의 실측 기록 건수입니다. 칸이 같아도 건수가 다를 수 있습니다(한 칸에 여러 건).</p>
-<p class="mv6legacy">아래는 <b>참고 · 레거시</b> — v14 정식 98팀(불변 보존)과 MMR v5 검증 구간입니다. 새 기본 보기는 위의 <b>MMR v6.1</b>입니다.</p>
+<p class="mv6legacy">아래는 <b>참고 · 레거시</b> — v14 정식 98팀(불변 보존)과 MMR v5 검증 구간입니다. 새 기본 보기는 위의 <b>MMR v6.2</b>입니다.</p>
     <p class="mv6sub" id="mv6-sub">명함 제한 없음 · 1,442조합 (+ 광상 미확인 226) · valid06 3,987표본</p>
       </div>
     </details>
 <div id="mmr-v6" data-mv6="on">
   <div class="mv6head">
-    <h3 class="mv6h"><span class="mv6b">MMR v6.1</span>순수 4인 파티 MMR</h3>
+    <h3 class="mv6h"><span class="mv6b">MMR v6.2</span>순수 4인 파티 MMR</h3>
   </div>
   <p class="mv6cnt" id="mv6-count">—</p>
   <label class="mv6search"><span class="mv6slab">검색</span><input id="mv6-q" type="search" inputmode="search" autocomplete="off" spellcheck="false" placeholder="파티 · 캐릭터 이름 검색 (예: 릴리아)"></label>
@@ -6176,8 +6176,8 @@ html.booting body{visibility:hidden}
 <script src="data/inline/mmr_v5.js"></script>
 <script src="data/inline/mmr_v5_1.js"></script>
 <script src="data/inline/raid_p0_video.js"></script>
-<script src="data/inline/mmr_v61.js"></script>
-<script src="data/inline/mmr_v61_unrestricted.js"></script>
+<script src="data/inline/mmr_v62.js"></script>
+<script src="data/inline/mmr_v62_unrestricted.js"></script>
 <script src="data/inline/tab02_v61.js"></script>
 <script src="data/inline/damage_share_map.js"></script>
 <script src="data/inline/oldver_map.js"></script>
@@ -12007,16 +12007,16 @@ function v6CardState(p){
   if (v.v61){
     if (on){
       if (v.unFormal) return { cls: 'un', txt: '명함 제한 없음', rk: v.unRank, lcb: v.unLcb, badges: v.badges || [],
-        tip: '명함 제한 없음(v6.1 1,442조합) · 순위 #' + v.unRank + ' · 정식(명함 확인) 427조합과 비교하지 않습니다' };
+        tip: '명함 제한 없음(v6.2 1,442조합) · 순위 #' + v.unRank + ' · 정식(명함 확인) 427조합과 비교하지 않습니다' };
       return { cls: 'ref', txt: '참고 · 광상 미확인', rk: v.unRank, lcb: v.unLcb, badges: v.badges || [],
-        tip: '광상 미확인(v6.1 명함 제한 없음 226키 · 순위 미집계 unk_rank #' + v.unRank + ')' };
+        tip: '광상 미확인(v6.2 명함 제한 없음 226키 · 순위 미집계 unk_rank #' + v.unRank + ')' };
     }
     if (v.p0) return { cls: 'p0', txt: '명함 확인', rk: v.p0Rank, lcb: v.p0Lcb, badges: v.p0Badges || [],
-      tip: 'MMR v6.1 정식(명함 확인) · 순위 #' + v.p0Rank + ' (427조합)' };
+      tip: 'MMR v6.2 정식(명함 확인) · 순위 #' + v.p0Rank + ' (427조합)' };
     if (v.p0Unk) return { cls: 'ref', txt: '참고 · 광상 미확인', rk: v.p0UnkRank, lcb: v.p0UnkLcb, badges: v.badges || [],
-      tip: '광상 미확인(v6.1 정식 427조합 밖 · unk_rank #' + v.p0UnkRank + ')' };
+      tip: '광상 미확인(v6.2 정식 427조합 밖 · unk_rank #' + v.p0UnkRank + ')' };
     return { cls: 'ref', txt: '참고 · 비명함/미확인', rk: v.unRank, lcb: v.unLcb, badges: v.badges || [],
-      tip: 'MMR v6.1 1,442조합 중 명함 확인 427조합 밖의 참고 조합 — 정식(명함 확인)과 섞지 않고 후순위로 표시' };
+      tip: 'MMR v6.2 1,442조합 중 명함 확인 427조합 밖의 참고 조합 — 정식(명함 확인)과 섞지 않고 후순위로 표시' };
   }
   if (on) return { cls: 'un', txt: '명함 제한 없음', rk: v.unRank, lcb: v.unLcb, badges: v.badges || [],
     tip: '명함 제한 없음(1,471조합) · 순위 #' + v.unRank + ' · 정식(명함 확인) 416조합과 비교하지 않습니다' };
