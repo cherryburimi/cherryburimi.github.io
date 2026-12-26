@@ -191,10 +191,32 @@
     });
   }
 
+  /* r67 (2026-12-27 성능 A-2) — #data(1.62M자) JSON 해석을 1회만 하고 window.__D__ 로 공유한다.
+     · 첫 호출(SSOT1-wire, data.js 직후)에서 parse → 정본 보정 → #data DOM textContent 에 1회 기록 후 DATA_WIRED.
+     · 이후 호출(DCL wireDomLater·main 스크립트·사용처)은 같은 객체를 재사용한다(재해석·재직렬화 0).
+     · DOM 경로(getElementById('data').textContent)는 그대로 유지한다(레거시 소비처 100% 호환). */
+  var DATA_WIRED = false;
+  function getDataJson() {
+    if (window.__D__) return window.__D__;
+    var el = document.getElementById('data');
+    if (!el) return null;
+    try { window.__D__ = JSON.parse(el.textContent); } catch (e) { return null; }
+    return window.__D__;
+  }
   function rewrite(id, fn) {
     var el = document.getElementById(id);
     if (!el) return false;
     try {
+      if (id === 'data') {
+        var jd = getDataJson();
+        if (!jd) return false;
+        if (DATA_WIRED) return true;
+        var outd = fn(jd);
+        if (outd === false) return false;
+        DATA_WIRED = true;
+        el.textContent = JSON.stringify(jd);
+        return true;
+      }
       var j = JSON.parse(el.textContent);
       var out = fn(j);
       if (out === false) return false;
@@ -320,6 +342,7 @@
 
   /* 종전 코드와의 연결 — window.SSOT 없이 부르던 곳도 있으므로 전역 별칭도 둔다. */
   window.SSOT = api;
+  window.__getData = getDataJson;
   window.SSOTD = function (x) { try { return disp(x); } catch (e) { return x; } };
   try { wireDom(); } catch (e) {}
   /* 2026-12-15 (2팀 갈래 B B1) — 이 파일은 정적 마크업(#noteData 13670행)보다 앞에서 실행된다.

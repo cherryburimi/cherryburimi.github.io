@@ -4998,8 +4998,9 @@ nav.subnav .subtab2:focus-visible{outline:1px solid var(--gold);outline-offset:2
 #panel-o .owncard .oname{margin-top:1px}
 </style>
 <style id="r61css">
-/* r61 — 첫 렌더 FOUC 제거: 초기화가 끝나기 전에는 본문을 가리고(html.booting), 끝나거나 안전 타이머(4초)에 한 번에 표시 */
-html.booting body{visibility:hidden}
+/* r61 — 첫 렌더 FOUC 제거: 초기화가 끝나기 전에는 본문을 가리고(html.booting), 끝나면 표시
+   r67 (2026-12-27 #57194-3·#57296-1) — 뼈대를 먼저 보여 주고(#57194-3) 첫 페인트(FCP)를 4초 안전 타이머가 막지 않도록
+   본문 가림(html.booting body{visibility:hidden})과 <head> 4초 타이머 스크립트를 제거했다. 초기화 완료 시 booting 클래스 제거는 무해하므로 남긴다. */
 </style>
 <style id="r64css">
 /* ═══════════════════════════════════════════════════════════════════════════
@@ -5098,9 +5099,7 @@ html.r64open,html.r64open body{overflow:hidden}
 #photo-modal .photodlprog{flex:1 1 100%;font-family:var(--f-mono);font-size:11px;line-height:1.4;color:var(--gold-hi)}
 #photo-modal .photodlprog:empty{display:none}
 </style>
-<script>/* r61 — FOUC 제거: 본문 파싱 전에 가림 클래스를 즉시 붙이고, 초기화 완료 시 제거. 4초 안전 해제. */
-(function(){var d=document.documentElement;if(!d||!d.classList)return;d.classList.add('booting');setTimeout(function(){try{d.classList.remove('booting');}catch(e){}},4000);})();
-</script>
+<!-- r67 (2026-12-27 #57296-1): r61 의 4초 안전 타이머 스크립트 제거(첫 페인트를 4초 타이머가 붙잡던 원인) -->
 <style id="r66css">
 /* r66 — 2026-12-26: 02 레이드 대개편 (보스별 | 파티별 | 버전별 명함 랭킹) · 04 비고 [MMR | 도감]
    r66b — 2026-12-26 #56742/#56755: 02·04 초상화 통일(역할 테두리색 · 광상 우상단 · 딜러 점 제거)
@@ -5957,6 +5956,8 @@ html.r64open,html.r64open body{overflow:hidden}
     if(tt) tt.textContent='07 MMR v5 (Prior–Empirical Hybrid) — TIER1 이론 앵커 검증 구간 · TIER2 실측 참고 구간 · TIER3 실측 확장 참고 44';
     if(sm&&V){ var mm=V.final_metrics_tier1; var _T3=window.MMRV5_T3; sm.textContent='TIER1 이론 앵커 '+V.tier1.length+' · TIER2 실측 참고 '+V.tier2.length+' (HOLD '+V.tiert2_hold_ids.length+') · TIER3 실측 확장 '+(_T3&&_T3.tier3?_T3.tier3.length:0)+' · MAE '+fmt(mm.mae)+' · 적중 '+mm.covered+'/'+mm.n+'('+fmt(mm.coverage_pct)+'%) · ρ +'+mm.spearman_rho.toFixed(4)+' · 유지 PASS'; }
   }
+  /* r67 (2026-12-27 성능 A-1): mmr_v5.js·mmr_v5_1.js 는 04 비고 첫 진입 때 지연 로드 → 로드 완료 뒤 __lazyTab 이 이 init 을 다시 부른다. */
+  try{ window.__mmrV5Init = init; }catch(e){}
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();</script>
   <details class="foot"><summary>출처 · 판본</summary><ul id="foot-x"></ul></details>
@@ -6066,7 +6067,7 @@ html.r64open,html.r64open body{overflow:hidden}
   <div class="exlist" id="ex-list"></div>
   <p class="exfoot">※ 점수는 원문 표기 그대로입니다(만 단위 · 영상 결산 화면 또는 제목). 영상ID를 누르면 원본이 열립니다. 형상 칸의 `—`는 형상 표기가 없던 영상, `P0 아님`은 1형상 이상이 확인된 영상입니다.</p>
 </details>
-<script src="data/inline/exsample.js"></script>
+<!-- r67(성능 A-1 2026-12-27): exsample.js 는 04 비고(도감) 첫 진입 때 window.__lazyTab 이 동적 로드한다 -->
 <script>
 (function () {
   'use strict';
@@ -6081,7 +6082,10 @@ html.r64open,html.r64open body{overflow:hidden}
   function al(s) { var m = window.BOSS_ALIASMAP || {}; var t = String(s == null ? '' : s); return m[t] || t; }
   function load() {
     if (DATA) return DATA;
-    try { DATA = JSON.parse(document.getElementById('exSampleData').textContent); } catch (e) { DATA = []; }
+    /* r67 (A-1): exsample.js 는 04 비고 첫 진입 때 로드 → 그 전에는 #exSampleData 가 없다(빈 결과를 캐시하지 않는다). */
+    var el0 = document.getElementById('exSampleData');
+    if (!el0) return [];
+    try { DATA = JSON.parse(el0.textContent); } catch (e) { DATA = []; }
     return DATA;
   }
   function list() {
@@ -6139,6 +6143,8 @@ html.r64open,html.r64open body{overflow:hidden}
   if (box && !box.open) {
     box.addEventListener('toggle', function () { if (box.open) boot(); });
   } else boot();
+  /* r67 (A-1): 지연 로드된 exsample.js 를 열기 직전에 먼저 열어 둔 경우, 로드 완료 뒤 다시 그린다. */
+  window.__exRe = function () { try { if (done) render(); else if (box && box.open) boot(); } catch (e) {} };
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();
@@ -6414,29 +6420,23 @@ html.r64open,html.r64open body{overflow:hidden}
 
 </div>
 
-<script src="data/inline/partynames.js"></script>
-<script src="data/inline/v85.js"></script>
+<!-- r67(성능 A-1 2026-12-27): 01 첫 화면에 필요 없는 외부 JS 17개는 해당 탭 첫 진입 때 동적 로드한다(아래 #r67lazyjs).
+     · 02 레이드(r/n/rk): sample.js · damage_share_map.js · ranking_specimens.js · tab02v3.js
+     · 03 이론(b/a/d): v85.js
+     · 04 비고(x/m): sample.js · r26_ref.js · v14_mmr.js · mmr_v5.js · mmr_v5_1.js · note.js · raidindex.js · cand07.js · exsample.js
+     · 공통: partynames.js
+     mmr_v4.js 는 window.MMRV4 참조 0회(죽은 데이터)라 요청하지 않는다(파일은 보존, 제미나이 R1 지침 1-2). -->
 <!-- SSOT1: 단일 원천(08 정본 + 후지위키 공식 초상화) -->
 <script src="data/current/ssot.js"></script>
 <script src="data/inline/data.js"></script>
-<script src="data/inline/v14_mmr.js"></script>
 <script>/* SSOT1-wire */
 (function(){ try{ if(window.SSOT&&SSOT.wireDom) SSOT.wireDom(); }catch(e){}
   if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded', function(){ try{ if(window.SSOT&&SSOT.wireDom) SSOT.wireDom(); }catch(e){} }); }
 })();
 </script>
-<script src="data/inline/sample.js"></script>
-<script src="data/inline/r26_ref.js"></script>
-<script src="data/inline/mmr_v4.js"></script>
-<script src="data/inline/mmr_v5.js"></script>
-<script src="data/inline/mmr_v5_1.js"></script>
-<script src="data/inline/raid_p0_video.js"></script>
 <script src="data/inline/mmr_v62.js"></script>
 <script src="data/inline/mmr_v62_unrestricted.js"></script>
 <script src="data/inline/tab02_v61.js"></script>
-<script src="data/inline/damage_share_map.js"></script>
-<script src="data/inline/oldver_map.js"></script>
-<script src="data/inline/euphoria_map.js"></script>
 <script src="data/inline/party_archetypes_v61.js"></script>
 <script src="data/inline/r64_videos.js"></script>
 <script id="r64vidjs">
@@ -6530,10 +6530,82 @@ html.r64open,html.r64open body{overflow:hidden}
   window.R64V = { html: html, open: openSheet, close: closeSheet };
 })();
 </script>
+<script id="r67lazyjs">
+/* r67 (2026-12-27 성능 최적화 Phase 1 A-1) — 첫 화면(01)에 필요 없는 외부 JS 17개를 해당 탭 첫 진입 때 동적 로드한다.
+   · r그룹(02 레이드 r/n/rk): sample.js · damage_share_map.js · ranking_specimens.js · tab02v3.js
+   · b그룹(03 이론 b/a/d): v85.js
+   · m그룹(04 비고 x/m): sample.js · r26_ref.js · v14_mmr.js · mmr_v5.js · mmr_v5_1.js · note.js · raidindex.js · cand07.js · exsample.js
+   · 공통(어느 그룹이든 함께): partynames.js
+   파일 내용·데이터는 무수정. 이미 로드된 파일은 다시 요청하지 않는다. 삽입 순서 = 실행 순서(async=false). */
+(function(){
+  'use strict';
+  var BASE = 'data/inline/';
+  var GROUPS = {
+    r: ['sample.js', 'damage_share_map.js', 'ranking_specimens.js', 'tab02v3.js'],
+    b: ['v85.js'],
+    m: ['sample.js', 'r26_ref.js', 'v14_mmr.js', 'mmr_v5.js', 'mmr_v5_1.js', 'note.js', 'raidindex.js', 'cand07.js', 'exsample.js']
+  };
+  var COMMON = ['partynames.js'];
+  function groupOf(id){ return id==='r' || id==='n' || id==='rk' ? 'r' : (id==='b' || id==='a' || id==='d' ? 'b' : (id==='x' || id==='m' ? 'm' : '')); }
+  var loaded = {}, ready = {}, waiting = {}, callbacks = {};
+  function loadList(files, done){
+    var pending = files.length;
+    if (!pending) { done(); return; }
+    var fired = false;
+    function one(){ if (fired) return; fired = true; done(); }
+    files.forEach(function(f){
+      if (loaded[f]) { if (--pending === 0) one(); return; }
+      loaded[f] = 1;
+      var s = document.createElement('script');
+      s.src = BASE + f;
+      s.async = false;                 /* 삽입한 순서대로 실행(ranking_specimens → tab02v3 등) */
+      s.onload = function(){ if (--pending === 0) one(); };
+      s.onerror = function(){ try { console.error('[lazy] load fail', f); } catch (e) {} if (--pending === 0) one(); };
+      (document.body || document.documentElement).appendChild(s);
+    });
+  }
+  function postLoad(group){
+    /* note.js·raidindex.js·partynames.js 가 만든 #noteData·#raidIndexData·#partyNames 를 SSOT 정본으로 다시 맞춘다
+       (지연 로드로 DCL 의 wireDom 재작성 시점을 놓쳤을 때). #data 는 ssot.js 가 이미 1회 완료 → 무작업. */
+    try { if (window.SSOT && SSOT.wireDom) SSOT.wireDom(); } catch (e) {}
+    if (group === 'm') {
+      /* v14 MMR 오버라이드: 로드 직후 #data 공유 캐시(window.__D__)에 적용하던 것을 이 시점에 한다. */
+      try { if (window.V14Apply && window.__D__) window.V14Apply(window.__D__); } catch (e) {}
+      /* 07 MMR v5 상세 블록(DCL init 이 MMRV5 부재로 비어 있음)을 다시 그린다. */
+      try { if (typeof window.__mmrV5Init === 'function') window.__mmrV5Init(); } catch (e) {}
+      /* 미채택 표본 목록(exsample.js)이 이미 펼쳐져 있으면 지연 로드 후 다시 그린다. */
+      try { if (typeof window.__exRe === 'function') window.__exRe(); } catch (e) {}
+    }
+  }
+  function ensure(group, cb){
+    if (!group) { if (cb) cb(); return true; }
+    if (ready[group]) { if (cb) cb(); return true; }
+    if (cb) (callbacks[group] = callbacks[group] || []).push(cb);
+    if (waiting[group]) return false;
+    waiting[group] = 1;
+    loadList(COMMON.concat(GROUPS[group] || []), function(){
+      waiting[group] = 0;
+      ready[group] = 1;
+      try { postLoad(group); } catch (e) {}
+      var cbs = callbacks[group] || []; callbacks[group] = [];
+      for (var i = 0; i < cbs.length; i++) { try { cbs[i](); } catch (e2) {} }
+    });
+    return false;
+  }
+  window.__lazyTab = {
+    groupOf: groupOf,
+    needed: function(id){ return !!groupOf(id); },
+    ready: function(id){ var g = groupOf(id); return !g || !!ready[g]; },
+    ensure: ensure,
+    status: function(){ return { ready: Object.keys(ready), waiting: Object.keys(waiting), loaded: Object.keys(loaded) }; }
+  };
+})();
+</script>
 <script>
 (function(){
 'use strict';
-var D = JSON.parse(document.getElementById('data').textContent);
+/* r67 (2026-12-27 성능 A-2) — #data JSON 은 ssot.js rewrite 가 1회 해석해 window.__D__ 로 공유한다. 여기서는 그 캐시를 쓴다(없을 때만 직접 parse). */
+var D = (window.__getData ? window.__getData() : null) || JSON.parse(document.getElementById('data').textContent);
 if (window.V14Apply) { try { window.V14Apply(D); } catch (e) {} }
 var EN = {a:'envA', b:'envB'};
 
@@ -15445,7 +15517,9 @@ function photoWhenReady(run){
   if(note) note.textContent='초상화를 불러오는 중입니다…';
   var tries=0;
   (function retry(){
-    if(ownPhotoReady() || ++tries>25){ PHOTO_WAIT=false; run(); return; }
+    /* r67 (A-1): 유휴 프리로드 제거 뒤 첫 사진 저장에서 느린 회선(시트 8장 1.92MB)도 기다리도록 한도 25→250회(약 30초).
+       ownPhotoLoadSheet 는 성공·실패와 무관하게 ready=true 로 종료하므로 실패 이미지 때문에 오래 걸리지 않는다. */
+    if(ownPhotoReady() || ++tries>250){ PHOTO_WAIT=false; run(); return; }
     setTimeout(retry, 120);
   })();
   return false;
@@ -17738,8 +17812,8 @@ var V85={conf:false, gbase:'t'};
 var V85D=null, V85R=null;
 function v85data(){
   if(V85D) return V85D;
-  try{ V85D=JSON.parse(document.getElementById('v85data').textContent); }
-  catch(e){ V85D={rows:[],auto37:[],banner:[],foot:[],meta:{mult:5,counts:{}}}; }
+  try{ var _v85el=document.getElementById('v85data'); if(!_v85el) return {rows:[],auto37:[],banner:[],foot:[],meta:{mult:5,counts:{}}}; V85D=JSON.parse(_v85el.textContent); }
+  catch(e){ return {rows:[],auto37:[],banner:[],foot:[],meta:{mult:5,counts:{}}}; }
   return V85D;
 }
 function v85mult(){ var m=v85data().meta||{}; return (typeof m.mult==='number'&&m.mult>0)? m.mult : 5; }
@@ -18290,6 +18364,18 @@ function setTab(id, quiet, opt){
   var _lockPrev=HASH_LOCK; HASH_LOCK=true;
   
   if(['a','b','d','r','o','x','n','m','rk'].indexOf(id)<0) id='o';   
+  /* r67 (2026-12-27 성능 A-1) — 02·03·04 모듈은 첫 진입 때 동적 로드한다.
+     아직 없으면 로드를 걸어 두고, 이번 호출은 탭 표시만 바꾼다(렌더 호출은 로드 완료 뒤 이 함수를 다시 불러 실행). */
+  var _lzDelay=false;
+  try{
+    if(window.__lazyTab && window.__lazyTab.needed(id) && !window.__lazyTab.ready(id)){
+      _lzDelay=true;
+      window.__lazyTab.ensure(window.__lazyTab.groupOf(id), function(){
+        /* 로드가 끝난 뒤에도 사용자가 그 탭에 남아 있을 때만 다시 그린다(다른 탭으로 옮겨 갔으면 그대로 둔다). */
+        try{ if(CURTAB===id) setTab(id, true, {history:false, focus:false}); }catch(e){}
+      });
+    }
+  }catch(e){}
   CURTAB=id;
   try{ document.body.setAttribute('data-curtab', id); }catch(e){}
   placeDmode();
@@ -18305,6 +18391,7 @@ function setTab(id, quiet, opt){
   $$('.panel').forEach(function(p){ p.dataset.active = (p.id==='panel-'+id)?'1':'0'; });
   if(!quiet) sset('tab',id);
   try{ if(!quiet || !tabFromHash()) lset('lastTab', id); }catch(e){}   /* P1-6 — 앵커로 들어올 때 되살릴 마지막 탭 */
+  if(!_lzDelay){
   if(id==='a'||id==='b'){ setSub(id,SUB[id],quiet); }
   if(id==='d'){ buildP5(); applyP5(); }
   if(id==='r'){ syncSeg(); renderRaidBanner(); renderRaidBody(); try{ if(window.RAIDV6 && typeof window.RAIDV6.onShow==='function') window.RAIDV6.onShow(); }catch(e){} }
@@ -18312,10 +18399,11 @@ function setTab(id, quiet, opt){
   if(id==='x'){ renderX(); }
   if(id==='n' && window.renderSample){ window.renderSample(); }
   if(id==='m' && window.renderNotes){ window.renderNotes(); }
+  }
   syncFBars();
   syncGraph();
   /* A8 — 링크로 넘어온 하위 탭·보기·정렬을 적용하고(opt.hashState===false면 건너뜀), 그 결과를 해시에 다시 반영한다 */
-  if(opt.hashState!==false){ try{ applyHashParams(hashParams(), id); }catch(e){} }
+  if(!_lzDelay && opt.hashState!==false){ try{ applyHashParams(hashParams(), id); }catch(e){} }
   if(!quiet){
     /* 2026-12-14 r16 — 탭 전환을 히스토리에 남긴다(뒤로가기로 이전 탭 복귀). 같은 탭·같은 해시면 기록하지 않는다 */
     if(opt.history!==false){
@@ -18326,7 +18414,11 @@ function setTab(id, quiet, opt){
     if(opt.focus!==false || opt.scroll!==false) focusPanelHd(id, opt.scroll!==false, opt.focus!==false);
   }
   HASH_LOCK=_lockPrev;
-  try{ if(window.__tabHook) window.__tabHook(id); }catch(e){}
+  if(!_lzDelay){
+    try{ if(window.__tabHook) window.__tabHook(id); }catch(e){}
+    /* r67 — 탭 진입 훅 목록(04 MMR 지연 렌더·cand07 등록용) */
+    try{ var _ths=window.__tabHooks; if(_ths && _ths.length){ for(var _thi=0;_thi<_ths.length;_thi++){ try{ _ths[_thi](id); }catch(e2){} } } }catch(e){}
+  }
   try{ syncHash(); }catch(e){}
 }
 
@@ -19533,15 +19625,8 @@ safeBoot('프로필', bindProf);
 safeBoot('서버 기준', bindRegion);
 safeBoot('파티', bindParty);
 
-/* r36 R1 Q5(C) — 초상화 시트 12장 프리로드는 첫 화면(load) 뒤 유휴 시간에 돌리고, 사진 저장 시 photoWhenReady 가 즉시 트리거한다. */
-safeBoot('초상화', function(){
-  var _pp = function(){ try{ ownPhotoPreload(true); }catch(e){} };
-  var _sched = function(){
-    if(window.requestIdleCallback){ window.requestIdleCallback(_pp, { timeout: 4000 }); }
-    else { setTimeout(_pp, 2500); }
-  };
-  if(document.readyState === 'complete') _sched(); else window.addEventListener('load', _sched, { once: true });
-});
+/* r67 (2026-12-27 성능 A-1) — 유휴 프리로드 제거: portraits/p1~4 · portraits_ssot/as1~4 (1.92MB)를
+   첫 화면 뒤 유휴 시간에 미리 받지 않는다. 사진 저장을 누르면 photoWhenReady → ownPhotoPreload 가 그때 받는다(초상화 누락 0: 대기 한도 확대). */
 safeBoot('이벤트', function(){
 $$('.banner-btn').forEach(function(btn){
   btn.addEventListener('click',function(){
@@ -19876,9 +19961,7 @@ try {
 
 })();
 </script>
-<script src="data/inline/note.js"></script>
-<script src="data/inline/raidindex.js"></script>
-<script src="data/inline/cand07.js"></script>
+<!-- r67(성능 A-1 2026-12-27): note.js · raidindex.js · cand07.js 는 04 비고(x/m) 첫 진입 때 window.__lazyTab 이 동적 로드한다 -->
 <!-- r36 R1 Q5(A) — dataset_p1~p7(약 26MB)은 첫 로드에서 빼고 06 하단 #snew 를 처음 펼칠 때 순서대로 동적 로드한다. -->
 <script>
 /* r66 — 06 실측 표본 렌더러는 02 파티별로 통합. 외부에 노출되던 전역은 null-safe stub 으로 유지(제미나이 R1 권장 2). */
@@ -20178,9 +20261,11 @@ try {
   var data=null, onlyN5=false;
   function esc(x){ return String(x==null?'':x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
   function fmt1(v){ return (v==null)?'—':Number(v).toLocaleString('ko-KR',{minimumFractionDigits:1,maximumFractionDigits:1}); }
-  function load(){ if(data) return data; try{ data=JSON.parse(document.getElementById('cand07Data').textContent); }catch(e){ data=[]; } return data; }
+  /* r67 (2026-12-27 성능 A-1/A-2): cand07.js 는 04 비고 첫 진입 때 로드 → 그 전에는 #cand07Data 가 없다(빈 결과를 캐시하지 않는다).
+     #data 해석은 ssot.js 가 1회 해석한 공유 캐시(window.__D__ / __getData)를 쓴다. */
+  function load(){ if(data) return data; try{ var el=document.getElementById('cand07Data'); if(!el) return []; data=JSON.parse(el.textContent); }catch(e){ data=[]; } return data; }
   var FD=null;
-  function fdata(){ if(FD) return FD; try{ FD=JSON.parse(document.getElementById('data').textContent); if(window.V14Apply) window.V14Apply(FD); }catch(e){ FD={faces:{}}; } return FD; }
+  function fdata(){ if(FD) return FD; try{ FD=(window.__getData && window.__getData()) || JSON.parse(document.getElementById('data').textContent); if(window.V14Apply) window.V14Apply(FD); }catch(e){ FD={faces:{}}; } return FD; }
   function faceBG(name){
     /*SSOT1-cand07*/ try{ if(window.SSOT && SSOT.bg){ var _b=SSOT.bg(name); if(_b) return _b; } }catch(e){}
     try{
@@ -20213,30 +20298,43 @@ try {
     if(!any) return '<span class="cndpsy none" title="'+esc(tips.join(' · '))+'">의지 미확인 — 3.9 가이드에 자료 없음</span>';
     return '<span class="cndpsy" title="'+esc(tips.join(' · '))+'">의지 '+esc(parts.join(' · '))+'</span>';
   }
+  var CAND_GEN=0, CAND_DONE=0;
+  function itemHtml(o){
+    var faces=o.p.map(function(nm){
+      var bg=faceBG(nm);
+      return bg? '<span class="cndface"><i class="ig" style="'+bg+'"></i></span>'
+               : '<span class="cndface unk">'+esc(String(nm).charAt(0))+'</span>';
+    }).join('');
+    var b=o.best||{};
+    return '<div class="cnd"><span class="cndf">'+faces+'</span><span class="cndb"><b>'+esc(o.p.join(' · '))+'</b>'
+      +'<span>수동 '+o.m+' · 자동 '+o.a+' · 중앙 <b>'+fmt1(o.med)+'</b>만 · 최고 '+fmt1(o.max)+'만'
+      +(b.v? ' ('+esc(b.v)+' '+esc(b.boss)+' '+esc(b.mode)+')' : '')+'</span>'+psyText(o)+'</span>'
+      +'<span class="cndn">'+o.n+'<em>표본</em></span></div>';
+  }
+  /* r67 (2026-12-27 성능 A-3) — 42선을 한 번에 넣지 않고 12개씩 나눠 그린다(최종 DOM 동일). */
   function render(){
     var all=load(), list=onlyN5? all.filter(function(o){ return o.n>=5; }) : all;
     document.getElementById('cand07-n').textContent=list.length+'개';
     var n5=document.getElementById('cand07-n5');
     if(n5) n5.setAttribute('aria-pressed', onlyN5?'true':'false');
-    var h='';
-    list.forEach(function(o){
-      var faces=o.p.map(function(nm){
-        var bg=faceBG(nm);
-        return bg? '<span class="cndface"><i class="ig" style="'+bg+'"></i></span>'
-                 : '<span class="cndface unk">'+esc(String(nm).charAt(0))+'</span>';
-      }).join('');
-      var b=o.best||{};
-      h+='<div class="cnd"><span class="cndf">'+faces+'</span><span class="cndb"><b>'+esc(o.p.join(' · '))+'</b>'
-        +'<span>수동 '+o.m+' · 자동 '+o.a+' · 중앙 <b>'+fmt1(o.med)+'</b>만 · 최고 '+fmt1(o.max)+'만'
-        +(b.v? ' ('+esc(b.v)+' '+esc(b.boss)+' '+esc(b.mode)+')' : '')+'</span>'+psyText(o)+'</span>'
-        +'<span class="cndn">'+o.n+'<em>표본</em></span></div>';
-    });
-    host.innerHTML=h || '<div class="cnd"><span class="cndb"><b>조건에 맞는 조합이 없습니다.</b></span></div>';
+    var gen=++CAND_GEN;
+    if(!list.length){ host.innerHTML='<div class="cnd"><span class="cndb"><b>조건에 맞는 조합이 없습니다.</b></span></div>'; return; }
+    host.innerHTML='';
+    var i=0;
+    (function step(){
+      if(gen!==CAND_GEN) return;
+      var e=Math.min(list.length, i+12), h='';
+      for(; i<e; i++) h+=itemHtml(list[i]);
+      host.insertAdjacentHTML('beforeend', h);
+      if(i<list.length) setTimeout(step, 0);
+    })();
   }
   var btn=document.getElementById('cand07-n5');
   if(btn) btn.onclick=function(){ onlyN5=!onlyN5; render(); };
   window.__faceBg=faceBG;
-  render();
+  /* r67 (2026-12-27 성능 A-3) — 로드 즉시 render() 하지 않는다. 04 비고(MMR) 첫 진입 때 __tabHooks → __cand07Ensure 가 그린다. */
+  window.__cand07Ensure=function(){ if(CAND_DONE) return; CAND_DONE=1; render(); };
+  try{ window.__cand07 = function(){ return { gen: CAND_GEN, n: host.children.length }; }; }catch(e){}
 })();
 </script>
 <script>
@@ -21488,6 +21586,13 @@ try {
     return h;
   }
 
+  /* r67 (2026-12-27 성능 A-3) — 무거운 07 MMR v6 렌더(1,516행×2 = 약 7.15MB innerHTML)는
+     DOMContentLoaded 가 아니라 04 비고(MMR)를 처음 열 때 청크로 나눠 그린다. 01 첫 화면은 독립 동작. */
+  var M6_GEN = 0, M6_IDLE = 0, M6_RENDERED_SEQ = 0, M6_CHUNK = 40, M6_DONE = 0;
+  function m6Active() { try { var p = document.getElementById('panel-x'); return !!(p && p.getAttribute('data-active') === '1'); } catch (e) { return false; } }
+  function ensureM6() { if (M6_DONE) return; M6_DONE = 1; m6Render(); }
+  try { window.__m6 = function () { return { gen: M6_GEN, seq: M6_RENDERED_SEQ, done: (M6_GEN > 0 && M6_RENDERED_SEQ === M6_GEN), idle: !!M6_IDLE }; }; } catch (e) {}
+
   function m6Render() {
     var P = window.MMRV61 || null, U = window.MMRV61_UN || null;
     var host = document.getElementById('mv6-body');
@@ -21533,12 +21638,11 @@ try {
     /* r65 — 구버전·저표본(LEGACY) 접힘 제거: 정식 조합 전체(1,516)를 점수(순위) 내림차순 단일 목록으로 */
     var rowsAll = filterRows(formalAll);
     var unkRows = filterRows(unkAll);
-
-    host.innerHTML = rowsAll.length ? rowsAll.map(rowHtml).join('') : '<tr class="mv6none"><td colspan="6">' + (toks.length ? '검색과 일치하는 파티가 없습니다.' : '표시할 조합이 없습니다.') + '</td></tr>';
-    if (cardHost) cardHost.innerHTML = rowsAll.length ? cardsHtml(rowsAll) : '<p class="mv6empty">' + (toks.length ? '검색과 일치하는 파티가 없습니다.' : '표시할 조합이 없습니다.') + '</p>';
     var ub = document.getElementById('mv6-unk-body'), uc = document.getElementById('mv6-unk-cards');
-    if (ub) ub.innerHTML = unkRows.length ? unkRows.map(rowHtml).join('') : '<tr class="mv6none"><td colspan="6">해당 조합이 없습니다.</td></tr>';
-    if (uc) uc.innerHTML = unkRows.length ? cardsHtml(unkRows) : '<p class="mv6empty">해당 조합이 없습니다.</p>';
+
+    var gen = ++M6_GEN;
+    if (M6_IDLE) { try { clearTimeout(M6_IDLE); } catch (e) {} M6_IDLE = 0; }
+    /* 요약·상태 문구(기존과 같은 값) — 표·카드는 아래 청크로 채운다 */
     var usum = document.getElementById('mv6-unk-sum');
     if (usum) usum.textContent = '광상 미확인 — ' + unkRows.length + '조합 · 순위 미집계 (별도)';
     var udet = document.getElementById('mv6-unk');
@@ -21559,6 +21663,40 @@ try {
     if (cnt) cnt.textContent = toks.length
       ? ('검색 결과 ' + nTxt + '조합 / 전체 ' + nAll + '조합')
       : ('전체 ' + nAll + '조합 (+ 광상 미확인 ' + nUnk + ') · 점수 높은 순');
+
+    /* 빈 목록 안내(기존과 같은 innerHTML) */
+    if (!rowsAll.length) {
+      host.innerHTML = '<tr class="mv6none"><td colspan="6">' + (toks.length ? '검색과 일치하는 파티가 없습니다.' : '표시할 조합이 없습니다.') + '</td></tr>';
+      if (cardHost) cardHost.innerHTML = '<p class="mv6empty">' + (toks.length ? '검색과 일치하는 파티가 없습니다.' : '표시할 조합이 없습니다.') + '</p>';
+    } else {
+      host.innerHTML = '';
+      if (cardHost) cardHost.innerHTML = '';
+    }
+    if (ub) ub.innerHTML = unkRows.length ? '' : '<tr class="mv6none"><td colspan="6">해당 조합이 없습니다.</td></tr>';
+    if (uc) uc.innerHTML = unkRows.length ? '' : '<p class="mv6empty">해당 조합이 없습니다.</p>';
+
+    /* r67 (2026-12-27 성능 A-3) — 04 MMR·07 MMR v6 의 1,516행×2(표+카드) + 광상 미확인 행을
+       한 번에 innerHTML 로 넣지 않고 청크(행 40개)로 나눠 그린다(04 비고 첫 진입 멈춤 방지).
+       최종 DOM 은 한 번에 넣던 결과와 동일(innerHTML 문자열 일치). */
+    var ri = 0, ui = 0;
+    function chunkStep() {
+      if (gen !== M6_GEN) return;
+      if (ri < rowsAll.length) {
+        var e = Math.min(rowsAll.length, ri + M6_CHUNK);
+        host.insertAdjacentHTML('beforeend', rowsAll.slice(ri, e).map(rowHtml).join(''));
+        if (cardHost) cardHost.insertAdjacentHTML('beforeend', cardsHtml(rowsAll.slice(ri, e)));
+        ri = e;
+      } else if (ui < unkRows.length) {
+        var e2 = Math.min(unkRows.length, ui + M6_CHUNK);
+        if (ub) ub.insertAdjacentHTML('beforeend', unkRows.slice(ui, e2).map(rowHtml).join(''));
+        if (uc) uc.insertAdjacentHTML('beforeend', cardsHtml(unkRows.slice(ui, e2)));
+        ui = e2;
+      }
+      if (ri < rowsAll.length || ui < unkRows.length) { M6_IDLE = setTimeout(chunkStep, 0); return; }
+      M6_IDLE = 0;
+      M6_RENDERED_SEQ = gen;
+    }
+    if (rowsAll.length || unkRows.length) chunkStep(); else M6_RENDERED_SEQ = gen;
   }
 
   function m6Bind() {
@@ -21579,7 +21717,17 @@ try {
     r6Bind();
     r6Render();
     m6Bind();
-    m6Render();
+    /* r67 (2026-12-27 성능 A-3) — DOMContentLoaded 에서 m6Render(7.15MB innerHTML)를 즉시 실행하지 않는다.
+       04 비고(MMR)를 처음 열 때 __tabHooks → ensureM6() 가 나눠 그린다(01 첫 화면 독립 동작).
+       init 시점에 이미 04 가 열려 있으면(직접 진입 등) 그때만 바로 그린다. */
+    if (m6Active() && (!window.__lazyTab || window.__lazyTab.ready('x'))) ensureM6();
+    if (!window.__tabHooks) window.__tabHooks = [];
+    window.__tabHooks.push(function (id) {
+      if (id !== 'x') return;
+      if (window.__lazyTab && !window.__lazyTab.ready('x')) return;
+      try { ensureM6(); } catch (e) {}
+      try { if (typeof window.__cand07Ensure === 'function') window.__cand07Ensure(); } catch (e) {}
+    });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
@@ -21605,7 +21753,6 @@ try {
   });
 })();
 </script>
-<script src="data/inline/ranking_specimens.js"></script>
-<script src="data/inline/tab02v3.js"></script>
+<!-- r67(성능 A-1 2026-12-27): ranking_specimens.js → tab02v3.js 순서로 02 레이드 첫 진입 때 window.__lazyTab 이 동적 로드한다 -->
 </body>
 </html>

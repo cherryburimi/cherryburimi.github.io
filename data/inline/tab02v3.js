@@ -794,29 +794,28 @@
     host.innerHTML = h;
   }
 
-  /* ── 근거 .webp 라이트박스 (누른 순간에만 lazy 로딩) ── */
-  var LB = null, LBCTX = null;
+  /* ── 근거 .webp 라이트박스 (누른 순간에만 해당 근거 1장 로딩 · 프리페치 0) ──
+     r67 (2026-12-27 #57194 Part B-3·4 · #57296):
+      · ‹ › 좌우 화살표 버튼과 좌우 이동(lbStep · ArrowLeft/Right) 제거 — 닫기 ✕ · Escape · 배경 클릭 닫기는 유지.
+      · 다른 막대를 누르면 이전 src 를 먼저 비우고(opacity 0) 새 이미지를 load 완료 뒤 표시(잔상 0).
+      · lbClose 에서도 src 를 비워 메모리·잔상·비동기 로드를 정리한다. */
+  var LB = null;
   function lbEnsure() {
     if (LB) return LB;
     var d = document.createElement('div');
     d.className = 'rk-lb'; d.id = 'rk-lb'; d.hidden = true; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-label', '근거 이미지');
-    d.innerHTML = '<div class="rk-lb-box"><div class="rk-lb-head"><button type="button" class="rk-lb-prev" aria-label="이전 보스 근거">‹</button>'
+    d.innerHTML = '<div class="rk-lb-box"><div class="rk-lb-head">'
       + '<b id="rk-lb-title"></b>'
-      + '<button type="button" class="rk-lb-next" aria-label="다음 보스 근거">›</button>'
       + '<button type="button" class="rk-lb-close">닫기 ✕</button></div>'
       + '<img class="rk-lb-img" id="rk-lb-img" alt="">'
       + '<div class="rk-lb-cap" id="rk-lb-cap"></div></div>';
     document.body.appendChild(d);
     d.addEventListener('click', function (e) {
       if (e.target === d || (e.target.closest && e.target.closest('.rk-lb-close'))) { lbClose(); return; }
-      if (e.target.closest && e.target.closest('.rk-lb-prev')) { lbStep(-1); return; }
-      if (e.target.closest && e.target.closest('.rk-lb-next')) { lbStep(1); return; }
     });
     document.addEventListener('keydown', function (e) {
       if (!LB || LB.hidden) return;
       if (e.key === 'Escape') lbClose();
-      else if (e.key === 'ArrowLeft') lbStep(-1);
-      else if (e.key === 'ArrowRight') lbStep(1);
     });
     LB = d;
     return LB;
@@ -829,11 +828,15 @@
       if (c && String(c[0]) === String(shot)) { cur = { i: i, c: c, x: list[i] }; break; }
     }
     if (!cur) return;
-    LBCTX = { bossIdx: bossIdx, shot: shot, list: list };
     var d = lbEnsure();
     var img = d.querySelector('#rk-lb-img');
+    /* 이전 이미지 잔상 차단: 새 src 를 넣기 전에 이전 src·표시를 비운다 */
+    try { img.onload = null; img.onerror = null; } catch (e) {}
+    img.removeAttribute('src');
+    img.style.opacity = '0';
     img.alt = cur.x.pk + ' · ' + s.bosses[bossIdx] + ' 근거';
-    img.src = EV_DIR + 's' + shot + '.webp';           /* ← 클릭 순간에만 로딩 */
+    img.onload = function () { try { img.style.opacity = '1'; } catch (e) {} };
+    img.src = EV_DIR + 's' + shot + '.webp';           /* ← 클릭 순간에만 해당 1장 로딩 */
     d.querySelector('#rk-lb-title').textContent = cur.x.rk + '위 · ' + s.bosses[bossIdx] + ' · ' + n1(cur.c[3]) + '만';
     var cap = '파티 — ' + String(cur.c[4] || '').split('|').join(' · ') + ' · 딜러 ' + (cur.c[5] || '—') + ' · 근거 카드 ' + (cur.c[6] === 1 ? '(검토 표시 있음)' : '')
       + ' · <a href="' + esc(s.board.url || '') + '" target="_blank" rel="noopener noreferrer">원본 영상(Bilibili) ↗</a>';
@@ -841,19 +844,13 @@
     d.hidden = false;
     try { document.body.style.overflow = 'hidden'; } catch (e) {}
   }
-  function lbStep(dir) {
-    if (!LBCTX) return;
-    var list = LBCTX.list, bi = LBCTX.bossIdx, cur = -1;
-    for (var i = 0; i < list.length; i++) { var c = list[i].m[bi]; if (c && String(c[0]) === String(LBCTX.shot)) { cur = i; break; } }
-    if (cur < 0) return;
-    for (var k = cur + dir; k >= 0 && k < list.length; k += dir) {
-      var c2 = list[k].m[bi];
-      if (c2) { lbShow(c2[0], bi); return; }
-    }
-  }
   function lbClose() {
     if (!LB) return;
     LB.hidden = true;
+    try {
+      var img = LB.querySelector('#rk-lb-img');
+      if (img) { img.onload = null; img.onerror = null; img.removeAttribute('src'); img.style.opacity = '0'; }
+    } catch (e) {}
     try { document.body.style.overflow = ''; } catch (e) {}
   }
 
@@ -1483,6 +1480,9 @@
   function init() {
     bind();
     syncToggles();
+    /* r67 (2026-12-27 성능 A-1): 지연 로드 후에는 setTab 콜백이 __tabHook → renderCurrent 로 그린다(중복 렌더 방지).
+       지연 로더가 없는 환경(직접 로드)에서는 종전처럼 현 탭을 그린다. */
+    if (window.__lazyTab) return;
     if (curTab() === 'r') renderBoss();
     else if (curTab() === 'n') renderParty();
     else if (curTab() === 'rk') rkRender();
