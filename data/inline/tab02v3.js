@@ -28,6 +28,7 @@
   var ARCH = (window.PARTY_ARCH_V61 && window.PARTY_ARCH_V61.combos_map) || {};
   var BOSS3COL = ['#4fd1b5', '#8fb6ff', '#ffa860'];   /* 1번방 · 2번방 · 3번방 */
   var EV_DIR = 'ranking_evidence/';
+  var EV_DIR_DISP = 'ranking_evidence_disp/';   /* r68 (#57562-3) — 화면용 압축본(긴 변 1400px · WebP q75 · method=6) · 없으면 원본 1회 폴백 */
 
   function $(id) { return document.getElementById(id); }
   function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
@@ -431,11 +432,25 @@
       }
     };
   }
+  /* r68 (#57629) — 이름/별칭 매칭: 정식 이름 · 카드 표시 별칭(cardDispName: 마녀 릴리아·로렌츠·에지오) ·
+     SSOT 표시명/다른 표기(aka) 까지 검색어 토큰과 대조한다(이름별 캐시). */
+  var _NK = {};
+  function nameKeys(nm) {
+    var k = String(nm == null ? '' : nm);
+    if (Object.prototype.hasOwnProperty.call(_NK, k)) return _NK[k];
+    var parts = [k];
+    try { var d = dispName(k); if (d && d !== k && parts.indexOf(d) < 0) parts.push(d); } catch (e) {}
+    try { if (window.SSOT && SSOT.disp) { var sd = SSOT.disp(k); if (sd && sd !== k && parts.indexOf(sd) < 0) parts.push(sd); } } catch (e) {}
+    try { if (window.SSOT && SSOT.aka) { var ak = SSOT.aka(k); if (ak) parts.push(ak); } } catch (e) {}
+    _NK[k] = parts.join(' ').toLowerCase();
+    return _NK[k];
+  }
   function matchQ(names, q) {
     if (!q) return true;
-    var toks = String(q).toLowerCase().split(/\s+/).filter(Boolean);
+    var toks = String(q).toLowerCase().replace(/\s+/g, ' ').trim().split(' ').filter(Boolean);
     if (!toks.length) return true;
-    var hay = names.join(' ').toLowerCase();
+    var hay = '';
+    for (var j = 0; j < names.length; j++) hay += ' ' + nameKeys(names[j]);
     for (var i = 0; i < toks.length; i++) if (hay.indexOf(toks[i]) < 0) return false;
     return true;
   }
@@ -647,6 +662,86 @@
     }
     host.setAttribute('data-built', '1');
   }
+  /* ══════════ r68 (#57603 · #57629) 02 파티별 — 검색칸 자동완성 클릭으로 파티원 추가 (이름·별칭 매칭) ══════════
+     · 후보: 파티별 '파티원' 선택지와 같은 정식 캐릭터 이름 목록(pickNames).
+     · 매칭: 정식 이름 + cardDispName 별칭(마녀 릴리아·로렌츠·에지오) + SSOT 표시명/다른 표기(nameKeys) 부분·정확 일치.
+     · 추가: 빈 파티원 칸(1→4번)에 넣고 기존 select 값·필터(ST.psel · renderParty)에 그대로 반영한다. */
+  var PICK_NAMES = null, _ntT = null;
+  function note02(msg) {
+    try {
+      var el = document.getElementById('ntoast'); if (!el) return;
+      el.textContent = msg; el.setAttribute('data-on', '1');
+      clearTimeout(_ntT); _ntT = setTimeout(function () { try { el.setAttribute('data-on', '0'); } catch (e) {} }, 1800);
+    } catch (e) {}
+  }
+  function pickNames() {
+    if (PICK_NAMES) return PICK_NAMES;
+    if (!TAB) return [];
+    var set = {}, names = [];
+    merged('on').forEach(function (x) { parseKey(x.pk).names.forEach(function (nm) { if (!set[nm]) { set[nm] = 1; names.push(nm); } }); });
+    names.sort(function (a, b) { return a.localeCompare(b, 'ko'); });
+    PICK_NAMES = names;
+    return names;
+  }
+  function pickAlias(nm) {   /* 표시 별칭(정식 이름과 다를 때만) — SSOT.disp 우선 · cardDispName 보충 */
+    var s = String(nm == null ? '' : nm), out = '';
+    try { if (window.SSOT && SSOT.disp) { var d = SSOT.disp(s); if (d && d !== s) out = d; } } catch (e) {}
+    if (!out) { try { var a = dispName(s); if (a && a !== s) out = a; } catch (e2) {} }
+    return out;
+  }
+  function pickMatch(q) {
+    var raw = String(q == null ? '' : q).replace(/\s+/g, ' ').trim().toLowerCase();
+    if (!raw) return [];
+    var names = pickNames(), out = [];
+    for (var i = 0; i < names.length; i++) {
+      var nm = names[i], h = nameKeys(nm);
+      if (h.indexOf(raw) < 0) continue;
+      var al = pickAlias(nm).toLowerCase();
+      var ex = (nm.toLowerCase() === raw || (al && al === raw)) ? 0 : ((h.indexOf(' ' + raw) >= 0) ? 1 : 2);
+      out.push({ n: nm, ex: ex });
+    }
+    out.sort(function (a, b) { return (a.ex - b.ex) || a.n.localeCompare(b.n, 'ko'); });
+    return out;
+  }
+  function pickSlotOf(nm) { for (var i = 0; i < 4; i++) if (ST.psel[i] === nm) return i; return -1; }
+  function pickFreeSlot() { for (var i = 0; i < 4; i++) if (!ST.psel[i]) return i; return -1; }
+  function syncPickSel() {
+    var host = $('r6v-pick'); if (!host) return;
+    var sels = host.querySelectorAll('select[data-pslot]');
+    for (var s = 0; s < sels.length; s++) sels[s].value = ST.psel[s] || '';
+  }
+  function hidePickAC() { var ac = $('r6v-pac'); if (ac) { ac.hidden = true; ac.innerHTML = ''; } }
+  function renderPickAC() {
+    var ac = $('r6v-pac'); if (!ac) return;
+    var q = '', inp = $('r6v-pq'); if (inp) q = inp.value || '';
+    q = String(q).replace(/\s+/g, ' ').trim();
+    if (!q) { hidePickAC(); return; }
+    var ms = pickMatch(q).slice(0, 8);
+    if (!ms.length) {
+      ac.innerHTML = '<div class="r6vacit" role="presentation" style="cursor:default;color:var(--tx-faint)">일치하는 캐릭터가 없습니다 — 이름이나 별칭(예: 마녀 릴리아)으로 입력해 보세요</div>';
+      ac.hidden = false; return;
+    }
+    var h = '';
+    for (var i = 0; i < ms.length; i++) {
+      var nm = ms[i].n, al = pickAlias(nm), used = pickSlotOf(nm) >= 0;
+      h += '<button type="button" class="r6vacit" role="option" data-nm="' + esc(nm) + '"' + (used ? ' disabled' : '') + '>'
+        + '<span class="r6vacnm">' + esc(dispName(nm)) + '</span>'
+        + (al ? '<span class="r6vacal">' + esc(nm) + '</span>' : '')
+        + '<span class="r6vacst">' + (used ? '이미 선택됨' : '추가') + '</span></button>';
+    }
+    ac.innerHTML = h; ac.hidden = false;
+  }
+  function pickAddName(nm) {
+    if (!nm) return;
+    var slot = pickSlotOf(nm), free = pickFreeSlot();
+    if (slot >= 0) { note02(dispName(nm) + ' — 이미 파티원으로 선택된 캐릭터입니다'); return; }
+    if (free < 0) { note02('파티원은 4명까지 선택할 수 있습니다 — 비우기로 초기화하세요'); return; }
+    ST.psel[free] = nm;
+    var inp = $('r6v-pq'); if (inp) inp.value = '';
+    ST.pq = '';
+    syncPickSel(); renderParty();
+    note02(dispName(nm) + ' — ' + (free + 1) + '번 파티원으로 추가');
+  }
   function renderParty() {
     if (!TAB) return;
     fillPick();
@@ -654,6 +749,7 @@
     var own = ownedInfo(), useOwn = ST.own && own.size > 0;
     var hint = document.querySelector('#panel-n .r6vnote'); if (hint) hint.hidden = !(ST.own && own.size === 0);
     renderRows(rows, $('r6v-pbody'), $('r6v-pcards'), useOwn);
+    try { renderPickAC(); } catch (e) {}
   }
 
   /* ══════════════ 버전별 명함 랭킹 ══════════════ */
@@ -796,7 +892,7 @@
 
   /* ── 근거 .webp 라이트박스 (누른 순간에만 해당 근거 1장 로딩 · 프리페치 0) ──
      r67 (2026-12-27 #57194 Part B-3·4 · #57296):
-      · ‹ › 좌우 화살표 버튼과 좌우 이동(lbStep · ArrowLeft/Right) 제거 — 닫기 ✕ · Escape · 배경 클릭 닫기는 유지.
+      · 좌우 화살표 버튼과 좌우 이동(lbStep · ArrowLeft/Right) 제거 — 닫기 ✕ · Escape · 배경 클릭 닫기는 유지(r68: 잔존 코드·CSS 0 확인).
       · 다른 막대를 누르면 이전 src 를 먼저 비우고(opacity 0) 새 이미지를 load 완료 뒤 표시(잔상 0).
       · lbClose 에서도 src 를 비워 메모리·잔상·비동기 로드를 정리한다. */
   var LB = null;
@@ -835,8 +931,19 @@
     img.removeAttribute('src');
     img.style.opacity = '0';
     img.alt = cur.x.pk + ' · ' + s.bosses[bossIdx] + ' 근거';
+    var evFile = 's' + shot + '.webp';
     img.onload = function () { try { img.style.opacity = '1'; } catch (e) {} };
-    img.src = EV_DIR + 's' + shot + '.webp';           /* ← 클릭 순간에만 해당 1장 로딩 */
+    /* r68 (2026-12-27 #57562-3) — 화면용 압축본(ranking_evidence_disp/) 우선 로드.
+       없음(404)·실패(onerror)면 원본(ranking_evidence/)으로 1회만 폴백한다(무한 루프 방지: data-ev-fb="1" 플래그). */
+    img.onerror = function () {
+      try {
+        if (img.getAttribute('data-ev-fb') === '1') { img.style.opacity = '1'; return; }   /* 원본도 실패 → 재시도 없음 */
+        img.setAttribute('data-ev-fb', '1');
+        img.src = EV_DIR + evFile;
+      } catch (e) {}
+    };
+    img.removeAttribute('data-ev-fb');
+    img.src = EV_DIR_DISP + evFile;                    /* ← 클릭 순간에만 해당 1장 로딩(압축본 → 실패 시 원본 1회) */
     d.querySelector('#rk-lb-title').textContent = cur.x.rk + '위 · ' + s.bosses[bossIdx] + ' · ' + n1(cur.c[3]) + '만';
     var cap = '파티 — ' + String(cur.c[4] || '').split('|').join(' · ') + ' · 딜러 ' + (cur.c[5] || '—') + ' · 근거 카드 ' + (cur.c[6] === 1 ? '(검토 표시 있음)' : '')
       + ' · <a href="' + esc(s.board.url || '') + '" target="_blank" rel="noopener noreferrer">원본 영상(Bilibili) ↗</a>';
@@ -1459,7 +1566,8 @@
       }
       var seg = t.closest('[data-rkshot]');
       if (seg) { lbShow(seg.getAttribute('data-rkshot'), Number(seg.getAttribute('data-rkboss')) || 0); return; }
-      if (t.closest('#r6v-pclr')) { ST.psel = ['', '', '', '']; fillPick(); renderParty(); return; }
+      var acit = t.closest('#r6v-pac .r6vacit'); if (acit) { var anm = acit.getAttribute('data-nm'); if (anm) pickAddName(anm); return; }
+      if (t.closest('#r6v-pclr')) { ST.psel = ['', '', '', '']; syncPickSel(); hidePickAC(); renderParty(); return; }
     });
     document.addEventListener('change', function (e) {
       var t = e.target;
@@ -1472,7 +1580,7 @@
       var t = e.target;
       if (!t || !t.id) return;
       if (t.id === 'r6v-q') { ST.q = t.value || ''; if (curTab() === 'r') renderBoss(); }
-      else if (t.id === 'r6v-pq') { ST.pq = t.value || ''; if (curTab() === 'n') renderParty(); }
+      else if (t.id === 'r6v-pq') { ST.pq = t.value || ''; if (curTab() === 'n') { renderParty(); renderPickAC(); } }
     });
   }
 

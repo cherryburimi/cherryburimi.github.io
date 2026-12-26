@@ -5212,7 +5212,7 @@ html.r64open,html.r64open body{overflow:hidden}
 .r6vpick{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:2px 0 8px}
 .r6vpick .r6vslab{font-family:var(--f-mono);font-size:11px;color:var(--tx-faint)}
 .r6vpick select{flex:1 1 90px;min-width:0;min-height:30px;border:1px solid var(--line-soft);border-radius:6px;background:var(--panel);color:var(--tx);font-family:var(--f-body);font-size:12px;padding:2px 4px}
-.r6vpick .r6vclr{min-height:30px;padding:3px 9px;border:1px solid var(--line);border-radius:6px;background:var(--panel2);color:var(--tx-dim);font-size:11.5px;cursor:pointer}
+.r6vsearchrow .r6vclr{flex:none;min-height:42px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel2);color:var(--tx-dim);font-family:var(--f-body);font-size:13px;font-weight:700;white-space:nowrap;cursor:pointer}
 /* 버전별 명함 랭킹 */
 .rkvctl{display:flex;align-items:center;gap:6px;margin:8px 0 6px}
 .rkseg{display:inline-flex;border:1px solid var(--line-hard);border-radius:7px;overflow:hidden;flex:none}
@@ -5309,6 +5309,23 @@ html.r64open,html.r64open body{overflow:hidden}
   .rkvctl{flex-wrap:nowrap}
   .rkbbtn .rkbtxt{font-size:10.5px}
 }
+</style>
+<style id="r68css">
+/* r68 (2026-12-27 #57562) — 04 MMR 카드 목록: 화면 밖 카드는 레이아웃·페인트를 건너뛴다(content-visibility).
+   첫 40행 뒤 나머지 이어 그리기 시간 단축(1,516행 이어 그리기 11.3s→3.3s · Slow4G CPU4×). DOM 문자열·행 수·순서는 그대로. */
+#mmr-v6 .mv6card{content-visibility:auto;contain-intrinsic-size:auto 78px}
+/* r68 (2026-12-27 #57603 · r68b #57770/#57795) — 02 파티별: '파티원' 라벨 제거 + 검색칸·비우기 버튼 390px 한 줄 정렬 + 이름/별칭 자동완성 목록(클릭으로 추가) */
+.r6vsearchrow{display:flex;align-items:stretch;gap:6px;margin:4px 0 6px}
+.r6vsearchrow .mv6search{flex:1 1 auto;min-width:0;margin:0}
+.r6vsearchrow .r6vclr:active{background:var(--panel3)}
+.r6vac{margin:-2px 0 8px;border:1px solid var(--line-soft);border-radius:8px;background:var(--panel);overflow:hidden}
+.r6vac[hidden]{display:none}
+.r6vac .r6vacit{display:flex;align-items:center;gap:8px;width:100%;min-height:40px;padding:6px 10px;border:0;border-bottom:1px solid var(--line-soft);background:transparent;color:var(--tx);font-family:var(--f-body);font-size:13px;text-align:left;cursor:pointer}
+.r6vac .r6vacit:last-child{border-bottom:0}
+.r6vac .r6vacit .r6vacnm{font-weight:700}
+.r6vac .r6vacit .r6vacal{font-size:11.5px;color:var(--tx-faint)}
+.r6vac .r6vacit .r6vacst{margin-left:auto;font-size:11px;color:var(--gold-hi);white-space:nowrap}
+.r6vac .r6vacit[disabled]{opacity:.45}
 </style>
 
 </head>
@@ -5778,14 +5795,16 @@ html.r64open,html.r64open body{overflow:hidden}
     </div>
     <p class="r6vnote" hidden>01 보유에서 내 캐릭터를 선택하면 만들 수 있는 파티를 골라 드려요</p>
     <div class="r6vpick" id="r6v-pick" role="group" aria-label="파티원으로 보기">
-      <span class="r6vslab">파티원</span>
       <select data-pslot="0" aria-label="파티원 1"><option value="">파티원 1</option></select>
       <select data-pslot="1" aria-label="파티원 2"><option value="">파티원 2</option></select>
       <select data-pslot="2" aria-label="파티원 3"><option value="">파티원 3</option></select>
       <select data-pslot="3" aria-label="파티원 4"><option value="">파티원 4</option></select>
-      <button type="button" class="r6vclr" id="r6v-pclr">비우기</button>
     </div>
-    <label class="mv6search"><span class="mv6slab">검색</span><input id="r6v-pq" type="search" inputmode="search" autocomplete="off" spellcheck="false" placeholder="파티 · 캐릭터 이름 검색 (예: 릴리아)"></label>
+    <div class="r6vsearchrow">
+      <label class="mv6search"><span class="mv6slab">검색</span><input id="r6v-pq" type="search" inputmode="search" autocomplete="off" spellcheck="false" placeholder="이름·별칭 검색 (예: 마녀 릴리아)"></label>
+      <button type="button" class="r6vclr" id="r6v-pclr" aria-label="선택한 파티원 1~4 비우기">비우기</button>
+    </div>
+    <div class="r6vac" id="r6v-pac" role="listbox" aria-label="캐릭터 이름·별칭 자동완성" hidden></div>
     <div class="mv6cards" id="r6v-pcards"></div>
     <div class="mv6wrap"><table class="mv6tbl" id="r6v-ptbl"><thead><tr><th>#</th><th>4인 조합</th><th>계열</th><th>점수</th><th>표본</th><th>데미지 비율</th><th class="r6vthv">영상</th></tr></thead><tbody id="r6v-pbody"></tbody></table></div>
     <p class="r6vfoot">※ 파티(4인 조합) 1개 = 1줄의 최고 기록입니다. · 파티원을 고르면 그 캐릭터를 모두 포함하는 파티만 보입니다. · 자동·수동 기록을 나누지 않습니다.</p>
@@ -6530,12 +6549,14 @@ html.r64open,html.r64open body{overflow:hidden}
   window.R64V = { html: html, open: openSheet, close: closeSheet };
 })();
 </script>
-<script id="r67lazyjs">
-/* r67 (2026-12-27 성능 최적화 Phase 1 A-1) — 첫 화면(01)에 필요 없는 외부 JS 17개를 해당 탭 첫 진입 때 동적 로드한다.
-   · r그룹(02 레이드 r/n/rk): sample.js · damage_share_map.js · ranking_specimens.js · tab02v3.js
-   · b그룹(03 이론 b/a/d): v85.js
-   · m그룹(04 비고 x/m): sample.js · r26_ref.js · v14_mmr.js · mmr_v5.js · mmr_v5_1.js · note.js · raidindex.js · cand07.js · exsample.js
-   · 공통(어느 그룹이든 함께): partynames.js
+<script id="r68lazyjs">
+/* r68 (2026-12-27 #57562 · #57583) — 04 첫 진입 즉시 렌더 · 02 유휴 프리로드 · 지연 묶음 세분화.
+   · 04 비고 MMR(x)은 의존 0인 MMR v6 표·카드 첫 40행을 클릭 즉시 그리고(setTab → window.__m6Go),
+     지연 묶음은 핵심(m: v14_mmr · cand07)만 먼저 받는다. 나머지(mv: mmr_v5·mmr_v5_1 / s: sample /
+     mn: r26_ref·note·raidindex·exsample)는 이어 그리기가 끝난 뒤 쉬는 시간에 백그라운드로 받는다.
+   · 02 레이드(r: sample·damage_share_map·ranking_specimens·tab02v3)는 01 보유 그리드(142카드)가
+     완전히 그려진 뒤에만 requestIdleCallback(폴백 setTimeout)으로 백그라운드 프리로드한다(그 전 요청 0).
+   · b그룹(03 이론 b/a/d): v85.js. 공통(어느 그룹이든 함께): partynames.js.
    파일 내용·데이터는 무수정. 이미 로드된 파일은 다시 요청하지 않는다. 삽입 순서 = 실행 순서(async=false). */
 (function(){
   'use strict';
@@ -6543,10 +6564,13 @@ html.r64open,html.r64open body{overflow:hidden}
   var GROUPS = {
     r: ['sample.js', 'damage_share_map.js', 'ranking_specimens.js', 'tab02v3.js'],
     b: ['v85.js'],
-    m: ['sample.js', 'r26_ref.js', 'v14_mmr.js', 'mmr_v5.js', 'mmr_v5_1.js', 'note.js', 'raidindex.js', 'cand07.js', 'exsample.js']
+    m: ['v14_mmr.js', 'cand07.js'],
+    mv: ['mmr_v5.js', 'mmr_v5_1.js'],
+    s: ['sample.js'],
+    mn: ['r26_ref.js', 'note.js', 'raidindex.js', 'exsample.js']
   };
   var COMMON = ['partynames.js'];
-  function groupOf(id){ return id==='r' || id==='n' || id==='rk' ? 'r' : (id==='b' || id==='a' || id==='d' ? 'b' : (id==='x' || id==='m' ? 'm' : '')); }
+  function groupOf(id){ return id==='r' || id==='n' || id==='rk' ? 'r' : (id==='b' || id==='a' || id==='d' ? 'b' : (id==='x' ? 'm' : (id==='m' ? 'mn' : ''))); }
   var loaded = {}, ready = {}, waiting = {}, callbacks = {};
   function loadList(files, done){
     var pending = files.length;
@@ -6569,12 +6593,17 @@ html.r64open,html.r64open body{overflow:hidden}
        (지연 로드로 DCL 의 wireDom 재작성 시점을 놓쳤을 때). #data 는 ssot.js 가 이미 1회 완료 → 무작업. */
     try { if (window.SSOT && SSOT.wireDom) SSOT.wireDom(); } catch (e) {}
     if (group === 'm') {
-      /* v14 MMR 오버라이드: 로드 직후 #data 공유 캐시(window.__D__)에 적용하던 것을 이 시점에 한다. */
+      /* v14 MMR 오버라이드: 로드 직후 #data 공유 캐시(window.__D__)에 적용한다(이 뒤 renderX 가 07 순위 표를 그린다). */
       try { if (window.V14Apply && window.__D__) window.V14Apply(window.__D__); } catch (e) {}
+    } else if (group === 'mv') {
       /* 07 MMR v5 상세 블록(DCL init 이 MMRV5 부재로 비어 있음)을 다시 그린다. */
       try { if (typeof window.__mmrV5Init === 'function') window.__mmrV5Init(); } catch (e) {}
+    } else if (group === 'mn') {
       /* 미채택 표본 목록(exsample.js)이 이미 펼쳐져 있으면 지연 로드 후 다시 그린다. */
       try { if (typeof window.__exRe === 'function') window.__exRe(); } catch (e) {}
+    } else if (group === 's') {
+      /* r68 — sample.js(#sampleData)가 뒤늦게 도착하면 07 순위 표의 (표본 N건) 배지를 다시 그려 최종 DOM 을 같게 맞춘다. */
+      try { if (typeof window.__apRe === 'function') window.__apRe(); } catch (e) {}
     }
   }
   function ensure(group, cb){
@@ -6592,11 +6621,43 @@ html.r64open,html.r64open body{overflow:hidden}
     });
     return false;
   }
+  function idle(fn, timeout){
+    try { if (window.requestIdleCallback) { window.requestIdleCallback(fn, { timeout: timeout || 2000 }); return; } } catch (e) {}
+    setTimeout(fn, 60);
+  }
+  /* r68 — 04 이어 그리기가 끝난 뒤 보조 묶음(mv·s·mn)을 쉬는 시간에 받는다(첫 40행·이어 그리기에는 끼어들지 않는다). */
+  var bgStarted = 0;
+  function schedBg(){
+    if (bgStarted) return; bgStarted = 1;
+    idle(function(){ ensure('mv', null); }, 1500);
+    idle(function(){ ensure('s', null); ensure('mn', null); }, 2500);
+  }
+  /* r68 (#57583-1) — 02 유휴 프리로드는 01 보유 그리드(142카드)가 완전히 그려진 뒤에만 시작한다.
+     renderOwn 이 innerHTML 을 넣은 직후 __r68OwnReady 를 부르고, 여기서 카드 수를 확인한 다음에만 스케줄한다.
+     그 전에는 02 파일을 절대 요청하지 않는다. 이미 02 를 열었거나 로드한 상태면 아무 일도 하지 않는다. */
+  var bg02 = 0;
+  function afterOwnGrid(){
+    if (bg02) return;
+    try {
+      var g = document.getElementById('own-grid');
+      if (!g || g.querySelectorAll('.owncard').length < 142) return;   /* 01 그리드 142카드 확인 전에는 요청 금지 */
+      if (ready.r || waiting.r) { bg02 = 1; return; }
+      bg02 = 1;
+      idle(function(){
+        /* 쉬는 시간에도 01 그리드가 유지된 상태일 때만 02 자료를 받는다 */
+        var g2 = document.getElementById('own-grid');
+        if (g2 && g2.querySelectorAll('.owncard').length >= 142 && !ready.r) ensure('r', null);
+      }, 2500);
+    } catch (e) {}
+  }
+  window.__r68OwnReady = afterOwnGrid;
   window.__lazyTab = {
     groupOf: groupOf,
     needed: function(id){ return !!groupOf(id); },
     ready: function(id){ var g = groupOf(id); return !g || !!ready[g]; },
     ensure: ensure,
+    schedBg: schedBg,
+    preload02: afterOwnGrid,
     status: function(){ return { ready: Object.keys(ready), waiting: Object.keys(waiting), loaded: Object.keys(loaded) }; }
   };
 })();
@@ -15388,6 +15449,8 @@ function renderOwn(){
       +'</div>';
   }
   $('#own-grid').innerHTML=h;
+  /* r68 (#57583-1) — 01 보유 그리드(142카드)가 그려진 뒤에만 02 유휴 프리로드를 스케줄한다(그 전 요청 0). */
+  try{ if(typeof window.__r68OwnReady==='function') window.__r68OwnReady(); }catch(e){}
   partyHTML();
 
   var total=OWN.chars.length;
@@ -17581,6 +17644,9 @@ function renderX(){
     '4인 고정 파티 단위 · 4단계 결측 보정 · 셀 앵커 비율 · 버전 3보스 합산 Z-score(K=200) · 최신성 λ 0.25 · 신뢰도 κ MMR (MMR v6.1 · 2026-12-09 체리부리미님 사양)',
     '수동·자동 비율은 보유 기록과 같은 기기 저장소에 남습니다 — 앱을 다시 열어도 유지됩니다.'].map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('');
 }
+/* r68 (2026-12-27 #57562) — sample.js(#sampleData)가 지연 로드로 뒤늦게 도착하면 07 순위 표(apCoverBadge 표본 수)를 다시 그린다.
+   한 번 그린 표가 있을 때만(04 MMR 을 연 적이 있을 때만) 다시 그리며, 최종 DOM 은 sample.js 가 먼저 있던 경우와 같다. */
+try { window.__apRe = function () { try { var tb=document.getElementById('ap-rank'); if (tb && tb.children.length) { _SMPEV=null; AP_SIG=''; renderX(); } } catch (e) {} }; } catch (e) {}
 function apBindControls(){
   var lo=document.getElementById('ap-lovonly');
   if(lo) lo.onclick=function(){
@@ -18376,6 +18442,12 @@ function setTab(id, quiet, opt){
       });
     }
   }catch(e){}
+  /* r68 (2026-12-27 #57562) — 04 MMR(x)은 지연 모듈 의존이 0인 MMR v6 표·카드 첫 40행을 클릭 즉시 그린다. */
+  if(id==='x'){
+    try{ if(typeof window.__m6Go==='function') window.__m6Go(); }catch(e){}
+    /* r68 — 핵심 모듈(v14_mmr·cand07)을 기다리는 동안 07 순위 표 자리에 상태 안내를 둔다(빈 화면 방지). renderX 가 채우면 사라진다. */
+    if(_lzDelay){ try{ var _ar=document.getElementById('ap-rank'); if(_ar && !_ar.children.length) _ar.innerHTML='<p class="tnote" id="ap-loading" role="status">07 MMR 순위를 불러오는 중입니다…</p>'; }catch(e){} }
+  }
   CURTAB=id;
   try{ document.body.setAttribute('data-curtab', id); }catch(e){}
   placeDmode();
@@ -21592,6 +21664,8 @@ try {
   function m6Active() { try { var p = document.getElementById('panel-x'); return !!(p && p.getAttribute('data-active') === '1'); } catch (e) { return false; } }
   function ensureM6() { if (M6_DONE) return; M6_DONE = 1; m6Render(); }
   try { window.__m6 = function () { return { gen: M6_GEN, seq: M6_RENDERED_SEQ, done: (M6_GEN > 0 && M6_RENDERED_SEQ === M6_GEN), idle: !!M6_IDLE }; }; } catch (e) {}
+  /* r68 (2026-12-27 #57562) — 04 MMR 첫 40행 즉시 렌더 진입점(setTab → __m6Go). 지연 모듈 의존 0. */
+  try { window.__m6Go = function () { try { ensureM6(); } catch (e) {} }; } catch (e) {}
 
   function m6Render() {
     var P = window.MMRV61 || null, U = window.MMRV61_UN || null;
@@ -21695,8 +21769,11 @@ try {
       if (ri < rowsAll.length || ui < unkRows.length) { M6_IDLE = setTimeout(chunkStep, 0); return; }
       M6_IDLE = 0;
       M6_RENDERED_SEQ = gen;
+      /* r68 (#57562) — 이어 그리기 완료 → 보조 묶음(mv·s·mn)을 쉬는 시간에 백그라운드로 받는다. */
+      try { if (window.__lazyTab && window.__lazyTab.schedBg) window.__lazyTab.schedBg(); } catch (e) {}
     }
-    if (rowsAll.length || unkRows.length) chunkStep(); else M6_RENDERED_SEQ = gen;
+    if (rowsAll.length || unkRows.length) chunkStep();
+    else { M6_RENDERED_SEQ = gen; try { if (window.__lazyTab && window.__lazyTab.schedBg) window.__lazyTab.schedBg(); } catch (e) {} }
   }
 
   function m6Bind() {
@@ -21720,11 +21797,11 @@ try {
     /* r67 (2026-12-27 성능 A-3) — DOMContentLoaded 에서 m6Render(7.15MB innerHTML)를 즉시 실행하지 않는다.
        04 비고(MMR)를 처음 열 때 __tabHooks → ensureM6() 가 나눠 그린다(01 첫 화면 독립 동작).
        init 시점에 이미 04 가 열려 있으면(직접 진입 등) 그때만 바로 그린다. */
-    if (m6Active() && (!window.__lazyTab || window.__lazyTab.ready('x'))) ensureM6();
+    /* r68 (2026-12-27 #57562) — m6Render 는 지연 모듈 의존이 없어, 04 가 열려 있으면(직접 진입 포함) DCL 에서 바로 첫 40행을 그린다. */
+    if (m6Active()) ensureM6();
     if (!window.__tabHooks) window.__tabHooks = [];
     window.__tabHooks.push(function (id) {
       if (id !== 'x') return;
-      if (window.__lazyTab && !window.__lazyTab.ready('x')) return;
       try { ensureM6(); } catch (e) {}
       try { if (typeof window.__cand07Ensure === 'function') window.__cand07Ensure(); } catch (e) {}
     });
