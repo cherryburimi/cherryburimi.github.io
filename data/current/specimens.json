@@ -180992,8 +180992,8 @@
    "sample_type": "bili_card_r3",
    "server": "CN",
    "version": "4.0",
-   "raid_name": "태양의 충신",
-   "boss_name": "태양의 충신",
+   "raid_name": "신앙의 이동·Ⅱ형",
+   "boss_name": "신앙의 이동·Ⅱ형",
    "dealer_afflatus_hit": null,
    "dealer_afflatus_status": "UNVERIFIED",
    "mode": "자동",
@@ -277731,12 +277731,12 @@
    "version_evidence": {
     "source_url": "https://www.youtube.com/watch?v=zlTSI29rzhw",
     "method": "CLEAR_TIME",
-    "basis": "결과창 클리어 시각 2024-04-13 14:25:12 + 보스 심연의 어둠(1.4)",
+    "basis": "결과창 클리어 시각 2024-04-13 14:25:12 + 보스 늪의 괴물(1.4)",
     "clear_time": "2024-04-13 14:25:12"
    },
-   "version_basis": "결과창 클리어 시각 2024-04-13 14:25:12 + 보스 심연의 어둠(1.4)",
+   "version_basis": "결과창 클리어 시각 2024-04-13 14:25:12 + 보스 늪의 괴물(1.4)",
    "raid_name": null,
-   "boss_name": "심연의 어둠",
+   "boss_name": "늪의 괴물",
    "mode": "수동",
    "rank": null,
    "total_damage": 1308118,
@@ -299203,9 +299203,9 @@
     {
      "slot_no": 4,
      "character_id": null,
-     "character_name": "파투투",
-     "character_name_cn": "图图石子",
-     "position": "탱커",
+     "character_name": "로페라",
+     "character_name_cn": "洛佩拉",
+     "position": "서폿",
      "euphoria_state": "BASE",
      "euphoria_status": "VERIFIED",
      "euphoria_evidence": "결과창 t=2043.0s 및 tab08 출시일 대조"
@@ -487564,7 +487564,7 @@
    "members": [
     {
      "slot_no": 1,
-     "character_name": "곡랑",
+     "character_name": "스파토데아",
      "position": "딜러",
      "euphoria_state": "BASE",
      "euphoria": "BASE",
@@ -487585,7 +487585,7 @@
     },
     {
      "slot_no": 2,
-     "character_name": "6",
+     "character_name": "네크롤로지스트",
      "position": "서폿",
      "euphoria_state": "BASE",
      "euphoria": "BASE",
@@ -585549,7 +585549,7 @@
     },
     {
      "slot_no": 2,
-     "character_name": "이졸데",
+     "character_name": "피클즈",
      "position": "서폿",
      "level": null,
      "insight": null,

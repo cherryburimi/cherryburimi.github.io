@@ -1891,7 +1891,7 @@ body[data-view="graph"] #graph-view{display:block}
 body[data-view="graphinline"] #ice-mn,body[data-view="graphinline"] #ice-rd,
 body[data-view="graphinline"] #icecards-mn,body[data-view="graphinline"] #icecards-rd,
 body[data-view="graphinline"] .iceswitch{display:none}
-/* T-A1 — 04(아이스후드)는 그래프 보기에서도 카드 목록과 카드/표 전환을 남긴다.
+/* T-A1 — 04(Icehood)는 그래프 보기에서도 카드 목록과 카드/표 전환을 남긴다.
    표 보기(.subpanel[data-iceview="table"])일 때는 카드가 숨는다(기존 규칙이 더 구체적).
    그래프 모드에서 '카드로 보기'가 빈 화면이 되던 경로를 없앤다. */
 body[data-view="graphinline"] #icecards-mn,body[data-view="graphinline"] #icecards-rd{display:flex}
@@ -2181,7 +2181,7 @@ footer.pfoot .sig{margin:0}
         { "@type": "Question", "name": "레이드 보스별 추천 파티는 어떻게 보나요?", "acceptedAnswer": { "@type": "Answer", "text": "보스별 보기에서 보스마다 추천 파티 순위를 확인할 수 있습니다. 보스별 기록과 3보스 합산 랭킹을 함께 보여주고, '보유 캐릭터로 구성 가능한 조합만' 필터를 켜면 지금 가진 캐릭터로 만들 수 있는 조합만 골라볼 수 있습니다." } },
         { "@type": "Question", "name": "친구 파티를 대신 짜줄 수 있나요?", "acceptedAnswer": { "@type": "Answer", "text": "네. 테스트 프로필을 쓰세요. 테스트 프로필은 저장되지 않고 새로 열면 0명에서 시작하는 일회용 시트라서, 다른 사람의 보유 목록을 넣고 파티를 짜준 뒤 닫으면 본계 기록은 그대로 유지됩니다." } },
         { "@type": "Question", "name": "리버스 1999 최강 덱은 무엇인가요?", "acceptedAnswer": { "@type": "Answer", "text": "버전마다 달라집니다. 이 사이트의 파티 자동완성에서 보유 캐릭터 기준으로 완성된 파티를 확인하거나, DPR 순위에서 일반·레이드·자동전투 환경별로 가장 높은 딜량을 낸 파티 조합을 확인하세요. 0형상 기준이라 누구나 같은 조건에서 비교할 수 있습니다." } },
-        { "@type": "Question", "name": "DPR 순위는 어떤 기준으로 계산되나요?", "acceptedAnswer": { "@type": "Answer", "text": "전원 0형상(0돌파), 의지 최적(증폭 최대) 기준입니다. 공명(조율)은 탭마다 다릅니다 — 02 명함 레이드 랭킹·03 명함 DPR(폭우과산일기)은 공명 10, 04 명함 수동 DPR의 4.1~·레이드 표(아이스후드)와 05 풀형상(기린Kt)은 공명 15입니다(04의 일반 ~4.0 표는 공명 10). 적 스탯(방어력, 치명타 방어, 피해 감소 등)은 일반 환경과 레이드 환경, 그리고 탭별 라운드(10턴/15턴 등)에 따라 다르게 적용되므로 각 표 상단의 「육성 기준」·적 스탯 표기를 확인해 주세요." } },
+        { "@type": "Question", "name": "DPR 순위는 어떤 기준으로 계산되나요?", "acceptedAnswer": { "@type": "Answer", "text": "전원 0형상(0돌파), 의지 최적(증폭 최대) 기준입니다. 공명(조율)은 탭마다 다릅니다 — 02 명함 레이드 랭킹·03 명함 DPR(暴雨科算日记)은 공명 10, 04 명함 수동 DPR의 4.1~·레이드 표(Icehood)와 05 풀형상(麒麟Kt)은 공명 15입니다(04의 일반 ~4.0 표는 공명 10). 적 스탯(방어력, 치명타 방어, 피해 감소 등)은 일반 환경과 레이드 환경, 그리고 탭별 라운드(10턴/15턴 등)에 따라 다르게 적용되므로 각 표 상단의 「육성 기준」·적 스탯 표기를 확인해 주세요." } },
         { "@type": "Question", "name": "자동전투 덱은 어떻게 고르나요?", "acceptedAnswer": { "@type": "Answer", "text": "자동전투 환경 DPR 탭에서 순위를 확인하세요. 수동 조작이 필요한 사이클 파티는 자동전투에서 순위가 떨어질 수 있어, 자동전투용 덱은 자동 DPR 순위를 기준으로 고르는 것이 좋습니다." } },
         { "@type": "Question", "name": "데이터는 언제 업데이트되나요?", "acceptedAnswer": { "@type": "Answer", "text": "새 버전·신규 캐릭터가 나올 때마다 판본을 확인해 업데이트합니다. 각 표 상단의 판본 표기를 보면 데이터 기준 버전을 알 수 있습니다." } }
       ]
@@ -4189,8 +4189,10 @@ footer.pfoot .sig,.pfoot .sigmeta{font-size:11px}
 #mmr-v6 .mv6cch{min-width:0;display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center}
 #mmr-v6 .mv6cf{position:relative;display:block;width:46px;height:46px}
 #mmr-v6 .mv6cf .m7fi{width:100%;height:100%}
-#mmr-v6 .mv6cch.dealer .mv6cf::after{content:"";position:absolute;right:-2px;top:-2px;width:10px;height:10px;border-radius:50%;background:var(--gold);border:2px solid var(--panel);z-index:2}
-#mmr-v6 .mv6cfn{display:block;width:100%;font-size:11px;line-height:1.25;font-weight:500;color:var(--tx);word-break:keep-all;overflow-wrap:anywhere}
+/* r66b — 딜러 점(•) 제거 (#56742): 04·02 모두 딜러 점 없음 */
+/* r66c — 이름 1줄 보장 (#56868) */
+#mmr-v6 .mv6cfn{display:block;width:100%;font-size:10px;line-height:1.3;font-weight:500;color:var(--tx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+#mmr-v6 .mv6cfn.lg{font-size:9px;letter-spacing:-.02em}
 #mmr-v6 .mv6cch.dealer .mv6cfn{font-weight:700;color:var(--gold-hi)}
 
 /* 07 첫 화면: 헤드 한 줄로 */
@@ -4635,7 +4637,7 @@ nav.subnav .subtab2:focus-visible{outline:1px solid var(--gold);outline-offset:2
 .m7st.e1,.v61st.e1,.avst.e1{color:var(--clr-normal);border-color:var(--clr-normal);background:var(--clr-normal-soft)}
 .m7st.e2,.v61st.e2,.avst.e2{color:var(--gold-hi);border-color:var(--gold);background:var(--panel)}
 .m7st.eN,.v61st.eN,.avst.eN{color:var(--tx-dim);border-style:dashed}
-#mmr-v6 .mv6cf .m7st.ov{position:absolute;right:-3px;bottom:-1px;margin:0;z-index:2;box-shadow:0 0 0 1px var(--panel);pointer-events:none;padding:0 3px;border-radius:5px;border:1px solid var(--line-hard);background:var(--panel);font-size:11px}
+#mmr-v6 .mv6cf .m7st.ov{position:absolute;right:-3px;top:-3px;margin:0;z-index:2;box-shadow:0 0 0 1px var(--panel);pointer-events:none;padding:0 3px;border-radius:5px;border:1px solid var(--line-hard);background:var(--panel);font-size:11px}
 #mmr-v6 .mv6cf .m7st.ov.e1{color:var(--clr-normal);border-color:var(--clr-normal);background:var(--panel)}
 #mmr-v6 .mv6cf .m7st.ov.e2{color:var(--gold-hi);border-color:var(--gold);background:var(--panel)}
 #mmr-v6 .mv6cf .m7st.ov.eN{color:var(--tx-dim);border-style:dashed;background:var(--panel)}
@@ -5099,9 +5101,195 @@ html.r64open,html.r64open body{overflow:hidden}
 <script>/* r61 — FOUC 제거: 본문 파싱 전에 가림 클래스를 즉시 붙이고, 초기화 완료 시 제거. 4초 안전 해제. */
 (function(){var d=document.documentElement;if(!d||!d.classList)return;d.classList.add('booting');setTimeout(function(){try{d.classList.remove('booting');}catch(e){}},4000);})();
 </script>
+<style id="r66css">
+/* r66 — 2026-12-26: 02 레이드 대개편 (보스별 | 파티별 | 버전별 명함 랭킹) · 04 비고 [MMR | 도감]
+   r66b — 2026-12-26 #56742/#56755: 02·04 초상화 통일(역할 테두리색 · 광상 우상단 · 딜러 점 제거)
+          · 02 보스별/파티별 카드를 04 MMR 카드와 같은 골격으로 교체 · 딜 비중 펼치기(1~4번 전부)
+          · 상단 라벨/설명/범례 제거
+   r66c — 2026-12-26 #56868/#56881: 하단 메타/버튼 줄 삭제 · 초상화 아래 이름 1줄 · 딜 비중 기본 숨김(우측 중간 › 만)
+          · 펼친 딜 비중 칼각 정렬(이름 고정폭 · 막대 좌측 · % 우측) · 버전별 명함 랭킹 그래프 역할 테두리 + 광상/계약 배지 */
+.r6v{margin:2px 0 10px}
+.r6vtabs{display:flex;gap:0;border:1px solid var(--line-hard);border-radius:8px;overflow:hidden;background:var(--panel3)}
+.r6vtabs .r6vt{flex:1 1 0;min-width:0;min-height:36px;padding:6px 4px;border:0;border-right:1px solid var(--line-soft);background:transparent;color:var(--tx-dim);font-family:var(--f-body);font-size:12.5px;font-weight:600;line-height:1.2;cursor:pointer}
+.r6vtabs .r6vt:last-child{border-right:0}
+.r6vtabs .r6vt[aria-selected="true"]{background:var(--gold);color:#fff;font-weight:700}
+.r6vbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0 6px}
+.r6sw{display:inline-flex;align-items:center;justify-content:center;min-height:28px;padding:3px 10px;border:1px solid var(--line);border-radius:7px;background:var(--panel2);color:var(--tx-dim);font-family:var(--f-body);font-size:11.5px;font-weight:600;line-height:1.2;cursor:pointer}
+.r6sw[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#fff;font-weight:700}
+.r6vphoto{margin-left:auto;color:var(--gold-hi);border-color:var(--line-hard);background:var(--panel3)}
+.r6vnote{margin:2px 0 6px;font-size:11.5px;line-height:1.5;color:var(--tx-faint)}
+.r6vempty,.r6v .mv6empty{margin:8px 0;font-size:12px;color:var(--tx-faint)}
+.r6vboss{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;margin:2px 0 8px;padding:6px 10px;border:1px solid var(--line-hard);border-radius:8px;background:var(--panel);color:var(--tx);font-family:var(--f-body);font-size:13px;font-weight:700;text-align:left;cursor:pointer}
+.r6vboss .r6vbi{width:30px;height:30px;flex:none;border-radius:5px;border:1px solid var(--line-soft);background:var(--panel2) center/cover no-repeat}
+.r6vboss .r6vbn{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.r6vboss .r6vbc{color:var(--gold-hi);font-family:var(--f-mono);font-size:11px;white-space:nowrap}
+.r6vboss .r6vbv{font-family:var(--f-mono);font-size:10px;color:var(--tx-faint);border:1px solid var(--line-soft);border-radius:4px;padding:0 4px}
+.r6vboss .r6vcar{color:var(--tx-faint);font-size:11px}
+.r6v .mv6search{display:flex;align-items:center;gap:7px;min-height:42px;margin:6px 0 8px;padding:0 10px;border:1px solid var(--line-soft);border-radius:8px;background:var(--panel)}
+.r6v .mv6slab{flex:none;font-family:var(--f-mono);font-size:11px;color:var(--tx-faint)}
+.r6v .mv6search input{flex:1 1 auto;min-width:0;border:0;background:transparent;color:var(--tx);font:inherit;font-size:14px;line-height:1.4;padding:7px 0;outline:none;-webkit-appearance:none;appearance:none}
+/* ── 02 모바일 카드 — 04 MMR 카드와 같은 골격 ── */
+.r6v .mv6cards{display:none}
+.r6v .mv6card{position:relative;border:1px solid var(--line-soft);border-radius:9px;background:var(--panel);margin:0 0 6px}
+.r6v .mv6csum{display:block;padding:7px 9px;min-height:44px;cursor:default}
+.r6v .mv6card.hasds .mv6csum{padding-right:22px;cursor:pointer}
+.r6v .mv6ctop{display:grid;grid-template-columns:auto auto minmax(0,1fr) 51px;align-items:center;gap:6px}
+.r6v .mv6crk{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:26px;padding:0 5px;border-radius:7px;background:var(--gold);color:#fdf8ec;font-family:var(--f-mono);font-size:12px;font-weight:700;line-height:1}
+.r6v .mv6csc{min-width:0;font-family:var(--f-mono);font-size:16px;font-weight:700;line-height:1.1;color:var(--gold-hi);white-space:nowrap}
+.r6v .mv6ctop .r64vslot{justify-self:end}
+.r6v .mv6cfaces{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-top:6px}
+.r6v .mv6cch{min-width:0;display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center}
+.r6v .mv6cf{position:relative;display:block;width:46px;height:46px}
+.r6v .mv6cf .m7fi{width:100%;height:100%}
+/* r66c — 이름 1줄 보장 (긴 이름은 정식 약칭/작은 폰트/말줄임) */
+.r6v .mv6cfn{display:block;width:100%;font-size:10px;line-height:1.3;font-weight:500;color:var(--tx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+.r6v .mv6cfn.lg{font-size:9px;letter-spacing:-.02em}
+.r6v .mv6cch.dealer .mv6cfn{font-weight:700;color:var(--gold-hi)}
+.r6v .m7fi{position:relative;display:block;overflow:hidden;border-radius:7px;border:1px solid var(--line-soft);background:var(--panel2)}
+.r6v .m7fi img{position:absolute;display:block;max-width:none;width:calc(var(--cols,1) * 100%);height:calc(var(--rows,1) * 100%);left:calc(var(--c,0) * -100%);top:calc(var(--r,0) * -100%)}
+.r6v .m7fi.unk{display:flex;align-items:center;justify-content:center;font-family:var(--f-mono);font-size:16px;font-weight:700;color:var(--gold);border-style:dashed}
+/* 02 — 역할 테두리색: 04 MMR과 같은 규칙(딜러 #d94b4b · 탱커/힐러 #2e8b7d · 서브딜러 #d98b6a · 서폿 --line) */
+.r6v .m7fi[data-role="딜러"]{border-color:#d94b4b;border-width:2px}
+.r6v .m7fi[data-role="탱커"],.r6v .m7fi[data-role="힐러"]{border-color:#2e8b7d;border-width:2px}
+.r6v .m7fi[data-role="서브딜러"]{border-color:#d98b6a;border-width:2px}
+.r6v .m7fi[data-role="서폿"]{border-color:var(--line);border-width:2px}
+/* 02 — 광상 배지: 우상단 (04 MMR과 같은 위치·모양) */
+.r6v .mv6cf .m7st.ov{position:absolute;right:-3px;top:-3px;margin:0;z-index:2;box-shadow:0 0 0 1px var(--panel);pointer-events:none;padding:0 3px;border-radius:5px;border:1px solid var(--line-hard);background:var(--panel);font-size:11px}
+.r6v .mv6cf .m7st.ov.e1{color:var(--clr-normal);border-color:var(--clr-normal);background:var(--panel)}
+.r6v .mv6cf .m7st.ov.e2{color:var(--gold-hi);border-color:var(--gold);background:var(--panel)}
+.r6v .mv6cf .m7st.ov.eN{color:var(--tx-dim);border-style:dashed;background:var(--panel)}
+/* 02 — 계열 배지(04와 같은 모양) */
+.r6v .mv6arch{display:inline-flex;align-items:center;justify-content:center;flex:none;padding:0 5px;border:1px solid rgba(201,168,108,.45);border-radius:3px;font-family:var(--f-disp);font-size:11px;line-height:1.5;font-weight:700;color:var(--gold-hi);background:rgba(201,168,108,.10);white-space:nowrap}
+.r6v .mv6arch.mv6arch-none{border-style:dashed;color:var(--tx-faint);background:transparent;font-weight:400}
+/* 02 — r66c 딜 비중: 기본 숨김 · 데이터 있는 카드만 우측 중간에 은은한 › (탭하면 아래로 펼침) */
+.r6v .mv6csum>.r6vdschev{position:absolute;right:1px;top:50%;transform:translateY(-50%);display:flex;align-items:center;justify-content:center;width:18px;height:34px;margin:0;padding:0;border:0;background:transparent;color:var(--tx-faint);opacity:.62;font-family:var(--f-body);font-size:15px;line-height:1;cursor:pointer}
+.r6v .mv6csum>.r6vdschev span{display:block;transition:transform .15s}
+.r6v .mv6card.dso .mv6csum>.r6vdschev span{transform:rotate(90deg)}
+.r6v .r6vdsopen{display:none;margin-top:5px;padding-top:5px;border-top:1px solid var(--line-soft)}
+.r6v .mv6card.dso .r6vdsopen{display:block}
+.r6v .r6vdsd{margin:0;padding:0}
+.r6v .r6vdsd>summary{display:flex;justify-content:flex-end;align-items:center;min-height:20px;cursor:pointer;list-style:none;color:var(--tx-faint);opacity:.7;font-size:15px;line-height:1}
+.r6v .r6vdsd>summary::-webkit-details-marker{display:none}
+.r6v .r6vdsd>summary span{display:block;transition:transform .15s}
+.r6v .r6vdsd[open]>summary span{transform:rotate(90deg)}
+/* r66c — 펼친 그래프 칼각 정렬: 번호 24 · 이름 96(고정·말줄임) · 막대 1fr(좌측) · % 44(우측 tabular) */
+.r6v .r6vdslist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.r6v .r6vdslist li{display:grid;grid-template-columns:24px 96px minmax(0,1fr) 44px;align-items:center;gap:6px;font-size:11.5px;line-height:1.3}
+.r6v .r6vdsno{font-family:var(--f-mono);font-size:10.5px;color:var(--tx-faint);white-space:nowrap;text-align:left}
+.r6v .r6vdsn{min-width:0;color:var(--tx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}
+.r6v .r6vdsb{display:block;width:100%;height:6px;border-radius:2px;background:rgba(0,0,0,.10);overflow:hidden}
+.r6v .r6vdsb i{display:block;height:100%;border-radius:2px;background:var(--gold)}
+.r6v .r6vdslist .r6vdsp{width:100%;text-align:right;font-family:var(--f-mono);font-size:11px;font-variant-numeric:tabular-nums;font-feature-settings:"tnum";font-weight:700;color:var(--gold-hi);white-space:nowrap}
+.r6v .r6vdslist .r6vdsp.none{color:var(--tx-faint);font-weight:400}
+.r6v .mv6wrap{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line-soft);border-radius:6px}
+.r6v table.mv6tbl{width:100%;min-width:940px;border-collapse:collapse;font-family:var(--f-mono);font-size:11.5px;font-variant-numeric:tabular-nums}
+.r6v table.mv6tbl th,.r6v table.mv6tbl td{padding:4px 5px;border-bottom:1px solid var(--line-soft);text-align:right;white-space:nowrap;vertical-align:middle}
+.r6v table.mv6tbl th{position:sticky;top:0;font-size:11px;font-weight:400;letter-spacing:.03em;color:var(--tx-faint);background:var(--panel3);z-index:1}
+.r6v table.mv6tbl th:nth-child(1),.r6v table.mv6tbl td:nth-child(1){text-align:right;width:34px;color:var(--tx-faint)}
+.r6v table.mv6tbl th:nth-child(2),.r6v table.mv6tbl td:nth-child(2){text-align:left;white-space:normal;font-family:var(--f-body);font-size:11.5px;color:var(--tx);min-width:240px}
+.r6v table.mv6tbl td.mv6rk{color:var(--gold);font-weight:700}
+.r6v table.mv6tbl td.mv6m{font-weight:700;color:var(--gold-hi);font-size:12px}
+.r6v table.mv6tbl td.mv6m small{font-size:9px;font-weight:400;color:var(--tx-faint);margin-left:1px}
+.r6v table.mv6tbl .mv6dl{display:block;margin-top:1px;font-size:11px;color:var(--tx-faint);white-space:normal}
+.r6v table.mv6tbl td.mv6bgs{text-align:center;white-space:normal;min-width:58px}
+.r6v table.mv6tbl td.r6vdsc{text-align:left;white-space:normal;min-width:250px;vertical-align:middle}
+.r6v table.mv6tbl td.r6vdsc .r6vdsd{margin:0;padding:0;border-top:0}
+.r6v table.mv6tbl td.r6vdsc .r6vdsd[open]>summary{margin-bottom:4px}
+.r6v table.mv6tbl th.r6vthv,.r6v table.mv6tbl td.r6vvcell{width:58px;min-width:58px;text-align:right;white-space:nowrap;vertical-align:top;padding-top:9px}
+.r6v .mv6tfaces{display:inline-flex;align-items:center;gap:3px;margin-right:6px;vertical-align:middle}
+.r6v .mv6tfaces .m7fi{width:32px;height:32px;flex:none;border-radius:5px}
+.r6v .mv6cmbin{display:flex;align-items:center;gap:4px}
+.r6v .mv6tnames{min-width:0}
+.r6v .mv6missn{display:inline-block;margin-left:4px;padding:0 4px;border:1px solid var(--amber-soft);border-radius:3px;font-family:var(--f-mono);font-size:10px;line-height:1.5;color:var(--amber);white-space:nowrap}
+.r6v .mv6none td{padding:10px 8px;text-align:left;font-size:12px;color:var(--tx-faint);white-space:normal}
+.r6vsrc{display:inline-block;padding:1px 6px;border:1px solid var(--line-hard);border-radius:4px;font-family:var(--f-mono);font-size:10.5px;line-height:1.5;color:var(--gold-hi);text-decoration:none;white-space:nowrap}
+.r6vsrc.off{color:var(--tx-faint);border-color:var(--line-soft)}
+.r6vfoot{margin:8px 0 0;font-size:10.5px;line-height:1.6;color:var(--tx-faint);word-break:keep-all;overflow-wrap:anywhere}
+.r6vpick{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:2px 0 8px}
+.r6vpick .r6vslab{font-family:var(--f-mono);font-size:11px;color:var(--tx-faint)}
+.r6vpick select{flex:1 1 90px;min-width:0;min-height:30px;border:1px solid var(--line-soft);border-radius:6px;background:var(--panel);color:var(--tx);font-family:var(--f-body);font-size:12px;padding:2px 4px}
+.r6vpick .r6vclr{min-height:30px;padding:3px 9px;border:1px solid var(--line);border-radius:6px;background:var(--panel2);color:var(--tx-dim);font-size:11.5px;cursor:pointer}
+/* 버전별 명함 랭킹 */
+.rkvctl{display:flex;align-items:center;gap:6px;margin:8px 0 6px}
+.rkseg{display:inline-flex;border:1px solid var(--line-hard);border-radius:7px;overflow:hidden;flex:none}
+.rkseg button{min-height:30px;padding:4px 12px;border:0;background:var(--panel2);color:var(--tx-dim);font-family:var(--f-body);font-size:12px;font-weight:600;cursor:pointer}
+.rkseg button[aria-pressed="true"]{background:var(--gold);color:#fff;font-weight:700}
+.rkvver{flex:1 1 auto;min-width:0;min-height:30px;padding:4px 10px;border:1px solid var(--line-hard);border-radius:7px;background:var(--panel);color:var(--gold-hi);font-family:var(--f-mono);font-size:12.5px;font-weight:700;cursor:pointer}
+.rkvctl .r6vphoto{margin-left:0;flex:none}
+.rkboss3{display:flex;gap:5px;margin:0 0 8px}
+.rkbbtn{flex:1 1 0;min-width:0;display:flex;align-items:center;gap:5px;min-height:42px;padding:4px 6px;border:1px solid var(--line);border-radius:8px;background:var(--panel2);color:var(--tx);font-family:var(--f-body);font-size:11px;font-weight:600;line-height:1.25;text-align:left;cursor:pointer;opacity:.5}
+.rkbbtn[aria-pressed="true"]{opacity:1;border-color:var(--gold);background:var(--panel);box-shadow:0 0 0 1px var(--gold)}
+.rkbbtn .rkbo{width:4px;height:28px;flex:none;border-radius:2px}
+.rkbbtn .rkbtxt{min-width:0;display:flex;flex-direction:column}
+.rkbbtn .rkbno{font-family:var(--f-mono);font-size:9.5px;color:var(--tx-faint);line-height:1.2}
+.rkbbtn .rkbn{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rklist{display:block}
+.rkrow{display:flex;align-items:center;gap:6px;padding:3px 2px;border-bottom:1px solid var(--line-soft)}
+.rkfaces{display:flex;gap:4px;flex:none}
+.rkf{position:relative;width:34px;height:34px;flex:none}
+.rkfi{display:block;width:100%;height:100%;border-radius:5px;border:1px solid var(--line-soft);background-color:var(--panel2);background-repeat:no-repeat}
+.rkfi.unk{border-style:dashed}
+/* r66c — 랭킹 그래프 초상화: 02·04와 같은 역할별 테두리색 (#56881) */
+.rkfi[data-role="딜러"]{border-color:#d94b4b;border-width:2px}
+.rkfi[data-role="탱커"],.rkfi[data-role="힐러"]{border-color:#2e8b7d;border-width:2px}
+.rkfi[data-role="서브딜러"]{border-color:#d98b6a;border-width:2px}
+.rkfi[data-role="서폿"]{border-color:var(--line);border-width:2px}
+/* r66c — 우상단 광상(금) · 좌하단 계약(청) 미니 배지 (rkPhotoCanvas 와 같은 규칙) */
+.rkbdg{position:absolute;z-index:2;pointer-events:none;font-style:normal;font-family:var(--f-mono);font-weight:700;font-size:8px;line-height:1.35;padding:0 2px;border-radius:3px;border:1px solid var(--line-hard);background:var(--panel);color:var(--gold-hi);white-space:nowrap}
+.rkbdg.e1{color:var(--clr-normal);border-color:var(--clr-normal)}
+.rkbdg.e2{color:var(--gold-hi);border-color:var(--gold)}
+.rkbdg.eu{right:-4px;top:-4px}
+.rkbdg.cm{left:-2px;bottom:-3px;color:#3f86b8;border-color:rgba(80,150,210,.75);background:var(--panel)}
+.rkmeta{flex:none;width:82px;text-align:right;line-height:1.15}
+.rkrk{display:block;font-family:var(--f-mono);font-size:10px;color:var(--tx-faint)}
+.rksc{display:block;font-family:var(--f-mono);font-size:12.5px;font-weight:700;color:var(--gold-hi);white-space:nowrap}
+.rkbar{flex:1 1 auto;min-width:60px;display:flex;height:16px;border-radius:3px;overflow:hidden;background:rgba(0,0,0,.07)}
+.rkseg2{display:block;height:100%;border:0;padding:0;cursor:pointer;min-width:3px}
+.rkseg2.s0{background:#4fd1b5}.rkseg2.s1{background:#8fb6ff}.rkseg2.s2{background:#ffa860}
+.rkseg2:hover{filter:brightness(1.08)}
+.rkseg2:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+.rknm{display:none}
+@media (min-width:900px){.rknm{display:block;flex:0 0 210px;font-size:10.5px;color:var(--tx-faint);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+/* 보스·버전 선택 시트 */
+.r6vs{position:fixed;inset:0;z-index:9998;display:flex;align-items:flex-end;justify-content:center}
+.r6vs[hidden]{display:none}
+.r6vs-bd{position:absolute;inset:0;background:rgba(6,8,12,.5)}
+.r6vs-panel{position:relative;width:min(560px,100%);max-height:82vh;overflow:auto;background:var(--panel);border:1px solid var(--line-hard);border-radius:14px 14px 0 0;padding:10px 10px 14px}
+.r6vs-head{display:flex;align-items:center;gap:8px;margin:0 2px 8px}
+.r6vs-head h3{margin:0;font-size:14px}
+.r6vs-head .n{font-family:var(--f-mono);font-size:11px;color:var(--tx-faint);font-weight:400}
+.r6vs-head button{margin-left:auto;min-height:30px;padding:3px 10px;border:1px solid var(--line);border-radius:6px;background:var(--panel2);color:var(--tx);font-size:11.5px;cursor:pointer}
+.r6vs-g{margin:8px 2px 3px;font-family:var(--f-mono);font-size:11px;color:var(--tx-faint)}
+.r6vs-it{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;margin:0 0 5px;padding:5px 8px;border:1px solid var(--line-soft);border-radius:8px;background:var(--panel);color:var(--tx);text-align:left;cursor:pointer}
+.r6vs-it[aria-pressed="true"]{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+.r6vs-it .th{width:34px;height:34px;flex:none;border-radius:6px;border:1px solid var(--line-soft);background:var(--panel2) center/cover no-repeat}
+.r6vs-it .nm{flex:1 1 auto;min-width:0;font-family:var(--f-body);font-size:13px;font-weight:600}
+.r6vs-it .n{display:block;font-family:var(--f-mono);font-size:10.5px;color:var(--tx-faint);font-weight:400}
+.r6vs-it .v{font-family:var(--f-mono);font-size:10px;color:var(--tx-dim);border:1px solid var(--line-soft);border-radius:4px;padding:0 4px}
+@media (min-width:641px){.r6vs{align-items:center}.r6vs-panel{border-radius:14px}}
+/* 근거 .webp 라이트박스 */
+.rk-lb{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(6,8,12,.88);padding:10px}
+.rk-lb[hidden]{display:none}
+.rk-lb-box{max-width:min(1100px,100%);max-height:100%;display:flex;flex-direction:column;gap:6px}
+.rk-lb-head{display:flex;align-items:center;gap:6px;color:#e9e3d6;font-size:13px}
+.rk-lb-head b{flex:1 1 auto;min-width:0;font-size:13px}
+.rk-lb-head button{min-height:34px;padding:4px 10px;border:1px solid #6d685e;border-radius:6px;background:rgba(255,255,255,.06);color:#e9e3d6;font-size:12px;cursor:pointer}
+.rk-lb-img{display:block;width:auto;height:auto;max-width:100%;max-height:calc(100vh - 130px);border-radius:6px;background:#111;margin:0 auto}
+.rk-lb-cap{color:#a1988a;font-size:11.5px;line-height:1.5}
+.rk-lb-cap a{color:#e9cd93}
+@media (max-width:640px){
+  .r6v .mv6cards{display:block}
+  .r6v .mv6wrap{display:none}
+  .r6vpick .r6vslab{flex:0 0 100%}
+  .r6v .r6vpick select{flex:1 1 calc(50% - 6px)}
+  .rkvctl{flex-wrap:nowrap}
+  .rkbbtn .rkbtxt{font-size:10.5px}
+}
+</style>
+
 </head>
 <body>
-<noscript><h2>리버스 1999 파티 조합 추천</h2><p>보유 캐릭터만으로 최강 파티를 자동완성하는 리버스 1999 파티 편성기입니다. 레이드 보스별 추천 파티와 DPR·딜량 순위를 한 번에 비교할 수 있습니다. 이 사이트를 이용하려면 자바스크립트를 켜주세요.</p><p>자바스크립트 없이도 아래 「정적 요약」에서 8개 탭이 무엇을 보여 주는지와 <b>v10.6-r43 판본</b>(표 값은 2026-12-23 r43 스냅샷)의 일반 10턴 총딜 상위 8파티를 표로 볼 수 있습니다. 카드·그래프·필터·정렬과 보유 캐릭터 자동완성은 자바스크립트가 있어야 동작합니다.</p><p>자료 범위: 명함 DPR(폭우과산일기·아이스후드), 풀형상 수동(기린Kt), 레이드 보스별 추천 파티, 실측 표본 3,987행, 4인 고정 파티 MMR 부록입니다.</p><h2>탭별로 보여 주는 것</h2><ul><li><b>01 보유 캐릭터 관리</b> — 가진 캐릭터를 체크하면 만들 수 있는 4인 파티를 점수 순으로 완성합니다. 본계·부계·테스트 프로필을 따로 저장합니다.</li><li><b>02 명함 레이드 랭킹</b> — 4인 파티 통합 레이드 랭킹(4.2~)을 보여 줍니다. 「명함 제한 없음」으로 1,442조합(+ 광상 미확인 226) 전체를 볼 수 있습니다.</li><li><b>03 명함 DPR</b> — 폭우과산일기 평가표입니다. 수동일반(10턴)·수동레이드(15턴)·자동·구간 DPR(3.3·3.2) 하위 탭과 카드·표·그래프 보기가 있습니다.</li><li><b>04 명함 수동 DPR</b> — 아이스후드 판본의 일반·레이드 표를 4.1~ 과 ~4.0으로 나눠 실었습니다. 카드 보기와 표 보기를 오가며 비교합니다.</li><li><b>05 풀형상 수동 DPR</b> — 기린Kt 판본의 전원 5형상 기준 상성·비상성 총피해입니다. 명함(0형상) 표와는 다른 축이라 합치지 않습니다.</li><li><b>06 실측 표본</b> — 공개 영상 결산 화면에서 판독한 레이드 표본 3,987행입니다. 판본·보스·전투방식·상태 필터와 점수·표본 수 정렬이 있습니다.</li><li><b>07 MMR 부록</b> — 4인 고정 파티를 1,000점 기준 MMR과 등급으로 평가합니다. 실측이 있는 칸은 실측을, 없는 칸은 이론·유추값을 쓰고 배지로 표시합니다.</li><li><b>08 비고</b> — 캐릭터의 한·중·영·일 이름과 레이드 보스·묶음 목록, 공식 명칭과 이 사이트 표기의 대조표입니다.</li></ul><h2>계산 기준</h2><p>전원 0형상(0돌파) · 의지 최적(증폭 최대) 기준이고, 공명(조율)은 명함 표가 10, 아이스후드 레이드·기린Kt 풀형상 표가 15입니다. 일반 환경과 레이드 환경은 적 방어·치명타 방어·피해 감소가 달라 같은 표에 섞지 않습니다. 표본이 5건 미만인 조합(N&lt;5)은 통계 판단에서 제외합니다.</p><p>정적 페이지로 파티별 DPR 순위(<a href="https://cherryburimi.github.io/dpr/">/dpr/</a>) · 레이드 보스별 추천 파티(<a href="https://cherryburimi.github.io/raid/">/raid/</a>) · 4인 고정 파티 MMR 순위(<a href="https://cherryburimi.github.io/mmr/">/mmr/</a>)를 따로 두었습니다.</p></noscript>
+<noscript><h2>리버스 1999 파티 조합 추천</h2><p>보유 캐릭터만으로 최강 파티를 자동완성하는 리버스 1999 파티 편성기입니다. 레이드 보스별 추천 파티와 DPR·딜량 순위를 한 번에 비교할 수 있습니다. 이 사이트를 이용하려면 자바스크립트를 켜주세요.</p><p>자바스크립트 없이도 아래 「정적 요약」에서 8개 탭이 무엇을 보여 주는지와 <b>v10.6-r43 판본</b>(표 값은 2026-12-23 r43 스냅샷)의 일반 10턴 총딜 상위 8파티를 표로 볼 수 있습니다. 카드·그래프·필터·정렬과 보유 캐릭터 자동완성은 자바스크립트가 있어야 동작합니다.</p><p>자료 범위: 명함 DPR(暴雨科算日记·Icehood), 풀형상 수동(麒麟Kt), 레이드 보스별 추천 파티, 실측 표본 3,987행, 4인 고정 파티 MMR 부록입니다.</p><h2>탭별로 보여 주는 것</h2><ul><li><b>01 보유 캐릭터 관리</b> — 가진 캐릭터를 체크하면 만들 수 있는 4인 파티를 점수 순으로 완성합니다. 본계·부계·테스트 프로필을 따로 저장합니다.</li><li><b>02 명함 레이드 랭킹</b> — 4인 파티 통합 레이드 랭킹(4.2~)을 보여 줍니다. 「명함 제한 없음」으로 1,442조합(+ 광상 미확인 226) 전체를 볼 수 있습니다.</li><li><b>03 명함 DPR</b> — 暴雨科算日记 평가표입니다. 수동일반(10턴)·수동레이드(15턴)·자동·구간 DPR(3.3·3.2) 하위 탭과 카드·표·그래프 보기가 있습니다.</li><li><b>04 명함 수동 DPR</b> — Icehood 판본의 일반·레이드 표를 4.1~ 과 ~4.0으로 나눠 실었습니다. 카드 보기와 표 보기를 오가며 비교합니다.</li><li><b>05 풀형상 수동 DPR</b> — 麒麟Kt 판본의 전원 5형상 기준 상성·비상성 총피해입니다. 명함(0형상) 표와는 다른 축이라 합치지 않습니다.</li><li><b>06 실측 표본</b> — 공개 영상 결산 화면에서 판독한 레이드 표본 3,987행입니다. 판본·보스·전투방식·상태 필터와 점수·표본 수 정렬이 있습니다.</li><li><b>07 MMR 부록</b> — 4인 고정 파티를 1,000점 기준 MMR과 등급으로 평가합니다. 실측이 있는 칸은 실측을, 없는 칸은 이론·유추값을 쓰고 배지로 표시합니다.</li><li><b>08 비고</b> — 캐릭터의 한·중·영·일 이름과 레이드 보스·묶음 목록, 공식 명칭과 이 사이트 표기의 대조표입니다.</li></ul><h2>계산 기준</h2><p>전원 0형상(0돌파) · 의지 최적(증폭 최대) 기준이고, 공명(조율)은 명함 표가 10, Icehood 레이드·麒麟Kt 풀형상 표가 15입니다. 일반 환경과 레이드 환경은 적 방어·치명타 방어·피해 감소가 달라 같은 표에 섞지 않습니다. 표본이 5건 미만인 조합(N&lt;5)은 통계 판단에서 제외합니다.</p><p>정적 페이지로 파티별 DPR 순위(<a href="https://cherryburimi.github.io/dpr/">/dpr/</a>) · 레이드 보스별 추천 파티(<a href="https://cherryburimi.github.io/raid/">/raid/</a>) · 4인 고정 파티 MMR 순위(<a href="https://cherryburimi.github.io/mmr/">/mmr/</a>)를 따로 두었습니다.</p></noscript>
 <div class="wrap">
 
 <header class="masthead">
@@ -5132,7 +5320,7 @@ html.r64open,html.r64open body{overflow:hidden}
   <nav class="tabs" role="tablist" aria-label="자료 선택">
     <button class="tab" type="button" role="tab" id="tab-o" data-top="o" aria-selected="true"><b>01</b> 보유</button>
     <button class="tab" type="button" role="tab" id="top-r" data-top="r" aria-selected="false"><b>02</b> 레이드</button>
-    <button class="tab" type="button" role="tab" id="top-b" data-top="b" aria-selected="false"><b>03</b> DPR</button>
+    <button class="tab" type="button" role="tab" id="top-b" data-top="b" aria-selected="false"><b>03</b> 이론</button>
     <button class="tab" type="button" role="tab" id="top-m" data-top="m" aria-selected="false"><b>04</b> 비고</button>
   </nav>
   <nav class="subnav" id="sub-tabs" role="tablist" aria-label="하위 메뉴" hidden>
@@ -5141,8 +5329,8 @@ html.r64open,html.r64open body{overflow:hidden}
     <button class="subtab2" type="button" role="tab" id="tab-b" data-tab="b" data-group="b" aria-controls="panel-b" aria-selected="false" hidden>명함</button>
     <button class="subtab2" type="button" role="tab" id="tab-a" data-tab="a" data-group="b" aria-controls="panel-a" aria-selected="false" hidden>명함 수동</button>
     <button class="subtab2" type="button" role="tab" id="tab-d" data-tab="d" data-group="b" aria-controls="panel-d" aria-selected="false" hidden>풀형상 수동</button>
-    <button class="subtab2" type="button" role="tab" id="tab-m" data-tab="m" data-group="m" aria-controls="panel-m" aria-selected="false" hidden>명칭 대조</button>
     <button class="subtab2" type="button" role="tab" id="tab-x" data-tab="x" data-group="m" aria-controls="panel-x" aria-selected="false" hidden>MMR</button>
+    <button class="subtab2" type="button" role="tab" id="tab-m" data-tab="m" data-group="m" aria-controls="panel-m" aria-selected="false" hidden>도감</button>
   </nav>
 </div>
 
@@ -5231,79 +5419,38 @@ html.r64open,html.r64open body{overflow:hidden}
 </section>
 <!-- ───────── 06 실측 표본 (v8.7) ───────── -->
 <section class="panel" id="panel-r" role="tabpanel" aria-labelledby="tab-r" data-r6="1">
-  <p class="apmeta">자료 기준 — 4.1 · 2026-12-05 (레이드 합산랭킹 · 자동 15턴은 2026-12-07)</p>
-  <div class="banner-wrap">
-    <button class="banner-btn" aria-expanded="false" aria-controls="banner-r">
-      <span class="btitle">설명</span>
-      <svg class="caret" width="11" height="7" viewBox="0 0 11 7" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M1 1.5 L5.5 5.6 L10 1.5"/></svg>
-    </button>
-    <div class="banner" id="banner-r" hidden>
-      <ul id="banner-list-r"></ul>
-      <p class="tiny" id="banner-tiny-r"></p>
+  <div class="r6v" data-r6v-panel="boss">
+    <div class="r6vtabs" role="tablist" aria-label="02 레이드 보기">
+          <button type="button" class="r6vt" role="tab" data-r6v="r" aria-selected="true">보스별</button>
+      <button type="button" class="r6vt" role="tab" data-r6v="n" aria-selected="false">파티별</button>
+      <button type="button" class="r6vt" role="tab" data-r6v="rk" aria-selected="false">버전별 명함 랭킹</button>
     </div>
+    <div class="r6vbar" role="group" aria-label="필터 · 사진 저장">
+      <button type="button" class="r6sw" data-r6f="own" aria-pressed="false">내 캐릭터만</button>
+      <button type="button" class="r6sw" data-r6f="p0" aria-pressed="false">명함만</button>
+      <button type="button" class="r6sw r6vphoto" data-r6photo="boss">사진 저장</button>
+    </div>
+    <p class="r6vnote" hidden>01 보유에서 내 캐릭터를 선택하면 만들 수 있는 파티를 골라 드려요</p>
+    <button type="button" class="r6vboss" id="r6v-bossbtn" aria-haspopup="dialog" aria-expanded="false"></button>
+    <label class="mv6search"><span class="mv6slab">검색</span><input id="r6v-q" type="search" inputmode="search" autocomplete="off" spellcheck="false" placeholder="파티 · 캐릭터 이름 검색 (예: 릴리아)"></label>
+    <div class="mv6cards" id="r6v-bcards"></div>
+    <div class="mv6wrap"><table class="mv6tbl" id="r6v-btbl"><thead><tr><th>#</th><th>4인 조합</th><th>계열</th><th>점수</th><th>표본</th><th>데미지 비율</th><th class="r6vthv">영상</th></tr></thead><tbody id="r6v-bbody"></tbody></table></div>
+    <p class="r6vfoot">※ 자동·수동 기록을 나누지 않고 합쳐 점수 높은 순입니다. 점수 단위 = 만(10,000) · 표본 = 실측 표본 수 · 데미지 비율 = 전투 통계의 4인 피해 비중(높은 순).</p>
   </div>
-  <p class="basline" id="bas-r"></p>
-  <div class="r6ctrlbar" id="r6-ctrlbar">
-    <div class="seg" id="r6-mode" role="group" aria-label="집계 방식">
-      <button type="button" data-mode="manual" aria-pressed="true">수동</button>
-      <button type="button" data-mode="auto" aria-pressed="false">자동</button>
-    </div>
-    <button type="button" class="r6sw" id="r6-ownonly" aria-pressed="false">내 캐릭터만</button>
-    <button type="button" class="r6sw r6fbtn" id="r6-filterbtn" aria-haspopup="dialog" aria-expanded="false">필터 ⚙<span class="r6fbadge" id="r6-fcount" hidden>0</span></button>
-  </div>
-  <p class="r6ownhint" id="r6-ownhint" hidden>01에서 내 캐릭터를 선택하면 만들 수 있는 파티를 골라 드려요</p>
-  <div id="raid-v6"></div>
-  <div class="r6sheetroot" id="r6-sheetroot" hidden>
-    <div class="r6backdrop" id="r6-backdrop"></div>
-    <section class="r6sheet" id="r6-boss-sheet" role="dialog" aria-modal="true" aria-labelledby="r6-boss-sheet-title" hidden>
-      <div class="r6sh-head"><h3 id="r6-boss-sheet-title">보스 선택<span class="r6sh-n" id="r6-boss-sheet-n"></span></h3><button type="button" class="r6sh-close" data-r6close="1" aria-label="닫기">닫기 ✕</button></div>
-      <div class="r6sh-body" id="r6-boss-sheet-body"></div>
-    </section>
-    <section class="r6sheet" id="r6-filter-sheet" role="dialog" aria-modal="true" aria-labelledby="r6-filter-sheet-title" hidden>
-      <div class="r6sh-head"><h3 id="r6-filter-sheet-title">필터</h3><button type="button" class="r6sh-close" data-r6close="1" aria-label="닫기">닫기 ✕</button></div>
-      <div class="r6sh-body" id="r6-filter-sheet-body"></div>
-    </section>
-  </div>
-  <div class="raid-ctrl" id="r-legacy-ctrl">
-    <div class="ctrl-row"><span class="ctrl-lab">집계 방식</span>
-      <div class="seg" id="raid-mode">
-        <button data-mode="auto" aria-pressed="true">자동</button>
-        <button data-mode="manual" aria-pressed="false">수동</button>
-      </div>
-    </div>
-    <div class="ctrl-row"><span class="ctrl-lab">묶어 보기</span>
-      <div class="seg" id="raid-view">
-        <button data-view="boss" aria-pressed="true">보스별</button>
-        <button data-view="ver" aria-pressed="false">버전별</button>
-      </div>
-    </div>
-    <div class="ctrl-row"><span class="ctrl-lab">조건</span>
-      <div class="fbar" data-fbar="r">
-    <button class="fbtn" data-f="own" aria-pressed="false">☐ 보유 캐릭터로 구성 가능한 조합만</button>
-    <button class="fbtn lovtop" data-f="lovtop" aria-pressed="false">☐ ♥ 애정캐 최상단</button>
-        <button class="fbtn freset2" data-f="reset">필터 초기화</button>
-      </div>
-    </div>
-  </div>
-  <div class="dmode-slot" data-slot="r"></div>
-  <p class="snote">※ 이름 옆 <b>(노드 203)</b> = 에지오·카산드라(콜라보) 카드에 붙는 사이트 자체 표기입니다. 확인된 출처는 없습니다.</p>
-  <p class="snote" id="evid-def" hidden><b>실측 표본 중앙값</b> — 그래프 행 아래 <b>실측 N건 · 중앙 X만</b>은 06 실측 표본의 중앙값입니다. 막대의 평균값·기대 딜량과 다른 지표이므로 같은 값으로 보지 마세요.</p>
-  <div id="raid-body"></div>
-  <p class="pagenav">이 내용을 정적 목록으로도 볼 수 있습니다 — <a href="https://cherryburimi.github.io/dpr/">파티별 DPR 순위</a> · <a href="https://cherryburimi.github.io/raid/">레이드 추천 파티</a> · <a href="https://cherryburimi.github.io/mmr/">MMR 순위</a></p>
 </section>
 
 <!-- ───────── 07 MMR 부록 — 4인 고정 파티 순위 (1,000점 만점) ───────── -->
 <section class="panel" id="panel-b" role="tabpanel" aria-labelledby="tab-b">
-  <p class="apmeta">자료 기준 — 4.2 · 2026-12-11 (폭우과산일기 · 수동일반 10턴 / 수동레이드 15턴)</p>
+  <p class="apmeta">자료 기준 — 4.2 · 2026-12-11 (暴雨科算日记 · 수동일반 10턴 / 수동레이드 15턴)</p>
   <div class="subtabs" id="subtabs-b" role="tablist" aria-label="명함 DPR 하위 자료">
-    <button class="subtab" role="tab" data-sub="bm" aria-pressed="true"><b class="t-normal">수동일반</b><small>(폭우과산일기 · 일반 10턴)</small></button>
-    <button class="subtab" role="tab" data-sub="br" aria-pressed="false"><b class="t-raid">수동레이드</b><small>(폭우과산일기 · 레이드 15턴)</small></button>
-    <button class="subtab" role="tab" data-sub="b1" aria-pressed="false"><b>자동</b><small>(폭우과산일기 · 15턴)</small></button>
+    <button class="subtab" role="tab" data-sub="bm" aria-pressed="true"><b class="t-normal">수동일반</b><small>(暴雨科算日记 · 일반 10턴)</small></button>
+    <button class="subtab" role="tab" data-sub="br" aria-pressed="false"><b class="t-raid">수동레이드</b><small>(暴雨科算日记 · 레이드 15턴)</small></button>
+    <button class="subtab" role="tab" data-sub="b1" aria-pressed="false"><b>자동</b><small>(暴雨科算日记 · 15턴)</small></button>
     <button class="subtab" role="tab" data-sub="b2" aria-pressed="false"><b>구간 DPR (3.3·3.2)</b><small>(단선·중선·장선 턴당 평균 · 3.7 상대 %)</small></button>
   </div>
 
   <div class="subpanel" id="sub-bm" data-active="1">
-  <p class="phead"><span class="tag normal">일반 10턴</span>0형상 · 10턴 수동 · 일반 환경 DPR 순<span class="tag gold">폭우과산일기 분석</span></p>
+  <p class="phead"><span class="tag normal">일반 10턴</span>0형상 · 10턴 수동 · 일반 환경 DPR 순<span class="tag gold">暴雨科算日记 분석</span></p>
   <p class="basline" id="bas-bm"></p>
   <p class="icebasis" id="mbasis-bm">육성 기준: 전원 0형상(0돌파) · 공명 10(조율) · 의지 만렙 · 로테이션 축 · 메인 딜러 상성 유리 기본 · 일반 환경 10턴 / 적 스탯 (일반 환경): 방어 1,200 / 치명타 방어 30% / 피해 감소 50%</p>
   <div class="banner-wrap">
@@ -5330,7 +5477,7 @@ html.r64open,html.r64open body{overflow:hidden}
   <details class="foot"><summary>표 읽는 법 · 출처</summary><ul id="foot-bm"></ul></details>
   </div>
   <div class="subpanel" id="sub-br" data-active="0">
-  <p class="phead"><span class="tag raid">레이드 15턴</span>0형상 · 레이드 15턴 수동 · 레이드 환경 DPR 순<span class="tag gold">폭우과산일기 분석</span></p>
+  <p class="phead"><span class="tag raid">레이드 15턴</span>0형상 · 레이드 15턴 수동 · 레이드 환경 DPR 순<span class="tag gold">暴雨科算日记 분석</span></p>
   <p class="basline" id="bas-br"></p>
   <p class="icebasis" id="mbasis-br">육성 기준: 전원 0형상(0돌파) · 공명 10(조율) · 의지 만렙 · 로테이션 축 · 메인 딜러 상성 유리 기본 · 레이드 환경 15턴 · 턴당 DPR × 15 / 적 스탯 (레이드 환경): 방어 1,300 / 치명타 방어 40% / 피해 감소 45% / 매 턴 피해 감소 5% 누적</p>
   <div class="banner-wrap">
@@ -5357,7 +5504,7 @@ html.r64open,html.r64open body{overflow:hidden}
   <details class="foot"><summary>표 읽는 법 · 출처</summary><ul id="foot-br"></ul></details>
   </div>
   <div class="subpanel" id="sub-b1" data-active="0">
-  <p class="phead"><span class="tag raid">레이드 지표</span>15턴 자동 · 나무계시 100 기준 대표분(DPR 아님)<span class="tag gold">폭우과산일기 분석</span></p>
+  <p class="phead"><span class="tag raid">레이드 지표</span>15턴 자동 · 나무계시 100 기준 대표분(DPR 아님)<span class="tag gold">暴雨科算日记 분석</span></p>
   <p class="basline" id="bas-b"></p>
   <p class="icebasis">육성 기준: 전원 0형상(0돌파) · 공명 10(조율) · 의지 만렙(증폭 최대) · 상성 우위 아님 · 자동 전투 5회 · 15턴 (나무계시 = 100 기준)</p>
   <div class="banner-wrap">
@@ -5389,7 +5536,7 @@ html.r64open,html.r64open body{overflow:hidden}
   <details class="foot"><summary>표 읽는 법 · 출처</summary><ul id="foot-b"></ul></details>
   </div>
   <div class="subpanel" id="sub-b2" data-active="0">
-  <p class="phead"><span class="tag normal">구간 DPR</span>4인 파티 기준 · 구간 ×5(5턴 환산) + 15턴 합산<span class="tag gold">폭우과산일기 분석</span></p>
+  <p class="phead"><span class="tag normal">구간 DPR</span>4인 파티 기준 · 구간 ×5(5턴 환산) + 15턴 합산<span class="tag gold">暴雨科算日记 분석</span></p>
   <p class="icebasis" id="v85-env">적 환경: 방어 1,000 / 치명타 방어 25% / 피해 감소 20% · 메인 딜러 상성 유리 · 조건: 전원 0형상(명함) · 공명 10(조율) · 값 = 턴당 평균 ×5</p>
   <div class="banner-wrap">
     <button class="banner-btn" aria-expanded="false" aria-controls="banner-b2">
@@ -5429,7 +5576,7 @@ html.r64open,html.r64open body{overflow:hidden}
 <!-- ───────── 03 풀형상 DPR ───────── -->
 <section class="panel" id="panel-a" role="tabpanel" aria-labelledby="tab-a" data-active="0">
   <!-- 2026-12-09 체리부리미님 지시 — 4.1~ 신환경을 앞에 둔다(기본 선택 = 일반 4.1~).
-       10턴 수동은 03 명함 DPR 로 옮겼으므로 이 탭에는 아이스후드 자료만 남는다. -->
+       10턴 수동은 03 명함 DPR 로 옮겼으므로 이 탭에는 Icehood 자료만 남는다. -->
   <details class="iceguide" id="iceguide-a">
     <summary>설명</summary>
     <div class="iceguide-body">
@@ -5549,12 +5696,12 @@ html.r64open,html.r64open body{overflow:hidden}
   <p class="pagenav">이 내용을 정적 목록으로도 볼 수 있습니다 — <a href="https://cherryburimi.github.io/dpr/">파티별 DPR 순위</a> · <a href="https://cherryburimi.github.io/raid/">레이드 추천 파티</a> · <a href="https://cherryburimi.github.io/mmr/">MMR 순위</a></p>
 </section>
 
-<!-- ───────── 02 명함 DPR (폭우과산일기) ─────────
+<!-- ───────── 02 명함 DPR (暴雨科算日记) ─────────
      2026-12-09 체리부리미님 지시 — `수동일반` · `수동레이드` · `자동` 3개 하위 탭.
      `수동일반` = 일반 환경 DPR(턴당) × 10턴 총 피해 / `수동레이드` = 레이드 환경 DPR(턴당) × 15턴 총 피해. -->
 <section class="panel" id="panel-d" role="tabpanel" aria-labelledby="tab-d">
-  <p class="apmeta">자료 기준 — 기린Kt 판본 · 2026-09-26</p>
-  <p class="phead"><span class="tag gold">기린Kt 분석</span>전원 5형상(풀형상) · 공명 15(조율) · 21~23턴 장기전 · 상성 대 비상성 총피해 · 2026-09-26 판본</p>
+  <p class="apmeta">자료 기준 — 麒麟Kt 판본 · 2026-09-26</p>
+  <p class="phead"><span class="tag gold">麒麟Kt 분석</span>전원 5형상(풀형상) · 공명 15(조율) · 21~23턴 장기전 · 상성 대 비상성 총피해 · 2026-09-26 판본</p>
   <p class="basline" id="bas-d"></p>
   <p class="icebasis">육성 기준: 전원 5형상(풀형상) · 공명 15(조율) · 21~23턴 장기전 · 상성 우위 대 비상성 / 적 스탯: 방어 1,100 / 치명타 방어 30% / 피해 감소 50%</p>
   <div class="seg sm" id="p5-metric" role="group" aria-label="풀형상 기준">
@@ -5594,57 +5741,48 @@ html.r64open,html.r64open body{overflow:hidden}
 
 <!-- ───────── 05 레이드 랭킹 ───────── -->
 <section class="panel" id="panel-n" role="tabpanel" aria-labelledby="tab-n">
-  <h2 class="sec"><span>06</span>실측 표본 <em class="apnum">3,987행 · v10.6-r43</em></h2>
-  <p class="sechint">레이드 고득점 파티 목록입니다. 점수순 정렬 및 캐릭터별 필터링을 지원합니다. (상세 안내 및 배지 범례는 아래 펼치기 참조)</p>
-  <p class="sstatline" id="sstatline"></p>
-
-
-
-
-
-
-
-  <details class="sfold" id="sfold06">
-    <summary><b>필터 ⚙</b><span class="sfold-note">캐릭터 편성 · 버전 · 보스 · 상태 · 정렬 · CSV · 통계</span></summary>
-    <div class="sfold-body">
-  <div id="sfind"></div>
-  <div class="sflt" id="sflt"></div>
-  <div class="dscbar" id="dsbar"></div>
-  <div class="ssort" id="ssort" role="group" aria-label="목록 정렬">
-    <span class="sslab">정렬</span>
-    <button type="button" data-ss="score" data-dir="-1" aria-pressed="true" title="점수 높은 순">점수↓</button>
-    <button type="button" data-ss="score" data-dir="1" aria-pressed="false" title="점수 낮은 순">점수↑</button>
-    <button type="button" data-ss="n" aria-pressed="false" title="파티 실측 표본 수 많은 순">표본N</button>
-  </div>  <div class="ssort" id="ssort-jump" role="group" aria-label="목록 바로 가기와 내보내기">
-    <button type="button" id="chip-sub100m" class="sjump" title="점수가 1억 미만인 첫 행으로 이동합니다 (제외 아님)">일반 구간(1억 미만) ↓</button>
-    <button type="button" id="s-export" class="sjump" title="지금 필터·정렬 기준 06 표본을 CSV로 받습니다 (명함 상태 열 is_p0 포함)">CSV 내보내기</button>
-  </div>  <p class="mixwarn" id="smixwarn" hidden><b>자동+수동 합산 표시 중</b> — 지금 통계는 자동·수동을 한 집단으로 합친 값입니다. 단일 집단 중앙값이 아니므로, 전투방식에서 <b>수동</b> 또는 <b>자동</b>을 고르면 그 집단만의 통계로 바뀝니다.</p>  <details class="sstatdet" id="sstat06">
-    <summary>표본 통계 상세 — 표본 N · 중앙값 · IQR · 최고점 (펼치기)</summary>
-    <div class="scards" id="scards"></div>
-    <p class="scap" id="scap"></p>
-  </details>  <details class="cbdet" id="cbdet06"><summary>구성 근거 상세 (펼치기)</summary><div class="cbasis-full">
-  <p class="cbasis" id="cbasis"><b>구성 근거</b> — 표본 원장 <b>6,275</b>건 중 <b>06 유효 필터</b>(집계·중복 제외 · 전투방식·보스·버전이 있는 표본)를 통과한 <b>3,987</b>행을 제공합니다. (상세 구성 수치는 펼치기 참조)</p>
-  <p class="snote" id="slink">07 MMR 부록 연동 — 실측 근거가 있는 파티 90/108 · N≥5 51파티 · 실측이 있는 보스 칸은 07 부록 MMR 앵커(A)로 그대로 반영됩니다.</p>
-<b>구성 근거</b> — 표본 원장 <b>6,275</b>건 (<b>v10.6-r43</b>) = 원문 직접 <b>4,210</b> · 파티 행 상속 <b>804</b> · 추론·해석 <b>269</b> (4,210+804+269=5,283) + 격리·스키마 재가공 기준 <b>992</b> / 화면 인라인 <b>3,987</b>건은 위 원장에서 <b>06 유효 필터</b>(집계·중복 제외 · 전투방식·보스·버전이 있는 표본, 원문 직접 3,197 · 파티 행 상속 774)를 통과한 표본입니다. 총 피해 1단위 정수를 그대로 싣고 표시할 때만 만 단위로 반올림합니다. 이 가운데 이상치 154건도 제외하지 않고 점수 순서대로 표시합니다(상한·표기 배지만). 두 수는 같은 표가 아닙니다.</div></details>  <details class="sguide" id="sguide06"><summary>설명</summary><div class="snote">레이드 점수 원천 기록을 그대로 보여 줍니다. <b>편입</b> = 02탭 보스 칸에서 온 기록, <b>신규</b> = 02탭에 없던 실측, <b>후보</b> = 검증 대기, <b>해외</b> = JP·GL 서버. 점수는 총 피해량을 <b>1만 단위</b>로 나눠 0.1만 자리에서 반올림해 보여 줍니다. 카드는 <b>표본 N·중앙값·IQR·최고점</b>이고, 전투방식은 한 번에 하나만 봅니다. 자동과 수동은 절대 합산하지 마세요. 각 캐릭터 초상화 아래 <b>광상 배지</b>는 <b>미광상</b>(회색) · <b>1광상</b>(청록) · <b>2광상</b>(골드) · <b>미상</b>(점선) 4종을 4인 전원 빠짐없이 표시합니다. 표본 원문 표기가 없어 버전 기준으로 채운 값은 점선 테두리로 두고 툴팁에 ‘버전 기준 자동 적용’으로 적습니다. <b>중복 검토</b> 배지 = 원장을 만들 때 같은 구성·같은 방을 다시 본 기록일 수 있어 표시해 둔 표본으로, 위 [중복] 선택의 <b>중복 제외</b>(같은 기록 2건 등재 행 제거 · 0건)와 별개이며 기본은 중복도 표시합니다.</div></details>  <details class="sidx" id="sidx">
-    <summary>레이드 인덱스 · 4.1부터 상시 10종(확정) · 3.9 공동 보도 분리 · 29묶음</summary>
-    <p class="sidnote"><b>4.1부터 아래 10종이 상시</b>입니다(사용자 확인 2026-12-12). <b>신화의 유문·생명의 기근은 4.1 로테이션이 아니라 4.2 통상 재개방</b>입니다(위키 4.2 표 12/17·12/24). 4.1 이전 구간은 상시로 표기하지 않고, <b>3.9 공동 보도</b>는 상시와 분리해 따로 적습니다.</p>
-    <div id="sidx-body"></div>
-    <p class="sidnote" style="margin-top:8px">상태값 = 상시(4.1~ 10종) · 통상(그 판 3종) · 공동 보도(3.9 한정 3종). 3.85 와 S02 는 같은 판이라 3.85 로 합쳤습니다. 4.2 는 시대의 유물(12/10) · 신화의 유문(12/17) · 생명의 기근(12/24) 3종입니다.</p>
-  </details>
+  <div class="r6v" data-r6v-panel="party">
+    <div class="r6vtabs" role="tablist" aria-label="02 레이드 보기">
+          <button type="button" class="r6vt" role="tab" data-r6v="r" aria-selected="true">보스별</button>
+      <button type="button" class="r6vt" role="tab" data-r6v="n" aria-selected="false">파티별</button>
+      <button type="button" class="r6vt" role="tab" data-r6v="rk" aria-selected="false">버전별 명함 랭킹</button>
     </div>
-  </details>
-  <div class="dmode-slot" data-slot="n"></div>
-  <div id="slist"></div>
-  <button type="button" class="smore" id="smore" hidden>더 보기</button>
-  <button type="button" class="smore" id="sall" hidden>전체 보기</button>
+    <div class="r6vbar" role="group" aria-label="필터 · 사진 저장">
+      <button type="button" class="r6sw" data-r6f="own" aria-pressed="false">내 캐릭터만</button>
+      <button type="button" class="r6sw" data-r6f="p0" aria-pressed="false">명함만</button>
+      <button type="button" class="r6sw r6vphoto" data-r6photo="party">사진 저장</button>
+    </div>
+    <p class="r6vnote" hidden>01 보유에서 내 캐릭터를 선택하면 만들 수 있는 파티를 골라 드려요</p>
+    <div class="r6vpick" id="r6v-pick" role="group" aria-label="파티원으로 보기">
+      <span class="r6vslab">파티원</span>
+      <select data-pslot="0" aria-label="파티원 1"><option value="">파티원 1</option></select>
+      <select data-pslot="1" aria-label="파티원 2"><option value="">파티원 2</option></select>
+      <select data-pslot="2" aria-label="파티원 3"><option value="">파티원 3</option></select>
+      <select data-pslot="3" aria-label="파티원 4"><option value="">파티원 4</option></select>
+      <button type="button" class="r6vclr" id="r6v-pclr">비우기</button>
+    </div>
+    <label class="mv6search"><span class="mv6slab">검색</span><input id="r6v-pq" type="search" inputmode="search" autocomplete="off" spellcheck="false" placeholder="파티 · 캐릭터 이름 검색 (예: 릴리아)"></label>
+    <div class="mv6cards" id="r6v-pcards"></div>
+    <div class="mv6wrap"><table class="mv6tbl" id="r6v-ptbl"><thead><tr><th>#</th><th>4인 조합</th><th>계열</th><th>점수</th><th>표본</th><th>데미지 비율</th><th class="r6vthv">영상</th></tr></thead><tbody id="r6v-pbody"></tbody></table></div>
+    <p class="r6vfoot">※ 파티(4인 조합) 1개 = 1줄의 최고 기록입니다. · 파티원을 고르면 그 캐릭터를 모두 포함하는 파티만 보입니다. · 자동·수동 기록을 나누지 않습니다.</p>
+  </div>
+</section>
 
-
-  <details class="sg snew" id="snew">
-    <summary>신규 등록 · 모드 미상 10건 <i style="font-style:normal;color:var(--tx-faint)">(통계 제외)</i></summary>
-    <div id="snew-body"><p class="snote">등록 15건 · 자동 0 / 수동 5 / 모드 미상 10 — 모드 미상은 자동·수동 어느 축에도 넣지 않고 중앙값·IQR·07 MMR 계산에서 제외했습니다.</p></div>
-  </details>
-  <details class="sg" id="sgroup"><summary>버전 · 보스 · 전투방식별 대표값 <i style="font-style:normal;color:var(--tx-faint)">(189그룹 · v10.6-r43)</i></summary><div class="sgtwrap" id="sgtbody"></div></details>
-  <p class="snote">※ 출처 링크는 원본 영상입니다. <b>[미확정]</b>·‘해당 캐릭터 없음’이 포함된 파티는 후보 편입에서 빠지고 표에만 남습니다. <b>상한 도달</b> = 총 피해 2억 정각·102,000,000·100,500,000(시스템 상한), <b>표기 오류 의심</b> = 0건(r34 SMP-6007 정정), <b>칸 최고</b> = 조건 최고점. 9,000만 이상도 제외 없이 점수 순서대로 표시합니다.</p>
+<section class="panel" id="panel-rk" role="tabpanel" aria-labelledby="tab-r">
+  <div class="r6v" data-r6v-panel="rank">
+    <div class="r6vtabs" role="tablist" aria-label="02 레이드 보기">
+          <button type="button" class="r6vt" role="tab" data-r6v="r" aria-selected="true">보스별</button>
+      <button type="button" class="r6vt" role="tab" data-r6v="n" aria-selected="false">파티별</button>
+      <button type="button" class="r6vt" role="tab" data-r6v="rk" aria-selected="false">버전별 명함 랭킹</button>
+    </div>
+    <div class="rkvctl">
+      <span class="rkseg" role="group" aria-label="자동 · 수동"><button type="button" data-rkm="자동" aria-pressed="true">자동</button><button type="button" data-rkm="수동" aria-pressed="false">수동</button></span>
+      <button type="button" class="rkvver" id="rk-verbtn" aria-haspopup="dialog" aria-expanded="false">4.0버전</button>
+      <button type="button" class="r6sw r6vphoto" data-r6photo="rank">사진 저장</button>
+    </div>
+    <div class="rkboss3" id="rk-boss3" role="group" aria-label="보스 3개 선택"></div>
+    <div class="rklist" id="rk-list"></div>
+  </div>
 </section>
 
 <!-- ───────── 08 비고 — 공식명칭 대조 (v8.8 · 2026-12-11) ───────── -->
@@ -5801,7 +5939,7 @@ html.r64open,html.r64open body{overflow:hidden}
 
 <!-- ───────── 01 보유 캐릭터 관리 ───────── -->
 <section class="panel" id="panel-m" role="tabpanel" aria-labelledby="tab-m">
-  <h2 class="sec"><span>08</span>명칭 대조 <em class="apnum">캐릭터 · 레이드</em></h2>
+  <h2 class="sec"><span>도감</span>캐릭터 · 레이드 명칭 <em class="apnum">한·중·영·일 대조</em></h2>
   <div class="mmrnotes" id="mmrnotes">
     <p class="tnote"><b>상한 표기</b> — 1회 피해 상한선은 3,000,000입니다(보스 공통 패시브 「행복」).</p>
     <p class="tnote" id="capinst">점수 X는 최소 ⌈X × 1만 ÷ 300만⌉회의 피해 인스턴스가 필요합니다(예: 10,000점 → 34회).</p>
@@ -5845,9 +5983,9 @@ html.r64open,html.r64open body{overflow:hidden}
   <p class="snote">※ 캐릭터 명칭 출처 — 중국어·영어: 캐릭터 대조표, 일본어·속성: 번역 사전. 4.0 이후 캐릭터의 일본어는 일본 서버 미출시라 비어 있습니다. 레이드 명칭 출처 — 버전별 보스 목록(boss_list) + 02탭 상세(3.8~4.1). 버전 기간 출처 — 캐릭터 출시일 표(중섭·글섭) + 도감 1:1 대조, 콜라보 판은 양 서버 동시. 표시번호는 성급 → 출시 버전 → 이름 순으로 매긴 이 사이트의 색인입니다.</p>
 
   <details id="euph-galabona2" style="margin:18px 0 10px">
-   <summary style="cursor:pointer;font-weight:700">광상 상세 — 갈라보나(2광상) · 마도구 파티 <span style="font-weight:400;font-size:12px">(4.2 · 폭우과산일기 2026-12-11 23:26 게시)</span></summary>
+   <summary style="cursor:pointer;font-weight:700">광상 상세 — 갈라보나(2광상) · 마도구 파티 <span style="font-weight:400;font-size:12px">(4.2 · 暴雨科算日记 2026-12-11 23:26 게시)</span></summary>
    <div style="font-size:13px;line-height:1.7;margin-top:8px;white-space:normal;word-break:break-word">
-    <p>출처: 샤오홍슈 폭우과산일기 「갈라보나 2광상 평가: 마도구 대형 딜러! 1.3 둘의 약진!」 (rednote 6b1c0801000000000f02aeef). 10턴 종합 대단일 표의 신규 1행(평점 143 · 레이드 398만 · 일반 473만)만 03 탭에 반영했고, 아래는 같은 글의 부가 데이터입니다.</p>
+    <p>출처: 샤오홍슈 暴雨科算日记 「갈라보나 2광상 평가: 마도구 대형 딜러! 1.3 둘의 약진!」 (rednote 6b1c0801000000000f02aeef). 10턴 종합 대단일 표의 신규 1행(평점 143 · 레이드 398만 · 일반 473만)만 03 탭에 반영했고, 아래는 같은 글의 부가 데이터입니다.</p>
 
     <p><b>1. 파티 편성 (원문 표기 순서)</b></p>
     <p>· 추천: 에버에코 · 헤도네 · 코펠리아 · 2광상 갈라보나 / 의지: 빛 너머의 꿈 · 활시위의 선포 · 사라진 비문 · 성가는 침묵하라<br>
@@ -6147,15 +6285,15 @@ html.r64open,html.r64open body{overflow:hidden}
     <dl class="seodl">
       <dt>01 보유 캐릭터 관리</dt><dd>보유 캐릭터를 체크하면 가능한 파티를 점수 순으로 자동 완성합니다. 본계·부계·테스트 프로필과 애정캐(♥) 우선 설정.</dd>
       <dt>02 명함 레이드 랭킹</dt><dd>4인 파티 통합 레이드 랭킹(4.2~). 3보스 합산 · 「명함 제한 없음」 1,442조합(+ 광상 미확인 226) 보기, 정렬·버전 선택.</dd>
-      <dt>03 명함 DPR</dt><dd>폭우과산일기 평가표 — 수동일반(10턴)·수동레이드(15턴)·자동·구간 DPR(3.3·3.2), 턴별 누적 그래프.</dd>
-      <dt>04 명함 수동 DPR</dt><dd>아이스후드 판본(4.1~ / ~4.0) 카드·표 보기, 10턴·15턴 환산 값.</dd>
-      <dt>05 풀형상 수동 DPR</dt><dd>기린Kt 판본, 전원 5형상 기준 상성·비상성 총딜(명함 표와 합치지 않음).</dd>
+      <dt>03 명함 DPR</dt><dd>暴雨科算日记 평가표 — 수동일반(10턴)·수동레이드(15턴)·자동·구간 DPR(3.3·3.2), 턴별 누적 그래프.</dd>
+      <dt>04 명함 수동 DPR</dt><dd>Icehood 판본(4.1~ / ~4.0) 카드·표 보기, 10턴·15턴 환산 값.</dd>
+      <dt>05 풀형상 수동 DPR</dt><dd>麒麟Kt 판본, 전원 5형상 기준 상성·비상성 총딜(명함 표와 합치지 않음).</dd>
       <dt>06 실측 표본</dt><dd>공개 영상 결산 화면에서 판독한 레이드 표본 3,987행. 판본·보스·전투방식 필터, 점수·표본 수 정렬, 사진 저장.</dd>
       <dt>07 MMR 부록</dt><dd>4인 고정 파티 MMR v6.2 — 명함 제한 없음(전체 표본 1,516조합 + 광상 미확인 2 · UNRESTRICTED 배지) 기준. 구버전·저표본도 접지 않고 한 목록으로 함께 보여 줍니다.</dd>
       <dt>08 비고</dt><dd>캐릭터 142명의 한·중·영·일 이름과 레이드 보스·명칭 대조표, 네 언어 검색·행별 복사.</dd>
     </dl>
     <h2>정적 요약 · 판본 v10.6-r43 · 일반 10턴 총피해 상위 8파티 (표 값은 2026-12-23 r43 스냅샷)</h2>
-    <p class="seosnap">화면 위쪽의 데이터는 <b>v10.6-r43</b>입니다. 이 표는 2026-12-22에 실제 r43 데이터(03 명함 DPR · 폭우과산일기 원천 표)에서 다시 뽑은 <b>2026-12-23 r43 스냅샷</b>이며, 정적 페이지 <a href="https://cherryburimi.github.io/dpr/">/dpr/</a> 상위 8파티와 값이 같습니다(2026-12-22 대조). 지금 판본의 순위는 <b>03 명함 DPR</b> 탭에서 보세요.</p>
+    <p class="seosnap">화면 위쪽의 데이터는 <b>v10.6-r43</b>입니다. 이 표는 2026-12-22에 실제 r43 데이터(03 명함 DPR · 暴雨科算日记 원천 표)에서 다시 뽑은 <b>2026-12-23 r43 스냅샷</b>이며, 정적 페이지 <a href="https://cherryburimi.github.io/dpr/">/dpr/</a> 상위 8파티와 값이 같습니다(2026-12-22 대조). 지금 판본의 순위는 <b>03 명함 DPR</b> 탭에서 보세요.</p>
     <table class="seotb">
       <thead><tr><th>순위</th><th>파티</th><th>계열</th><th>인원</th><th>일반 10턴 총피해(만)</th><th>레이드 15턴 총피해(만)</th><th>판본</th></tr></thead>
       <tbody>
@@ -6170,7 +6308,7 @@ html.r64open,html.r64open body{overflow:hidden}
       </tbody>
     </table>
     <p>값은 전원 0형상·공명 10(조율) 기준, 단위는 만입니다. 일반 10턴은 턴당 DPR × 10, 레이드 15턴은 레이드 적 스탯 기준 턴당 DPR × 15라 두 열은 직접 더할 수 없습니다. 이 표는 검색·요약용 정적 목록이며 화면의 필터·보유 기준은 적용되지 않습니다.</p>
-    <p>수치는 중국 선행 서버에 공개된 평가표를 한국어로 옮긴 2차 자료입니다. 08 탭에 레이드 보스 대조표(86행), 04·05 탭에 아이스후드·기린Kt 판본, 06 탭에는 공개 영상에서 판독한 실측 표본, 07 탭에는 4인 고정 파티 MMR이 있습니다. 원문과 다르거나 화면이 잘못 보이면 GitHub Issues로 알려 주세요.</p>
+    <p>수치는 중국 선행 서버에 공개된 평가표를 한국어로 옮긴 2차 자료입니다. 08 탭에 레이드 보스 대조표(86행), 04·05 탭에 Icehood·麒麟Kt 판본, 06 탭에는 공개 영상에서 판독한 실측 표본, 07 탭에는 4인 고정 파티 MMR이 있습니다. 원문과 다르거나 화면이 잘못 보이면 GitHub Issues로 알려 주세요.</p>
   </div>
 </details>
 
@@ -6197,7 +6335,7 @@ html.r64open,html.r64open body{overflow:hidden}
   <p>보유 프로필은 본계·부계·테스트 세 가지입니다. 본계·부계는 기기에 저장되어 유지되고, 테스트 프로필은 저장되지 않는 일회용 시트입니다. 다른 사람의 파티 조합 질문에 답할 때는 테스트 프로필에 그 사람의 보유 목록만 넣고 파티를 짜준 뒤 닫으면 됩니다. 본계 기록은 그대로 유지됩니다.</p>
   <h2>계산 기준 안내</h2>
   <ul>
-    <li>육성 기준: 전원 0형상(0돌파) · 의지 최적(증폭 최대) · 공명은 탭마다 다릅니다 — 03·02 명함(폭우과산일기)은 공명 10, 04 아이스후드 레이드·05 풀형상(기린Kt)은 공명 15입니다. 각 표 상단의 「육성 기준」 줄이 그 탭의 실제 값입니다.</li>
+    <li>육성 기준: 전원 0형상(0돌파) · 의지 최적(증폭 최대) · 공명은 탭마다 다릅니다 — 03·02 명함(暴雨科算日记)은 공명 10, 04 Icehood 레이드·05 풀형상(麒麟Kt)은 공명 15입니다. 각 표 상단의 「육성 기준」 줄이 그 탭의 실제 값입니다.</li>
     <li>적 스탯은 탭마다 다릅니다. 검증된 예시: 일반 10턴 탭은 방어 1,200 · 피해 감소 50%, 레이드 15턴 탭은 방어 1,300 · 치명타 방어 40% · 피해 감소 45%입니다.</li>
     <li>각 표 상단의 육성 기준·적 스탯 표기를 확인하세요. 검증되지 않은 수치는 적지 마세요.</li>
     <li>DPR은 라운드당 평균 피해량이며, 실제 전투에서는 상성·랜덤 요소로 달라질 수 있습니다.</li>
@@ -6208,7 +6346,7 @@ html.r64open,html.r64open body{overflow:hidden}
   <details><summary>레이드 보스별 추천 파티는 어떻게 보나요?</summary><p>보스별 보기에서 보스마다 추천 파티 순위를 확인할 수 있습니다. 보스별 기록과 3보스 합산 랭킹을 함께 보여주고, "보유 캐릭터로 구성 가능한 조합만" 필터를 켜면 지금 가진 캐릭터로 만들 수 있는 조합만 골라볼 수 있습니다.</p></details>
   <details><summary>친구 파티를 대신 짜줄 수 있나요?</summary><p>네. 테스트 프로필을 쓰세요. 테스트 프로필은 저장되지 않고 새로 열면 0명에서 시작하는 일회용 시트라서, 다른 사람의 보유 목록을 넣고 파티를 짜준 뒤 닫으면 본계 기록은 그대로 유지됩니다.</p></details>
   <details><summary>리버스 1999 최강 덱은 무엇인가요?</summary><p>버전마다 달라집니다. 이 사이트의 파티 자동완성에서 보유 캐릭터 기준으로 완성된 파티를 확인하거나, DPR 순위에서 일반·레이드·자동전투 환경별로 가장 높은 딜량을 낸 파티 조합을 확인하세요. 0형상 기준이라 누구나 같은 조건에서 비교할 수 있습니다.</p></details>
-  <details><summary>DPR 순위는 어떤 기준으로 계산되나요?</summary><p>전원 0형상(0돌파), 의지 최적(증폭 최대) 기준입니다. 공명(조율)은 탭마다 다릅니다 — 02 명함 레이드 랭킹·03 명함 DPR(폭우과산일기)은 공명 10, 04 명함 수동 DPR의 4.1~·레이드 표(아이스후드)와 05 풀형상(기린Kt)은 공명 15입니다(04의 일반 ~4.0 표는 공명 10). 적 스탯(방어력, 치명타 방어, 피해 감소 등)은 일반 환경과 레이드 환경, 그리고 탭별 라운드(10턴/15턴 등)에 따라 다르게 적용되므로 각 표 상단의 「육성 기준」·적 스탯 표기를 확인해 주세요.</p></details>
+  <details><summary>DPR 순위는 어떤 기준으로 계산되나요?</summary><p>전원 0형상(0돌파), 의지 최적(증폭 최대) 기준입니다. 공명(조율)은 탭마다 다릅니다 — 02 명함 레이드 랭킹·03 명함 DPR(暴雨科算日记)은 공명 10, 04 명함 수동 DPR의 4.1~·레이드 표(Icehood)와 05 풀형상(麒麟Kt)은 공명 15입니다(04의 일반 ~4.0 표는 공명 10). 적 스탯(방어력, 치명타 방어, 피해 감소 등)은 일반 환경과 레이드 환경, 그리고 탭별 라운드(10턴/15턴 등)에 따라 다르게 적용되므로 각 표 상단의 「육성 기준」·적 스탯 표기를 확인해 주세요.</p></details>
   <details><summary>자동전투 덱은 어떻게 고르나요?</summary><p>자동전투 환경 DPR 탭에서 순위를 확인하세요. 수동 조작이 필요한 사이클 파티는 자동전투에서 순위가 떨어질 수 있어, 자동전투용 덱은 자동 DPR 순위를 기준으로 고르는 것이 좋습니다.</p></details>
   <details><summary>데이터는 언제 업데이트되나요?</summary><p>새 버전·신규 캐릭터가 나올 때마다 판본을 확인해 업데이트합니다. 각 표 상단의 판본 표기를 보면 데이터 기준 버전을 알 수 있습니다.</p></details>
 </section>
@@ -6218,7 +6356,7 @@ html.r64open,html.r64open body{overflow:hidden}
   <p class="hero-intro about-intro">보유 캐릭터를 등록하면 애정캐가 든 최고 점수 파티를 자동으로 완성해 드립니다. 레이드 보스별 추천 파티와 DPR·딜량 순위까지 함께 비교할 수 있는 리버스 1999 파티 편성기입니다.</p>
   <p><strong>리버스: 1999</strong> 파티 편성을 돕는 웹 도구입니다. 보유 캐릭터를 등록하면 그 안에서 만들 수 있는 파티를 자동으로 완성하고, 레이드 보스별 추천 파티와 파티별 DPR·딜량 순위를 함께 보여 줍니다. 설치는 필요 없고, 등록한 보유 목록은 이 기기에만 저장됩니다.</p>
   <p>수치는 중국 서버(선행 서버)에 공개된 버전별 평가표를 한국어로 정리한 것입니다. 표마다 판본(4.2 / 4.1 / 4.0)과 육성 기준·적 스탯을 적어 두었으니, 게임 판본이 바뀌면 표 상단의 판본 표기를 먼저 확인해 주세요.</p>
-  <p><b>탭별 출처</b> — 03 명함 DPR: 샤오홍슈 「폭우과산일기」 버전별 평가표 / 02 레이드 랭킹: 카페·빌리빌리 공개 합산랭킹(서셴즈타이·환화링펑 게시)과 「폭우과산일기」 평가표를 함께 씁니다 / 04 명함 수동 DPR: 「아이스후드」 판본 / 05 풀형상 수동 DPR: 「기린Kt」 2026-09-26 판본 / 06 실측 표본: 유튜브·빌리빌리·레드노트 등 공개 영상의 결산 화면 판독 / 07 MMR 부록: 위 표들과 06 실측을 4단계로 보정한 자체 계산 / 08 비고: 후지위키 캐릭터 도감과 버전별 보스 목록 대조. 각 탭 하단 「출처 · 판본」에도 같은 출처를 적어 두었습니다.</p>
+  <p><b>탭별 출처</b> — 03 명함 DPR: 샤오홍슈 「暴雨科算日记」 버전별 평가표 / 02 레이드 랭킹: 카페·빌리빌리 공개 합산랭킹(서셴즈타이·환화링펑 게시)과 「暴雨科算日记」 평가표를 함께 씁니다 / 04 명함 수동 DPR: 「Icehood」 판본 / 05 풀형상 수동 DPR: 「麒麟Kt」 2026-09-26 판본 / 06 실측 표본: 유튜브·빌리빌리·레드노트 등 공개 영상의 결산 화면 판독 / 07 MMR 부록: 위 표들과 06 실측을 4단계로 보정한 자체 계산 / 08 비고: 후지위키 캐릭터 도감과 버전별 보스 목록 대조. 각 탭 하단 「출처 · 판본」에도 같은 출처를 적어 두었습니다.</p>
   <p>캐릭터 초상화는 후지위키(<a href="https://res1999.huijiwiki.com/" rel="noopener nofollow" target="_blank">res1999.huijiwiki.com</a>)의 캐릭터 파일을 사용했습니다. 데이터 출처는 위 탭별 출처이며, 원문 표기와 판독 기준을 함께 남겼습니다. 리버스: 1999의 이미지·명칭에 대한 권리는 Bluepoch에 있습니다.</p>
   <p class="about-note"><b>이 사이트는 비공식 팬 도구입니다</b> — 게임사(Bluepoch)와 제휴·후원 관계가 없고, 게임 화면·평가표를 정리한 2차 자료입니다. 수치가 원문과 다르거나 화면이 잘못 보이면 <a href="https://github.com/cherryburimi/cherryburimi.github.io/issues" rel="noopener" target="_blank">오류 신고(GitHub Issues)</a>에 탭 이름·화면·원문 링크를 적어 주세요. 확인되는 대로 표와 판독 기준을 고칩니다.</p>
 </section>
@@ -6228,7 +6366,7 @@ html.r64open,html.r64open body{overflow:hidden}
     <dt>만</dt><dd>10,000. 게임 표기 4,355 = 4,355만(약 4,355만 피해)입니다. 표의 수치는 대부분 만 단위입니다.</dd>
     <dt>DPR</dt><dd>Damage Per Round — 한 턴(라운드) 동안 넣는 평균 피해입니다. 총피해와 구분해서 씁니다.</dd>
     <dt>턴</dt><dd>전투 라운드입니다. 명함 표는 10턴(일반)·15턴(레이드) 환산, 풀형상 표는 21~23턴 장기전 기준입니다.</dd>
-    <dt>공명</dt><dd>캐릭터 육성 수치(조율)입니다. 02·03 명함(폭우과산일기)은 공명 10, 04 아이스후드 레이드·05 풀형상(기린Kt)은 공명 15 기준입니다.</dd>
+    <dt>공명</dt><dd>캐릭터 육성 수치(조율)입니다. 02·03 명함(暴雨科算日记)은 공명 10, 04 Icehood 레이드·05 풀형상(麒麟Kt)은 공명 15 기준입니다.</dd>
     <dt>N≥5</dt><dd>06 실측 표본이 그 조합에 5건 이상 모인 그룹을 뜻합니다. 5건 미만은 통계 판단에서 빠집니다.</dd>
     <dt>MMR</dt><dd>4인 고정 파티를 1,000점 기준으로 매긴 상대 평가 점수입니다. 수동·자동 비율로 합산하며, 등급은 S+~? 7단계입니다.</dd>
     <dt>파티</dt><dd>4인 조합입니다. 자리 순서는 무관하고, 광상 여부가 다르면 다른 파티로 셉니다.</dd>
@@ -7899,7 +8037,7 @@ function graphSlotId(){
   return '';
 }
 
-function modeTabs(id){ return id==='a' || id==='b' || id==='d' || id==='r'; }
+function modeTabs(id){ return id==='a' || id==='b' || id==='d'; }
 
 function syncGraph(){
   var canMode=modeTabs(CURTAB);
@@ -8236,12 +8374,12 @@ function bManCard(row, max){
 function renderManBanner(sub){
   var src=D.envA; if(!src) return;
   var _latest=String(src.basis||'').split(' / ')[0].replace(/\s*\(.*\)\s*$/,'').trim();
-  setBasis('bas-'+sub, (_latest? _latest+' · ':'')+'샤오홍슈 폭우과산일기');
+  setBasis('bas-'+sub, (_latest? _latest+' · ':'')+'샤오홍슈 暴雨科算日记');
   var ul=$('#banner-list-'+sub);
   if(ul){
     ul.innerHTML='';
     var _mix=document.createElement('li');
-    _mix.innerHTML='<b>판본 혼합</b>'+esc(src.basis||'')+' — 4.2·4.1·4.0 판본이 섞여 있으나 모두 같은 작성자(샤오홍슈 「폭우과산일기」)가 같은 환경·육성 기준으로 적은 자료입니다. 행마다 판본은 카드의 판본 표기로 확인하세요.';
+    _mix.innerHTML='<b>판본 혼합</b>'+esc(src.basis||'')+' — 4.2·4.1·4.0 판본이 섞여 있으나 모두 같은 작성자(샤오홍슈 「暴雨科算日记」)가 같은 환경·육성 기준으로 적은 자료입니다. 행마다 판본은 카드의 판본 표기로 확인하세요.';
     ul.appendChild(_mix);
     String(src.banner||'').split('\n').forEach(function(line){
       line=line.trim(); if(!line) return;
@@ -9920,9 +10058,9 @@ function renderBasis26(){
     return (t.rows||[]).slice().sort(function(a,b){ return iceRealMain(b,env,kd)-iceRealMain(a,env,kd); }).slice(0,2)
       .map(function(r){ return '<span class="b26p">'+esc(r.name||'')+' <b>'+fmt(iceRealMain(r,env,kd))+'</b>만</span>'; }).join('');
   }
-  box.innerHTML='<table class="icetbl b26"><thead><tr><th>환경</th><th>적 스탯</th><th>03 폭우과산일기</th><th>04 아이스후드</th></tr></thead><tbody>'
-    +'<tr><td class="nm" data-label="환경">일반<em>피해 감소 고정</em></td><td class="b26b" data-label="적 스탯">방어 1,200 · 치명타 방어 30% · 피해 감소 50%</td><td data-label="03 폭우과산일기">'+topTwo('gen')+'</td><td data-label="04 아이스후드">'+topIce('mn')+'</td></tr>'
-    +'<tr><td class="nm" data-label="환경">레이드<em>턴마다 피해 감소 증가</em></td><td class="b26b" data-label="적 스탯">방어 1,300 · 치명타 방어 40% · 피해 감소 45% + 매 턴 5% 누적</td><td data-label="03 폭우과산일기">'+topTwo('raid')+'</td><td data-label="04 아이스후드">'+topIce('rd')+'</td></tr>'
+  box.innerHTML='<table class="icetbl b26"><thead><tr><th>환경</th><th>적 스탯</th><th>03 暴雨科算日记</th><th>04 Icehood</th></tr></thead><tbody>'
+    +'<tr><td class="nm" data-label="환경">일반<em>피해 감소 고정</em></td><td class="b26b" data-label="적 스탯">방어 1,200 · 치명타 방어 30% · 피해 감소 50%</td><td data-label="03 暴雨科算日记">'+topTwo('gen')+'</td><td data-label="04 Icehood">'+topIce('mn')+'</td></tr>'
+    +'<tr><td class="nm" data-label="환경">레이드<em>턴마다 피해 감소 증가</em></td><td class="b26b" data-label="적 스탯">방어 1,300 · 치명타 방어 40% · 피해 감소 45% + 매 턴 5% 누적</td><td data-label="03 暴雨科算日记">'+topTwo('raid')+'</td><td data-label="04 Icehood">'+topIce('rd')+'</td></tr>'
     +'</tbody></table>'
     +'<p class="b26note">같은 환경끼리만 비교하세요 — 일반과 레이드는 적 스탯이 달라 합산할 수 없습니다. 03은 10턴 총피해(만), 04는 10턴·15턴 환산(만)이라 값의 기준이 다릅니다. 각 자료 상위 2팀만 실었습니다.</p>';
   box.setAttribute('data-built','1');
@@ -17340,7 +17478,7 @@ function renderX(){
     +'유추값으로 구한 수동·자동 MMR 은 괄호로 표시하고, 합산 MMR 에는 괄호를 치지 않습니다. '
     +'추정할 근거가 하나도 없는 항목은 점수 위치에 그대로 끼워 넣고 `검토불가` 배지와 참고 점수만 달며(순위 칸 `—`), 정식 98팀의 순위·등급 컷은 건드리지 않습니다.';
   var ft=$('#foot-x');
-  if(ft) ft.innerHTML=['자료 — 02 레이드 합산랭킹(3.8~4.1) · 폭우과산일기(10턴 수동·15턴 자동) · 샤오홍슈 Icehood(일반·레이드 DPR 판본 23개 · 오늘자 4.1) · 기린Kt(풀형상)',
+  if(ft) ft.innerHTML=['자료 — 02 레이드 합산랭킹(3.8~4.1) · 暴雨科算日记(10턴 수동·15턴 자동) · 샤오홍슈 Icehood(일반·레이드 DPR 판본 23개 · 오늘자 4.1) · 麒麟Kt(풀형상)',
     '4인 고정 파티 단위 · 4단계 결측 보정 · 셀 앵커 비율 · 버전 3보스 합산 Z-score(K=200) · 최신성 λ 0.25 · 신뢰도 κ MMR (MMR v6.1 · 2026-12-09 체리부리미님 사양)',
     '수동·자동 비율은 보유 기록과 같은 기기 저장소에 남습니다 — 앱을 다시 열어도 유지됩니다.'].map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('');
 }
@@ -17904,7 +18042,7 @@ function syncPhoto(){
   if(!bar || !bar.setAttribute) return;
   
   var iceOn=(CURTAB==='a' && (SUB.a==='a2'||SUB.a==='a3') && IV[SUB.a==='a2'? 'mn':'rd']);
-  var on=(CURTAB==='o') || CURTAB==='x' || CURTAB==='n' || CURTAB==='m' || iceOn || (dmEff()==='graph' && modeTabs(CURTAB));
+  var on=(CURTAB==='o') || CURTAB==='x' || CURTAB==='m' || iceOn || (dmEff()==='graph' && modeTabs(CURTAB));
   bar.setAttribute('data-photo', on? '1':'0');
   /* r34 P1-7 — 01 탭 사진 버튼 라벨을 "현재 파티 사진 저장"으로 구분 */
   try{
@@ -17915,7 +18053,7 @@ function syncPhoto(){
     }
   }catch(e){}
 }
-var TABNO={o:1,r:2,b:3,a:4,d:5,n:6,x:7,m:8};
+var TABNO={o:1,r:2,b:3,a:4,d:5,n:6,x:7,m:8,rk:9};
 /* A8 — 해시에 하위 탭·02 보기/모드·공통 보기(간략/자세히/그래프)·정렬을 실어
    링크로 같은 화면을 재현할 수 있게 한다. 기존 #tab0N 형식은 그대로 읽는다(하위 호환). */
 var HASH_LOCK=false;
@@ -18033,7 +18171,7 @@ function syncHash(){
 function hashRecord(){ try{ syncHash(); }catch(e){} }
 try{ window.__hashRecord = hashRecord; }catch(e){}   /* 06 모듈은 별도 IIFE라 전역으로 하나 열어 둔다 */
 function tabFromHash(){
-  var m=String((location.hash||'')).match(/^#tab0([1-8])(\?|$)/);
+  var m=String((location.hash||'')).match(/^#tab0([1-9])(\?|$)/);
   if(!m) return '';
   for(var k in TABNO){ if(TABNO[k]===Number(m[1])) return k; }
   return '';
@@ -18092,8 +18230,8 @@ function focusPanelHd(id, doScroll, doFocus){
   else place();
 }
 /* ═══ r49 — 상단 4탭 · 하위 메뉴 (화면 id 8개는 그대로: o,r,b,a,d,n,x,m) ═══ */
-var R49_GROUPS={o:['o'], r:['r','n'], b:['b','a','d'], m:['m','x']};
-var R49_TOP={o:'o', r:'r', n:'r', b:'b', a:'b', d:'b', m:'m', x:'m'};
+var R49_GROUPS={o:['o'], r:['r','n','rk'], b:['b','a','d'], m:['x','m']};
+var R49_TOP={o:'o', r:'r', n:'r', rk:'r', b:'b', a:'b', d:'b', m:'m', x:'m'};
 function r49TopOf(id){ return R49_TOP[id]||'o'; }
 function r49LastOf(g){
   var items=R49_GROUPS[g]||['o'];
@@ -18108,7 +18246,7 @@ function r49NavSync(id){
   for(var i=0;i<tops.length;i++){ var t=tops[i]; t.setAttribute('aria-selected', (t.getAttribute('data-top')===g)?'true':'false'); }
   var subs=document.querySelectorAll('#sub-tabs .subtab2');
   for(var j=0;j<subs.length;j++){ var b=subs[j]; var inG=(b.getAttribute('data-group')===g); b.hidden=!inG; b.setAttribute('aria-selected', (inG && b.getAttribute('data-tab')===id)?'true':'false'); }
-  var sn=document.getElementById('sub-tabs'); if(sn) sn.hidden=(g==='o');
+  var sn=document.getElementById('sub-tabs'); if(sn) sn.hidden=(g==='o'||g==='r');
   try{ lset('r49_sub_'+g, id); lset('r49_top', g); }catch(e){}
 }
 function r49IceSegSync(top, sub){
@@ -18126,7 +18264,7 @@ function setTab(id, quiet, opt){
   /* A8 — 상태를 맞추는 동안 setSub/setDetail이 해시를 덮지 않도록 잠근다(링크의 하위 탭·보기·정렬 보존) */
   var _lockPrev=HASH_LOCK; HASH_LOCK=true;
   
-  if(['a','b','d','r','o','x','n','m'].indexOf(id)<0) id='o';   
+  if(['a','b','d','r','o','x','n','m','rk'].indexOf(id)<0) id='o';   
   CURTAB=id;
   try{ document.body.setAttribute('data-curtab', id); }catch(e){}
   placeDmode();
@@ -18163,6 +18301,7 @@ function setTab(id, quiet, opt){
     if(opt.focus!==false || opt.scroll!==false) focusPanelHd(id, opt.scroll!==false, opt.focus!==false);
   }
   HASH_LOCK=_lockPrev;
+  try{ if(window.__tabHook) window.__tabHook(id); }catch(e){}
   try{ syncHash(); }catch(e){}
 }
 
@@ -18558,7 +18697,7 @@ function tabPhotoCanvas(page){
   var ICE=T.iceNames;
   var RH=(dmEff()==='detail')? (ICE? 250 : 198) : (ICE? 172 : 118);
   var _rows=rows;
-  var _per=Math.max(1, Math.floor((PHOTO_PAGE_H-HEAD-FOOT)/(RH+GAP)));
+  var _per=Math.min(12, Math.max(1, Math.floor((PHOTO_PAGE_H-HEAD-FOOT)/(RH+GAP))));
   var _pages=photoPageCount(_rows.length,_per);
   page=Math.min(Math.max(0, page|0), _pages-1);
   rows=photoPageSlice(_rows,_per,page);
@@ -19404,14 +19543,14 @@ $$('#sub-tabs .subtab2').forEach(function(t){ t.addEventListener('click',functio
   setTab(id);
 }); });
 
-$('#raid-mode').onclick=function(e){
+var _r6modeEl=$('#raid-mode'); if(_r6modeEl) _r6modeEl.onclick=function(e){
   var b=e.target.closest('button'); if(!b) return;
   RV.mode=b.dataset.mode; sset('raid_mode',RV.mode);
   fixRaidVer();
   syncSeg(); renderRaidBanner(); renderRaidBody();
   hashRecord();      /* P1-6 — 자동/수동 선택을 즉시 해시에 기록 */
 };
-$('#raid-view').onclick=function(e){
+var _r6viewEl=$('#raid-view'); if(_r6viewEl) _r6viewEl.onclick=function(e){
   var b=e.target.closest('button'); if(!b) return;
   raidViewSwitch(b.dataset.view);
   hashRecord();
@@ -19698,6 +19837,18 @@ function notePhotoCanvas(page) {
   return c;
 }
 
+try {
+  window.__setTab = setTab;
+  window.__PHOTOKIT = {
+    canvas: photoCanvas, rr: ownPhotoRR, date: ownPhotoDate, show: ownPhotoShow,
+    whenReady: photoWhenReady, imgs: function(){ return OWN_PHOTO_IMGS; }, faceKey: faceKey,
+    bossLoad: bossPhotoLoad, bossGet: bossPhotoGet, bossReadyAll: bossPhotoReadyAll, bossPreloadAll: bossPhotoPreloadAll,
+    buildPages: photoBuildPages, setPages: function(n){ PHOTO_PAGES = n; }, err: function(){ return PHOTO_ERR; },
+    euphText: faceEuphText, contractText: faceContractText
+  };
+  window.__ICE = { teams: function(env){ try{ return (iceTeamsOf(env)||{}).teams || []; }catch(e){ return []; } } };
+} catch (e) {}
+
 })();
 </script>
 <script src="data/inline/note.js"></script>
@@ -19705,634 +19856,17 @@ function notePhotoCanvas(page) {
 <script src="data/inline/cand07.js"></script>
 <!-- r36 R1 Q5(A) — dataset_p1~p7(약 26MB)은 첫 로드에서 빼고 06 하단 #snew 를 처음 펼칠 때 순서대로 동적 로드한다. -->
 <script>
-
-(function () {
+/* r66 — 06 실측 표본 렌더러는 02 파티별로 통합. 외부에 노출되던 전역은 null-safe stub 으로 유지(제미나이 R1 권장 2). */
+(function(){
   'use strict';
-  var S = null, EVK = null;
-  var SEL = { ver: '', boss: '', mode: '수동', status: '', dedup: '0', sort: 'score', dir: -1, plat: '', card: '', ds: '', ch: ['', '', '', ''] };
-  var LIMIT = 60;
-  /* T-C12 — 해시로 06 필터·정렬을 실을 수 있게 상태와 재렌더를 노출한다(읽기·적용 전용) */
-  try{
-    window.__SEL06 = SEL;
-    window.__sel06sync = function(){
-      try{
-        var h = document.getElementById('sflt');
-        if(h && h.querySelectorAll){
-          if (SEL.mode !== '수동' && SEL.mode !== '자동') SEL.mode = '수동';
-        var ss = h.querySelectorAll('select[data-f]');
-          for(var i=0;i<ss.length;i++){ var f=ss[i].getAttribute('data-f'); if(f && SEL[f]!=null) ss[i].value=SEL[f]; }
-        }
-        chSync();
-        LIMIT = 60; syncSortBar(); render();
-      }catch(e){}
-    };
-  }catch(e){}
-  var TITLE = { '편입': '편입', '신규': '신규', '후보': '후보군', '해외': '해외' };
-  var FLAG = { r: '반올림', d: '중복 검토', s: 'SSS', z: '전원0 공란', e: '버전 추정', u: '파티 미확인', m: '1위≠딜러' };
-  /* 2026-12-16 (샤드2 A5) — 배지마다 title·aria-label 설명을 달고,
-     'd'는 위 [중복] 선택의 「중복 제외」(확인된 중복 행 제거)와 헷갈리지 않게 '중복 검토'로 구분한다. */
-  var FLAGTIP = {
-    r: '반올림 — 원문 점수를 만 단위 0.1 자리에서 반올림해 표시했습니다',
-    d: '중복 검토 — 원장을 만들 때 같은 4인 구성·같은 방을 다시 본 기록일 수 있어 표시해 둔 표본입니다. 위 [중복] 선택의 「중복 제외」는 같은 기록이 두 번 등록된 행만 빼는 것(현재 0건)이고, 이 배지와는 별개입니다',
-    s: 'SSS — 상한(SSS)에 닿은 표본입니다',
-    z: '전원0 공란 — 원문에서 네 명 모두 피해가 0으로 적힌 칸입니다',
-    e: '버전 추정 — 판본(버전)을 원문이 아니라 정황으로 추정했습니다',
-    u: '파티 미확인 — 4인 구성을 확정하지 못한 표본입니다',
-    m: '1위≠딜러 — 표본의 딜러 포지션 캐릭터가 피해량 1위가 아닙니다(포지션은 게임 표기 그대로 두고 배지만 붙입니다)'
-  };
-
-  function fmt1(v) { return (v == null || isNaN(Number(v))) ? '—' : Number(v).toFixed(1); }
-  /* v14 — 정본은 total_damage(1단위 정수). 화면에서만 만 단위 0.1만 격자로 반올림한다. */
-  function manOf(td) { return td == null ? null : td / 10000; }
-  function fmtMan(td) { return td == null ? '—' : (Math.round(td / 1000) / 10).toFixed(1); }
-  function num(v) { return (typeof window.fmtU === 'function') ? window.fmtU(v, 0) : ((v == null || isNaN(Number(v))) ? '—' : Number(v).toLocaleString('ko-KR')); }
-  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  function fmtMed(v) { return (Math.abs(v) >= 1e5) ? (Math.round(v / 1e4) + '만') : fmt1(v); }
-
-  function data() {
-    if (S) return S;
-    var el = document.getElementById('sampleData');
-    if (!el) return null;
-    try { S = JSON.parse(el.textContent); } catch (e) { S = null; }
-    return S;
-  }
-
-  
-  function med(vs) { var a = vs.slice().sort(function (x, y) { return x - y; }), n = a.length; if (!n) return null; return n % 2 ? a[(n - 1) / 2] : (a[n / 2 - 1] + a[n / 2]) / 2; }
-  function qt(a, p) { var n = a.length; if (!n) return null; if (n === 1) return a[0]; var h = (n - 1) * p, lo = Math.floor(h), hi = Math.ceil(h); return a[lo] + (a[hi] - a[lo]) * (h - lo); }
-  function stat(vs) {
-    var a = vs.slice().sort(function (x, y) { return x - y; }), n = a.length;
-    if (!n) return null;
-    var k = Math.max(1, Math.ceil(n * 0.30));
-    var t30 = a.slice(n - k).reduce(function (s, v) { return s + v; }, 0) / k;
-    var q1 = qt(a, 0.25), q3 = qt(a, 0.75);
-    return { n: n, med: med(a), t30: t30, q1: q1, q3: q3, iqr: q3 - q1, max: a[n - 1] };
-  }
-
-  function rows() { var s = data(); return s ? s.rows : []; }
-  function platOf(r){var u=String(r[10]||'');return /youtu\.?be/.test(u)?'yt':(/bilibili|b23\.tv/.test(u)?'bili':'text')}
-  function pass(r){
-    if(SEL.dedup==='1'&&r[12])return false;
-    if(SEL.ver&&r[1]!==SEL.ver||SEL.boss&&r[2]!==SEL.boss||SEL.mode&&r[3]!==SEL.mode||SEL.status&&r[7]!==SEL.status)return false;
-    if(SEL.plat&&platOf(r)!==SEL.plat||SEL.card!==''&&String(r[14]||0)!==SEL.card)return false;
-    if(SEL.ds==='1'&&!(window.DAMAGE_SHARE&&window.DAMAGE_SHARE[r[0]]))return false;
-    if(SEL.ch[0]||SEL.ch[1]||SEL.ch[2]||SEL.ch[3]){var mm=String(r[8]||'').split('|').map(function(x){return x.trim()});for(var i=0;i<4;i++){var c=SEL.ch[i];if(c&&mm.indexOf(c)<0)return false}}
-    return true
-  }
-  function sel() { return rows().filter(pass); }
-
-  
-  function buildFilters() {
-    var host = document.getElementById('sflt'); if (!host || host.getAttribute('data-built') === '1') return;
-    var s = data(); if (!s) return;
-    var vers = [], bosses = [], seen = {};
-    s.rows.forEach(function (r) { if (!seen['v' + r[1]]) { seen['v' + r[1]] = 1; vers.push(r[1]); } if (!seen['b' + r[2]]) { seen['b' + r[2]] = 1; bosses.push(r[2]); } });
-    vers.sort(function (a, b) { if (a === '미상') return 1; if (b === '미상') return -1; return parseFloat(b) - parseFloat(a); });
-    function opt(v, l) { return '<option value="' + esc(v) + '">' + esc(l) + '</option>'; }
-    if (SEL.mode !== '수동' && SEL.mode !== '자동') SEL.mode = '수동';
-    var _dupN=s.rows.filter(function(r){return !!r[12]}).length,_pc={yt:0,bili:0,text:0},_cc={0:0,1:0,2:0};
-    s.rows.forEach(function(r){_pc[platOf(r)]++;_cc[r[14]||0]++});
-    host.innerHTML =
-      '<label>버전<select data-f="ver">' + opt('', '전체 버전') + vers.map(function (v) { return opt(v, v === '미상' ? '미상' : v + ' 버전'); }).join('') + '</select></label>'
-      + '<label>보스<select data-f="boss">' + opt('', '전체 보스') + bosses.map(function (b) { return opt(b, b); }).join('') + '</select></label>'
-      + '<label>전투방식<select data-f="mode">' + opt('수동', '수동') + opt('자동', '자동') + '</select></label>'
-      + '<label>상태<select data-f="status">' + opt('', '전체 상태') + opt('편입', '편입(02탭)') + opt('신규', '신규') + opt('후보', '후보군') + opt('해외', '해외서버') + '</select></label>'
-      + '<label>플랫폼<select data-f="plat">'+opt('','전체')+opt('yt','YouTube ('+num(_pc.yt)+')')+opt('bili','Bilibili ('+num(_pc.bili)+')')+opt('text','글 ('+num(_pc.text)+')')+'</select></label>'
-      + '<label>명함<select data-f="card">'+opt('','전체')+opt('1','명함 ('+num(_cc[1])+')')+opt('2','비명함 ('+num(_cc[2])+')')+opt('0','미확인 ('+num(_cc[0])+')')+'</select></label>'
-      + '<label>중복<select data-f="dedup">'+opt('0','중복 포함(전체 '+num(s.rows.length)+'행)')+opt('1','중복 제외 ('+_dupN+'건)')+'</select></label>';
-    host.setAttribute('data-built', '1');
-    buildFind(s);
-    host.addEventListener('change', function (e) {
-      var t = e.target; if (!t || !t.getAttribute) return;
-      var f = t.getAttribute('data-f'); if (!f) return;
-      SEL[f] = t.value; LIMIT = 60; render();
-      if (window.__hashRecord) window.__hashRecord();   /* P1-6 — 06 필터도 주소에 남긴다(별도 IIFE라 전역 함수 사용) */
-    });
-  }
-
-  
-  function buildFind(s){
-   var h=document.getElementById('sfind');if(!h||h.getAttribute('data-built')==='1')return;
-   var cn={},o=[],i;
-   s.rows.forEach(function(r){String(r[8]||'').split('|').forEach(function(x){x=x.trim();if(x){if(!cn[x]){cn[x]=0;o.push(x)}cn[x]++}})});
-   /* r34 — 06 슬롯 목록 표기 통일: 옛 표기 '사냥 서약의 마녀 릴리아'(CHR-003) → 정본 '사냥 서약의 마녀 릴리아'.
-      option value(필터 키)는 원본 표본 값 그대로 둔다(저장 데이터·수치 불변). '릴리아'(CHR-110)는 별개 캐릭터. */
-   var SLOT_LAB={'사냥 서약의 마녀 릴리아':'사냥 서약의 마녀 릴리아'};
-   var slotLab=function(n){ return SLOT_LAB[n]||n; };
-   o.sort(function(a,b){return(cn[b]-cn[a])||slotLab(a).localeCompare(slotLab(b),'ko')});
-   var op='<option value="">— 캐릭터 —</option>'+o.map(function(n){return'<option value="'+esc(n)+'">'+esc(slotLab(n))+' ('+cn[n]+')</option>'}).join(''),sl='';
-   for(i=0;i<4;i++)sl+='<label>'+(i+1)+'<select data-c="'+i+'" aria-label="슬롯'+(i+1)+'">'+op+'</select></label>';
-   h.innerHTML='<div class="sfhd ssort"><b>캐릭터 편성 검색</b><span>최대 4슬롯 AND · 광상 무관 · 같은 파티의 모든 표본 표시</span><button type="button" id="sfclr">비우기</button></div><div class="sflt">'+sl+'</div><div class="sflov" id="sflov"></div>';
-   h.setAttribute('data-built','1');
-   h.addEventListener('change',function(e){var t=e.target,ci=t&&t.getAttribute?t.getAttribute('data-c'):null;if(ci!=null){SEL.ch[+ci]=t.value;LIMIT=60;render();if(window.__hashRecord)window.__hashRecord()}});
-   h.addEventListener('click',function(e){
-    var t=e.target&&e.target.closest?e.target.closest('button'):null;if(!t)return;
-    if(t.id==='sfclr')SEL.ch=['','','',''];
-    else{var n=t.getAttribute('data-ch');if(!n)return;var k=SEL.ch.indexOf(n);if(k>=0)SEL.ch[k]='';else{var q=SEL.ch.indexOf('');SEL.ch[q<0?3:q]=n}}
-    LIMIT=60;render();if(window.__hashRecord)window.__hashRecord()
-   });
-  }
-  function chSync(){var ss=document.querySelectorAll('#sfind select[data-c]');for(var i=0;i<ss.length;i++)ss[i].value=SEL.ch[i]||''}
-  function favSync(){
-   var h=document.getElementById('sflov');if(!h)return;
-   var f=[];try{f=(window.__lov06?window.__lov06():[])||[]}catch(e){}
-   var tp='※ 애정캐 편성은 01 보유 로스터 캐릭터만 지원됩니다(142명)',x='<span class="sflh" title="'+tp+'">♥ 애정캐</span>';
-   if(!f.length)x+='<span class="sfnote" title="'+tp+'">01탭 ♥ 애정캐가 여기에 나옵니다</span>';
-   else x+=f.map(function(n){var on=SEL.ch.indexOf(n)>=0;return'<button type="button" class="sfchip" data-ch="'+esc(n)+'" aria-pressed="'+(on?'true':'false')+'" title="편성 슬롯 추가/해제 · '+tp+'">♥ '+esc(n)+'</button>'}).join('');
-   h.innerHTML=x
-  }
-  function syncFind(){chSync();favSync()}
-
-  function renderCards(list, allList) {
-    var host = document.getElementById('scards'); if (!host) return;
-    var vals = list.filter(function (r) { return r[4] != null; }).map(function (r) { return manOf(r[4]); });
-    var st = stat(vals);
-    function card(l, v, u, tip) {
-      return '<div class="scard"' + (tip ? ' title="' + esc(tip) + '"' : '') + '><em>' + l + '</em><b>'
-        + (v == null ? '—' : v) + (u ? '<u>' + u + '</u>' : '') + '</b></div>';
-    }
-    /* v14 — 설계 §5-1: 카드 4개(표본 N·중앙값·IQR·최고점). 「상위 30% 평균」 삭제. 값은 만 단위 표시. */
-    host.innerHTML = st
-      ? card('표본 N', num(st.n), '건') + card('중앙값', fmt1(st.med), '만', '해당 조건(버전·보스·모드) 표본의 중앙값')
-        + card('IQR', fmt1(st.iqr), '만', '사분위 범위(Q3−Q1)') + card('최고점', fmt1(st.max), '만', '해당 조건(버전·보스·모드) 내 파티 실측 데이터의 최대값')
-      : card('표본 N', '0', '건') + card('중앙값', null) + card('IQR', null) + card('최고점', null);
-    var sl6 = document.getElementById('sstatline');
-    if (sl6) sl6.innerHTML = (SEL.mode ? '<b>' + esc(SEL.mode) + '</b> · ' : '') + '표본 <b>' + num(st ? st.n : 0) + '</b>건 · 중앙값 <b>' + (st ? fmt1(st.med) + '만' : '—') + '</b>';
-    var cap = document.getElementById('scap');
-    if (cap) {
-      var unk = list.filter(function (r) { return r[9].indexOf('u') >= 0; }).length;
-      cap.innerHTML = '<b>' + (SEL.mode || '자동·수동') + '</b> · 표본 ' + num(st ? st.n : 0) + '건'
-        + ' · 점수는 총 피해량을 1만 단위로 나눠 0.1만 자리에서 반올림한 값입니다'
-        + ' · <b>최고점</b> = 해당 조건(버전·보스·모드) 내 파티 실측 데이터의 최대값'
-        + ' · 상한 도달 표본의 실제 화력은 표기값 이상입니다'
-        + (unk ? ' · 파티 미확인 <b>' + unk + '</b>건' : '')
-        + (function () {
-            var s = allList || list;
-            var hi = s.filter(function (r) { return manOf(r[4]) != null && manOf(r[4]) >= 9000; }).length;
-            var du = s.filter(function (r) { return !!r[12]; }).length;
-            return (hi ? ' · 9,000만 이상 <b>' + num(hi) + '</b>건 그대로 표시(배지만)' : '') + (du ? ' · 중복 등재 <b>' + num(du) + '</b>건 포함' : '');
-          })();
-    }
-  }
-  function pass0(r) { 
-    if (SEL.ver && r[1] !== SEL.ver) return false;
-    if (SEL.boss && r[2] !== SEL.boss) return false;
-    if (SEL.mode && r[3] !== SEL.mode) return false;
-    if (SEL.status && r[7] !== SEL.status) return false;
-    return true;
-  }
-
-  
-  var PN05 = null, PN156 = null;
-  function partyKey(r) {
-    return String(r[8] || '').split('|').filter(Boolean)
-      .map(function (x) { return String(x).replace(/\*$/, '').trim(); }).sort().join('|');
-  }
-  function names05() {
-    if (PN05) return PN05; PN05 = {};
-    var D = siteData();
-    if (D && D.parties) D.parties.forEach(function (p) {
-      var k = (p.members || []).map(function (x) { return String(x).replace(/\*$/, '').trim(); }).sort().join('|');
-      if (!PN05[k]) PN05[k] = p.name;
-    });
-    return PN05;
-  }
-  function names156() {
-    if (PN156) return PN156; PN156 = {};
-    try {
-      var el = document.getElementById('partyNames');
-      if (el) JSON.parse(el.textContent).forEach(function (o) { PN156[o.k] = o; });
-    } catch (e) { }
-    return PN156;
-  }
-  function pnameHTML(r) {
-    var mem = String(r[8] || '').split('|').filter(Boolean);
-    if (mem.length !== 4 || mem.some(function (x) { return /^(미상|한메이|로쿠카|리이카|아그니마)$/.test(x); }))
-      return '<span class="pnm unk"><span class="tx">4인 미확인</span></span>';
-    var k = partyKey(r);
-    var n5 = names05()[k];
-    if (n5) return '<span class="pnm"><span class="tx" title="02·07 파티 이름 그대로">' + esc(n5) + '</span><span class="bd">02 등재</span></span>';
-    var o = names156()[k];
-    if (o) return '<span class="pnm ' + esc(o.t || '') + '"><span class="tx" title="02에 없는 조합 — 대표 딜러 + 체계 템플릿">' + esc(o.n) + '</span><span class="bd">' + (o.t === 'red' ? '딜러 미포함' : (o.t === 'yellow' ? '딜러 미확인' : '템플릿')) + '</span></span>';
-    return '<span class="pnm unk"><span class="tx">파티명 미확인</span></span>';
-  }
-  /* 2026-12-23 — 06 표본 행 4인 광상 배지(미광상 / 1광상 / 2광상 / 미상).
-     값: window.EUPH_MAP[sample_id] 4글자(슬롯 1~4). 대문자 = 원장 확정, 소문자 = 버전 기준 자동 분류(autofill 3,182건).
-     화면 글자는 4종만 두고, 근거는 title 툴팁에 적는다. */
-  var EUPH_LAB = { B: '미광상', '1': '1광상', '2': '2광상', b: '미광상', v: '미광상', o: '1광상', t: '2광상', N: '미상' };
-  var EUPH_CLS = { B: 'e0', '1': 'e1', '2': 'e2', b: 'e0 au', v: 'e0 au', o: 'e1 au', t: 'e2 au', N: 'eN' };
-  function euphCodeOf(sid, idx) {
-    var m = window.EUPH_MAP && window.EUPH_MAP[sid];
-    return (m && m.charAt(idx)) || 'N';
-  }
-  function euphTip(c, nm, ver) {
-    if (c === 'B' || c === '1' || c === '2') return nm + ' — ' + EUPH_LAB[c] + ' · 표본 원문 확인';
-    if (c === 'b') return nm + ' — 미광상 · 자동 적용(광상 없는 캐릭터)';
-    if (c === 'v') return nm + ' — 미광상 · 버전 기준 자동 적용(표본 ' + ver + ')';
-    if (c === 'o') return nm + ' — 1광상 · 버전 기준 자동 적용(표본 ' + ver + ')';
-    if (c === 't') return nm + ' — 2광상 · 버전 기준 자동 적용(표본 ' + ver + ')';
-    return nm + ' — 미상 · 광상 정보 미확인';
-  }
-  function euphBadgeHTML(sid, idx, nm, ver) {
-    var c = euphCodeOf(sid, idx);
-    return '<i class="seu ' + (EUPH_CLS[c] || 'eN') + '" title="' + esc(euphTip(c, nm, ver)) + '">' + (EUPH_LAB[c] || '미상') + '</i>';
-  }
-  function sfacesHTML(mem, sid, ver) {
-    /* 2026-12-14 — 06 표본 행 4인 20px 아틀라스 초상화(01~05와 같은 .gface 컴포넌트 재사용)
-       새 <img>·추가 다운로드 0(CSS 배경 = 고정 박스 → CLS 0). 전체 이름은 title·aria-label.
-       2026-12-23 — 초상화 아래 광상 배지 4종을 4인 전원 생략 없이 붙인다. */
-    if (!mem || mem.length !== 4) return '';
-    var h = '', i, n, bg, nm, fc;
-    for (i = 0; i < 4; i++) {
-      n = mem[i];
-      if (!n || /^(미상|한메이|로쿠카|리이카|아그니마)$/.test(n)) return '';
-      bg = (window.faceBgPx ? window.faceBgPx(n) : null); nm = (window.koNameOf ? window.koNameOf(n) : n) || n;
-      fc = bg ? ('<span class="gface" role="img" aria-label="' + esc(nm) + '" style="' + bg + '" title="' + esc(nm) + '"></span>')
-              : ('<span class="gface unk" role="img" aria-label="' + esc(nm) + '" title="' + esc(nm) + '">' + esc(String(nm).charAt(0)) + '</span>');
-      h += '<span class="sfc">' + fc + euphBadgeHTML(sid, i, nm, ver) + '</span>';
-    }
-    return '<span class="sfaces">' + h + '</span>';
-  }
-  function dsOf(r){ return (window.DAMAGE_SHARE && r && r[0] && window.DAMAGE_SHARE[r[0]]) ? r[0] : ''; }
-  function dsHTML(r){ try { return (window.DSKit && window.DSKit.html) ? window.DSKit.html(r[0], { omitMissing: false }) : ''; } catch (e) { return ''; } }
-  function dsCount(){ var sv = SEL.ds; SEL.ds = ''; var l = sel(), n = 0; SEL.ds = sv; for (var i = 0; i < l.length; i++) { if (dsOf(l[i])) n++; } return n; }
-  function buildDsBar(){
-    var host = document.getElementById('dsbar'); if (!host) return;
-    var on = SEL.ds === '1', n = dsCount();
-    host.innerHTML = '<button type="button" class="sfchip dschip" id="ds-only" aria-pressed="' + (on ? 'true' : 'false') + '" title="전투 통계(데이터 전체 보기)의 4인 딜 비중이 기록된 표본만 봅니다">딜 비중 있음만 <span class="n">' + num(n) + '</span></button>'
-      + '<span class="dsnote">딜 비중 = 전투 통계의 4인 치명상 비율 · 현재 필터 기준 <b>' + num(n) + '건</b></span>';
-    if (host.getAttribute('data-b') === '1') return;
-    host.setAttribute('data-b', '1');
-    host.addEventListener('click', function (e) {
-      var b = e.target && e.target.closest ? e.target.closest('#ds-only') : null; if (!b) return;
-      SEL.ds = (SEL.ds === '1') ? '' : '1'; LIMIT = 60; render();
-      if (window.__hashRecord) window.__hashRecord();
-    });
-  }
-  function rowHTML(r) {
-    var fl = (r[9] || '').split('').map(function (c) {
-      if (!FLAG[c]) return '';
-      return '<i class="sflag" title="' + esc(FLAGTIP[c] || FLAG[c]) + '" aria-label="' + esc(FLAGTIP[c] || FLAG[c]) + '">' + FLAG[c] + '</i>';
-    }).join('');
-    var st = '<i class="sflag p">' + (TITLE[r[7]] || r[7]) + '</i>';
-    var src = r[10] ? ' · <a href="' + esc(r[10]) + '" target="_blank" rel="noopener">출처</a>' : '';
-    var mm = String(r[8] || '').split('|').filter(Boolean);
-    var _cm = cellMax()[r[1]+'|'+r[2]+'|'+r[3]];
-    var _bd = r[0] === 'SMP-6007' ? '<i class="sflag sbadge err" title="인게임 결과창 표기 버그 추정 · 재검증 예정">표기 오류 의심</i>'
-      : ((r[4] === 200000000 || r[4] === 102000000 || r[4] === 100500000) ? '<i class="sflag sbadge cap" title="인게임 시스템 집계 상한 점수">상한 도달</i>'
-        : ((_cm != null && r[4] === _cm) ? '<i class="sflag sbadge cmax" title="칸 최고 — 조건 내 최고점">칸 최고</i>' : ''));
-    var _pl = platOf(r), _plb = '<i class="sflag pl ' + _pl + '">' + (_pl === 'yt' ? '▶ YouTube' : (_pl === 'bili' ? '▶ Bilibili' : '글 출처')) + '</i>';
-    var _cd = r[14] === 1 ? '<i class="sflag cd p0" title="명함 파티 판정">명함</i>' : (r[14] === 2 ? '<i class="sflag cd np0" title="비명함 파티 판정">비명함</i>' : '<i class="sflag cd unk" title="명함 판정 자료 없음">명함 미확인</i>');
-    var _du = r[12] ? '<i class="sflag dup6" title="같은 출처·4인·총피해 2건 등재(' + dupOf(r) + ' 기준)">중복 등재</i>' : '';
-    return '<article class="srow"><span class="ssc">' + fmtMan(r[4]) + '<em>만</em></span><span class="smain">'
-      + sfacesHTML(mm, r[0], r[1]) + pnameHTML(r) + '<b>' + (window.SSOTD ? SSOTD : function(x){return x;})(String(r[8] || '').split('|').filter(Boolean).join(' · '))/*SSOT1-disp06*/ + '</b><span>' + esc(r[1]) + ' · ' + esc(r[2]) + ' · ' + esc(r[3])
-      + ' · ' + esc(r[6]) + src + '</span>' + psyLine(r) + _plb + _cd + st + fl + (_bd || '') + _du + dsHTML(r) + '</span></article>';
-  }
-  
-  function psyLine(r) {
-    var arr = r[13] || [], mem = String(r[8] || '').split('|').filter(Boolean);
-    var any = false, parts = [], tips = [], i, x, nm, lab;
-    for (i = 0; i < 4; i++) {
-      x = arr[i]; nm = mem[i] || '';
-      if (x) {
-        any = true;
-        lab = (x.n || x.cn || '의지 미확인') + (x.k === '하' ? ' (추정)' : '');
-        parts.push(lab);
-        tips.push(nm + ' — ' + (x.n || '') + (x.cn && x.cn !== x.n ? '(' + x.cn + ')' : '') + ' · 신뢰도 ' + x.k);
-      } else {
-        if (nm) parts.push('미확인');
-        tips.push(nm + ' — 의지 미확인');
-      }
-    }
-    if (!any) return '<span class="spsy none" title="' + esc(tips.join(' · ')) + '">의지 미확인 — 3.9 가이드에 자료 없음</span>';
-    return '<span class="spsy" title="' + esc(tips.join(' · ')) + '">의지 ' + esc(parts.join(' · ')) + '</span>';
-  }
-  
-  
-  var _CELLMAX = null;
-  function cellMax() {
-    if (_CELLMAX) return _CELLMAX; _CELLMAX = {};
-    var s = data(); if (s && s.rows) s.rows.forEach(function (r) {
-      if (r[4] == null) return;
-      var k = r[1] + '|' + r[2] + '|' + r[3];
-      if (!(k in _CELLMAX) || r[4] > _CELLMAX[k]) _CELLMAX[k] = r[4];
-    });
-    return _CELLMAX;
-  }
-  function isOut(r) { var f = r[9] || ''; if (f.indexOf('s') >= 0 && f.indexOf('z') >= 0) return true; return (manOf(r[4]) != null && manOf(r[4]) >= 9000); }
-  var _DUP=null;
-  function dupOf(r){if(!_DUP){_DUP={};var g={};rows().forEach(function(x){var k=x[10]+'|'+x[4]+'|'+String(x[8]||'').split('|').map(function(n){return n.trim()}).sort().join('|');(g[k]=g[k]||[]).push(x[0])});for(var k in g){g[k].sort();for(var i=1;i<g[k].length;i++)_DUP[g[k][i]]=g[k][0]}}return _DUP[r[0]]||''}
-  function pnOf(r) { var s = data(), e = s && s.evid ? s.evid[pidOf(r)] : null; if (!e) return 0; return (e.m ? e.m[0] : 0) + (e.a ? e.a[0] : 0); }
-  function pidOf(r) {
-    if (!PNMAP) {
-      PNMAP = {}; var s = data(), D = siteData();
-      if (s && D && D.parties) D.parties.forEach(function () {});
-      if (D && D.parties) D.parties.forEach(function (p) {
-        PNMAP[(p.members || []).map(function (x) { return String(x).replace(/\*$/, '').trim(); }).sort().join('|')] = p.id;
-      });
-    }
-    return PNMAP[String(r[8] || '').split('|').map(function (x) { return String(x).replace(/\*$/, '').trim(); }).sort().join('|')] || '';
-  }
-  var PNMAP = null;
-  function vnumOf(v) { var m = String(v || '').match(/(\d+)\.(\d+)/); return m ? (parseInt(m[1], 10) * 100 + parseInt(m[2], 10)) : -1; }
-  function ordered(list){
-    function sgn(){return SEL.sort==='score'?(SEL.dir||-1):-1}
-    function cmp(a,b){
-      if(SEL.sort==='n'){var na=pnOf(a),nb=pnOf(b);if(na!==nb)return nb-na}
-      var va=a[4],vb=b[4],sg=sgn();
-      if(va==null&&vb==null){}else if(va==null)return 1;else if(vb==null)return -1;
-      else if(va!==vb)return (va-vb)*sg;
-      var dv=vnumOf(b[1])-vnumOf(a[1]);if(dv)return dv;
-      return (parseInt(b[0].slice(4),10)||0)-(parseInt(a[0].slice(4),10)||0)
-    }
-    return list.slice().sort(cmp)
-  }
-  function syncSortBar() {
-    var host = document.getElementById('ssort'); if (!host) return;
-    Array.prototype.forEach.call(host.querySelectorAll('button'), function (b) {
-      var k = b.getAttribute('data-ss');
-      var on = (SEL.sort === k && (k !== 'score' || Number(b.getAttribute('data-dir')) === SEL.dir));
-      b.setAttribute('aria-pressed', on ? 'true' : 'false');
-    });
-  }
-  function bindSort() {
-    var host = document.getElementById('ssort'); if (!host || host.getAttribute('data-b') === '1') return;
-    host.setAttribute('data-b', '1');
-    host.addEventListener('click', function (e) {
-      var b = e.target && e.target.closest ? e.target.closest('button') : null; if (!b) return;
-      var k = b.getAttribute('data-ss');
-      if (k === 'score') { SEL.sort = 'score'; SEL.dir = Number(b.getAttribute('data-dir')) || -1; }
-      else { SEL.sort = 'n'; SEL.dir = -1; }
-      LIMIT = 60; syncSortBar(); render();
-      if (window.__hashRecord) window.__hashRecord();   /* P1-6 — 정렬도 주소에 남긴다 */
-      return;
-    });
-  }
-  function renderList(list) {
-    var host = document.getElementById('slist'); if (!host) return;
-    var _ordered = ordered(list);
-    var slice = _ordered.slice(0, LIMIT);
-    host.innerHTML = slice.map(rowHTML).join('') || '<p class="snote">조건에 맞는 표본이 없습니다.</p>';
-    var b = document.getElementById('smore');
-    if (b) { b.hidden = _ordered.length <= LIMIT; b.textContent = '더 보기 (' + num(slice.length) + ' / ' + num(_ordered.length) + ')'; }
-    var a = document.getElementById('sall');
-    if (a) { a.hidden = _ordered.length <= LIMIT; a.textContent = '전체 보기 (' + num(_ordered.length) + '건)'; }
-  }
-
-  
-  function renderGroups() {
-    var host = document.getElementById('sgtbody'); if (!host || host.getAttribute('data-built') === '1') return;
-    var s = data(); if (!s) return;
-    var gs = s.groups.slice().sort(function (a, b) {
-      var A = a.k.split('|'), B = b.k.split('|');
-      var av = A[0] === '미상' ? -1 : parseFloat(A[0]), bv = B[0] === '미상' ? -1 : parseFloat(B[0]);
-      return (bv - av) || A[2].localeCompare(B[2]) || A[1].localeCompare(B[1]);
-    });
-    var h = '<table class="sgtab"><thead><tr><th>버전 · 보스 · 방식</th><th>N</th><th>중앙</th><th>IQR</th><th>최고</th></tr></thead><tbody>';
-    gs.forEach(function (g) {
-      var d = g.dd || g.a, a = g.k.split('|');
-      h += '<tr><td>' + esc(a[0]) + ' · ' + esc(a[1]) + ' <b>' + esc(a[2]) + '</b></td><td>' + num(d.n)
-        + '</td><td><b>' + fmt1(d.med) + '</b></td><td>' + fmt1(d.iqr) + '</td><td>' + fmt1(d.max) + '</td></tr>';
-    });
-    host.innerHTML = h + '</tbody></table>';
-    host.setAttribute('data-built', '1');
-  }
-
-  
-  var IDX = null;
-  var ALIASMAP = window.ALIASMAP = window.ALIASMAP || window.BOSS_ALIASMAP || {};
-  var ST_LAB = { '상시_추정': '상시(확정)', '상시': '상시(4.1~)', '통상': '통상', 'joint': '공동 보도(3.9)', '미확인': '미확인', '로테이션': '로테이션', '혼합': '혼합' };
-  /* r37 — 표시 레이어 전용: raidindex.js bundle ver 데이터 값('3.9 공동보도')은 그대로 두고 화면 글자만 '공동 보도' */
-  function verDisp(v){ return String(v == null ? '' : v).replace(/공동보도/g, '공동 보도'); }
-  var ST_CLS = { '상시_추정': 'perma', '상시': 'perma', '통상': 'std', 'joint': 'joint', '미확인': 'unk', '로테이션': 'rot', '혼합': 'mix' };
-  function idxData() {
-    if (IDX) return IDX;
-    try { IDX = JSON.parse(document.getElementById('raidIndexData').textContent); } catch (e) { IDX = null; }
-    return IDX;
-  }
-  function renderIndex() {
-    var host = document.getElementById('sidx-body'); if (!host) return;
-    var d = idxData(); if (!d || !d.bundles) return;
-    /* 2026-12-16 (샤드2 B2) — 표를 가로 스크롤 감싸개로 넣어 390·320px 문서 넘침을 없앤다 */
-    var h = '<div class="sidwrap"><table><thead><tr><th>묶음</th><th>보스 · 상태</th></tr></thead><tbody>';
-    var _vper = window.VPER || {};
-    if (d.perma && d.perma.bosses && d.perma.bosses.length) {
-      h += '<tr><td><b>' + esc(d.perma.from) + '~</b></td><td>'
-        + d.perma.bosses.map(function (x) {
-            return '<span class="ib perma" title="' + esc(x.zh || '') + '">' + esc(x.ko) + ' · 상시(확정)</span>';
-          }).join('') + '</td></tr>';
-    }
-    d.bundles.forEach(function (b) {
-      var srv = _vper[String(b.ver).replace('3.8.5', '3.85')];
-      h += '<tr><td><b>' + esc(verDisp(b.ver)) + '</b><br><span style="font-size:11px;color:var(--tx-faint,#888)">'
-        + (srv ? '중섭 ' + esc(srv[0]) + '<br>한섭 ' + esc(srv[1]) : '중섭 (기간 미확인)') + '</span></td><td>';
-      (b.bosses || []).forEach(function (x) {
-        h += '<span class="ib ' + (ST_CLS[x.status] || 'rot') + '" title="' + esc(x.zh || '') + '">'
-          + esc(x.ko) + ' · ' + (ST_LAB[x.status] || x.status) + '</span>';
-      });
-      h += '</td></tr>';
-    });
-    host.innerHTML = h + '</tbody></table></div>';
-    /* 2026-12-16 (샤드2 B2) — 상단 "29묶음"과 표 행 수의 기준을 맞춘다(상시 1행 + 묶음 29행 = 표 30행) */
-    try {
-      var sum = document.querySelector('#sidx > summary');
-      if (sum) {
-        var nb = (d.bundles || []).length;
-        var perm = (d.perma && d.perma.bosses && d.perma.bosses.length) ? 1 : 0;
-        sum.textContent = '레이드 인덱스 · 4.1부터 상시 10종(확정) · 3.9 공동 보도 분리 · 묶음 ' + nb
-          + (perm ? ' + 상시 ' + perm + '행' : '') + ' = 표 ' + (nb + perm) + '행';
-      }
-    } catch (e) {}
-  }
-
-  function label() {
-    var s = data(), p = [];
-    if (SEL.ver) p.push(SEL.ver); if (SEL.boss) p.push(SEL.boss); if (SEL.mode) p.push(SEL.mode);
-    if (SEL.status) p.push(TITLE[SEL.status] || SEL.status);
-    return p.length ? p.join(' · ') : '전체';
-  }
-
-  function render() {
-    if (!data()) return;
-    buildFilters(); buildDsBar(); renderGroups(); renderIndex();
-    var list = sel();
-    syncSortBar(); syncFind();
-    renderCards(list, list); renderList(list);
-    var _mw = document.getElementById('smixwarn'); if (_mw) _mw.hidden = !!SEL.mode;
-  }
-  window.renderSample = render;
-
-  
-  window.samplePhotoRows = function () {
-    /* r34 P0-3 — 화면(renderList)과 같은 ordered(sel()) 순서·전체 행. 300건 인위적 상한 제거. */
-    var list = ordered(sel());
-    var P0L = { 1: '명함', 2: '비명함', 0: '명함 미확인' };
-    var _dn = (window.SSOTD ? SSOTD : function (x) { return x; });
-    var out = list.map(function (r) {
-      var mm = String(r[8] || '').split('|').filter(Boolean);
-      return { name: _dn(mm.join(' · ')),
-        sub: r[1] + ' · ' + r[2] + ' · ' + r[3] + ' · ' + (TITLE[r[7]] || r[7]) + ' · ' + (P0L[r[14] || 0] || '명함 미확인'),
-        score: fmtMan(r[4]), unit: '만', mem: mm,
-        nums: [(r[9] || '').split('').map(function (c) { return FLAG[c] || ''; }).filter(Boolean).join(' · ')].filter(Boolean) };
-    });
-    out.total = list.length;   /* r34 — 전체(필터 결과) 건수 */
-    return out;
-  };
-  window.samplePhotoTitle = function () {
-    var ord = ordered(sel());
-    var srt = (SEL.sort === 'n') ? '표본N↓' : ('점수' + (Number(SEL.dir) === 1 ? '↑' : '↓'));
-    return '06 실측 표본 · ' + label() + ' · ' + srt + ' · ' + num(ord.length) + '건';
-  };
-
-  
-  function keyOf(arr) { return arr.map(function (x) { return String(x || '').replace(/\*$/, '').trim(); }).sort().join('|'); }
-  var DD = null;
-  function siteData() {
-    if (DD) return DD;
-    var el = document.getElementById('data'); if (!el) return null;
-    try { DD = JSON.parse(el.textContent); } catch (e) { DD = null; }
-    if (DD && window.V14Apply) { try { window.V14Apply(DD); } catch (e) {} }
-    return DD;
-  }
-  function toId(n) {
-    var D = siteData(); if (!D) return String(n || '');
-    var k = String(n == null ? '' : n).replace(/\*$/, '').trim();
-    var c = D.chars && D.chars[k];
-    if (c && c.en) return c.en;
-    var a = (D.own && D.own.alias) ? D.own.alias[k] : '';
-    return a || k;
-  }
-  window.sampleEvidOf = function (names, mode) {
-    var ev = evidMap();
-    var key = keyOf((names || []).map(toId));
-    var e = ev[key]; if (!e) return '';
-    var v = e[mode === '자동' ? 'a' : 'm'];
-    if (!v) return '';
-    return '실측 ' + v[0] + '건 · 중앙 ' + fmt1(v[1]) + '만';
-  };
-  function evidMap() {
-    if (EVK) return EVK;
-    var s = data(), D = siteData(); if (!s || !D || !D.parties) return {};
-    EVK = {};
-    D.parties.forEach(function (p) {
-      var e = s.evid[p.id]; if (!e) return;
-      EVK[keyOf((p.members || []).map(toId))] = e;
-    });
-    return EVK;
-  }
-  window.injectRaidEvidence = function () {
-    var host = document.getElementById('raid-body'); if (!host || !data()) return;
-    var ev = evidMap(), mode = (window.RV && RV.mode === 'manual') ? 'm' : 'a';
-    var cards = host.querySelectorAll('.card[data-mem]');
-    for (var i = 0; i < cards.length; i++) {
-      var card = cards[i];
-      if (card.getAttribute('data-srev') === '1') continue;
-      var ids = String(card.getAttribute('data-mem') || '').split(',').map(function (x) { return x.trim(); }).filter(Boolean);
-      if (ids.length !== 4) continue;
-      var e = ev[keyOf(ids)]; if (!e || !e[mode]) continue;
-      var v = e[mode];
-      var sp = document.createElement('span');
-      sp.className = 'revid';
-      sp.textContent = '실측 ' + v[0] + '건 · 중앙 ' + fmt1(v[1]) + '만';
-      sp.title = '06 실측 표본 — ' + (mode === 'm' ? '수동' : '자동') + ' ' + v[0] + '건, 중앙값 ' + fmt1(v[1]) + '만 · 상위 30% ' + fmt1(v[2]) + '만';
-      var pn = card.querySelector('.pname') || card.querySelector('.tname') || card.querySelector('.card-head');
-      if (pn) pn.appendChild(sp);
-      card.setAttribute('data-srev', '1');
-    }
-    if (!host.querySelector('details.scand')) {
-      var box = document.createElement('div');
-      box.innerHTML = window.sampleCandHTML();
-      if (box.firstChild) host.appendChild(box.firstChild);
-    }
-  };
-
-  window.sampleCandHTML = function () {
-    var s = data(); if (!s) return '';
-    var list = s.pool.filter(function (p) { return !p.x && p.n >= 3; }).sort(function (a, b) { return (b.n - a.n) || ((b.med || 0) - (a.med || 0)); });
-    if (!list.length) return '';
-    var h = '<details class="scand"><summary><b>실측 후보</b> · 02탭에 없던 4인 조합 · N≥3 · ' + list.length + '개 (펼치기)</summary><div>';
-    list.forEach(function (p) {
-      var tier = p.t === 1 ? '정식 추천 후보' : (p.t === 2 ? '실측 소수 표본' : '참고용');
-      h += '<article class="srow"><span class="ssc">' + fmt1(p.med) + '<em>만 중앙</em></span><span class="smain"><b>'
-        + esc(p.p.join(' · ')) + '</b><span>N ' + p.n + ' · 수동 ' + p.m + ' / 자동 ' + p.a + ' · ' + esc(p.v.join(', '))
-        + ' · 최고 ' + fmt1(p.max) + '만</span><i class="sflag p">' + tier + '</i></article>';
-    });
-    return h + '</div></details>';
-  };
-
-  window.sampleBadge06 = function (p) {
-    var s = data(); if (!s || !p || !p.id) return '';
-    var e = s.evid[p.id]; if (!e) return '';
-    var parts = [];
-    if (e.m) parts.push('수동 ' + e.m[0] + '건 중앙 ' + fmt1(e.m[1]));
-    if (e.a) parts.push('자동 ' + e.a[0] + '건 중앙 ' + fmt1(e.a[1]));
-    var boost = (p.mmrMinf && e.m && e.m[0] >= 5) || (p.mmrAinf && e.a && e.a[0] >= 5);
-    return '<i class="revid s06" title="06 동일 구성 기록 — 06 실측 표본에 같은 4인 파티 기록이 있습니다(MMR 실측 칸과 다른 지표)">06 구성 · ' + (boost ? '보강 · ' : '') + parts.join(' · ') + '</i>';
-  };
-
-  
-
-  function t06(msg) {
-    /* r34 — 06 IIFE 안에서는 08 스크립트의 toast 가 보이지 않으므로 #ntoast 로 직접 알린다 */
-    try { var el = document.getElementById('ntoast'); if (!el) return;
-      el.textContent = msg; el.setAttribute('data-on', '1');
-      clearTimeout(window.__t06tm); window.__t06tm = setTimeout(function () { el.setAttribute('data-on', '0'); }, 1500);
-    } catch (e) { }
-  }
-  function bindJump() {
-    var j = document.getElementById('chip-sub100m');
-    if (!j) return;
-    j.addEventListener('click', function () {
-      var list = ordered(sel());
-      var idx = -1, i;
-      for (i = 0; i < list.length; i++) { if (manOf(list[i][4]) != null && manOf(list[i][4]) < 10000) { idx = i; break; } }
-      if (idx < 0) { t06('1억 미만 표본이 없습니다'); return; }
-      if (LIMIT <= idx) { LIMIT = idx + 60; renderList(sel()); }
-      var host = document.getElementById('slist');
-      var rws = host ? host.querySelectorAll('.srow') : [];
-      if (rws[idx] && rws[idx].scrollIntoView) { try { rws[idx].scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { rws[idx].scrollIntoView(); } }
-    });
-  }
-  function csvCell(v) { var t = String(v == null ? '' : v); if (/["\n,]/.test(t)) t = '"' + t.replace(/"/g, '""') + '"'; return t; }
-  function bindExport() {
-    var b = document.getElementById('s-export');
-    if (!b) return;
-    b.addEventListener('click', function () {
-      try {
-        var list = ordered(sel());
-        var P0L = { 1: '명함', 2: '비명함', 0: '명함 미확인' };
-        var head = ['sample_id', 'version', 'boss', 'mode', 'total_damage', 'score_man', 'server', 'status', 'members', 'source_url', 'platform', 'dup', 'party_id', 'is_p0', 'is_p0_label'];
-        var out = [head.join(',')];
-        list.forEach(function (r) {
-          var mm = String(r[8] || '').split('|').filter(Boolean).join(' / ');
-          var pl = platOf(r);
-          out.push([csvCell(r[0]), csvCell(r[1]), csvCell(r[2]), csvCell(r[3]), r[4], (manOf(r[4]) != null ? manOf(r[4]) : ''), csvCell(r[6]), csvCell(TITLE[r[7]] || r[7]), csvCell(mm), csvCell(r[10]), pl, (r[12] ? 1 : 0), csvCell(r[14] || ''), (r[14] || 0), csvCell(P0L[r[14] || 0] || '명함 미확인')].join(','));
-        });
-        var txt = '\ufeff' + out.join('\r\n') + '\r\n';
-        var blob = new Blob([txt], { type: 'text/csv;charset=utf-8' });
-        var a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
-        var _d = new Date(), _ds = _d.getFullYear() + '-' + ('0' + (_d.getMonth() + 1)).slice(-2) + '-' + ('0' + _d.getDate()).slice(-2);
-        a.download = '리버스1999_06_실측표본_' + _ds + '.csv';
-        document.body.appendChild(a); a.click();
-        setTimeout(function () { try { URL.revokeObjectURL(a.href); a.remove(); } catch (e) { } }, 500);
-        t06('06 표본 ' + list.length + '건 CSV 내보내기 (is_p0 열 포함)');
-      } catch (e) { t06('CSV를 만들지 못했습니다'); }
-    });
-  }
-  function boot() {
-    bindSort(); syncSortBar(); bindJump(); bindExport();
-    var b = document.getElementById('smore');
-    if (b) b.addEventListener('click', function () { LIMIT += 120; renderList(sel()); });
-    var a = document.getElementById('sall');
-    if (a) a.addEventListener('click', function () { LIMIT = sel().length; renderList(sel()); });
-    data();
-    /* v10 — INT-14: 02탭 카드에 06 실측 표본 배지를 붙이지 않습니다 */
-  }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
-  else boot();
+  window.__SEL06 = window.__SEL06 || { ver: '', boss: '', mode: '', status: '', dedup: '0', sort: 'score', dir: -1, plat: '', card: '', ds: '', ch: ['', '', '', ''] };
+  window.__sel06sync = window.__sel06sync || function(){};
+  window.renderSample = window.renderSample || function(){};
+  window.samplePhotoRows = window.samplePhotoRows || function(){ return []; };
+  window.samplePhotoTitle = window.samplePhotoTitle || function(){ return '02 레이드 · 파티별'; };
+  window.sampleCandHTML = window.sampleCandHTML || function(){ return ''; };
+  window.sampleBadge06 = window.sampleBadge06 || function(){ return ''; };
 })();
-
 </script>
 <script>
 
@@ -21866,6 +21400,9 @@ function notePhotoCanvas(page) {
     try { if (window.SSOT && window.SSOT.role) { var x = window.SSOT.role(nm); if (x) return String(x); } } catch (e2) {}
     return '서폿';
   }
+  /* r66c — 카드 이름 1줄 표기: 사용자 확정 약칭 정확히 3종 (#56935) — 02·04 공용 */
+  var CARD_NAME_SHORT = { '사냥 서약의 마녀 릴리아': '마녀 릴리아', '로렌츠 버터플라이': '로렌츠', '에지오 아디토레': '에지오' };
+  window.cardDispName = function(nm){ var s = String(nm == null ? '' : nm); return CARD_NAME_SHORT[s] || s; };
   /* r64b — 04 비고>MMR 계열 배지: 01 보유 파티 카드(.ptag)와 같은 분류(PARTY_ARCH_V61.combos_map)를 그대로 재사용 */
   function r64ArchOf(pk) {
     try { var A = window.PARTY_ARCH_V61; if (A && A.combos_map && pk && A.combos_map[pk]) return String(A.combos_map[pk]); } catch (e) {}
@@ -21914,7 +21451,7 @@ function notePhotoCanvas(page) {
       var nm = arr[i], isD = dk && dk !== '미상' && nm === dk;
       faces += '<span class="mv6cch' + (isD ? ' dealer' : '') + '"' + (isD ? ' data-dealer="1"' : '') + '>'
         + '<span class="mv6cf">' + m6Face(nm, isD, r64RoleOf(nm)) + r5StageOverlay(stg[i], nm) + '</span>'
-        + '<span class="mv6cfn">' + esc(nm) + '</span></span>';
+        + '<span class="mv6cfn' + (window.cardDispName(nm).length >= 8 ? ' lg' : '') + '" title="' + esc(nm) + '">' + esc(window.cardDispName(nm)) + '</span></span>';
     }
     var rk = (r.rank != null) ? r.rank : (r.unk_rank != null ? ('미' + r.unk_rank) : '—');
     var h = '<div class="mv6card" data-role="mv6card" data-combo="' + esc(r.party_key || '') + '" data-party-key="' + esc(r.party_key || '') + '" data-lcb="' + fx(r.lcb_pen) + '" data-badges="' + esc((r.badges || []).join(',')) + '">'
@@ -22043,5 +21580,7 @@ function notePhotoCanvas(page) {
   });
 })();
 </script>
+<script src="data/inline/ranking_specimens.js"></script>
+<script src="data/inline/tab02v3.js"></script>
 </body>
 </html>
