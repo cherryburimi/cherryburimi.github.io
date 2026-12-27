@@ -19,6 +19,8 @@
        → 자동 표본 없으면 역할 순서(딜러→서브딜러→서폿→탱커(힐러)) → 같은 역할 안 데미지 비율(명함 P0 우선→전체 표본) → 앞자리 빈도 → 가나다
      · 원본 표본(#sampleData · TAB02V61 · RANKING_SPECIMENS)은 절대 변형하지 않는다(in-place 정렬 없음 · 항상 .slice() 복사본)
      · theoryShare(Icehood 03 이론) 이름 매핑 수정 — 비중 배열을 이름별로 대응(순서 변경과 무관하게 정확)
+   - r71 (2026-12-28) — 02 버전별 레이드 랭킹: 3종 구분(명함 자동·명함 수동·풀형상 수동) · 02 파티별 선택칸 4개 접힘+고른 캐릭터 칩+비우기 조건부 표시 · 사진 저장 제목/파일명 '버전별 레이드 랭킹'
+   - r71b (2026-12-28) — 버전 선택 UI는 r70(버전+1~3번방 보스) 그대로 원상 복구 · 버전 목록 내부 스크롤(CSS #rk-vsheet-b)
    - 읽기 전용: 데이터 수정 없음. 제미나이 총괄 R1 조건부 → R2 "판정: 무결 · 설계 승인" 반영본.
 */
 (function () {
@@ -55,6 +57,24 @@
     return '서폿';
   }
 
+  /* r71 (2026-12-28) — 02 버전별 레이드 랭킹 3종 구분: 명함 자동 · 명함 수동 · 풀형상 수동 */
+  var R71_RK_MODES = ['명함 자동', '명함 수동', '풀형상 수동'];
+  function r71ModeInit() {
+    var v = String(lsGet('r6v_rmode', '명함 자동') || '명함 자동');
+    if (v === '자동') v = '명함 자동'; else if (v === '수동') v = '명함 수동';
+    return R71_RK_MODES.indexOf(v) >= 0 ? v : '명함 자동';
+  }
+  function r71DataMode(m) { return m === '명함 자동' ? '자동' : (m === '명함 수동' ? '수동' : String(m || '자동')); }
+  function r71Board(ver, m) {
+    var b = (RS && RS.boards) || {}, dm = r71DataMode(m);
+    if (b[ver + '|' + dm]) return b[ver + '|' + dm];
+    if (m === '풀형상 수동') {
+      if (b[ver + '|풀형상']) return b[ver + '|풀형상'];
+      if (b[ver + '|풀형상수동']) return b[ver + '|풀형상수동'];
+    }
+    return null;
+  }
+
   /* ── state ── */
   var ST = {
     own: lsGet('r6v_own', '0') === '1',
@@ -64,7 +84,7 @@
     q: '',
     pq: '',
     psel: ['', '', '', ''],
-    rmode: lsGet('r6v_rmode', '자동') === '수동' ? '수동' : '자동',
+    rmode: r71ModeInit(),
     rver: lsGet('r6v_rver', (RS && RS.versions && RS.versions[0]) || '4.1'),   /* r70 (#58927) — 기본 버전 = 랭킹 보드 최신 버전(4.2 보드 없음 → 4.1) */
     rsel: [true, true, true]
   };
@@ -448,7 +468,7 @@
     var base = (common || []).slice();
     if (!base.length) return base;
     var pkey = baseKey(party && party.length ? party : base);
-    if (mode !== '수동') return sampleOrder(base, pkey);
+    if (String(mode || '').indexOf('수동') < 0) return sampleOrder(base, pkey);
     var e = spcOf(pkey);
     var dealer = '', i;
     for (i = 0; i < (dealers || []).length; i++) {
@@ -914,9 +934,23 @@
   function pickSlotOf(nm) { for (var i = 0; i < 4; i++) if (ST.psel[i] === nm) return i; return -1; }
   function pickFreeSlot() { for (var i = 0; i < 4; i++) if (!ST.psel[i]) return i; return -1; }
   function syncPickSel() {
-    var host = $('r6v-pick'); if (!host) return;
-    var sels = host.querySelectorAll('select[data-pslot]');
-    for (var s = 0; s < sels.length; s++) sels[s].value = ST.psel[s] || '';
+    var host = $('r6v-pick');
+    if (host) {
+      var sels = host.querySelectorAll('select[data-pslot]');
+      for (var s = 0; s < sels.length; s++) sels[s].value = ST.psel[s] || '';
+    }
+    renderPickChips();
+  }
+  /* r71 (2026-12-28) — 02 파티별: 선택칸 4개는 접고, 검색으로 고른 캐릭터만 작은 칩으로 · 비우기는 고른 게 있을 때만 */
+  function renderPickChips() {
+    var box = $('r6v-pchips'), clr = $('r6v-pclr'), any = false, h = '';
+    for (var i = 0; i < 4; i++) {
+      var nm = ST.psel[i]; if (!nm) continue;
+      any = true;
+      if (box) h += '<button type="button" class="r6vpchip" data-pchip="' + i + '" title="' + esc(nm) + '" aria-label="' + esc(dispName(nm)) + ' 빼기"><b>' + esc(dispName(nm)) + '</b><i aria-hidden="true">×</i></button>';
+    }
+    if (box) { box.innerHTML = h; box.hidden = !any; }
+    if (clr) clr.hidden = !any;
   }
   function hidePickAC() { var ac = $('r6v-pac'); if (ac) { ac.hidden = true; ac.innerHTML = ''; } }
   function renderPickAC() {
@@ -1003,6 +1037,7 @@
   function renderParty() {
     if (!TAB) return;
     fillPick();
+    syncPickSel();
     var rows = partyRows();
     var own = ownedInfo(), useOwn = ST.own && own.size > 0;
     var pn = $('panel-n');
@@ -1015,10 +1050,10 @@
   function rkState() {
     if (!RS || !RS.boards) return null;
     if ((RS.versions || []).indexOf(ST.rver) < 0) ST.rver = (RS.versions && RS.versions[0]) || '4.1';   /* r70 — 저장값이 없으면 최신 버전 */
-    if (RS.modes.indexOf(ST.rmode) < 0) ST.rmode = '자동';
+    if (R71_RK_MODES.indexOf(ST.rmode) < 0) ST.rmode = '명함 자동';
     var bosses = (RS.bosses || {})[ST.rver] || [];
     if (!bosses.length) return null;
-    return { ver: ST.rver, mode: ST.rmode, bosses: bosses, board: RS.boards[ST.rver + '|' + ST.rmode] };
+    return { ver: ST.rver, mode: ST.rmode, bosses: bosses, board: r71Board(ST.rver, ST.rmode) };
   }
   /* r66g (#57154) — 방 2개·3개 선택: 같은 순위(TOP N)의 방별 파티에서 공통으로 겹치는 캐릭터만 남긴다.
      · 방별 카드는 순위(rank)로 짝을 맞춘다. 한 순위에 동점(tie)이 여럿이면 shot 순서로 (순위#동점번) 을 맞춘다
@@ -1121,7 +1156,7 @@
     var list = rkList();
     var host = $('rk-list');
     if (!host) return;
-    if (!list.length) { host.innerHTML = '<p class="r6vempty">선택한 보스에 표시할 랭킹이 없습니다.</p>'; return; }
+    if (!list.length) { host.innerHTML = '<p class="r6vempty">' + (s.board ? '선택한 보스에 표시할 랭킹이 없습니다.' : '선택한 버전에 표시할 랭킹이 없습니다.') + '</p>'; return; }
     var maxTotal = list[0].total || 1;
     renderPaged('rk', list, false, { s: s, maxTotal: maxTotal });
   }
@@ -1646,9 +1681,9 @@
         var urls = K.buildPages(function (pg) { return make(pg); });
         if (!urls || !urls.length) { var n = $('own-photo-note'); if (n) n.textContent = '사진으로 담을 카드가 없습니다'; return; }
         var isParty = kind !== 'rank' && curTab() === 'n';
-        var nm = kind === 'rank' ? ('리버스1999_버전별명함랭킹_' + ST.rver + '_' + ST.rmode + '_' + K.date() + '.png')
+        var nm = kind === 'rank' ? ('리버스1999_버전별레이드랭킹_' + ST.rver + '_' + String(ST.rmode).replace(/\s+/g, '') + '_' + K.date() + '.png')
           : ('리버스1999_02_' + (isParty ? '파티별' : '보스별') + '_' + K.date() + '.png');
-        var tt = kind === 'rank' ? ('리버스: 1999 · 버전별 명함 랭킹 · ' + ST.rver + '버전 · ' + ST.rmode) : ('리버스: 1999 · 02 레이드 · ' + (isParty ? '파티별' : '보스별'));
+        var tt = kind === 'rank' ? ('리버스: 1999 · 버전별 레이드 랭킹 · ' + ST.rver + '버전 · ' + ST.rmode) : ('리버스: 1999 · 02 레이드 · ' + (isParty ? '파티별' : '보스별'));
         K.show(urls, nm, tt);
       }
     };
@@ -1741,7 +1776,7 @@
       VSHT = d;
     }
     if (on) {
-      /* r66g (#57154) — 보스 선택 시트 골격으로: 0.0버전 | 1번방 이미지+이름 | 2번방 | 3번방 (긴 이름은 줄바꿈/축소 · 이미지 없으면 빈 썸네일) */
+      /* r71b (2026-12-28) — r70 그대로 원상 복구: 0.0버전 | 1번방 이미지+이름 | 2번방 | 3번방 (긴 이름은 줄바꿈/축소 · 이미지 없으면 빈 썸네일) */
       var vh = '';
       (RS.versions || []).forEach(function (v) {
         var bs = (RS.bosses || {})[v] || [];
@@ -1821,7 +1856,7 @@
       var vb = t.closest('#rk-verbtn');
       if (vb) { verSheetShow(true); return; }
       var mk = t.closest('#panel-rk [data-rkm]');
-      if (mk) { ST.rmode = mk.getAttribute('data-rkm') === '수동' ? '수동' : '자동'; lsSet('r6v_rmode', ST.rmode); rkRender(); return; }
+      if (mk) { var mv = mk.getAttribute('data-rkm') || '명함 자동'; ST.rmode = R71_RK_MODES.indexOf(mv) >= 0 ? mv : '명함 자동'; lsSet('r6v_rmode', ST.rmode); rkRender(); return; }
       var bkb = t.closest('#rk-boss3 [data-rkb]');
       if (bkb) {
         var i = Number(bkb.getAttribute('data-rkb')) || 0;
@@ -1836,6 +1871,8 @@
       var acit = t.closest('#r6v-pac .r6vacit'); if (acit) { var anm = acit.getAttribute('data-nm'); if (anm) pickAddName(anm); return; }
       if (t.closest('#r6v-padd')) { pickExactAdd(); return; }
       if (t.closest('#r6v-pclr')) { ST.psel = ['', '', '', '']; syncPickSel(); hidePickAC(); renderParty(); return; }
+      var pchip = t.closest('#r6v-pchips [data-pchip]');
+      if (pchip) { var pci = Number(pchip.getAttribute('data-pchip')); if (pci >= 0 && pci < 4) ST.psel[pci] = ''; syncPickSel(); hidePickAC(); renderParty(); return; }
     });
     document.addEventListener('change', function (e) {
       var t = e.target;
