@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>리버스: 1999 레이드 보스별 추천 파티 — 판본별 보스·약점·15턴 총피해</title>
-<meta name="description" content="리버스: 1999 레이드 보스별 추천 파티 — 판본별 보스 3종의 약점·특성과 레이드 15턴 총피해 상위 20파티를 한 페이지에 정리했습니다. 표 값은 2026-12-23 r43 스냅샷 기준이며 사이트 판본은 v10.6-r43입니다(2026-12-23 갱신)." />
+<title>리버스: 1999 레이드 보스별 추천 파티</title>
+<meta name="description" content="리버스: 1999 레이드 보스별 추천 파티 — 판본별 보스와 약점, 레이드 15턴 총피해 상위 20파티, 02 레이드(보스별·파티별·버전별 명함 랭킹 993장) 안내. 데이터 v10.6-r43 · 갱신 2026-12-27." />
 <meta name="robots" content="index,follow" />
 <link rel="canonical" href="https://cherryburimi.github.io/raid/" />
 <meta property="og:type" content="article" />
-<meta property="og:title" content="리버스: 1999 레이드 보스별 추천 파티 — 판본별 보스·약점·15턴 총피해" />
-<meta property="og:description" content="리버스: 1999 레이드 보스별 추천 파티 — 판본별 보스 3종의 약점·특성과 레이드 15턴 총피해 상위 20파티를 한 페이지에 정리했습니다. 표 값은 2026-12-23 r43 스냅샷 기준이며 사이트 판본은 v10.6-r43입니다(2026-12-23 갱신)." />
+<meta property="og:title" content="리버스: 1999 레이드 보스별 추천 파티" />
+<meta property="og:description" content="리버스: 1999 레이드 보스별 추천 파티 — 판본별 보스와 약점, 레이드 15턴 총피해 상위 20파티, 02 레이드(보스별·파티별·버전별 명함 랭킹 993장) 안내. 데이터 v10.6-r43 · 갱신 2026-12-27." />
 <meta property="og:url" content="https://cherryburimi.github.io/raid/" />
 <meta property="og:image" content="https://cherryburimi.github.io/images/og-cover-r18.png" />
 <meta name="twitter:card" content="summary_large_image" />
@@ -39,25 +39,22 @@ nav.pg{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;font-size:12.5px}
 nav.pg a{padding:6px 10px;border:1px solid var(--line);border-radius:7px;color:var(--tx);text-decoration:none;background:var(--panel)}
 footer{margin:26px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:11.5px;color:var(--faint)}
 a{color:var(--gold)}
-
 td .orig{display:block;font-style:normal;font-size:10px;line-height:1.4;color:var(--faint)}
-
-/* 샤드3 B1 — 좁은 화면에서 표 넘침 방지: 표를 가로 스크롤 감싸개로 싸고 파티 이름 칸 최소 폭을 확보한다 */
 .tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
 .tblwrap:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 table.dprtab{min-width:640px}
 th.pn,td.pn{min-width:120px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
-
-.snapnote{margin:6px 0 0;padding:7px 10px;border:1px solid #2a3140;border-radius:6px;font-size:11px;line-height:1.55;opacity:.85}</style>
+.snapnote{margin:6px 0 0;padding:7px 10px;border:1px solid #2a3140;border-radius:6px;font-size:11px;line-height:1.55;opacity:.85}
+</style>
 </head>
 <body>
 <div class="wrap">
 <header>
   <p class="crumb"><a href="../">리버스 1999 파티 조합 추천</a> › 레이드 추천 파티</p>
   <h1>리버스: 1999 레이드 보스별 추천 파티</h1>
-  <p class="lede">리버스: 1999 레이드 보스별 추천 파티 — 판본별 보스 3종의 약점·특성과 레이드 15턴 총피해 상위 20파티를 한 페이지에 정리했습니다. 표 값은 2026-12-23 r43 스냅샷 기준이며 사이트 판본은 v10.6-r43입니다(2026-12-23 갱신).</p>
-  <p class="meta">판본 v10.6-r43 · 표 기준 r43 스냅샷(2026-12-23) · 정적 목록(화면의 필터·정렬 미적용)</p>
-  <p class="snapnote">이 정적 표는 <b>2026-12-23 r43 스냅샷</b> 기준이며, 현재 사이트 판본 <b>v10.6-r43</b>의 02·03·07 화면 값과 동일합니다(2026-12-23 대조).</p>
+  <p class="lede">리버스: 1999 레이드 보스별 추천 파티 — 판본별 보스 3종의 약점·특성과 레이드 15턴 총피해 상위 20파티를 한 페이지에 정리했습니다.</p>
+  <p class="meta">데이터 v10.6-r43 · MMR v6.2 · 표 기준 03 이론 명함(수동일반) · 갱신 2026-12-27 · 정적 목록(화면의 필터·정렬 미적용)</p>
+  <p class="snapnote">이 정적 표는 현재 사이트 <b>데이터 v10.6-r43</b>의 02 레이드·03 이론 화면 값과 같습니다(갱신 2026-12-27).</p>
 </header>
 <h2>판본별 레이드 보스와 약점</h2>
 <div class="tblwrap" role="region" tabindex="0" aria-label="판본별 레이드 보스와 약점 표">
@@ -76,8 +73,7 @@ th.pn,td.pn{min-width:120px;white-space:normal;word-break:keep-all;overflow-wrap
 <tr><td>3.85</td><td>3</td><td class="n">괴멸의 궤도</td><td class="n">—</td><td class="n">광역 피해·버프 해제</td></tr>
 <tr><td>3.8</td><td>3</td><td class="n">급성 선홍증</td><td class="n">—</td><td class="n">광역 피해·버프 주문</td></tr>
 </tbody></table>
-</div>
-<p class="note">표에 수록된 판본별 보스 11행 기준이며(4.1·4.0은 3종, 3.9·3.85는 2종, 3.8은 1종), 한 판본에 보스 3종이 있고 02 탭은 이 3보스를 묶어 보스별 추천 파티와 3보스 합산 순위를 보여 줍니다. 08 탭 대조표에는 로테이션·공동보도·상시를 포함한 86행이 정리돼 있습니다. 보스·약점 전체 목록은 <a href="../#tab02">02 레이드 랭킹</a>에서 보스 칸을 눌러 확인하세요.</p>
+</div><p class="note">표는 <b>4.1·4.0·3.9·3.85·3.8</b> 판의 보스 중 앞 판에 이미 나온 보스를 뺀 11종입니다. <b>4.2</b> 판의 보스 3종은 시대의 유물·신화의 유문·생명의 기근이며(영상 증거·위키 4.2 표 기준 · 약점·특성은 미확인), 02 레이드 &gt; 보스별에서 보스 선택 시트로 확인할 수 있습니다. 02 레이드 보스별은 보스가 실제로 편성된 모든 판(1.4~4.2)의 실측 기록을 보여 줍니다.</p>
 <h2>레이드 15턴 총피해 상위 20파티</h2>
 <div class="tblwrap" role="region" tabindex="0" aria-label="레이드 15턴 총피해 상위 20파티 표">
 <table>
@@ -87,7 +83,7 @@ th.pn,td.pn{min-width:120px;white-space:normal;word-break:keep-all;overflow-wrap
 <tr><td>2</td><td class="n pn">에블린 변위 파티</td><td class="n">변위</td><td>6,105만</td><td>4.2</td></tr>
 <tr><td>3</td><td class="n pn">마도구 파티<em class="orig">갈라보나 마도구 파티 (2광상)</em></td><td class="n">마도구</td><td>5,970만</td><td>4.2</td></tr>
 <tr><td>4</td><td class="n pn">전력 파티<em class="orig">울리히 전력 파티</em></td><td class="n">전력</td><td>5,880만</td><td>4.2</td></tr>
-<tr><td>5</td><td class="n pn">사냥 서약의 마녀 릴리아 간파 파티<em class="orig">통찰 파티</em></td><td class="n">통찰</td><td>5,850만</td><td>4.2</td></tr>
+<tr><td>5</td><td class="n pn">사냥 서약의 마녀 릴리아 간파 파티<em class="orig">통찰 파티</em></td><td class="n">간파</td><td>5,850만</td><td>4.2</td></tr>
 <tr><td>6</td><td class="n pn">마도구 파티<em class="orig">코펠리아 마도구 파티</em></td><td class="n">마도구</td><td>5,520만</td><td>4.2</td></tr>
 <tr><td>7</td><td class="n pn">마도구 파티<em class="orig">쌍둥이 마도구 파티</em></td><td class="n">마도구</td><td>5,490만</td><td>4.2</td></tr>
 <tr><td>8</td><td class="n pn">전력 파티<em class="orig">루시 전력 파티</em></td><td class="n">전력</td><td>5,430만</td><td>4.2</td></tr>
@@ -96,27 +92,29 @@ th.pn,td.pn{min-width:120px;white-space:normal;word-break:keep-all;overflow-wrap
 <tr><td>11</td><td class="n pn">술식 파티<em class="orig">이고르 술식 파티</em></td><td class="n">술식</td><td>4,590만</td><td>11-06</td></tr>
 <tr><td>12</td><td class="n pn">베릴 여광 파티</td><td class="n">여광</td><td>4,500만</td><td>11-06</td></tr>
 <tr><td>13</td><td class="n pn">베릴 여광 파티</td><td class="n">여광</td><td>4,365만</td><td>11-06</td></tr>
-<tr><td>14</td><td class="n pn">사냥 서약의 마녀 릴리아 간파 파티<em class="orig">통찰 파티</em></td><td class="n">통찰</td><td>4,335만</td><td>11-06</td></tr>
+<tr><td>14</td><td class="n pn">사냥 서약의 마녀 릴리아 간파 파티<em class="orig">통찰 파티</em></td><td class="n">간파</td><td>4,335만</td><td>11-06</td></tr>
 <tr><td>15</td><td class="n pn">전력 파티<em class="orig">루시 전력 파티</em></td><td class="n">전력</td><td>4,305만</td><td>11-06</td></tr>
 <tr><td>16</td><td class="n pn">술식 파티<em class="orig">미스 스트레인저 술식 파티</em></td><td class="n">술식</td><td>4,275만</td><td>11-06</td></tr>
 <tr><td>17</td><td class="n pn">술식 파티<em class="orig">누아르 술식 파티</em></td><td class="n">술식</td><td>4,005만</td><td>11-06</td></tr>
-<tr><td>18</td><td class="n pn">윈드송 추가 행동 파티<em class="orig">윈드송 파티</em></td><td class="n">추공</td><td>3,660만</td><td>11-06</td></tr>
+<tr><td>18</td><td class="n pn">윈드송 추가 행동 파티<em class="orig">윈드송 파티</em></td><td class="n">추가 행동</td><td>3,660만</td><td>11-06</td></tr>
 <tr><td>19</td><td class="n pn">술식 파티<em class="orig">이고르 술식 파티</em></td><td class="n">술식</td><td>3,615만</td><td>11-06</td></tr>
 <tr><td>20</td><td class="n pn">전력 파티<em class="orig">브룸 전력 파티</em></td><td class="n">전력</td><td>3,465만</td><td>11-06</td></tr>
 </tbody></table>
-</div>
-<p class="note">레이드 환경 적 스탯 기준의 15턴 총피해(턴당 DPR × 15, 단위 만)입니다. 같은 파티의 일반 10턴 값은 <a href="/dpr/">파티별 DPR 순위</a>에 따로 있고, 두 열은 기준이 달라 더할 수 없습니다. 파티마다 판본이 다르므로 판본 열을 함께 확인하세요. 순위는 총피해 내림차순 정적 정렬이며, 실제 02 탭에서는 평점순·최신순·이름순으로도 정렬할 수 있습니다.</p>
-
+</div><p class="note">레이드 환경 적 스탯 기준의 15턴 총피해(턴당 DPR × 15, 단위 만)입니다. 같은 파티의 일반 10턴 값은 <a href="/dpr/">파티별 DPR 순위</a>에 따로 있고, 두 열은 기준이 달라 더할 수 없습니다. 파티마다 판본이 다르므로 판본 열을 함께 확인하세요. 순위는 총피해 내림차순 정적 정렬입니다.</p>
+<h2>02 레이드 — 보스별 · 파티별 · 버전별 명함 랭킹</h2>
+<p class="note">02 레이드 탭은 <b>[보스별 | 파티별 | 버전별 명함 랭킹]</b> 3토글입니다. 보스별·파티별은 자동·수동 기록을 합쳐 점수 높은 순으로 보여 주고, <b>내 캐릭터만</b>·<b>명함만</b> 필터(파티별은 <b>3.2이후만</b> 추가)와 검색·파티원 선택을 쓸 수 있습니다. 버전별 명함 랭킹은 <b>자동 | 수동</b>과 버전(4.1 · 4.0 · 3.9 · 3.85 · 3.8 · 3.7)을 골라 보스 3방 합산 순위를 보여 주며, 공개 영상 랭킹과 고정댓글 5장에서 판독한 근거 카드 <b>993장</b>을 씁니다. 4.2 판은 아직 랭킹 영상이 없어 버전별 명함 랭킹의 최신 버전은 <b>4.1</b>입니다.</p>
+<p class="note">출처 — 레이드 합산랭킹(카페·빌리빌리 공개 표) · 「暴雨科算日记」 10턴 수동 · 버전별 명함 랭킹 공개 영상(빌리빌리)·고정댓글.</p>
 <nav class="pg" aria-label="정적 페이지">
-  <a href="../#tab03?sub=br">메인 화면 열기 — 레이드 15턴 표 (03 수동레이드)</a>
-  <a href="../#tab02">메인 화면 열기 — 보스·약점 (02 레이드 랭킹)</a>
+  <a href="../#tab02">메인 화면 열기 — 02 레이드 (보스별)</a>
+  <a href="../#tab03?sub=br">메인 화면 열기 — 03 이론 &gt; 수동레이드</a>
   <a href="/dpr/">파티별 DPR 순위</a>
   <a href="/raid/">레이드 보스 추천 파티</a>
   <a href="/mmr/">MMR 순위</a>
+  <a href="/samples/">예시 화면</a>
   <a href="../">리버스 1999 파티 조합 추천 (홈)</a>
 </nav>
 <footer>
-  <p>자료 — 레이드 합산랭킹(카페·빌리빌리 공개 표)·폭우과산일기 10턴 수동. 판본 v10.6-r43 · 2026-12-23 생성.</p>
+  <p>자료 — 레이드 합산랭킹(카페·빌리빌리 공개 표)·「暴雨科算日记」 10턴 수동·버전별 명함 랭킹(993장) · 데이터 v10.6-r43 · MMR v6.2 · 갱신 2026-12-27.</p>
   <p>비공식 팬 도구입니다. 리버스: 1999의 이미지·명칭에 대한 권리는 Bluepoch에 있습니다. 수치가 원문과 다르면 <a href="https://github.com/cherryburimi/cherryburimi.github.io/issues">GitHub Issues</a>로 알려 주세요.</p>
 </footer>
 </div>

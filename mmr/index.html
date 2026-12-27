@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>리버스: 1999 4인 고정 파티 MMR 순위 — 1,000 기준</title>
-<meta name="description" content="리버스: 1999 4인 고정 파티 MMR 순위 — 1,000 기준·4루프 복원 합산 MMR 상위 20팀과 수동·자동 MMR을 정리했습니다. 표 값은 2026-12-23 r43 스냅샷 기준이며 사이트 판본은 v10.6-r43입니다(2026-12-23 갱신)." />
+<title>리버스: 1999 4인 고정 파티 MMR 순위</title>
+<meta name="description" content="리버스: 1999 4인 고정 파티 MMR 순위 — MMR v6.2 B3(명함 제한 없음 · 1,516조합 + 광상 미확인 2) 1,000점 환산 상위 24조합과 점수·표본을 정리했습니다. 데이터 v10.6-r43 · 갱신 2026-12-27." />
 <meta name="robots" content="index,follow" />
 <link rel="canonical" href="https://cherryburimi.github.io/mmr/" />
 <meta property="og:type" content="article" />
-<meta property="og:title" content="리버스: 1999 4인 고정 파티 MMR 순위 — 1,000 기준" />
-<meta property="og:description" content="리버스: 1999 4인 고정 파티 MMR 순위 — 1,000 기준·4루프 복원 합산 MMR 상위 20팀과 수동·자동 MMR을 정리했습니다. 표 값은 2026-12-23 r43 스냅샷 기준이며 사이트 판본은 v10.6-r43입니다(2026-12-23 갱신)." />
+<meta property="og:title" content="리버스: 1999 4인 고정 파티 MMR 순위" />
+<meta property="og:description" content="리버스: 1999 4인 고정 파티 MMR 순위 — MMR v6.2 B3(명함 제한 없음 · 1,516조합 + 광상 미확인 2) 1,000점 환산 상위 24조합과 점수·표본을 정리했습니다. 데이터 v10.6-r43 · 갱신 2026-12-27." />
 <meta property="og:url" content="https://cherryburimi.github.io/mmr/" />
 <meta property="og:image" content="https://cherryburimi.github.io/images/og-cover-r18.png" />
 <meta name="twitter:card" content="summary_large_image" />
@@ -39,64 +39,67 @@ nav.pg{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;font-size:12.5px}
 nav.pg a{padding:6px 10px;border:1px solid var(--line);border-radius:7px;color:var(--tx);text-decoration:none;background:var(--panel)}
 footer{margin:26px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:11.5px;color:var(--faint)}
 a{color:var(--gold)}
-
 td .orig{display:block;font-style:normal;font-size:10px;line-height:1.4;color:var(--faint)}
-
-/* 샤드3 B1 — 좁은 화면에서 표 넘침 방지: 표를 가로 스크롤 감싸개로 싸고 파티 이름 칸 최소 폭을 확보한다 */
 .tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
 .tblwrap:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 table.dprtab{min-width:640px}
 th.pn,td.pn{min-width:120px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
-
-.snapnote{margin:6px 0 0;padding:7px 10px;border:1px solid #2a3140;border-radius:6px;font-size:11px;line-height:1.55;opacity:.85}</style>
+.snapnote{margin:6px 0 0;padding:7px 10px;border:1px solid #2a3140;border-radius:6px;font-size:11px;line-height:1.55;opacity:.85}
+</style>
 </head>
 <body>
 <div class="wrap">
 <header>
   <p class="crumb"><a href="../">리버스 1999 파티 조합 추천</a> › MMR 순위</p>
   <h1>리버스: 1999 4인 고정 파티 MMR 순위</h1>
-  <p class="lede">리버스: 1999 4인 고정 파티 MMR 순위 — 1,000 기준·4루프 복원 합산 MMR 상위 20팀과 수동·자동 MMR을 정리했습니다. 표 값은 2026-12-23 r43 스냅샷 기준이며 사이트 판본은 v10.6-r43입니다(2026-12-23 갱신).</p>
-  <p class="meta">판본 v10.6-r43 · 표 기준 r43 스냅샷(2026-12-23) · 정적 목록(화면의 필터·정렬 미적용)</p>
-  <p class="snapnote">이 정적 표는 <b>2026-12-23 r43 스냅샷</b> 기준이며, 현재 사이트 판본 <b>v10.6-r43</b>의 02·03·07 화면 값과 동일합니다(2026-12-23 대조).</p>
+  <p class="lede">리버스: 1999 4인 고정 파티 MMR 순위 — MMR v6.2 B3(명함 제한 없음)의 1,000점 환산 상위 24조합과 점수·표본을 정리했습니다.</p>
+  <p class="meta">데이터 v10.6-r43 · MMR v6.2 B3 · 명함 제한 없음 1,516조합(+ 광상 미확인 2) · 갱신 2026-12-27 · 정적 목록(화면의 필터·정렬 미적용)</p>
+  <p class="snapnote">이 정적 표는 현재 사이트 <b>MMR v6.2 B3</b>의 04 비고 &gt; MMR 화면 값과 같습니다(갱신 2026-12-27).</p>
 </header>
-<h2>4인 고정 파티 MMR 상위 20팀</h2>
-<div class="tblwrap" role="region" tabindex="0" aria-label="4인 고정 파티 MMR 상위 20팀 표">
+<h2>4인 고정 파티 MMR v6.2 상위 24조합</h2>
+<div class="tblwrap" role="region" tabindex="0" aria-label="4인 고정 파티 MMR v6.2 상위 24조합 표">
 <table>
-<thead><tr><th>순위</th><th class="n pn">파티</th><th class="n">계열</th><th>합산 MMR</th><th>수동 MMR</th><th>자동 MMR</th></tr></thead>
+<thead><tr><th>순위</th><th class="n pn">4인 조합</th><th class="n">계열</th><th>점수</th><th>표본</th></tr></thead>
 <tbody>
-<tr><td>1</td><td class="n pn">루시 전력 파티</td><td class="n">전력</td><td>1388.2</td><td>1303</td><td>1473</td></tr>
-<tr><td>2</td><td class="n pn">쌍둥이 마도구 파티</td><td class="n">마도구</td><td>1365.6</td><td>1266</td><td>1465</td></tr>
-<tr><td>3</td><td class="n pn">마녀 릴리아 간파 파티</td><td class="n">간파</td><td>1343.0</td><td>1240</td><td>1446</td></tr>
-<tr><td>4</td><td class="n pn">노티카 신혈 파티</td><td class="n">신혈</td><td>1317.6</td><td>(1318)</td><td>—</td></tr>
-<tr><td>5</td><td class="n pn">쌍둥이 마도구 파티</td><td class="n">마도구</td><td>1311.3</td><td>1287</td><td>1336</td></tr>
-<tr><td>6</td><td class="n pn">베릴 여광 파티</td><td class="n">여광</td><td>1244.7</td><td>1177</td><td>1312</td></tr>
-<tr><td>7</td><td class="n pn">베릴 여광 파티</td><td class="n">여광</td><td>1237.2</td><td>1228</td><td>1247</td></tr>
-<tr><td>8</td><td class="n pn">코펠리아 마도구 파티</td><td class="n">마도구</td><td>1223.0</td><td>1171</td><td>1275</td></tr>
-<tr><td>9</td><td class="n pn">베릴 여광 파티</td><td class="n">여광</td><td>1211.0</td><td>1247</td><td>(1175)</td></tr>
-<tr><td>10</td><td class="n pn">울리히 전력 파티</td><td class="n">전력</td><td>1205.9</td><td>1109</td><td>1303</td></tr>
-<tr><td>11</td><td class="n pn">레콜레타 술식 파티</td><td class="n">술식</td><td>1188.4</td><td>1174</td><td>1203</td></tr>
-<tr><td>12</td><td class="n pn">마녀 릴리아 간파 파티</td><td class="n">간파</td><td>1177.0</td><td>1154</td><td>1200</td></tr>
-<tr><td>13</td><td class="n pn">쌍둥이 마도구 파티</td><td class="n">마도구</td><td>1173.9</td><td>(1164)</td><td>1184</td></tr>
-<tr><td>14</td><td class="n pn">에블린 변위 파티</td><td class="n">변위</td><td>1169.7</td><td>(1097)</td><td>1243</td></tr>
-<tr><td>15</td><td class="n pn">쌍둥이 마도구 파티</td><td class="n">마도구</td><td>1166.8</td><td>1176</td><td>(1157)</td></tr>
-<tr><td>16</td><td class="n pn">울리히 전력 파티</td><td class="n">전력</td><td>1162.8</td><td>(1258)</td><td>1068</td></tr>
-<tr><td>17</td><td class="n pn">베릴 여광 파티</td><td class="n">여광</td><td>1152.9</td><td>1181</td><td>(1125)</td></tr>
-<tr><td>18</td><td class="n pn">이고르 술식 파티</td><td class="n">술식</td><td>1150.8</td><td>1066</td><td>1236</td></tr>
-<tr><td>19</td><td class="n pn">에블린 변위 파티</td><td class="n">변위</td><td>1143.7</td><td>1204</td><td>(1084)</td></tr>
-<tr><td>20</td><td class="n pn">J 술식 파티</td><td class="n">술식</td><td>1137.5</td><td>1073</td><td>(1202)</td></tr>
+<tr><td>1</td><td class="n pn">노티카 1광상 · 루부스카 1광상 · 센티널 · 애슐링 1광상<em class="orig">딜러 노티카</em></td><td class="n">신혈</td><td>1,000점</td><td>3</td></tr>
+<tr><td>2</td><td class="n pn">노티카 1광상 · 루부스카 1광상 · 리아논 1광상 · 애슐링 1광상<em class="orig">딜러 노티카</em></td><td class="n">신혈</td><td>993점</td><td>4</td></tr>
+<tr><td>3</td><td class="n pn">37 1광상 · 리아논 · 사냥 서약의 마녀 릴리아 · 페르히타<em class="orig">딜러 사냥 서약의 마녀 릴리아</em></td><td class="n">간파</td><td>981점</td><td>11</td></tr>
+<tr><td>4</td><td class="n pn">루시 1광상 · 리아논 · 울리히 1광상 · 이니그마<em class="orig">딜러 루시</em></td><td class="n">전력</td><td>978점</td><td>7</td></tr>
+<tr><td>5</td><td class="n pn">노티카 1광상 · 루부스카 1광상 · 애슐링 1광상 · 제멜바이스 1광상<em class="orig">딜러 노티카</em></td><td class="n">신혈</td><td>945점</td><td>7</td></tr>
+<tr><td>6</td><td class="n pn">나르키소스 · 리아논 · 에지오 아디토레 · 카산드라<em class="orig">딜러 에지오 아디토레</em></td><td class="n">술식</td><td>943점</td><td>1</td></tr>
+<tr><td>7</td><td class="n pn">노티카 1광상 · 루부스카 1광상 · 센티널 · 제멜바이스 1광상<em class="orig">딜러 노티카</em></td><td class="n">신혈</td><td>933점</td><td>3</td></tr>
+<tr><td>8</td><td class="n pn">리아논 · 쌍둥이 · 코펠리아 · 헤도네<em class="orig">딜러 쌍둥이</em></td><td class="n">마도구</td><td>931점</td><td>2</td></tr>
+<tr><td>9</td><td class="n pn">리아논 · 울리히 1광상 · 이니그마 · 카론<em class="orig">딜러 울리히</em></td><td class="n">전력</td><td>926점</td><td>14</td></tr>
+<tr><td>10</td><td class="n pn">37 1광상 · J 1광상 · 리아논 · 사냥 서약의 마녀 릴리아<em class="orig">딜러 사냥 서약의 마녀 릴리아</em></td><td class="n">간파</td><td>921점</td><td>11</td></tr>
+<tr><td>11</td><td class="n pn">J 1광상 · 갈기 모래 2광상 · 센츄리온 2광상 · 에블린<em class="orig">딜러 에블린</em></td><td class="n">변위</td><td>919점</td><td>3</td></tr>
+<tr><td>12</td><td class="n pn">노초결 · 라모나 1광상 · 튜즈데이 1광상 · 페르히타<em class="orig">딜러 라모나</em></td><td class="n">간파</td><td>918점</td><td>1</td></tr>
+<tr><td>13</td><td class="n pn">로페라 1광상 · 빌라 1광상 · 이고르 · 플러터 페이지<em class="orig">딜러 이고르</em></td><td class="n">술식</td><td>918점</td><td>2</td></tr>
+<tr><td>14</td><td class="n pn">J 1광상 · 드레이크 · 리아논 · 베릴 1광상<em class="orig">딜러 베릴</em></td><td class="n">여광</td><td>910점</td><td>7</td></tr>
+<tr><td>15</td><td class="n pn">리아논 · 에버에코 · 코펠리아 · 헤도네<em class="orig">딜러 코펠리아</em></td><td class="n">마도구</td><td>906점</td><td>26</td></tr>
+<tr><td>16</td><td class="n pn">리아논 · 쌍둥이 · 에버에코 · 헤도네<em class="orig">딜러 쌍둥이</em></td><td class="n">마도구</td><td>904점</td><td>49</td></tr>
+<tr><td>17</td><td class="n pn">라모나 · 에지오 아디토레 · 튜즈데이 1광상 · 페르히타<em class="orig">딜러 라모나</em></td><td class="n">중독</td><td>903점</td><td>1</td></tr>
+<tr><td>18</td><td class="n pn">리아논 · 울리히 1광상 · 이니그마 · 코르부스<em class="orig">딜러 코르부스</em></td><td class="n">전력</td><td>903점</td><td>7</td></tr>
+<tr><td>19</td><td class="n pn">드레이크 · 로렌츠 버터플라이 · 마샤 · 베릴 1광상<em class="orig">딜러 베릴</em></td><td class="n">여광</td><td>900점</td><td>2</td></tr>
+<tr><td>20</td><td class="n pn">갈라보나 2광상 · 리아논 1광상 · 에버에코 1광상 · 헤도네<em class="orig">딜러 갈라보나</em></td><td class="n">마도구</td><td>895점</td><td>1</td></tr>
+<tr><td>21</td><td class="n pn">갈라보나 2광상 · 에버에코 1광상 · 코펠리아 · 헤도네<em class="orig">딜러 갈라보나</em></td><td class="n">마도구</td><td>895점</td><td>1</td></tr>
+<tr><td>22</td><td class="n pn">갈기 모래 2광상 · 리아논 1광상 · 센츄리온 2광상 · 에블린 1광상<em class="orig">딜러 에블린</em></td><td class="n">변위</td><td>889점</td><td>1</td></tr>
+<tr><td>23</td><td class="n pn">갈라보나 1광상 · 리아논 1광상 · 에버에코 1광상 · 헤도네<em class="orig">딜러 갈라보나</em></td><td class="n">추가 행동</td><td>889점</td><td>1</td></tr>
+<tr><td>24</td><td class="n pn">쌍둥이 · 에버에코 · 코펠리아 · 헤도네<em class="orig">딜러 쌍둥이</em></td><td class="n">마도구</td><td>887점</td><td>50</td></tr>
 </tbody></table>
-</div>
-<p class="note">MMR은 1,000을 기준선으로, 버전마다 세 보스를 1:1:1로 합친 상대 위치(Z-score)를 4루프로 복원한 값입니다. 합산 MMR = 1,000 + 수동 비율×(수동 MMR−1,000) + 자동 비율×(자동 MMR−1,000)이고, 실측이 없는 칸은 이론·유추값을 쓰며 화면에서 배지로 구분합니다. <b>괄호 값 = 유추값</b>, <b>—</b> = 그 축의 유추값이 없음입니다(4위 노티카 신혈 1,317.6은 자동 축이 비어 있어 수동 유추값만으로 합산 — 07 화면과 같은 값). 이 목록은 기본 비율(50:50) 기준의 정적 표이고, 비율·묶음·애정캐 필터는 메인의 07 탭에서 바꿉니다.</p>
-
+</div><p class="note"><b>MMR v6.2 B3</b> · 명함 제한 없음 — valid06 전체 <b>1,516조합</b>(+ 광상 미확인 2조합 별도) · valid06 표본 3,984건 중 명함 확인 1,302표본.  점수는 엔진 최저 0점·최고 1,000점 선형 환산(1,000점 만점)이며, 순위·정렬은 원래 신뢰 하한(lcb_pen) 기준으로 매깁니다. 괄호 없이 적힌 <b>1광상·2광상</b>은 그 조합에서 활성인 광상 단계입니다. 실측 표본이 적은 조합은 <b>LOW_N</b>, 표본이 없는 보스 칸은 <b>MISS_PENALTY</b>, 구버전 편중 조합은 <b>LEGACY</b> 배지가 붙습니다.</p>
+<p class="note">04 비고 &gt; MMR 화면에서 전체 1,516조합을 검색하고, 계열·영상 버튼(유튜브·비리비리)을 확인할 수 있습니다. 02 레이드의 실측 기록과는 별개 지표입니다.</p>
+<p class="note">출처 — 02 레이드 합산랭킹·「暴雨科算日记」·Icehood·麒麟Kt 판본과 실측 표본을 4단계로 보정한 자체 계산(MMR v6.2 B3 · v10.6-r43).</p>
 <nav class="pg" aria-label="정적 페이지">
-  <a href="../#tab07">메인 화면 열기 — MMR 순위 (07)</a>
+  <a href="../#tab07">메인 화면 열기 — 04 비고 &gt; MMR</a>
+  <a href="../#tab08">메인 화면 열기 — 04 비고 &gt; 도감</a>
   <a href="/dpr/">파티별 DPR 순위</a>
   <a href="/raid/">레이드 보스 추천 파티</a>
   <a href="/mmr/">MMR 순위</a>
+  <a href="/samples/">예시 화면</a>
   <a href="../">리버스 1999 파티 조합 추천 (홈)</a>
 </nav>
 <footer>
-  <p>자료 — 02 레이드 합산랭킹·폭우과산일기·Icehood·기린Kt 판본과 06 실측 표본. 판본 v10.6-r43 · 2026-12-23 생성.</p>
+  <p>자료 — MMR v6.2 B3(명함 제한 없음) · 데이터 v10.6-r43 · MMR v6.2 · 갱신 2026-12-27.</p>
   <p>비공식 팬 도구입니다. 리버스: 1999의 이미지·명칭에 대한 권리는 Bluepoch에 있습니다. 수치가 원문과 다르면 <a href="https://github.com/cherryburimi/cherryburimi.github.io/issues">GitHub Issues</a>로 알려 주세요.</p>
 </footer>
 </div>

@@ -65,7 +65,7 @@
     pq: '',
     psel: ['', '', '', ''],
     rmode: lsGet('r6v_rmode', '자동') === '수동' ? '수동' : '자동',
-    rver: lsGet('r6v_rver', '4.0'),
+    rver: lsGet('r6v_rver', (RS && RS.versions && RS.versions[0]) || '4.1'),   /* r70 (#58927) — 기본 버전 = 랭킹 보드 최신 버전(4.2 보드 없음 → 4.1) */
     rsel: [true, true, true]
   };
 
@@ -95,6 +95,40 @@
     party: { rows: null, shown: 0, gen: 0, io: null, scroll: null, append: null, useOwn: false },
     rk: { rows: null, shown: 0, gen: 0, io: null, scroll: null, append: null, useOwn: false }
   };
+  /* ══════════ r70 (2026-12-27 #58927) — [모바일] 02 깊이 스크롤 → 다른 탭 → 복귀 시 스크롤 위치 복원 ══════════
+     · 02 그룹(r/n/rk)을 떠날 때: 보고 있던 보기·스크롤 y·지금까지 그린 행 수(36*k)·상태 서명을 SCROLL_MEM 에 적어 둔다.
+     · 돌아올 때: 같은 상태(서명 일치)면 그 행 수만큼 동기로 먼저 이어 그린 뒤(setTab 의 focusPanelHd rAF×2 뒤) 스크롤을 되돌린다.
+       이후 마지막 행이 화면 안에 들어오면 기존 IntersectionObserver·스크롤 폴백이 다음 36행을 이어 그린다. */
+  var SCROLL_MEM = null;
+  function r69ScrollKey(id) { return id === 'r' ? 'boss' : (id === 'n' ? 'party' : (id === 'rk' ? 'rk' : '')); }
+  function r69ScrollSig(key) { return key === 'boss' ? bossCacheKey() : (key === 'party' ? partyCacheKey() : rkCacheKey()); }
+  function r69SaveScroll(prev) {
+    try {
+      var key = r69ScrollKey(prev || curTab()); if (!key) return;
+      var st = VR[key], y = window.scrollY || window.pageYOffset || 0;
+      if (!st.rows || st.shown < R69_CHUNK || y < 120) { SCROLL_MEM = null; return; }
+      SCROLL_MEM = { key: key, y: Math.round(y), shown: st.shown, sig: r69ScrollSig(key), at: Date.now() };
+    } catch (e) {}
+  }
+  function r69TryRestore(key, hostEl) {
+    var m = SCROLL_MEM; if (!m || m.key !== key) return;
+    var id = key === 'boss' ? 'r' : (key === 'party' ? 'n' : 'rk');
+    if (curTab() !== id) return;
+    if (m.sig !== r69ScrollSig(key)) { SCROLL_MEM = null; return; }
+    var st = VR[key], total = st.rows ? st.rows.length : 0;
+    var want = Math.max(R69_CHUNK, Math.min(total, m.shown || R69_CHUNK));
+    /* 행 수 = 36 단위(그리기 청크) 경계로 맞춰 저장 당시와 같은 DOM 을 만든다 */
+    want = Math.max(R69_CHUNK, Math.floor(want / R69_CHUNK) * R69_CHUNK);
+    if (want > st.shown && st.append) st.append(want - st.shown);
+    SCROLL_MEM = null;
+    var y = m.y;
+    try { if (window.tabBarHold) window.tabBarHold(700); } catch (e1) {}
+    if (window.requestAnimationFrame) {
+      requestAnimationFrame(function () { requestAnimationFrame(function () { requestAnimationFrame(function () {
+        try { window.scrollTo(0, y); } catch (e2) {}
+      }); }); });
+    } else { try { window.scrollTo(0, y); } catch (e3) {} }
+  }
   function r69Unarm(key) {
     var st = VR[key];
     if (st.io) { try { st.io.disconnect(); } catch (e) {} st.io = null; }
@@ -747,6 +781,7 @@
         st.shown = end;
       };
       st.append(R69_CHUNK);
+      r69TryRestore(key, host);
       if (st.shown < rows.length) r69Arm(key, host);
       return;
     }
@@ -769,6 +804,7 @@
       st.shown = end;
     };
     st.append(R69_CHUNK);
+    r69TryRestore(key, visEl);
     if (st.shown < rows.length) r69Arm(key, visEl);
   }
   /* 02 그룹을 떠날 때 큰 목록 DOM(최대 1,516행×2 ≈ 15만 노드)을 비운다. 돌아오면 같은 상태로 첫 36행부터 다시 그린다. */
@@ -978,7 +1014,7 @@
   /* ══════════════ 버전별 명함 랭킹 ══════════════ */
   function rkState() {
     if (!RS || !RS.boards) return null;
-    if ((RS.versions || []).indexOf(ST.rver) < 0) ST.rver = '4.0';
+    if ((RS.versions || []).indexOf(ST.rver) < 0) ST.rver = (RS.versions && RS.versions[0]) || '4.1';   /* r70 — 저장값이 없으면 최신 버전 */
     if (RS.modes.indexOf(ST.rmode) < 0) ST.rmode = '자동';
     var bosses = (RS.bosses || {})[ST.rver] || [];
     if (!bosses.length) return null;
@@ -1864,7 +1900,7 @@
     renderCurrent();
   };
   /* r69 — setTab 이 새 탭을 그리기 전에(초기 단계) 호출하는 떠나는-탭 훅. 02 그룹을 떠날 때만 비운다. */
-  try { (window.__tabLeave = window.__tabLeave || []).push(function (prev, next) { if (next !== 'r' && next !== 'n' && next !== 'rk') clearAll02(); }); } catch (e) {}
+  try { (window.__tabLeave = window.__tabLeave || []).push(function (prev, next) { if (next !== 'r' && next !== 'n' && next !== 'rk') { r69SaveScroll(prev); clearAll02(); } }); } catch (e) {}
   /* r69 — 화면 폭이 표↔카드 전환점(640px)을 넘나들면 현재 보이는 쪽을 다시 그린다. */
   try {
     if (window.matchMedia) {
@@ -1883,6 +1919,7 @@
     rkOrderMembers: rkOrderMembers, sampleOrder: sampleOrder,
     paged: function () { var o = {}; for (var k in VR) if (Object.prototype.hasOwnProperty.call(VR, k)) o[k] = { shown: VR[k].shown, total: VR[k].rows ? VR[k].rows.length : 0, gen: VR[k].gen, armed: !!VR[k].io || !!VR[k].scroll }; return o; },
     clear: clearAll02,
+    restoreInfo: function () { return SCROLL_MEM; },
     slotInfo: function (party) { var e = spcOf(baseKey(party)); return { order: e.order, auto: e.auto, share: e.share, shareSrc: e.shareSrc, freq: e.freq, n: e.n }; } };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
