@@ -98,7 +98,7 @@ def main():
             continue
         t = open(p, encoding='utf-8').read()
         t2, n = re.subn(r'갱신 \d{4}-\d{2}-\d{2}', '갱신 %s' % d, t)
-        sub_out.append((rel, n, len(t2) != len(t)))
+        sub_out.append((rel, n, t2 != t))
 
     print('스탬프: %s' % new_meta)
     print('  index.html JSON-LD dateModified 교체 %d건' % nld)
