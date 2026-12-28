@@ -21,6 +21,13 @@
      · theoryShare(Icehood 03 이론) 이름 매핑 수정 — 비중 배열을 이름별로 대응(순서 변경과 무관하게 정확)
    - r71 (2026-12-28) — 02 버전별 레이드 랭킹: 3종 구분(명함 자동·명함 수동·풀형상 수동) · 02 파티별 선택칸 4개 접힘+고른 캐릭터 칩+비우기 조건부 표시 · 사진 저장 제목/파일명 '버전별 레이드 랭킹'
    - r71b (2026-12-28) — 버전 선택 UI는 r70(버전+1~3번방 보스) 그대로 원상 복구 · 버전 목록 내부 스크롤(CSS #rk-vsheet-b)
+   - r72 (2026-12-28) — 02 보스별·파티별 미디어 슬롯:
+     · 카드 › 펼치기 제거 · 우상단 3칸 고정 슬롯(YouTube | Bilibili | 사진)
+     · 영상 목록 팝업(1건이어도 먼저 · 제목은 카드 1·2·3·4번 슬롯 순서 · 4칸 고정 그리드: 서버 버전 | 썸네일+보스 | 점수 | 형상)
+     · 사진+딜 비중 통합 라이트박스(딜 비중 표본 → 일반 raid_record → 레이드 랭킹 근거 disp→orig 폴백 · 실패 시 이미지 숨김)
+     · 02 파티별 기준 버전을 전 버전 드롭다운(#r6v-vmin · 기본 3.2 이후)으로 교체 — 파티 목록·점수·영상·사진·팝업 전부 연동
+     · 명함만(ST.p0) ON이면 영상·사진·딜 비중도 명함(P0) 표본만 · rkRender 조기 반환 시 이어 그리기 관측 해제(r71b 잔존 2행 수정)
+     · 데이터: data/inline/r72_media.js (window.R72MEDIA · 생성 스크립트 work/r72_local_ui_20261228/scripts/build_r72_media.py · 원장 무수정)
    - 읽기 전용: 데이터 수정 없음. 제미나이 총괄 R1 조건부 → R2 "판정: 무결 · 설계 승인" 반영본.
 */
 (function () {
@@ -47,9 +54,98 @@
     return CARD_SHORT[s] || s;
   }
   function curTab() { try { return String(document.body.getAttribute('data-curtab') || 'o'); } catch (e) { return 'o'; } }
-  function vidHtml(pk) {
-    try { if (window.R64V && window.R64V.html) return window.R64V.html(String(pk || '')); } catch (e) {}
-    return '<span class="r64vslot"></span>';
+  /* ══════════ r72 (2026-12-28) — 02 영상·사진 미디어 슬롯 ══════════
+     · 데이터: data/inline/r72_media.js (window.R72MEDIA) — party_key → 보스별 개별 플레이 영상(유튜브·비리비리 · 랭킹 모음 제외)
+       + 사진 후보(딜 비중 표본 d · 레이드 랭킹 근거 r).
+     · 풀: 명함만 ON → p(명함 P0 표본만) · OFF → a(valid06 전체). 보스별은 ST.boss 일치만 · 파티별은 선택 버전(ST.vmin) 이상만.
+     · 우상단 3칸 고정 슬롯: YouTube | Bilibili | 사진 (유무와 무관하게 자리 고정).
+     · 영상은 1건이어도 항상 목록 팝업 먼저(4칸 그리드) · 사진은 사진+딜 비중 통합 라이트박스. */
+  function r72M() { try { return window.R72MEDIA || null; } catch (e) { return null; } }
+  function r72PoolTag() { return ST.p0 ? 'p' : 'a'; }
+  function r72Entry(pk) {
+    var M = r72M(); if (!M || !M.keys) return null;
+    return M.keys[String(pk || '')] || null;
+  }
+  function r72VidList(pk, pl, boss, isParty) {
+    var e = r72Entry(pk); if (!e) return [];
+    var pool = e[r72PoolTag()]; if (!pool) return [];
+    var key = pl === 'youtube' ? 'y' : (pl === 'bilibili' ? 'b' : pl);
+    var arr = pool[key] || [], out = [];
+    for (var i = 0; i < arr.length; i++) {
+      var r = arr[i];
+      if (!isParty && r.b !== boss) continue;
+      if (isParty && !keepVerMin(r.v, ST.vmin)) continue;
+      out.push(r);
+    }
+    return out;
+  }
+  function r72DsList(pk, boss, isParty) {
+    var e = r72Entry(pk); if (!e) return [];
+    var pool = e[r72PoolTag()]; if (!pool) return [];
+    var arr = pool.d || [], out = [];
+    for (var i = 0; i < arr.length; i++) {
+      var r = arr[i];
+      if (!isParty && r.b !== boss) continue;
+      if (isParty && !keepVerMin(r.v, ST.vmin)) continue;
+      out.push(r);
+    }
+    return out;
+  }
+  function r72RkList(pk, boss, isParty) {
+    var e = r72Entry(pk); if (!e) return [];
+    var arr = e.r || [], out = [];          /* 레이드 랭킹 근거는 명함(0형상) 보드 — 풀 공용 */
+    for (var i = 0; i < arr.length; i++) {
+      var r = arr[i];
+      if (!isParty && r.b !== boss) continue;
+      if (isParty && !keepVerMin(r.v, ST.vmin)) continue;
+      out.push(r);
+    }
+    return out;
+  }
+  function r72PhotoInfo(pk, boss, isParty) {
+    var ds = r72DsList(pk, boss, isParty), rk = r72RkList(pk, boss, isParty);
+    return { ds: ds, rk: rk, has: !!(ds.length || rk.length) };
+  }
+  function r72Ico(pl) {
+    if (pl === 'youtube') return '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8.6 6.6l9 5.4-9 5.4z" fill="currentColor"/></svg>';
+    if (pl === 'bilibili') return '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M7.2 3.2l2.9 2.9M16.8 3.2l-2.9 2.9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/><rect x="3" y="6.1" width="18" height="13" rx="3.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10.2 9.8l4.6 2.7-4.6 2.7z" fill="currentColor"/></svg>';
+    return '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="8.3" cy="9.9" r="1.4" fill="currentColor"/><path d="M4.6 17.2l4.8-4.3 3.4 2.9 2.8-2.3 3.8 3.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  }
+  /* 우상단 3칸 고정 슬롯 (YouTube | Bilibili | 사진) — 02 보스별·파티별 카드·표 공용 */
+  function vidHtml(pk, boss, isParty) {
+    pk = String(pk || ''); boss = boss == null ? null : String(boss);
+    var yt = r72VidList(pk, 'y', boss, isParty).length;
+    var bl = r72VidList(pk, 'b', boss, isParty).length;
+    var ph = r72PhotoInfo(pk, boss, isParty).has;
+    var pkA = esc(pk), bA = esc(boss == null ? '' : boss);
+    var h = '<span class="r72slot" data-r72pk="' + pkA + '">';
+    [['youtube', 'yt', yt, '유튜브'], ['bilibili', 'bili', bl, '비리비리']].forEach(function (it) {
+      var pl = it[0], cls = it[1], n = it[2], lab = it[3];
+      if (n) {
+        var t = lab + ' 영상 ' + n + '개 — 목록 보기';
+        h += '<button type="button" class="r64vb ' + cls + '" data-r72vids="' + pl + '" data-r72pk="' + pkA + '" data-r72boss="' + bA + '" title="' + esc(t) + '" aria-label="' + esc(t) + '">' + r72Ico(pl) + '</button>';
+      } else {
+        var t0 = lab + ' 영상 없음';
+        h += '<button type="button" class="r64vb ' + cls + ' off" disabled aria-disabled="true" title="' + esc(t0) + '" aria-label="' + esc(t0) + '">' + r72Ico(pl) + '</button>';
+      }
+    });
+    if (ph) {
+      var tp = '사진·딜 비중 보기';
+      h += '<button type="button" class="r64vb photo" data-r72photo2="1" data-r72pk="' + pkA + '" data-r72boss="' + bA + '" title="' + esc(tp) + '" aria-label="' + esc(tp) + '">' + r72Ico('photo') + '</button>';
+    } else {
+      var tp0 = '사진 없음';
+      h += '<button type="button" class="r64vb photo off" disabled aria-disabled="true" title="' + esc(tp0) + '" aria-label="' + esc(tp0) + '">' + r72Ico('photo') + '</button>';
+    }
+    return h + '</span>';
+  }
+  /* 카드 1·2·3·4번 슬롯 순서의 파티원 이름 (팝업 제목·형상 정렬 기준) */
+  function r72Names(pk) {
+    var p = parseKey(pk);
+    return sampleOrder(p.names, baseKey(p.names));
+  }
+  function r72ScoreTxt(s) {
+    var n = Number(s); if (!isFinite(n)) return '—';
+    return (Math.abs(n - Math.round(n)) < 1e-9 ? Math.round(n).toLocaleString('ko-KR') : (Math.round(n * 10) / 10).toLocaleString('ko-KR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })) + '만';
   }
   function roleOf(nm) {
     try { var r = (typeof window.roleOf === 'function') ? window.roleOf(nm) : null; if (r && r.length) return String(r[0]); } catch (e) {}
@@ -79,7 +175,8 @@
   var ST = {
     own: lsGet('r6v_own', '0') === '1',
     p0: lsGet('r6v_p0', '0') === '1',
-    v32: lsGet('r6v_v32', '1') === '1',   /* r69b (#57995) — 02 파티별 '3.2이후만' 토글 · 기본 ON */
+    /* r72 — 02 파티별 기준 버전 드롭다운(전체는 '' · 기본 '3.2' — 기존 r69b '3.2이후만' 기본 ON 을 그대로 이어받음) */
+    vmin: (function () { var v = lsGet('r6v_vmin', null); if (v !== null) return String(v); return lsGet('r6v_v32', '1') === '1' ? '3.2' : ''; })(),
     boss: lsGet('r6v_boss', ''),
     q: '',
     pq: '',
@@ -206,7 +303,7 @@
     return '0';
   }
   function bossCacheKey() { return [ST.p0 ? 1 : 0, ST.own ? 1 : 0, ST.own ? ownedSig() : '', ST.boss || '', ST.q || ''].join('\u0002'); }
-  function partyAllKey() { return [ST.p0 ? 1 : 0, ST.own ? 1 : 0, ST.own ? ownedSig() : '', ST.psel.join('\u0001'), ST.v32 ? 1 : 0].join('\u0002'); }
+  function partyAllKey() { return [ST.p0 ? 1 : 0, ST.own ? 1 : 0, ST.own ? ownedSig() : '', ST.psel.join('\u0001'), ST.vmin || ''].join('\u0002'); }
   function partyCacheKey() { return partyAllKey() + '\u0002' + (ST.pq || ''); }
   function rkCacheKey() { return [ST.rver, ST.rmode, ST.rsel.map(function (x) { return x ? 1 : 0; }).join('')].join('\u0002'); }
 
@@ -551,10 +648,15 @@
      bossMeta()[name].vers = SSOT bosses 의 v 전부(통상 + 3.9 공동보도).
      r66f — 상시 로테이션 10종(SSOT.rotation.permanent_10) 추가 순회는 제거, 정규 편성만 */
   function verNum(v) { var m = /^(\d+(?:\.\d+)*)/.exec(String(v == null ? '' : v)); return m ? parseFloat(m[1]) : NaN; }
-  /* r69b (#57995) — 02 파티별 '3.2이후만'(기본 ON): 파티 기록 버전이 3.2 미만이면 숨긴다.
+  /* r69b (#57995) → r72 — 02 파티별 "X.X 이후" 필터(선택 버전 이상 · 기본 3.2).
      · 실제 표기(TAB02V61.bundles.on.version): 1.4~2.6 · 2.7 · 2.75 · 2.7.5-AC · 3.0 · 3.1 · 3.2 … 4.2 · AC · S01
-     · 앞의 숫자 버전(2.7.5-AC → 2.7.5)이 3.2 미만이면 제외 · 숫자로 시작하지 않는 AC·S01(판별 불가)은 남긴다. */
-  function keepVer32(v) { var n = verNum(v); return !isFinite(n) || n >= 3.2; }
+     · 앞의 숫자 버전(2.7.5-AC → 2.7.5)이 임계값 미만이면 제외 · 숫자로 시작하지 않는 AC·S01(판별 불가)은 남긴다.
+     · thr = '' 또는 미지정 → 전체(필터 없음). 파티 행(best.ver) · 영상·사진 후보(레코드 v) 공통 규칙. */
+  function keepVerMin(v, thr) {
+    if (!thr) return true;
+    var t = verNum(thr); if (!isFinite(t)) return true;
+    var n = verNum(v); return !isFinite(n) || n >= t;
+  }
   function bossVersAll(nm) {
     var m = bossMeta()[nm], out = [], seen = {};
     if (m) for (var i = 0; i < m.vers.length; i++) { var v = m.vers[i]; if (v && !seen[v]) { seen[v] = 1; out.push(v); } }
@@ -675,7 +777,7 @@
     for (var pk in map) {
       if (!Object.prototype.hasOwnProperty.call(map, pk)) continue;
       var r = map[pk], p = parseKey(pk);
-      if (ST.v32 && !keepVer32(r.best && r.best.ver)) continue;   /* r69b (#57995) — 3.2이후만 ON: 3.2 미만 파티 기록 숨김 */
+      if (!keepVerMin(r.best && r.best.ver, ST.vmin)) continue;   /* r72 — 선택 버전 이상만 (기존 r69b 3.2이후만 일반화) */
       /* r66i — 4칸 순서 = 파티 표본 정본 슬롯 순서 · stages 도 같은 순서로 */
       var nm = sampleOrder(p.names, baseKey(p.names)), stg = stagesFor(nm, p.names, p.stages), miss = 0, missIdx = [];
       if (useOwn) { for (var j = 0; j < nm.length; j++) if (!own.has(nm[j])) { miss++; missIdx.push(j); } if (miss > 1) continue; }
@@ -703,31 +805,8 @@
 
   /* ── 렌더 부품 (04 MMR 카드 골격 그대로) ── */
   function missChip(x) { return x.miss ? '<span class="mv6missn">미보유 ' + x.miss + '명</span>' : ''; }
-  function dsBlock(x, isParty, sh, scnt, inTbl) {
-    var s = (sh && sh.d && sh.d.sorted) ? sh.d.sorted : [];
-    if (!s.length) return '';            /* r66c — 딜 비중 없으면 카드에 › 표시도 두지 않는다 */
-    var items = shareItems(x.names, sh), list = '';
-    for (var k = 0; k < items.length; k++) {
-      var it = items[k], p = it.p;
-      var w = (p == null) ? 0 : Math.max(0, Math.min(100, Number(p) || 0));
-      var pTxt = (p == null) ? '—' : (Math.round(Number(p) * 10) / 10).toLocaleString('ko-KR') + '%';
-      list += '<li><span class="r6vdsno">' + (it.i >= 0 ? (it.i + 1) + '번' : '—') + '</span>'
-        + '<span class="r6vdsn" title="' + esc(it.n) + '">' + esc(dispName(it.n)) + '</span>'
-        + '<span class="r6vdsb" aria-hidden="true"><i style="width:' + w.toFixed(1) + '%"></i></span>'
-        + '<b class="r6vdsp' + (p == null ? ' none' : '') + '">' + pTxt + '</b></li>';
-    }
-    /* r66c — 하단 표본·버전·영상/원문 줄 삭제(우상단 영상 버튼과 중복). 기본은 접힘 › 표시만 */
-    if (inTbl) {
-      return '<details class="r6vdsd" data-r6vds="1"><summary class="r6vdschev" aria-label="딜 비중 펼치기" title="딜 비중 펼치기"><span aria-hidden="true">›</span></summary>'
-        + '<ol class="r6vdslist">' + list + '</ol></details>';
-    }
-    return '<button type="button" class="r6vdschev" data-r6vdsbtn="1" aria-expanded="false" aria-label="딜 비중 펼치기" title="딜 비중 펼치기"><span aria-hidden="true">›</span></button>'
-      + '<div class="r6vdsopen"><ol class="r6vdslist">' + list + '</ol></div>';
-  }
+  /* r72 — 카드 › 펼치기·표 데미지 비율 열 제거(딜 비중은 사진 버튼 팝업으로 통합) */
   function cardHtml(x, isParty) {
-    var scnt = sampleCount(x.names, isParty ? null : ST.boss);
-    var sh = shareFor(x.names, isParty ? null : ST.boss);
-    var hasds = !!(sh && sh.d && sh.d.sorted && sh.d.sorted.length);
     var faces = '';
     for (var c = 0; c < 4; c++) {
       var nm = x.names[c] || '';
@@ -737,17 +816,15 @@
       var dn = dispName(nm);
       faces += '<span class="mv6cch' + (isD ? ' dealer' : '') + (isMiss ? ' miss' : '') + '"><span class="mv6cf">' + faceHtml(nm) + stageOv(x.stages[c]) + '</span><span class="mv6cfn' + (dn.length >= 8 ? ' lg' : '') + '" title="' + esc(nm) + '">' + esc(dn) + '</span></span>';
     }
-    return '<div class="mv6card' + (hasds ? ' hasds' : '') + '" data-role="r6vcard" data-party-key="' + esc(x.pk) + '">'
+    return '<div class="mv6card" data-role="r6vcard" data-party-key="' + esc(x.pk) + '">'
       + '<div class="mv6csum">'
       + '<div class="mv6ctop"><span class="mv6crk">' + x.rk + '</span>' + archHtml(x.arch)
-      + '<span class="mv6csc">' + n1(x.score) + '만</span>' + vidHtml(x.pk) + '</div>'
+      + '<span class="mv6csc">' + n1(x.score) + '만</span>' + vidHtml(x.pk, isParty ? null : ST.boss, isParty) + '</div>'
       + '<div class="mv6cfaces">' + faces + '</div>'
-      + dsBlock(x, isParty, sh, scnt, false)
       + '</div></div>';
   }
   function rowHtml(x, isParty) {
     var scnt = sampleCount(x.names, isParty ? null : ST.boss);
-    var sh = shareFor(x.names, isParty ? null : ST.boss);
     var faces = '', fn = '';
     for (var c = 0; c < x.names.length; c++) {
       var nm = x.names[c]; if (!nm) continue;
@@ -765,12 +842,11 @@
       + '<td class="mv6bgs">' + archHtml(x.arch) + '</td>'
       + '<td class="mv6m">' + n1(x.score) + '<small>만</small></td>'
       + '<td>' + scnt + '</td>'
-      + '<td class="r6vdsc">' + dsBlock(x, isParty, sh, scnt, true) + '</td>'
-      + '<td class="r6vvcell">' + vidHtml(x.pk) + '</td></tr>';
+      + '<td class="r6vvcell">' + vidHtml(x.pk, isParty ? null : ST.boss, isParty) + '</td></tr>';
   }
   function renderRows(rows, bodyEl, cardsEl, useOwn) {
     if (!rows.length) {
-      if (bodyEl) bodyEl.innerHTML = '<tr class="mv6none"><td colspan="7">' + (useOwn ? '내 캐릭터로 만들 수 있는 파티가 없습니다. (미보유 1명까지 대여 허용)' : '조건에 맞는 파티가 없습니다.') + '</td></tr>';
+      if (bodyEl) bodyEl.innerHTML = '<tr class="mv6none"><td colspan="6">' + (useOwn ? '내 캐릭터로 만들 수 있는 파티가 없습니다. (미보유 1명까지 대여 허용)' : '조건에 맞는 파티가 없습니다.') + '</td></tr>';
       if (cardsEl) cardsEl.innerHTML = '<p class="r6vempty">' + (useOwn ? '내 캐릭터로 만들 수 있는 파티가 없습니다.' : '조건에 맞는 파티가 없습니다.') + '</p>';
       return;
     }
@@ -813,7 +889,7 @@
     if (!rows.length) {
       visEl.innerHTML = narrow
         ? '<p class="r6vempty">' + (useOwn ? '내 캐릭터로 만들 수 있는 파티가 없습니다.' : '조건에 맞는 파티가 없습니다.') + '</p>'
-        : '<tr class="mv6none"><td colspan="7">' + (useOwn ? '내 캐릭터로 만들 수 있는 파티가 없습니다. (미보유 1명까지 대여 허용)' : '조건에 맞는 파티가 없습니다.') + '</td></tr>';
+        : '<tr class="mv6none"><td colspan="6">' + (useOwn ? '내 캐릭터로 만들 수 있는 파티가 없습니다. (미보유 1명까지 대여 허용)' : '조건에 맞는 파티가 없습니다.') + '</td></tr>';
       return;
     }
     var isParty = key === 'party';
@@ -1139,7 +1215,11 @@
     var verBtn = $('rk-verbtn'); if (verBtn) verBtn.textContent = ST.rver + '버전';
     var mb = document.querySelectorAll('#panel-rk [data-rkm]');
     for (var i = 0; i < mb.length; i++) mb[i].setAttribute('aria-pressed', mb[i].getAttribute('data-rkm') === ST.rmode ? 'true' : 'false');
-    if (!s) { var l0 = $('rk-list'); if (l0) l0.innerHTML = '<p class="r6vempty">랭킹 데이터를 불러오지 못했습니다.</p>'; return; }
+    if (!s) {
+      /* r72 — 조기 반환 시에도 이전 모드의 이어 그리기 관측·append 클로저를 끊는다 */
+      var l0 = $('rk-list'), v0 = VR.rk; ++v0.gen; r69Detach('rk'); v0.rows = null; v0.shown = 0;
+      if (l0) l0.innerHTML = '<p class="r6vempty">랭킹 데이터를 불러오지 못했습니다.</p>'; return;
+    }
 
     /* 보스 3버튼 — 버튼 줄 바로 아래에 그래프가 시작된다 (라벨·설명·범례 없음) */
     var b3 = $('rk-boss3');
@@ -1156,7 +1236,11 @@
     var list = rkList();
     var host = $('rk-list');
     if (!host) return;
-    if (!list.length) { host.innerHTML = '<p class="r6vempty">' + (s.board ? '선택한 보스에 표시할 랭킹이 없습니다.' : '선택한 버전에 표시할 랭킹이 없습니다.') + '</p>'; return; }
+    if (!list.length) {
+      /* r72 — r71b 잔존 2행 수정: 빈 보드(풀형상 수동 등)로 전환할 때도 세대 증가·관측 해제(이전 모드 append 차단 · 잔여 행 0) */
+      var v1 = VR.rk; ++v1.gen; r69Detach('rk'); v1.rows = null; v1.shown = 0;
+      host.innerHTML = '<p class="r6vempty">' + (s.board ? '선택한 보스에 표시할 랭킹이 없습니다.' : '선택한 버전에 표시할 랭킹이 없습니다.') + '</p>'; return;
+    }
     var maxTotal = list[0].total || 1;
     renderPaged('rk', list, false, { s: s, maxTotal: maxTotal });
   }
@@ -1432,7 +1516,7 @@
     var sub = (isParty
         ? ('파티별 최고 점수' + (psel.length ? ' · 파티원 ' + psel.join(' · ') : '') + ' · 자동·수동 통합')
         : ('점수 높은 순 · ' + (ST.boss || '') + ' · 자동·수동 통합'))
-      + (ST.p0 ? ' · 명함만' : '') + (ST.own ? ' · 내 캐릭터만' : '') + (isParty && ST.v32 ? ' · 3.2이후만' : '') + ' · 총 ' + rows.length + '파티 · ' + pages + '쪽 중 ' + (page + 1) + '쪽';
+      + (ST.p0 ? ' · 명함만' : '') + (ST.own ? ' · 내 캐릭터만' : '') + (isParty && ST.vmin ? ' · ' + ST.vmin + ' 이후' : '') + ' · 총 ' + rows.length + '파티 · ' + pages + '쪽 중 ' + (page + 1) + '쪽';
     var hint = '우상단=광상 · 테두리=역할' + (ST.own ? ' · 점선=미보유' : '');
     g.font = '400 16px ' + FONT;
     var hintW = (g.measureText ? g.measureText(hint).width : 250);
@@ -1801,12 +1885,161 @@
     } else VSHT.hidden = true;
   }
 
+  /* ── r72 영상 목록 팝업 (4칸 고정 그리드 · 1건이어도 목록 먼저) ── */
+  var R72SH = null;
+  function r72SheetEnsure() {
+    if (R72SH) return R72SH;
+    var d = document.createElement('div');
+    d.id = 'r72sheet'; d.className = 'r64ovl'; d.hidden = true;
+    d.innerHTML = '<div class="r64bd" data-r72close="1"></div>'
+      + '<div class="r64sh" role="dialog" aria-modal="true" aria-labelledby="r72sh-t">'
+      + '<div class="r64shh"><b id="r72sh-t"></b><button type="button" class="r64shx" data-r72close="1" aria-label="닫기">✕</button></div>'
+      + '<div class="r64shl" id="r72sh-l"></div></div>';
+    document.body.appendChild(d);
+    d.addEventListener('click', function (e) {
+      var t = e.target;
+      if (t && t.closest && t.closest('[data-r72close]')) r72SheetClose();
+    });
+    R72SH = d;
+    return d;
+  }
+  function r72SheetClose() {
+    if (!R72SH) return;
+    R72SH.hidden = true;
+    try { document.documentElement.classList.remove('r64open'); } catch (e) {}
+  }
+  /* 긴 보스이름은 글자 크기를 줄여 한 줄에 맞춘다(최소 9px) */
+  function r72FitBossNames(root) {
+    try {
+      var els = root.querySelectorAll('.r72bn');
+      for (var i = 0; i < els.length; i++) {
+        var el = els[i], fs = 11.5;
+        el.style.fontSize = fs + 'px';
+        while (el.scrollWidth > el.clientWidth + 0.5 && fs > 9) { fs -= 0.5; el.style.fontSize = fs + 'px'; }
+      }
+    } catch (e) {}
+  }
+  function r72OpenVids(pl, pk, boss, isParty) {
+    var arr = r72VidList(pk, pl, boss, isParty);
+    if (!arr.length) return;
+    var d = r72SheetEnsure();
+    var nm = r72Names(pk);
+    d.querySelector('#r72sh-t').textContent = (pl === 'youtube' ? '유튜브 영상' : '비리비리 영상') + ' · ' + nm.join(' · ');
+    var h = '';
+    for (var i = 0; i < arr.length; i++) {
+      var r = arr[i], bi = '';
+      try { bi = bossImgVer(r.v, r.b) || bossImgOf(r.b); } catch (e) { bi = ''; }
+      h += '<a class="r72vrow" href="' + esc(r.u) + '" target="_blank" rel="noopener noreferrer">'
+        + '<span class="c1">' + esc((r.sv || '') + ' ' + (r.v || '')) + '</span>'
+        + '<span class="c2">' + (bi ? '<i style="background-image:url(' + esc(bi) + ')" aria-hidden="true"></i>' : '') + '<span class="r72bn">' + esc(r.b || '') + '</span></span>'
+        + '<span class="c3">' + esc(r72ScoreTxt(r.s)) + '</span>'
+        + '<span class="c4">' + esc(r.pr || '') + '</span></a>';
+    }
+    d.querySelector('#r72sh-l').innerHTML = h;
+    d.hidden = false;
+    try { document.documentElement.classList.add('r64open'); } catch (e2) {}
+    r72FitBossNames(d);
+  }
+
+  /* ── r72 사진 + 딜 비중 통합 라이트박스 ──
+     우선순위: 딜 비중 있는 표본(최신 버전→최고점) → 일반 표본 raid_record(호스팅 시) → 레이드 랭킹 근거 사진(disp → orig 1회 폴백).
+     이미지가 없거나 로드 실패하면 이미지 영역을 숨긴다(깨진 img 0). 딜 비중은 DSKit 값(없으면 숨김). */
+  var R72PLB = null;
+  function r72PlbEnsure() {
+    if (R72PLB) return R72PLB;
+    var d = document.createElement('div');
+    d.className = 'r72plb'; d.id = 'r72plb'; d.hidden = true;
+    d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-label', '사진 · 딜 비중');
+    d.innerHTML = '<div class="r72plb-box"><div class="r72plb-head"><b id="r72plb-t"></b><button type="button" class="r72plb-x" aria-label="닫기">닫기 ✕</button></div>'
+      + '<div class="r72plb-body"><img class="r72plb-img" id="r72plb-img" alt="" hidden>'
+      + '<div class="r72plb-ds" id="r72plb-ds" hidden><ol class="r72dslist" id="r72plb-list"></ol></div>'
+      + '<div class="r72plb-cap" id="r72plb-cap"></div></div></div>';
+    document.body.appendChild(d);
+    d.addEventListener('click', function (e) {
+      if (e.target === d || (e.target.closest && e.target.closest('.r72plb-x'))) r72PlbClose();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (!R72PLB || R72PLB.hidden) return;
+      if (e.key === 'Escape') r72PlbClose();
+    });
+    R72PLB = d;
+    return d;
+  }
+  function r72PlbClose() {
+    if (!R72PLB) return;
+    R72PLB.hidden = true;
+    try { document.documentElement.classList.remove('r64open'); } catch (e) {}
+    try { var img = R72PLB.querySelector('#r72plb-img'); if (img) { img.onload = null; img.onerror = null; img.removeAttribute('src'); img.hidden = true; } } catch (e2) {}
+  }
+  function r72OpenPhoto(pk, boss, isParty) {
+    var info = r72PhotoInfo(pk, boss, isParty);
+    var ds = info.ds[0] || null, rk = info.rk[0] || null;
+    if (!ds && !rk) return;
+    var d = r72PlbEnsure();
+    var nm = r72Names(pk);
+    d.querySelector('#r72plb-t').textContent = '사진 · ' + nm.join(' · ');
+    /* 사진: 딜 비중 표본의 raid_record 이미지(호스팅 시) → 일반 표본 → 레이드 랭킹 근거 사진 */
+    var img = d.querySelector('#r72plb-img');
+    try { img.onload = null; img.onerror = null; } catch (e) {}
+    img.removeAttribute('src'); img.hidden = true; img.removeAttribute('data-fb');
+    var src = '', fb = '';
+    if (ds && ds.im) src = String(ds.im);
+    else if (rk) { src = EV_DIR_DISP + 's' + rk.sh + '.webp'; fb = EV_DIR + 's' + rk.sh + '.webp'; }
+    if (src) {
+      img.onload = function () { try { img.hidden = false; } catch (e) {} };
+      img.onerror = function () {
+        try {
+          if (fb && img.getAttribute('data-fb') !== '1') { img.setAttribute('data-fb', '1'); img.src = fb; return; }
+          img.hidden = true;
+        } catch (e) {}
+      };
+      img.alt = (rk ? '레이드 랭킹 근거' : '근거') + ' — ' + nm.join(' · ');
+      img.src = src;
+    }
+    /* 딜 비중: 딜 비중 표본(최신 버전→최고점)의 전투 통계 비중을 카드 1·2·3·4번 순서로 */
+    var dsBox = d.querySelector('#r72plb-ds'), ol = d.querySelector('#r72plb-list');
+    var dk = ds ? dsGet(ds.sid) : null;
+    var items = dk ? shareItems(nm, { d: dk }) : [];
+    if (items.length) {
+      var lh = '';
+      for (var i = 0; i < items.length; i++) {
+        var it = items[i], p = it.p;
+        var w = (p == null) ? 0 : Math.max(0, Math.min(100, Number(p) || 0));
+        var pt = (p == null) ? '—' : (Math.round(Number(p) * 10) / 10).toLocaleString('ko-KR') + '%';
+        lh += '<li><span class="r72dsno">' + (it.i >= 0 ? (it.i + 1) + '번' : '—') + '</span>'
+          + '<span class="r72dsn" title="' + esc(it.n) + '">' + esc(dispName(it.n)) + '</span>'
+          + '<span class="r72dsb" aria-hidden="true"><i style="width:' + w.toFixed(1) + '%"></i></span>'
+          + '<b class="r72dsp' + (p == null ? ' none' : '') + '">' + pt + '</b></li>';
+      }
+      ol.innerHTML = lh; dsBox.hidden = false;
+    } else { ol.innerHTML = ''; dsBox.hidden = true; }
+    /* 캡션: 사진 출처 · 딜 비중 표본 */
+    var caps = [];
+    if (rk) caps.push('레이드 랭킹 근거 · ' + esc(rk.v) + ' · ' + esc(rk.b) + ' · ' + rk.r + '위 · ' + esc(r72ScoreTxt(rk.s)));
+    if (ds) caps.push('딜 비중 · ' + esc(ds.v) + ' · ' + esc(ds.sv || '') + ' · ' + esc(r72ScoreTxt(ds.s)));
+    d.querySelector('#r72plb-cap').innerHTML = caps.join('<br>');
+    d.hidden = false;
+    try { document.documentElement.classList.add('r64open'); } catch (e2) {}
+  }
+  /* r72 — 02 파티별 기준 버전 드롭다운 옵션(실제 데이터 전 버전 동적 · 기본 3.2 · 전체는 '') */
+  function r72FillVer() {
+    var sel = $('r6v-vmin'); if (!sel) return;
+    var M = r72M(), vs = (M && M.versions) || [];
+    var h = '<option value="">전체</option>';
+    for (var i = 0; i < vs.length; i++) h += '<option value="' + esc(vs[i]) + '">' + esc(vs[i]) + ' 이후</option>';
+    sel.innerHTML = h;
+    var cur = ST.vmin || '';
+    if (cur && vs.indexOf(cur) < 0) { cur = vs.indexOf('3.2') >= 0 ? '3.2' : ''; ST.vmin = cur; }
+    sel.value = cur;
+    sel.setAttribute('aria-pressed', cur ? 'true' : 'false');
+  }
+
   /* ── 이벤트 ── */
   /* r69 — 토글·필터 버튼은 정적 DOM(9개·4개)이라 한 번만 찾아 두고 다시 쓴다(문서 전체 재탐색 제거). */
   var _TG = null;
   function syncToggles() {
     var ct = curTab();
-    if (!_TG) _TG = { t: document.querySelectorAll('.r6vt'), own: document.querySelectorAll('[data-r6f="own"]'), p0: document.querySelectorAll('[data-r6f="p0"]'), v32: document.querySelectorAll('[data-r6f="v32"]') };
+    if (!_TG) _TG = { t: document.querySelectorAll('.r6vt'), own: document.querySelectorAll('[data-r6f="own"]'), p0: document.querySelectorAll('[data-r6f="p0"]') };
     var ts = _TG.t;
     for (var i = 0; i < ts.length; i++) {
       var on = ts[i].getAttribute('data-r6v') === ct;
@@ -1815,13 +2048,6 @@
     }
     var ows = _TG.own; for (var j = 0; j < ows.length; j++) ows[j].setAttribute('aria-pressed', ST.own ? 'true' : 'false');
     var p0s = _TG.p0; for (var k = 0; k < p0s.length; k++) p0s[k].setAttribute('aria-pressed', ST.p0 ? 'true' : 'false');
-    var v32s = _TG.v32; for (var q = 0; q < v32s.length; q++) v32s[q].setAttribute('aria-pressed', ST.v32 ? 'true' : 'false');
-  }
-  function toggleDsCard(card) {
-    if (!card || !card.querySelector('[data-r6vdsbtn]')) return;
-    var on = card.classList.toggle('dso');
-    var btn = card.querySelector('[data-r6vdsbtn]');
-    if (btn) btn.setAttribute('aria-expanded', on ? 'true' : 'false');
   }
   function renderCurrent() {
     var ct = curTab();
@@ -1841,16 +2067,21 @@
         var f = fb.getAttribute('data-r6f');
         if (f === 'own') { ST.own = !ST.own; lsSet('r6v_own', ST.own ? '1' : '0'); }
         else if (f === 'p0') { ST.p0 = !ST.p0; lsSet('r6v_p0', ST.p0 ? '1' : '0'); }
-        else if (f === 'v32') { ST.v32 = !ST.v32; lsSet('r6v_v32', ST.v32 ? '1' : '0'); }
         syncToggles(); renderCurrent(); return;
       }
       var ph = t.closest('[data-r6photo]');
       if (ph) { runPhoto(ph.getAttribute('data-r6photo')); return; }
-      /* r66c — 딜 비중 펼치기: › 버튼 또는 데이터 있는 카드 탭 (영상 버튼 등은 제외) */
-      var chv = t.closest('.r6vdschev[data-r6vdsbtn]');
-      if (chv) { toggleDsCard(chv.closest('.mv6card')); return; }
-      var mc = t.closest('#r6v-bcards .mv6card.hasds, #r6v-pcards .mv6card.hasds');
-      if (mc) { if (t.closest('a,button')) return; toggleDsCard(mc); return; }
+      /* r72 — 우상단 3칸 슬롯: 영상은 1건이어도 목록 팝업 먼저 · 사진은 사진+딜 비중 라이트박스 */
+      var vb72 = t.closest('[data-r72vids]');
+      if (vb72) {
+        r72OpenVids(vb72.getAttribute('data-r72vids'), vb72.getAttribute('data-r72pk'), vb72.getAttribute('data-r72boss'), curTab() === 'n');
+        return;
+      }
+      var pb72 = t.closest('[data-r72photo2]');
+      if (pb72) {
+        r72OpenPhoto(pb72.getAttribute('data-r72pk'), pb72.getAttribute('data-r72boss'), curTab() === 'n');
+        return;
+      }
       var bb = t.closest('#r6v-bossbtn');
       if (bb) { if (curTab() === 'r') openBossSheet(); return; }
       var vb = t.closest('#rk-verbtn');
@@ -1876,10 +2107,19 @@
     });
     document.addEventListener('change', function (e) {
       var t = e.target;
+      if (t && t.id === 'r6v-vmin') {
+        ST.vmin = t.value || ''; lsSet('r6v_vmin', ST.vmin);
+        t.setAttribute('aria-pressed', ST.vmin ? 'true' : 'false');
+        if (curTab() === 'n') renderParty();
+        return;
+      }
       if (t && t.getAttribute && t.getAttribute('data-pslot') != null) {
         ST.psel[Number(t.getAttribute('data-pslot'))] = t.value || '';
         renderParty();
       }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && R72SH && !R72SH.hidden) r72SheetClose();
     });
     var _qT = 0, _pqT = 0;
     document.addEventListener('input', function (e) {
@@ -1922,6 +2162,7 @@
   function init() {
     bind();
     syncToggles();
+    r72FillVer();
     r69Prewarm();
     /* r67 (2026-12-27 성능 A-1): 지연 로드 후에는 setTab 콜백이 __tabHook → renderCurrent 로 그린다(중복 렌더 방지).
        지연 로더가 없는 환경(직접 로드)에서는 종전처럼 현 탭을 그린다. */
@@ -1954,6 +2195,9 @@
   } catch (e) {}
   window.__tab02v3 = { render: renderCurrent, state: ST, rkList: rkList, bossRows: bossRows, partyRows: partyRows, shareFor: shareFor,
     rkOrderMembers: rkOrderMembers, sampleOrder: sampleOrder,
+    media: function (pk, boss, isParty) { return { y: r72VidList(pk, 'y', boss, isParty), b: r72VidList(pk, 'b', boss, isParty), d: r72DsList(pk, boss, isParty), r: r72RkList(pk, boss, isParty), names: r72Names(pk) }; },
+    openVids: r72OpenVids, openPhoto: r72OpenPhoto, closeSheets: function () { r72SheetClose(); r72PlbClose(); },
+    versions: function () { return (r72M() && r72M().versions) || []; },
     paged: function () { var o = {}; for (var k in VR) if (Object.prototype.hasOwnProperty.call(VR, k)) o[k] = { shown: VR[k].shown, total: VR[k].rows ? VR[k].rows.length : 0, gen: VR[k].gen, armed: !!VR[k].io || !!VR[k].scroll }; return o; },
     clear: clearAll02,
     restoreInfo: function () { return SCROLL_MEM; },
