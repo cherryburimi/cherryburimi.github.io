@@ -10785,7 +10785,7 @@
    "ko": "미스 스트레인저",
    "ko_t08": "미스 스트레인저",
    "ko_old": null,
-   "short": null,
+   "short": "스트레인저",
    "en": "Ms. Stranger",
    "zh": "无名者",
    "ja": "ストレンジャー",
@@ -16724,7 +16724,7 @@
    "ko": "버디 페어차일드",
    "ko_t08": "버디 페어차일드",
    "ko_old": null,
-   "short": null,
+   "short": "버디",
    "en": "Buddy Fairchild",
    "zh": "嚼嚼松果",
    "ja": "もぐナッツ",
@@ -21836,7 +21836,7 @@
    "window": "",
    "note": "영상 증거 기반, 한국어명 미확인",
    "det": 0,
-   "img": null
+   "img": "bosses/1x1/remains_of_the_era.webp"
   },
   {
    "v": "4.2",
@@ -21851,7 +21851,7 @@
    "window": "",
    "note": "위키 4.2 표(중섭 12/17~)",
    "det": 0,
-   "img": null
+   "img": "bosses/1x1/eidolon_of_avarice.webp"
   },
   {
    "v": "4.2",
@@ -21866,7 +21866,7 @@
    "window": "",
    "note": "위키 4.2 표(중섭 12/24~)",
    "det": 0,
-   "img": null
+   "img": "bosses/1x1/coveter_of_eternity.webp"
   },
   {
    "v": "4.1",
@@ -21881,7 +21881,7 @@
    "window": "",
    "note": "사이트 02탭 표기",
    "det": 1,
-   "img": "bosses/b41_1.webp"
+   "img": "bosses/1x1/eidolon_of_avarice.webp"
   },
   {
    "v": "4.1",
@@ -21896,7 +21896,7 @@
    "window": "",
    "note": "원천 표기 사고의 발현",
    "det": 1,
-   "img": "bosses/b41_2.webp"
+   "img": "bosses/1x1/manifestation_of_thought.webp"
   },
   {
    "v": "4.1",
@@ -21911,7 +21911,7 @@
    "window": "",
    "note": "사이트 02탭 표기",
    "det": 1,
-   "img": "bosses/b41_3.webp"
+   "img": "bosses/1x1/coveter_of_eternity.webp"
   },
   {
    "v": "4.0",
@@ -21926,7 +21926,7 @@
    "window": "",
    "note": "원천 표기 총탄의 겨울",
    "det": 1,
-   "img": "bosses/b40_1.webp"
+   "img": "bosses/1x1/the_bullet_torn_winter.webp"
   },
   {
    "v": "4.0",
@@ -21941,7 +21941,7 @@
    "window": "",
    "note": "확정",
    "det": 1,
-   "img": "bosses/b40_2.webp"
+   "img": "bosses/1x1/the_suns_thrall.webp"
   },
   {
    "v": "4.0",
@@ -21956,7 +21956,7 @@
    "window": "",
    "note": "확정",
    "det": 1,
-   "img": "bosses/b40_3.webp"
+   "img": "bosses/1x1/distortion_of_faith_type_ii.webp"
   },
   {
    "v": "3.85",
@@ -21971,7 +21971,7 @@
    "window": "",
    "note": "사이트 상세(원천 시트 없음) · S02(원자심장 콜라보) 같은 판",
    "det": 1,
-   "img": "bosses/b385_1.webp"
+   "img": "bosses/1x1/the_self_pitying_avenger.webp"
   },
   {
    "v": "3.85",
@@ -21986,7 +21986,7 @@
    "window": "",
    "note": "사이트 상세(원천 시트 없음) · S02(원자심장 콜라보) 같은 판",
    "det": 1,
-   "img": "bosses/b385_2.webp"
+   "img": "bosses/1x1/distortion_of_faith_type_ii.webp"
   },
   {
    "v": "3.85",
@@ -22001,7 +22001,7 @@
    "window": "",
    "note": "사이트 상세(원천 시트 없음) · S02(원자심장 콜라보) 같은 판",
    "det": 1,
-   "img": "bosses/b385_3.webp"
+   "img": "bosses/1x1/caterpillar_of_destruction.webp"
   },
   {
    "v": "3.9",
@@ -22016,7 +22016,7 @@
    "window": "",
    "note": "확정",
    "det": 1,
-   "img": "bosses/b39_1.webp"
+   "img": "bosses/1x1/insatiable_bloodsucker_type_ii.webp"
   },
   {
    "v": "3.9",
@@ -22031,7 +22031,7 @@
    "window": "",
    "note": "확정",
    "det": 1,
-   "img": "bosses/b39_2.webp"
+   "img": "bosses/1x1/the_suns_thrall.webp"
   },
   {
    "v": "3.9",
@@ -22046,7 +22046,7 @@
    "window": "",
    "note": "확정",
    "det": 1,
-   "img": "bosses/b39_3.webp"
+   "img": "bosses/1x1/glory_days_manifest.webp"
   },
   {
    "v": "3.9",
@@ -22061,7 +22061,7 @@
    "window": "2026-09-03 05:00~2026-09-24 04:59",
    "note": "8인 협동",
    "det": 0,
-   "img": null
+   "img": "bosses/1x1/insatiable_bloodsucker_type_ii.webp"
   },
   {
    "v": "3.9",
@@ -22076,7 +22076,7 @@
    "window": "2026-09-03 05:00~2026-09-24 04:59",
    "note": "8인 협동",
    "det": 0,
-   "img": "bosses/raid_v3a5_bossrush_boss1_01.webp"
+   "img": "bosses/1x1/distortion_of_faith_type_ii.webp"
   },
   {
    "v": "3.9",
@@ -22091,7 +22091,7 @@
    "window": "2026-09-03 05:00~2026-09-24 04:59",
    "note": "8인 협동",
    "det": 0,
-   "img": "bosses/raid_v3a6_bossrush_boss1.webp"
+   "img": "bosses/1x1/captive_of_transcendentality_type_ii.webp"
   },
   {
    "v": "3.8",
@@ -22106,7 +22106,7 @@
    "window": "",
    "note": "확정",
    "det": 1,
-   "img": "bosses/b38_1.webp"
+   "img": "bosses/1x1/the_suns_thrall.webp"
   },
   {
    "v": "3.8",
@@ -22121,7 +22121,7 @@
    "window": "",
    "note": "확정",
    "det": 1,
-   "img": "bosses/b38_2.webp"
+   "img": "bosses/1x1/glory_days_manifest.webp"
   },
   {
    "v": "3.8",
@@ -22136,7 +22136,7 @@
    "window": "",
    "note": "확정",
    "det": 1,
-   "img": "bosses/b38_3.webp"
+   "img": "bosses/1x1/insatiable_bloodsucker.webp"
   },
   {
    "v": "3.7",
@@ -22151,7 +22151,7 @@
    "window": "",
    "note": "확정",
    "det": 0,
-   "img": "bosses/raid_v3a7_bossrush_boss1.webp"
+   "img": "bosses/1x1/glory_days_manifest.webp"
   },
   {
    "v": "3.7",
@@ -22166,7 +22166,7 @@
    "window": "",
    "note": "확정",
    "det": 0,
-   "img": "bosses/raid_v3a6_bossrush_boss1.webp"
+   "img": "bosses/1x1/captive_of_transcendentality_type_ii.webp"
   },
   {
    "v": "3.7",
@@ -22181,7 +22181,7 @@
    "window": "",
    "note": "확정",
    "det": 0,
-   "img": "bosses/raid_v3a2_bossrush_boss1_01.webp"
+   "img": "bosses/1x1/the_cocooned_lament.webp"
   },
   {
    "v": "3.6",
@@ -22196,7 +22196,7 @@
    "window": "",
    "note": "확정",
    "det": 0,
-   "img": "bosses/raid_v3a6_bossrush_boss1.webp"
+   "img": "bosses/1x1/captive_of_transcendentality_type_ii.webp"
   },
   {
    "v": "3.6",
@@ -22211,7 +22211,7 @@
    "window": "",
    "note": "확정",
    "det": 0,
-   "img": "bosses/raid_v3a5_bossrush_boss1_01.webp"
+   "img": "bosses/1x1/distortion_of_faith_type_ii.webp"
   },
   {
    "v": "3.6",
@@ -22226,7 +22226,7 @@
    "window": "",
    "note": "확정",
    "det": 0,
-   "img": "bosses/raid_v3a4_bossrush_boss1.webp"
+   "img": "bosses/1x1/caterpillar_of_destruction.webp"
   },
   {
    "v": "3.5",
@@ -22241,7 +22241,7 @@
    "window": "",
    "note": "확정",
    "det": 0,
-   "img": "bosses/raid_v3a5_bossrush_boss1_01.webp"
+   "img": "bosses/1x1/distortion_of_faith_type_ii.webp"
   },
   {
    "v": "3.5",
@@ -22256,7 +22256,7 @@
    "window": "",
    "note": "확정",
    "det": 0,
-   "img": "bosses/raid_v3a3_bossrush_boss1_01.webp"
+   "img": "bosses/1x1/insatiable_bloodsucker.webp"
   },
   {
    "v": "3.5",
@@ -22271,7 +22271,7 @@
    "window": "",
    "note": "확정",
    "det": 0,
-   "img": "bosses/raid_v3a2_bossrush_boss1_01.webp"
+   "img": "bosses/1x1/the_cocooned_lament.webp"
   },
   {
    "v": "3.4",
@@ -22286,7 +22286,7 @@
    "window": "",
    "note": "확정",
    "det": 0,
-   "img": "bosses/raid_v3a4_bossrush_boss1.webp"
+   "img": "bosses/1x1/caterpillar_of_destruction.webp"
   },
   {
    "v": "3.4",
@@ -22301,7 +22301,7 @@
    "window": "",
    "note": "확정",
    "det": 0,
-   "img": "bosses/raid_v3a3_bossrush_boss1_01.webp"
+   "img": "bosses/1x1/insatiable_bloodsucker.webp"
   },
   {
    "v": "3.4",
@@ -22316,7 +22316,7 @@
    "window": "",
    "note": "확정",
    "det": 0,
-   "img": "bosses/raid_v3a2_bossrush_boss3_01.webp"
+   "img": "bosses/1x1/distortion_of_faith.webp"
   },
   {
    "v": "3.3",
@@ -22331,7 +22331,7 @@
    "window": "",
    "note": "확정",
    "det": 0,
-   "img": "bosses/raid_v3a3_bossrush_boss1_01.webp"
+   "img": "bosses/1x1/insatiable_bloodsucker.webp"
   },
   {
    "v": "3.3",
@@ -22346,7 +22346,7 @@
    "window": "",
    "note": "확정",
    "det": 0,
-   "img": "bosses/raid_v3a2_bossrush_boss3_01.webp"
+   "img": "bosses/1x1/distortion_of_faith.webp"
   },
   {
    "v": "3.3",
@@ -22361,7 +22361,7 @@
    "window": "",
    "note": "확정",
    "det": 0,
-   "img": "bosses/raid_v3a2_bossrush_boss2_01.webp"
+   "img": "bosses/1x1/captive_of_transcendentality.webp"
   },
   {
    "v": "3.2",
@@ -22376,7 +22376,7 @@
    "window": "",
    "note": "확정",
    "det": 0,
-   "img": "bosses/raid_v3a2_bossrush_boss3_01.webp"
+   "img": "bosses/1x1/distortion_of_faith.webp"
   },
   {
    "v": "3.2",
@@ -22391,7 +22391,7 @@
    "window": "",
    "note": "확정",
    "det": 0,
-   "img": "bosses/raid_v3a2_bossrush_boss1_01.webp"
+   "img": "bosses/1x1/the_cocooned_lament.webp"
   },
   {
    "v": "3.2",
@@ -22406,7 +22406,7 @@
    "window": "",
    "note": "확정",
    "det": 0,
-   "img": "bosses/raid_v3a2_bossrush_boss2_01.webp"
+   "img": "bosses/1x1/captive_of_transcendentality.webp"
   },
   {
    "v": "3.1",
@@ -22421,7 +22421,7 @@
    "window": "",
    "note": "확정",
    "det": 0,
-   "img": "bosses/raid_bossrush_v1a4_bossrush_boss03.webp"
+   "img": "bosses/1x1/marsh_creation.webp"
   },
   {
    "v": "3.1",
@@ -22436,7 +22436,7 @@
    "window": "",
    "note": "확정",
    "det": 0,
-   "img": "bosses/raid_bossrush_v3a0_bossrush_boss01.webp"
+   "img": "bosses/1x1/avatar_of_abhorrence.webp"
   },
   {
    "v": "3.1",
@@ -22451,7 +22451,7 @@
    "window": "",
    "note": "확정",
    "det": 0,
-   "img": "bosses/raid_bossrush_v1a8_bossrush_boss01.webp"
+   "img": "bosses/1x1/echoes_of_opera.webp"
   },
   {
    "v": "3.0",
@@ -22466,7 +22466,7 @@
    "window": "",
    "note": "확정",
    "det": 0,
-   "img": "bosses/raid_bossrush_v3a0_bossrush_boss01.webp"
+   "img": "bosses/1x1/avatar_of_abhorrence.webp"
   },
   {
    "v": "3.0",
@@ -22481,7 +22481,7 @@
    "window": "",
    "note": "확정",
    "det": 0,
-   "img": "bosses/raid_bossrush_v1a4_bossrush_boss03.webp"
+   "img": "bosses/1x1/marsh_creation.webp"
   },
   {
    "v": "3.0",
@@ -22496,7 +22496,7 @@
    "window": "",
    "note": "확정",
    "det": 0,
-   "img": "bosses/raid_bossrush_v2a4_bossrush_boss01.webp"
+   "img": "bosses/1x1/wind_of_the_ravages.webp"
   },
   {
    "v": "2.6",
@@ -22511,7 +22511,7 @@
    "window": "",
    "note": "확정",
    "det": 0,
-   "img": "bosses/raid_bossrush_v1a4_bossrush_boss02.webp"
+   "img": "bosses/1x1/gold_in_the_cave.webp"
   },
   {
    "v": "2.6",
@@ -22526,7 +22526,7 @@
    "window": "",
    "note": "확정",
    "det": 0,
-   "img": "bosses/raid_bossrush_v2a0_bossrush_boss01.webp"
+   "img": "bosses/1x1/bellows_of_the_earth.webp"
   },
   {
    "v": "2.6",
@@ -22541,7 +22541,7 @@
    "window": "",
    "note": "확정",
    "det": 0,
-   "img": "bosses/raid_bossrush_v2a2_bossrush_boss01.webp"
+   "img": "bosses/1x1/fog_of_war.webp"
   },
   {
    "v": "2.5",
@@ -22556,7 +22556,7 @@
    "window": "",
    "note": "확정",
    "det": 0,
-   "img": "bosses/raid_bossrush_v1a7_bossrush_boss01.webp"
+   "img": "bosses/1x1/isle_cryptid.webp"
   },
   {
    "v": "2.5",
@@ -22571,7 +22571,7 @@
    "window": "",
    "note": "확정",
    "det": 0,
-   "img": "bosses/raid_bossrush_v2a4_bossrush_boss01.webp"
+   "img": "bosses/1x1/wind_of_the_ravages.webp"
   },
   {
    "v": "2.5",
@@ -22586,7 +22586,7 @@
    "window": "",
    "note": "확정",
    "det": 0,
-   "img": "bosses/raid_bossrush_v1a6_bossrush_boss01.webp"
+   "img": "bosses/1x1/projection_of_nightmare.webp"
   },
   {
    "v": "2.4",
@@ -22601,7 +22601,7 @@
    "window": "",
    "note": "확정",
    "det": 0,
-   "img": "bosses/raid_bossrush_v2a4_bossrush_boss01.webp"
+   "img": "bosses/1x1/wind_of_the_ravages.webp"
   },
   {
    "v": "2.4",
@@ -22616,7 +22616,7 @@
    "window": "",
    "note": "확정",
    "det": 0,
-   "img": "bosses/raid_bossrush_v2a0_bossrush_boss01.webp"
+   "img": "bosses/1x1/bellows_of_the_earth.webp"
   },
   {
    "v": "2.4",
@@ -22631,7 +22631,7 @@
    "window": "",
    "note": "확정",
    "det": 0,
-   "img": "bosses/raid_bossrush_v1a8_bossrush_boss01.webp"
+   "img": "bosses/1x1/echoes_of_opera.webp"
   },
   {
    "v": "2.3",
@@ -22646,7 +22646,7 @@
    "window": "",
    "note": "확정",
    "det": 0,
-   "img": "bosses/raid_bossrush_v1a4_bossrush_boss01.webp"
+   "img": "bosses/1x1/darkness_of_the_abyss.webp"
   },
   {
    "v": "2.3",
@@ -22661,7 +22661,7 @@
    "window": "",
    "note": "확정",
    "det": 0,
-   "img": "bosses/raid_bossrush_v2a2_bossrush_boss01.webp"
+   "img": "bosses/1x1/fog_of_war.webp"
   },
   {
    "v": "2.3",
@@ -22676,7 +22676,7 @@
    "window": "",
    "note": "확정",
    "det": 0,
-   "img": "bosses/raid_bossrush_v1a6_bossrush_boss01.webp"
+   "img": "bosses/1x1/projection_of_nightmare.webp"
   },
   {
    "v": "2.2",
@@ -22691,7 +22691,7 @@
    "window": "",
    "note": "확정",
    "det": 0,
-   "img": "bosses/raid_bossrush_v2a2_bossrush_boss01.webp"
+   "img": "bosses/1x1/fog_of_war.webp"
   },
   {
    "v": "2.2",
@@ -22706,7 +22706,7 @@
    "window": "",
    "note": "확정",
    "det": 0,
-   "img": "bosses/raid_bossrush_v1a5_bossrush_boss01.webp"
+   "img": "bosses/1x1/hypothesis_of_exhibition.webp"
   },
   {
    "v": "2.2",
@@ -22721,7 +22721,7 @@
    "window": "",
    "note": "확정",
    "det": 0,
-   "img": "bosses/raid_bossrush_v1a4_bossrush_boss02.webp"
+   "img": "bosses/1x1/gold_in_the_cave.webp"
   },
   {
    "v": "2.1",
@@ -22736,7 +22736,7 @@
    "window": "",
    "note": "확정",
    "det": 0,
-   "img": "bosses/raid_bossrush_v1a4_bossrush_boss01.webp"
+   "img": "bosses/1x1/darkness_of_the_abyss.webp"
   },
   {
    "v": "2.1",
@@ -22751,7 +22751,7 @@
    "window": "",
    "note": "확정",
    "det": 0,
-   "img": "bosses/raid_bossrush_v1a7_bossrush_boss01.webp"
+   "img": "bosses/1x1/isle_cryptid.webp"
   },
   {
    "v": "2.1",
@@ -22766,7 +22766,7 @@
    "window": "",
    "note": "확정",
    "det": 0,
-   "img": "bosses/raid_bossrush_v2a0_bossrush_boss01.webp"
+   "img": "bosses/1x1/bellows_of_the_earth.webp"
   },
   {
    "v": "2.0",
@@ -22781,7 +22781,7 @@
    "window": "",
    "note": "확정",
    "det": 0,
-   "img": "bosses/raid_bossrush_v2a0_bossrush_boss01.webp"
+   "img": "bosses/1x1/bellows_of_the_earth.webp"
   },
   {
    "v": "2.0",
@@ -22796,7 +22796,7 @@
    "window": "",
    "note": "확정",
    "det": 0,
-   "img": "bosses/raid_bossrush_v1a7_bossrush_boss01.webp"
+   "img": "bosses/1x1/isle_cryptid.webp"
   },
   {
    "v": "2.0",
@@ -22811,7 +22811,7 @@
    "window": "",
    "note": "확정",
    "det": 0,
-   "img": "bosses/raid_bossrush_v1a4_bossrush_boss03.webp"
+   "img": "bosses/1x1/marsh_creation.webp"
   },
   {
    "v": "1.9",
@@ -22826,7 +22826,7 @@
    "window": "",
    "note": "확정",
    "det": 0,
-   "img": "bosses/raid_bossrush_v1a4_bossrush_boss01.webp"
+   "img": "bosses/1x1/darkness_of_the_abyss.webp"
   },
   {
    "v": "1.9",
@@ -22841,7 +22841,7 @@
    "window": "",
    "note": "확정",
    "det": 0,
-   "img": "bosses/raid_bossrush_v1a8_bossrush_boss01.webp"
+   "img": "bosses/1x1/echoes_of_opera.webp"
   },
   {
    "v": "1.9",
@@ -22856,7 +22856,7 @@
    "window": "",
    "note": "확정",
    "det": 0,
-   "img": "bosses/raid_bossrush_v1a6_bossrush_boss01.webp"
+   "img": "bosses/1x1/projection_of_nightmare.webp"
   },
   {
    "v": "1.8",
@@ -22871,7 +22871,7 @@
    "window": "",
    "note": "확정",
    "det": 0,
-   "img": "bosses/raid_bossrush_v1a8_bossrush_boss01.webp"
+   "img": "bosses/1x1/echoes_of_opera.webp"
   },
   {
    "v": "1.8",
@@ -22886,7 +22886,7 @@
    "window": "",
    "note": "확정",
    "det": 0,
-   "img": "bosses/raid_bossrush_v1a7_bossrush_boss01.webp"
+   "img": "bosses/1x1/isle_cryptid.webp"
   },
   {
    "v": "1.8",
@@ -22901,7 +22901,7 @@
    "window": "",
    "note": "확정",
    "det": 0,
-   "img": "bosses/raid_bossrush_v1a4_bossrush_boss02.webp"
+   "img": "bosses/1x1/gold_in_the_cave.webp"
   },
   {
    "v": "1.7",
@@ -22916,7 +22916,7 @@
    "window": "",
    "note": "확정",
    "det": 0,
-   "img": "bosses/raid_bossrush_v1a7_bossrush_boss01.webp"
+   "img": "bosses/1x1/isle_cryptid.webp"
   },
   {
    "v": "1.7",
@@ -22931,7 +22931,7 @@
    "window": "",
    "note": "확정",
    "det": 0,
-   "img": "bosses/raid_bossrush_v1a5_bossrush_boss01.webp"
+   "img": "bosses/1x1/hypothesis_of_exhibition.webp"
   },
   {
    "v": "1.7",
@@ -22946,7 +22946,7 @@
    "window": "",
    "note": "확정",
    "det": 0,
-   "img": "bosses/raid_bossrush_v1a6_bossrush_boss01.webp"
+   "img": "bosses/1x1/projection_of_nightmare.webp"
   },
   {
    "v": "1.6",
@@ -22961,7 +22961,7 @@
    "window": "",
    "note": "확정",
    "det": 0,
-   "img": "bosses/raid_bossrush_v1a6_bossrush_boss01.webp"
+   "img": "bosses/1x1/projection_of_nightmare.webp"
   },
   {
    "v": "1.6",
@@ -22976,7 +22976,7 @@
    "window": "",
    "note": "확정",
    "det": 0,
-   "img": "bosses/raid_bossrush_v1a5_bossrush_boss01.webp"
+   "img": "bosses/1x1/hypothesis_of_exhibition.webp"
   },
   {
    "v": "1.6",
@@ -22991,7 +22991,7 @@
    "window": "",
    "note": "확정",
    "det": 0,
-   "img": "bosses/raid_bossrush_v1a4_bossrush_boss03.webp"
+   "img": "bosses/1x1/marsh_creation.webp"
   },
   {
    "v": "1.5",
@@ -23006,7 +23006,7 @@
    "window": "",
    "note": "확정",
    "det": 0,
-   "img": "bosses/raid_bossrush_v1a5_bossrush_boss01.webp"
+   "img": "bosses/1x1/hypothesis_of_exhibition.webp"
   },
   {
    "v": "1.5",
@@ -23021,7 +23021,7 @@
    "window": "",
    "note": "확정",
    "det": 0,
-   "img": "bosses/raid_bossrush_v1a4_bossrush_boss02.webp"
+   "img": "bosses/1x1/gold_in_the_cave.webp"
   },
   {
    "v": "1.5",
@@ -23036,7 +23036,7 @@
    "window": "",
    "note": "확정",
    "det": 0,
-   "img": "bosses/raid_bossrush_v1a4_bossrush_boss01.webp"
+   "img": "bosses/1x1/darkness_of_the_abyss.webp"
   },
   {
    "v": "1.4",
@@ -23051,7 +23051,7 @@
    "window": "",
    "note": "확정",
    "det": 0,
-   "img": "bosses/raid_bossrush_v1a4_bossrush_boss01.webp"
+   "img": "bosses/1x1/darkness_of_the_abyss.webp"
   },
   {
    "v": "1.4",
@@ -23066,7 +23066,7 @@
    "window": "",
    "note": "확정",
    "det": 0,
-   "img": "bosses/raid_bossrush_v1a4_bossrush_boss03.webp"
+   "img": "bosses/1x1/marsh_creation.webp"
   },
   {
    "v": "1.4",
@@ -23081,10 +23081,10 @@
    "window": "",
    "note": "확정",
    "det": 0,
-   "img": "bosses/raid_bossrush_v1a4_bossrush_boss02.webp"
+   "img": "bosses/1x1/gold_in_the_cave.webp"
   },
   {
-   "v": "S01",
+   "v": "3.05",
    "room": "1번방",
    "ko": "속담 속의 기적",
    "zh": "古谚中的神迹",
@@ -23096,10 +23096,10 @@
    "window": "",
    "note": "어쌔신 크리드 콜라보",
    "det": 0,
-   "img": null
+   "img": "bosses/1x1/miracle_revealed_in_lore.webp"
   },
   {
-   "v": "S01",
+   "v": "3.05",
    "room": "2번방",
    "ko": "공포의 존함",
    "zh": "恐惧的名讳",
@@ -23111,7 +23111,7 @@
    "window": "",
    "note": "어쌔신 크리드 콜라보",
    "det": 0,
-   "img": null
+   "img": "bosses/1x1/the_terrors_name.webp"
   }
  ],
  "bundles": [

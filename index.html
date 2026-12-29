@@ -5410,6 +5410,46 @@ footer.pfoot .fanline{margin:2px 0 0;font-size:10.5px;line-height:1.5;color:var(
   .r72dslist li{grid-template-columns:22px 84px minmax(0,1fr) 44px}
 }
 </style>
+<style id="r76bcss">
+/* r76b — 01 보유 파티 카드 헤더: 02 파티별과 같은 미디어 슬롯
+   [계열][점수][최고점 사진]  ····  [YouTube][Bilibili][딜 비중]  ····  [1..4][편성]
+   · 최고점 사진 버튼 = 02 mv6cscw .r64vb 와 같은 24×20 · #c9a86c
+   · 우측 3칸 슬롯 = 02 .r72slot 그대로(78px · 24×20 ×3 + gap 3) */
+#panel-o .pcard-h{display:grid;grid-template-columns:auto 78px minmax(0,1fr);gap:4px;align-items:center}
+#panel-o .pcard-h .pleft{gap:4px}
+#panel-o .pcard-h .pleft .r64vb{display:inline-flex;align-items:center;justify-content:center;width:24px;height:20px;padding:0;border:0;border-radius:4px;line-height:1;box-sizing:border-box;cursor:pointer;flex:none;background:#c9a86c;color:#fff}
+#panel-o .pcard-h .pleft .r64vb svg{display:block;width:14px;height:14px}
+#panel-o .pcard-h .pleft .r64vb:active{transform:translateY(1px)}
+#panel-o .pcard-h .pleft .r64vb.off,#panel-o .pcard-h .pleft .r64vb[disabled]{background:var(--line-soft);border:0;color:var(--tx-faint);opacity:.62;cursor:not-allowed}
+#panel-o .pcard-h .r72slot{justify-self:end;width:78px}
+#panel-o .pcard-h .phact{justify-self:end;margin-left:0}
+@media (max-width:380px){
+  #panel-o .pcard-h{grid-template-columns:auto 72px minmax(0,1fr);gap:3px}
+  #panel-o .pcard-h .r72slot{width:72px;gap:2px}
+  #panel-o .pcard-h .r72slot .r64vb{width:22px;height:20px}
+  #panel-o .pcard .psbtn{min-width:18px;padding:0 2px}
+  #panel-o .pcard .plbtn{padding:0 3px}
+}
+</style>
+<script id="r76deferboot">
+/* r76b (디자인팀 2번 · UI 0%) — data 스크립트 7개에 defer 를 걸고, 그 뒤에 오는 인라인 스크립트들은
+   파싱 중 실행하지 않고(type="text/x-r76-deferred") DOMContentLoaded 에서 원래 순서대로 다시 실행한다.
+   · defer 외부 스크립트(ssot·data·mmr_v62·mmr_v62_unrestricted·tab02_v61·party_archetypes_v61·r64_videos)는
+     문서 파싱이 끝난 뒤 DOMContentLoaded 직전에 문서 순서대로 실행된다.
+   · 이 리스너는 <head> 에서 가장 먼저 등록되므로, 본문 뒤쪽의 DOMContentLoaded 리스너들보다 먼저 돈다.
+   · 새 <script> 요소로 옮겨 실행하므로 기존과 같은 전역 스코프(var/function 선언 그대로) 로 동작한다. */
+document.addEventListener('DOMContentLoaded', function () {
+  try {
+    var ss = document.querySelectorAll('script[data-r76defer]');
+    for (var i = 0; i < ss.length; i++) {
+      var s = document.createElement('script');
+      s.setAttribute('data-r76replayed', '1');
+      s.textContent = ss[i].textContent;
+      (document.body || document.documentElement).appendChild(s);
+    }
+  } catch (e) { try { console.error('[r76defer]', e); } catch (e2) {} }
+});
+</script>
 </head>
 <body>
 <noscript><h2>리버스 1999 파티 조합 추천 · 레이드 랭킹</h2><p>보유 캐릭터로 파티를 자동 완성하고, 버전·보스별 명함 레이드 랭킹과 점수를 확인하는 리버스 1999 파티 편성기입니다. 이 사이트를 이용하려면 자바스크립트를 켜주세요.</p><p>자료 범위: 레이드 보스별·파티별 실측 기록, 버전별 레이드 랭킹(993장), 명함 DPR(暴雨科算日记), 명함 수동(Icehood), 풀형상 수동(麒麟Kt), 4인 고정 파티 MMR v6.2, 캐릭터·레이드 도감입니다.</p><h2>탭별로 보여 주는 것</h2><ul><li><b>01 보유</b> — 가진 캐릭터를 체크하면 만들 수 있는 4인 파티를 계열별 점수(1,000점 환산) 순으로 완성합니다. 본계·부계·테스트 프로필.</li><li><b>02 레이드</b> — 보스별·파티별 실측 기록과 버전별 레이드 랭킹(명함 자동·명함 수동·풀형상 수동). 내 캐릭터만·명함만·버전 필터.</li><li><b>03 이론</b> — 명함(수동일반·수동레이드·자동·구간 DPR), 명함 수동(Icehood), 풀형상 수동(麒麟Kt) DPR 표와 그래프.</li><li><b>04 비고</b> — MMR(4인 고정 파티 MMR v6.2), 도감(캐릭터·레이드 명칭 대조), 안내(사용법·FAQ·출처·용어 범례).</li></ul><p>정적 페이지로 파티별 DPR 순위(<a href="https://cherryburimi.github.io/dpr/">/dpr/</a>) · 레이드 보스별 추천 파티(<a href="https://cherryburimi.github.io/raid/">/raid/</a>) · 4인 고정 파티 MMR 순위(<a href="https://cherryburimi.github.io/mmr/">/mmr/</a>) · 예시 화면(<a href="https://cherryburimi.github.io/samples/">/samples/</a>)를 따로 두었습니다.</p></noscript>
@@ -5930,7 +5970,7 @@ footer.pfoot .fanline{margin:2px 0 0;font-size:10.5px;line-height:1.5;color:var(
     <p class="sechint apcap"><b>전면 유추(이 축 실측 0건)</b> = 이 목록의 버전×보스 칸에 실측 기록이 없다는 뜻입니다. 바로 옆 <b>표본 N건</b>은 같은 4인 구성의 레이드 실측 표본으로, 이 목록의 칸 기준과 달라 서로 다른 지표입니다.</p>
     <p class="tnote" id="ap-def">※ <b>칸</b> = 버전×보스 셀 수(최대 15칸) · <b>건(표본)</b> = 그 축의 실측 기록 건수입니다. 칸이 같아도 건수가 다를 수 있습니다(한 칸에 여러 건).</p>
 <p class="mv6legacy">아래는 <b>참고 · 레거시</b> — v14 정식 98팀(불변 보존)과 MMR v5 검증 구간입니다. 새 기본 보기는 위의 <b>MMR v6.2</b>입니다.</p>
-    <p class="mv6sub" id="mv6-sub">명함 제한 없음 · 1,442조합 (+ 광상 미확인 226) · valid06 3,987표본</p>
+    <p class="mv6sub" id="mv6-sub">명함 제한 없음 · 1,548조합 (+ 광상 미확인 6) · valid06 4,024표본</p>
       </div>
     </details>
 <div id="mmr-v6" data-mv6="on">
@@ -6400,7 +6440,7 @@ footer.pfoot .fanline{margin:2px 0 0;font-size:10.5px;line-height:1.5;color:var(
     <dt>MMR</dt><dd>4인 고정 파티를 1,000점 기준으로 매긴 상대 평가 점수입니다. 수동·자동 비율로 합산하며, 등급은 S+~? 7단계입니다.</dd>
     <dt>파티</dt><dd>4인 조합입니다. 자리 순서는 무관하고, 광상 여부가 다르면 다른 파티로 셉니다.</dd>
     <dt>광상</dt><dd>캐릭터의 추가 형태(1광상·2광상)입니다. 같은 캐릭터라도 광상에 따라 계열과 역할이 달라질 수 있어 별도 파티로 다룹니다.</dd>
-    <dt>MMR v6.2</dt><dd>04 비고 &gt; MMR의 현행 4인 파티 MMR입니다. 명함 제한 없음(valid06 전체 1,516조합 + 광상 미확인 2) 기준으로 보여 줍니다. 02 레이드의 실측 표본과는 별개 지표입니다.</dd>
+    <dt>MMR v6.2</dt><dd>04 비고 &gt; MMR의 현행 4인 파티 MMR입니다. 명함 제한 없음(valid06 전체 1,548조합 + 광상 미확인 6) 기준으로 보여 줍니다. 02 레이드의 실측 표본과는 별개 지표입니다.</dd>
   </dl>
 </details>
 <nav class="pfoot-nav" id="static-pages" aria-label="정적 페이지">
@@ -6500,19 +6540,19 @@ footer.pfoot .fanline{margin:2px 0 0;font-size:10.5px;line-height:1.5;color:var(
      · 공통: partynames.js
      mmr_v4.js 는 window.MMRV4 참조 0회(죽은 데이터)라 요청하지 않는다(파일은 보존, 제미나이 R1 지침 1-2). -->
 <!-- SSOT1: 단일 원천(08 정본 + 후지위키 공식 초상화) -->
-<script src="data/current/ssot.js"></script>
-<script src="data/inline/data.js"></script>
-<script>/* SSOT1-wire */
+<script defer src="data/current/ssot.js"></script>
+<script defer src="data/inline/data.js"></script>
+<script type="text/x-r76-deferred" data-r76defer="1">/* SSOT1-wire */
 (function(){ try{ if(window.SSOT&&SSOT.wireDom) SSOT.wireDom(); }catch(e){}
   if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded', function(){ try{ if(window.SSOT&&SSOT.wireDom) SSOT.wireDom(); }catch(e){} }); }
 })();
 </script>
-<script src="data/inline/mmr_v62.js"></script>
-<script src="data/inline/mmr_v62_unrestricted.js"></script>
-<script src="data/inline/tab02_v61.js"></script>
-<script src="data/inline/party_archetypes_v61.js"></script>
-<script src="data/inline/r64_videos.js"></script>
-<script id="r64vidjs">
+<script defer src="data/inline/mmr_v62.js"></script>
+<script defer src="data/inline/mmr_v62_unrestricted.js"></script>
+<script defer src="data/inline/tab02_v61.js"></script>
+<script defer src="data/inline/party_archetypes_v61.js"></script>
+<script defer src="data/inline/r64_videos.js"></script>
+<script type="text/x-r76-deferred" data-r76defer="1" id="r64vidjs">
 /* r64 — 01 보유 · 04 비고>MMR 파티별 실제 플레이 레이드 영상 버튼(유튜브·비리비리) 공용 도우미.
    데이터: data/inline/r64_videos.js (window.R64VIDEOS · MMR v6.2 party_key 1,518키 맵).
    클릭: 영상 1개 → 바로 새 탭(target=_blank rel=noopener noreferrer) · 2개 이상 → 바텀시트/모달 목록(버전 | 00만점 | 서버 ▶). */
@@ -6603,7 +6643,7 @@ footer.pfoot .fanline{margin:2px 0 0;font-size:10.5px;line-height:1.5;color:var(
   window.R64V = { html: html, open: openSheet, close: closeSheet };
 })();
 </script>
-<script id="r68lazyjs">
+<script type="text/x-r76-deferred" data-r76defer="1" id="r68lazyjs">
 /* r68 (2026-12-27 #57562 · #57583) — 04 첫 진입 즉시 렌더 · 02 유휴 프리로드 · 지연 묶음 세분화.
    · 04 비고 MMR(x)은 의존 0인 MMR v6 표·카드 첫 40행을 클릭 즉시 그리고(setTab → window.__m6Go),
      지연 묶음은 핵심(m: v14_mmr · cand07)만 먼저 받는다. 나머지(mv: mmr_v5·mmr_v5_1 / s: sample /
@@ -6658,6 +6698,9 @@ footer.pfoot .fanline{margin:2px 0 0;font-size:10.5px;line-height:1.5;color:var(
     } else if (group === 's') {
       /* r68 — sample.js(#sampleData)가 뒤늦게 도착하면 07 순위 표의 (표본 N건) 배지를 다시 그려 최종 DOM 을 같게 맞춘다. */
       try { if (typeof window.__apRe === 'function') window.__apRe(); } catch (e) {}
+    } else if (group === 'r') {
+      /* r76b — 01 보유 파티 카드 미디어(r72_media·tab02v3)가 도착하면 01 카드의 비활성 슬롯을 다시 그린다. */
+      try { if (typeof window.__r76OwnMediaRefresh === 'function') window.__r76OwnMediaRefresh(); } catch (e) {}
     }
   }
   function ensure(group, cb){
@@ -6716,7 +6759,7 @@ footer.pfoot .fanline{margin:2px 0 0;font-size:10.5px;line-height:1.5;color:var(
   };
 })();
 </script>
-<script>
+<script type="text/x-r76-deferred" data-r76defer="1">
 (function(){
 'use strict';
 /* r67 (2026-12-27 성능 A-2) — #data JSON 은 ssot.js rewrite 가 1회 해석해 window.__D__ 로 공유한다. 여기서는 그 캐시를 쓴다(없을 때만 직접 parse). */
@@ -14735,7 +14778,7 @@ function ownRefCardHTML(u,idx){
     +'</div></article>';
   return h;
 }
-var OWN_REF_ALIAS={'사냥 서약의 마녀 릴리아':'사냥 서약의 마녀 릴리아','은빛 이글':'실버윙 이글','에지오 아디토레':'에지오'};
+var OWN_REF_ALIAS={'사냥 서약의 마녀 릴리아':'사냥 서약의 마녀 릴리아','은빛 이글':'실버윙 이글','에지오 아디토레':'에지오','미스 스트레인저':'스트레인저','버디 페어차일드':'버디'};
 function ownRefResolve(n){ return OWN_REF_ALIAS[n]||n; }
 function ownRefFeasible(u, missCap){
   var miss=0, mem=(u.m||[]);
@@ -15000,6 +15043,49 @@ function r63CardsAll(){
   if(OV.tags && OV.tags.length) defs = defs.filter(partyTagOk);
   return r63AnchorCards(defs);
 }
+/* r76b — 01 보유 파티 카드 미디어(최고점 사진 + 우측 3칸 YouTube|Bilibili|딜 비중).
+   02 파티별(tab02v3.js)의 같은 함수(ownMedia = bestPhotoBtn + vidHtml, party_mode)를 그대로 호출한다.
+   · party_key = 지금 열린 세트의 파티. 명함만(ST.p0)·기준 버전(ST.vmin) 필터는 02 파티별 state 와 공유한다.
+   · 02 모듈(tab02v3.js·r72_media.js)이 아직 없으면 자리(규격 동일)만 비활성으로 그리고 'r' 묶음 로드를 건 뒤,
+     로드가 끝나면 window.__r76OwnMediaRefresh → partyHTML() 로 다시 그린다. */
+function r76OwnIco(pl){
+  if(pl === 'youtube') return '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8.6 6.6l9 5.4-9 5.4z" fill="currentColor"/></svg>';
+  if(pl === 'bilibili') return '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M7.2 3.2l2.9 2.9M16.8 3.2l-2.9 2.9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/><rect x="3" y="6.1" width="18" height="13" rx="3.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10.2 9.8l4.6 2.7-4.6 2.7z" fill="currentColor"/></svg>';
+  if(pl === 'best') return '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 4h8v4.6a4 4 0 0 1-8 0V4z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 5.4H5.2v1.4a2.6 2.6 0 0 0 2.6 2.6M16 5.4h2.8v1.4a2.6 2.6 0 0 1-2.6 2.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 12.6v4.6M8.6 19.6h6.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+  if(pl === 'ds') return '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M5.4 19V11.6M10.2 19V5.4M15 19V14M19.8 19V8.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
+  return '';
+}
+function r76OwnMediaSig(){
+  try{ if(window.__tab02v3 && window.__tab02v3.state){ var stt=window.__tab02v3.state; return (stt.p0?'1':'0')+'|'+(stt.vmin||''); } }catch(e){}
+  try{ var p0=(localStorage.getItem('r6v_p0')==='1'); var vm=localStorage.getItem('r6v_vmin'); if(vm===null) vm=(localStorage.getItem('r6v_v32')==='1'?'3.2':''); return (p0?'1':'0')+'|'+(vm||''); }catch(e2){}
+  return '';
+}
+function r76OwnMediaHTML(vpk){
+  try{
+    if(window.__tab02v3 && window.__tab02v3.ownMedia && window.R72MEDIA){
+      var r = window.__tab02v3.ownMedia(vpk);
+      if(r && r.slot) return { best: r.best || '', slot: r.slot };
+    }
+  }catch(e){}
+  try{ if(window.__lazyTab && window.__lazyTab.ensure) window.__lazyTab.ensure('r', null); }catch(e2){}
+  var tb='최고점 사진 불러오는 중', ty='유튜브 영상 불러오는 중', tbi='비리비리 영상 불러오는 중', td='딜 비중 불러오는 중';
+  return {
+    best: '<button type="button" class="r64vb photo r72bestb off" disabled aria-disabled="true" title="'+tb+'" aria-label="'+tb+'">'+r76OwnIco('best')+'</button>',
+    slot: '<span class="r72slot" data-r76pending="1" data-r72pk="'+esc(vpk)+'">'
+      + '<button type="button" class="r64vb yt off" disabled aria-disabled="true" title="'+ty+'" aria-label="'+ty+'">'+r76OwnIco('youtube')+'</button>'
+      + '<button type="button" class="r64vb bili off" disabled aria-disabled="true" title="'+tbi+'" aria-label="'+tbi+'">'+r76OwnIco('bilibili')+'</button>'
+      + '<button type="button" class="r64vb ds off" disabled aria-disabled="true" title="'+td+'" aria-label="'+td+'">'+r76OwnIco('ds')+'</button>'
+      + '</span>'
+  };
+}
+window.__r76OwnMediaRefresh = function(){ try{ var host=document.getElementById('own-parties'); if(host && host.querySelector('.pcard')) partyHTML(); }catch(e){} };
+try{ (window.__tabHooks = window.__tabHooks || []).push(function(id){
+  if(id !== 'o') return;
+  try{
+    var host=document.getElementById('own-parties'); if(!host || !host.querySelector('.pcard')) return;
+    if(host.getAttribute('data-r76sig') !== r76OwnMediaSig()) partyHTML();
+  }catch(e){}
+}); }catch(e){}
 function r56PartyCardHTML(card){
   var pid0=card.sets[0].pid, n=card.sets.length;
   var wantSet=Number(PT.activeSetByPid && PT.activeSetByPid[pid0])||0;
@@ -15044,13 +15130,16 @@ function r56PartyCardHTML(card){
   var scTxt=(st.lcb!=null)? v6ScoreTxt(st.lcb, v6ToggleOn()) : '';
   var lineups=p.lineups||[];
   var vpk=String(p.party_key || (p.__v6 && p.__v6.party_key) || '');
-  var vidsHtml=''; try{ vidsHtml=(window.R64V && window.R64V.html) ? window.R64V.html(vpk) : '<span class="r64vslot"></span>'; }catch(e){ vidsHtml='<span class="r64vslot"></span>'; }
+  /* r76b — 01 보유 카드 미디어: 02 파티별과 같은 함수·규격(최고점 사진은 점수 바로 옆, 우측 3칸은 YouTube|Bilibili|딜 비중) */
+  var _r76m = r76OwnMediaHTML(vpk);
+  var ownBestHtml = _r76m.best, vidsHtml = _r76m.slot;
   var h='<article class="pcard'+(isLu?' is-lineup':'')+((!isLu&&curConflict)?' is-blocked':'')+'" data-party="'+esc(pid)+'" data-cycle="'+((card.cycle!=null?card.cycle:(b.cycle||1)))+'" data-done="'+(b.complete?'1':'0')+'" data-arch="'+esc(arch)+'" data-arch-group="'+esc(card.id)+'" data-set-n="'+n+'" data-set-active="'+cardSet+'" data-def-set="'+((card.defSet||1))+'"'+(isLu?' data-lineup="1"':'')+'>';
   h+='<div class="pcard-h"><span class="pleft">';
   if(arch) h+='<span class="ptag" data-arch-tag="'+esc(arch)+'" title="'+esc(b.dispName||p.name||'')+'">'+esc(arch)+'</span>';
   if(scTxt) h+='<b class="pscore">'+esc(scTxt)+'</b>';
+  h+=ownBestHtml;   /* r76b — 최고점 사진 · 점수 바로 옆(02 파티별 mv6cscw 와 같은 규격) */
   h+='</span>';
-  /* r64 — 영상 버튼 고정 슬롯(계열·점수와 1·2·3·4 사이). 현재 세트 party_key 기준으로 세트 전환 때 함께 갱신 */
+  /* r76b — 우측 3칸 고정 슬롯(YouTube | Bilibili | 딜 비중) · 현재 세트 party_key 기준(세트 1·2·3·4 전환 때 함께 갱신) */
   h+=vidsHtml;
   h+='<span class="phact">';
   if(n>1){
@@ -15087,7 +15176,7 @@ function r56PartyCardHTML(card){
     h+='<span class="popt pmain" data-role="'+esc(curRole)+'" data-owned="'+(owned?'1':'0')+'" data-slot-idx="'+si+'">';
     /* r57 — ★는 슬롯 박스 우상단 모서리(모든 세트 공통 고정 멤버만), 변동 멤버는 속한 세트 번호 배지, 1광상/2광상은 이름 아래 박스 우하단 코너 */
     h+='<span class="pfwrap">'+partyFaceHTML(curNm)+'</span>';
-    h+='<span class="pnm">'+esc(narrowName(partyName(curNm)||curNm))+'</span>';
+    h+='<span class="pnm" title="'+esc(curNm)+'">'+esc(narrowName(partyName(curNm)||curNm))+'</span>';   /* r76b #65896 ② — 별칭 표시에도 전체 이름은 title 에 남긴다 */
     h+=((p && p.__v6 && p.__v6.v61)? v61StageBadge(p, curNm) : '');
     var cSets=null;
     try{
@@ -15119,7 +15208,7 @@ function r56PartyCardHTML(card){
         var firstSet=cd2.sets[0]||1;
         h+='<span class="palt altcand" data-owned="'+(ow2?'1':'0')+'">';
         /* r57 — 교체 후보 초상화 위 광상 배지 완전 제거(단계 정보는 title에만 유지) */
-        h+='<button type="button" class="altface" data-set-btn="'+firstSet+'" data-pid="'+esc(pid)+'" data-owned="'+(ow2?'1':'0')+'" title="'+esc((partyName(cd2.nm)||cd2.nm)+(stl? ' · '+stl:'')+' — 세트 '+firstSet+'로 전환')+'">'+partyFaceHTML(cd2.nm)+'</button>';
+        h+='<button type="button" class="altface" data-set-btn="'+firstSet+'" data-pid="'+esc(pid)+'" data-owned="'+(ow2?'1':'0')+'" title="'+esc((cd2.nm||partyName(cd2.nm)||'')+(stl? ' · '+stl:'')+' — 세트 '+firstSet+'로 전환')+'">'+partyFaceHTML(cd2.nm)+'</button>';
         var nAltSets=cd2.sets.slice(0,3).length;   /* r57 — 1개: 우상단 / 2개: 우상단·우하단 세로 2단 / 3개: 우측 가로 1 2 3 */
         h+='<span class="altnos" data-n="'+nAltSets+'">';
         cd2.sets.slice(0,3).forEach(function(sn){
@@ -15174,6 +15263,7 @@ function partyHTML(){
   }
   cards.forEach(function(cd){ h+=r56PartyCardHTML(cd); });
   host.innerHTML=h;
+  try{ host.setAttribute('data-r76sig', r76OwnMediaSig()); }catch(e){}
   R51_PARTY_N=cards.length; PARTY_SHOWN_N=cards.length;
   if(an) an.textContent=cards.length+'개 파티'+(cards0.length>cards.length? ' / 전체 '+cards0.length+'개':'');
 }
@@ -15379,7 +15469,8 @@ function ownCardHTML(c, stage, si, out){
   var stBadge='';
   if(stg) stBadge='<i class="oeuph v61st '+v61StageCls(stg)+'" data-oeuph="'+stg+'" title="'+esc(nm+' — '+stg+'광상'+(si&&si.def_basis? ' · '+si.def_basis : '')+' · 보유 1개 체크 = 1광상·2광상 모두 보유')+'">'+esc(v61StageLabel(stg))+'</i>';
   s+='<span class="ophw"><span class="oph'+(bg?'':' unk')+'">'+(bg? ('<span class="ig" style="'+bg+'"></span>') : ('<i>'+esc(nm.charAt(0))+'</i>'))+'</span>'+stBadge+'</span>';
-  s+='<span class="oname'+(String(nm).replace(/\s/g,'').length>=6? ' ln':'')+'">'+esc(nm)+'</span>';
+  var _fnm=c.ko||nm; try{ var _sr=(window.SSOT && SSOT.char)? SSOT.char(c.en||c.id):null; if(_sr && _sr.ko) _fnm=_sr.ko; }catch(e){}
+  s+='<span class="oname'+(String(nm).replace(/\s/g,'').length>=6? ' ln':'')+'" title="'+esc(_fnm)+'">'+esc(nm)+'</span>';   /* r76b #65896 ② — 별칭 표시에도 전체 이름은 title 에 남긴다 */
   /* r58 — 영감(속성) 텍스트 삭제(마크 affi만 표시) · 버전은 `버전 표시` 옵션을 켰을 때만 */
   s+='<span class="ometa">'+esc(verLab(c.ver))+'</span>';
   s+='<span class="oroles">'+ownStageTagChips(c, stg, si)+'</span>';
@@ -18163,8 +18254,9 @@ function v85wire(){
   }
 }
 
-/* v9.9c · 최소 별칭 3종 (사용자 확정 2026-12-12 16:34) — 좁은 자리에서만 줄여 쓰고 전체 이름은 title·상세에 남깁니다 */
-var MIN_ALIAS={'사냥 서약의 마녀 릴리아':'마녀 릴리아','에지오 아디토레':'에지오','로렌츠 버터플라이':'로렌츠'};
+/* v9.9c · 최소 별칭 3종 (사용자 확정 2026-12-12 16:34) — 좁은 자리에서만 줄여 쓰고 전체 이름은 title·상세에 남깁니다
+   r76b (#65864 · #65896 ②) — 미스 스트레인저→스트레인저, 버디 페어차일드→버디 추가(에지오·마녀 릴리아와 같은 short 표기 규칙) */
+var MIN_ALIAS={'사냥 서약의 마녀 릴리아':'마녀 릴리아','에지오 아디토레':'에지오','로렌츠 버터플라이':'로렌츠','미스 스트레인저':'스트레인저','버디 페어차일드':'버디'};
 function narrowName(n0){
   var s=String(n0==null? '':n0), pre='', star=false;
   var m=s.match(/^(광상|변위)\s+/); if(m){ pre=m[1]+' '; s=s.slice(m[0].length); }
@@ -20143,7 +20235,7 @@ try {
 </script>
 <!-- r67(성능 A-1 2026-12-27): note.js · raidindex.js · cand07.js 는 04 비고(x/m) 첫 진입 때 window.__lazyTab 이 동적 로드한다 -->
 <!-- r36 R1 Q5(A) — dataset_p1~p7(약 26MB)은 첫 로드에서 빼고 06 하단 #snew 를 처음 펼칠 때 순서대로 동적 로드한다. -->
-<script>
+<script type="text/x-r76-deferred" data-r76defer="1">
 /* r66 — 06 실측 표본 렌더러는 02 파티별로 통합. 외부에 노출되던 전역은 null-safe stub 으로 유지(제미나이 R1 권장 2). */
 (function(){
   'use strict';
@@ -20156,7 +20248,7 @@ try {
   window.sampleBadge06 = window.sampleBadge06 || function(){ return ''; };
 })();
 </script>
-<script>
+<script type="text/x-r76-deferred" data-r76defer="1">
 
 (function () {
   'use strict';
@@ -20432,7 +20524,7 @@ try {
 
 </script>
 
-<script>
+<script type="text/x-r76-deferred" data-r76defer="1">
 
 (function(){
   'use strict';
@@ -20517,7 +20609,7 @@ try {
   try{ window.__cand07 = function(){ return { gen: CAND_GEN, n: host.children.length }; }; }catch(e){}
 })();
 </script>
-<script>
+<script type="text/x-r76-deferred" data-r76defer="1">
 /* v9.2 (2026-12-12 · 제미나이 총괄 지정 '발전' 과제) — 모바일 가로 넘침 자동 감지 가드레일.
    평소에는 아무 일도 하지 않는다. 주소 끝에 #ovf 를 붙여 열면 지금 화면에서 뷰포트를 넘는
    요소를 붉은 점선으로 표시하고 위쪽 띠에 개수를 적는다. 탭을 바꾸거나 창 크기가 바뀔 때 다시 잰다.
@@ -20560,7 +20652,7 @@ try {
 </script>
 
 
-<script>
+<script type="text/x-r76-deferred" data-r76defer="1">
 (function(){
   var box=document.getElementById('glossary'); if(!box) return;
   var q=document.getElementById('glq'), cnt=document.getElementById('glcount');
@@ -20594,7 +20686,7 @@ try {
 })();
 </script>
 
-<script>
+<script type="text/x-r76-deferred" data-r76defer="1">
 /* 2026-12-14 — 06 하단 '신규 등록 · 모드 미상 14건' 블록.
    적재 데이터셋(dataset_p1~p7)에서 신규 수집 유형(bili_42·arca_5th·arca_9th) 표본만 읽어 표시한다.
    mode(자동/수동)가 원문에 없어 06 중앙값·상위30%·IQR·필터와 07 MMR 계산에는 넣지 않는다(표시 전용). */
@@ -20672,7 +20764,7 @@ try {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bindSnew); else bindSnew();
 })();
 </script>
-<script id="p0p1fix20261214js">
+<script type="text/x-r76-deferred" data-r76defer="1" id="p0p1fix20261214js">
 /* 2026-12-14 P0·P1 5건 — ④ 막대 터치 툴팁 / ③ 1,000 눈금 라벨 겹침 / ⑤ 04 표 힌트 판정
    모두 문서 단위 1회 등록이라 탭·보기 전환 재렌더에도 리스너가 쌓이지 않는다. */
 (function () {
@@ -20891,7 +20983,7 @@ try {
   }
 })();
 </script>
-<script id="t2bdeploy20261215js">
+<script type="text/x-r76-deferred" data-r76defer="1" id="t2bdeploy20261215js">
 /* 2026-12-15 (B7) — <meta name="dataset-version"> 과 푸터 '데이터 vX' 표기를 한 곳(푸터)에서 맞춘다. */
 (function(){ 'use strict';
   var el=document.getElementById('deploy-meta'); if(!el) return;
@@ -20902,12 +20994,12 @@ try {
   if(m && m.getAttribute('content')!==mm[1]) m.setAttribute('content', mm[1]);
 })();
 </script>
-<script>/* 정적 페이지 링크는 GitHub Pages에서만 유효하다 — 미니앱·로컬에서는 감춘다 */
+<script type="text/x-r76-deferred" data-r76defer="1">/* 정적 페이지 링크는 GitHub Pages에서만 유효하다 — 미니앱·로컬에서는 감춘다 */
 (function(){try{if(location.hostname!=="cherryburimi.github.io"){
   var n=document.getElementById("static-pages"); if(n) n.style.display="none";
   var a=document.querySelectorAll(".pagenav"); for(var i=0;i<a.length;i++) a[i].style.display="none";
 }}catch(e){}})();</script>
-<script>/* T-B8 — JSON-LD의 softwareVersion·dateModified를 푸터(#deploy-meta) 한 곳에서 만든다.
+<script type="text/x-r76-deferred" data-r76defer="1">/* T-B8 — JSON-LD의 softwareVersion·dateModified를 푸터(#deploy-meta) 한 곳에서 만든다.
    판본·배포일을 바꿀 때 푸터만 고치면 JSON-LD가 따라온다(단일 원천). */
 (function(){try{
   var m=document.getElementById('deploy-meta'); if(!m) return;
@@ -20922,7 +21014,7 @@ try {
   ld.textContent=JSON.stringify(o);
 }catch(e){}})();</script>
 
-<script>/* r26 — 01 참고 풀 대리값 숨김(C안) 토글 + 4.2 폴백 펼치기(문서 단위 위임) */
+<script type="text/x-r76-deferred" data-r76defer="1">/* r26 — 01 참고 풀 대리값 숨김(C안) 토글 + 4.2 폴백 펼치기(문서 단위 위임) */
 (function(){
   document.addEventListener('click', function(e){
     var tg=e.target && e.target.closest ? e.target.closest('#own-ref-proxy-toggle') : null;
@@ -20942,7 +21034,7 @@ try {
 })();
 </script>
 
-<script id="r31xscjs">
+<script type="text/x-r76-deferred" data-r76defer="1" id="r31xscjs">
 /* r31 — 표 가로 스크롤 안내(탭 04·06·07): 오른쪽 끝 그림자·화살표 + "좌우로 밀어서 보기" 한 줄.
    표가 실제로 가로로 넘칠 때만 표시하고, 끝까지 스크롤하면 표시를 끈다(재렌더에도 자동 재적용). */
 (function () {
@@ -21066,7 +21158,7 @@ try {
   else schedule();
 })();
 </script>
-<script id="r43v6uijs">
+<script type="text/x-r76-deferred" data-r76defer="1" id="r43v6uijs">
 /* ── r43 v6 UI (2026-12-23): 02 통합(4인 파티 · 명함 제한 없음) + 07 MMR v6 ──
    이 블록은 본체 IIFE 밖에서 window.TAB02V6 · window.MMRV6 · window.MMRV6_UN 만 읽는다.
    정식 v14(98팀)·MMR v5 데이터와 계산식은 건드리지 않는다. */
@@ -21752,8 +21844,8 @@ try {
     try { if (window.SSOT && window.SSOT.role) { var x = window.SSOT.role(nm); if (x) return String(x); } } catch (e2) {}
     return '서폿';
   }
-  /* r66c — 카드 이름 1줄 표기: 사용자 확정 약칭 정확히 3종 (#56935) — 02·04 공용 */
-  var CARD_NAME_SHORT = { '사냥 서약의 마녀 릴리아': '마녀 릴리아', '로렌츠 버터플라이': '로렌츠', '에지오 아디토레': '에지오' };
+  /* r66c — 카드 이름 1줄 표기: 사용자 확정 약칭 3종 (#56935) — 02·04 공용 · r76b (#65864 · #65896 ②) 미스 스트레인저→스트레인저 · 버디 페어차일드→버디 추가 */
+  var CARD_NAME_SHORT = { '사냥 서약의 마녀 릴리아': '마녀 릴리아', '로렌츠 버터플라이': '로렌츠', '에지오 아디토레': '에지오', '미스 스트레인저': '스트레인저', '버디 페어차일드': '버디' };
   window.cardDispName = function(nm){ var s = String(nm == null ? '' : nm); return CARD_NAME_SHORT[s] || s; };
   /* r64b — 04 비고>MMR 계열 배지: 01 보유 파티 카드(.ptag)와 같은 분류(PARTY_ARCH_V61.combos_map)를 그대로 재사용 */
   function r64ArchOf(pk) {
@@ -21901,9 +21993,15 @@ try {
     var nTxt = rowsAll.length.toLocaleString('ko-KR');
     var sumN = document.getElementById('m7-sum-n');
     if (sumN) sumN.textContent = formalAll.length;
-    if (sub) sub.textContent = useUn
-      ? '명함 제한 없음 · ' + nAll + '조합 (+ 광상 미확인 ' + nUnk + ') · valid06 3,987표본'
-      : '명함 확인 · ' + nAll + '조합 (+ 광상 미확인 ' + nUnk + ') · 1,302표본';
+    /* r76b — 부제 표본 수 하드코딩(3,987·1,302) 제거: 엔진 데이터 자체의 universe(valid06·valid06_confirmed_p0)에서 읽는다 */
+    if (sub) {
+      var _uv = (src && src.universe) || {};
+      var _nValid = Number(_uv.valid06 != null ? _uv.valid06 : 0);
+      var _nP0 = Number(_uv.valid06_confirmed_p0 != null ? _uv.valid06_confirmed_p0 : 0);
+      sub.textContent = useUn
+        ? '명함 제한 없음 · ' + nAll + '조합 (+ 광상 미확인 ' + nUnk + ') · valid06 ' + _nValid.toLocaleString('ko-KR') + '표본'
+        : '명함 확인 · ' + nAll + '조합 (+ 광상 미확인 ' + nUnk + ') · ' + _nP0.toLocaleString('ko-KR') + '표본';
+    }
     if (cnt) cnt.textContent = toks.length
       ? ('검색 결과 ' + nTxt + '조합 / 전체 ' + nAll + '조합')
       : ('전체 ' + nAll + '조합 (+ 광상 미확인 ' + nUnk + ') · 점수 높은 순');
@@ -21993,7 +22091,7 @@ try {
 
 
 
-<script id="r49js">
+<script type="text/x-r76-deferred" data-r76defer="1" id="r49js">
 (function(){
   ['mn','rd'].forEach(function(env){
     var btn=document.getElementById('iceflt-btn-'+env), det=document.getElementById('iceflt-'+env);

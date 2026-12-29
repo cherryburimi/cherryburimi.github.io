@@ -45,8 +45,8 @@
   function n1(v) { var n = Number(v); if (!isFinite(n)) return '—'; var r = Math.round(n * 10) / 10; return r.toLocaleString('ko-KR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }); }
   function n0(v) { var n = Number(v); if (!isFinite(n)) return '—'; return Math.round(n).toLocaleString('ko-KR'); }
   function norm(s) { return String(s == null ? '' : s).replace(/\*/g, '').replace(/^광상\s+/, '').trim(); }
-  /* r66c — 카드 이름 1줄 표기: 사용자 확정 약칭 정확히 3종 (#56935) — 04 MMR 과 window.cardDispName 공용 */
-  var CARD_SHORT = { '사냥 서약의 마녀 릴리아': '마녀 릴리아', '로렌츠 버터플라이': '로렌츠', '에지오 아디토레': '에지오' };
+  /* r66c — 카드 이름 1줄 표기: 사용자 확정 약칭 3종 (#56935) — 04 MMR 과 window.cardDispName 공용 · r76b (#65864 · #65896 ②) 미스 스트레인저→스트레인저 · 버디 페어차일드→버디 추가 */
+  var CARD_SHORT = { '사냥 서약의 마녀 릴리아': '마녀 릴리아', '로렌츠 버터플라이': '로렌츠', '에지오 아디토레': '에지오', '미스 스트레인저': '스트레인저', '버디 페어차일드': '버디' };
   function dispName(nm) {
     try { if (typeof window.cardDispName === 'function') return window.cardDispName(nm); } catch (e) {}
     var s = String(nm == null ? '' : nm);
@@ -158,6 +158,34 @@
     }
     var t0 = '최고점 사진 없음';
     return '<button type="button" class="r64vb photo r72bestb off" disabled aria-disabled="true" title="' + esc(t0) + '" aria-label="' + esc(t0) + '">' + r72Ico('best') + '</button>';
+  }
+  /* r76b (2026-12-29) — 01 보유 파티 카드 미디어: 같은 party_key 를 02 파티별과 100% 같은 규칙으로 그린다.
+     · 최고점 사진 = 02 파티별 행의 best 표본(merged(pool) 에서 보스별 대표 중 최고 total_damage → 그중 최고 score_10k).
+       기준 버전(ST.vmin) 미달이면 02 파티별에 그 행이 보이지 않으므로 최고점 사진도 대상 없음(랭킹 근거 폴백/비활성).
+     · 우측 3칸 슬롯(YouTube·Bilibili·딜 비중) = vidHtml(pk, null, true) 그대로(명함만·기준 버전 필터 동일). */
+  var PBIDX = {};
+  function partyBestOf(pk) {
+    var pool = ST.p0 ? 'off' : 'on';
+    var idx = PBIDX[pool];
+    if (!idx) {
+      idx = PBIDX[pool] = {};
+      var arr = merged(pool);
+      for (var i = 0; i < arr.length; i++) {
+        var x = arr[i], sc = Number(x.s.score_10k) || 0, cur = idx[x.pk];
+        if (!cur || sc > cur.sc) idx[x.pk] = { sc: sc, sid: x.s.sample_id, ver: x.s.version, im: x.s.im || '', boss: x.boss, mode: x.mode };
+      }
+    }
+    var b = idx[String(pk || '')];
+    if (!b || !keepVerMin(b.ver, ST.vmin)) return null;
+    return b;
+  }
+  function ownMediaHTML(pk) {
+    pk = String(pk || '');
+    var b = partyBestOf(pk) || {};
+    return {
+      best: bestPhotoBtn(pk, null, true, b.sid || '', b.im || '', b.ver || '', b.sc),
+      slot: vidHtml(pk, null, true)
+    };
   }
   /* 카드 1·2·3·4번 슬롯 순서의 파티원 이름 (팝업 제목·형상 정렬 기준) */
   function r72Names(pk) {
@@ -2125,14 +2153,14 @@
       /* r72 — 우상단 3칸 슬롯: 영상은 1건이어도 목록 팝업 먼저 · 사진은 사진+딜 비중 라이트박스 */
       var vb72 = t.closest('[data-r72vids]');
       if (vb72) {
-        r72OpenVids(vb72.getAttribute('data-r72vids'), vb72.getAttribute('data-r72pk'), vb72.getAttribute('data-r72boss'), curTab() === 'n');
+        r72OpenVids(vb72.getAttribute('data-r72vids'), vb72.getAttribute('data-r72pk'), vb72.getAttribute('data-r72boss'), curTab() === 'n' || !!vb72.closest('#own-parties'));
         return;
       }
       var bb72 = t.closest('[data-r72best]');
       if (bb72) { r72OpenBestPhoto(bb72); return; }
       var pb72 = t.closest('[data-r72photo2]');
       if (pb72) {
-        r72OpenPhoto(pb72.getAttribute('data-r72pk'), pb72.getAttribute('data-r72boss'), curTab() === 'n');
+        r72OpenPhoto(pb72.getAttribute('data-r72pk'), pb72.getAttribute('data-r72boss'), curTab() === 'n' || !!pb72.closest('#own-parties'));
         return;
       }
       var bb = t.closest('#r6v-bossbtn');
@@ -2249,7 +2277,8 @@
   window.__tab02v3 = { render: renderCurrent, state: ST, rkList: rkList, bossRows: bossRows, partyRows: partyRows, shareFor: shareFor,
     rkOrderMembers: rkOrderMembers, sampleOrder: sampleOrder,
     media: function (pk, boss, isParty) { return { y: r72VidList(pk, 'y', boss, isParty), b: r72VidList(pk, 'b', boss, isParty), d: r72DsList(pk, boss, isParty), r: r72RkList(pk, boss, isParty), names: r72Names(pk) }; },
-    openVids: r72OpenVids, openPhoto: r72OpenPhoto, closeSheets: function () { r72SheetClose(); r72PlbClose(); },
+    openVids: r72OpenVids, openPhoto: r72OpenPhoto, openBestPhoto: r72OpenBestPhoto, closeSheets: function () { r72SheetClose(); r72PlbClose(); },
+    ownMedia: ownMediaHTML, ownMediaSig: function () { return (ST.p0 ? '1' : '0') + '|' + (ST.vmin || ''); },
     versions: function () { return (r72M() && r72M().versions) || []; },
     paged: function () { var o = {}; for (var k in VR) if (Object.prototype.hasOwnProperty.call(VR, k)) o[k] = { shown: VR[k].shown, total: VR[k].rows ? VR[k].rows.length : 0, gen: VR[k].gen, armed: !!VR[k].io || !!VR[k].scroll }; return o; },
     clear: clearAll02,
