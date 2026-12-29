@@ -5354,8 +5354,20 @@ footer.pfoot .fanline{margin:2px 0 0;font-size:10.5px;line-height:1.5;color:var(
 .r72slot .r64vb.yt{background:#e12e2e;color:#fff}
 .r72slot .r64vb.bili{background:#00a1d6;color:#fff}
 .r72slot .r64vb.photo{background:#c9a86c;color:#fff}
+.r72slot .r64vb.ds{background:#3a8f7a;color:#fff}
 .r72slot .r64vb:active{transform:translateY(1px)}
 .r72slot .r64vb.off,.r72slot .r64vb[disabled]{background:var(--line-soft);border:0;color:var(--tx-faint);opacity:.62;cursor:not-allowed}
+/* r74 (#64249) — 최고점 증거사진 버튼(점수 바로 옆) · 우측 3칸(YouTube | Bilibili | 딜 비중) */
+.mv6cscw{display:inline-flex;align-items:center;gap:4px;min-width:0;max-width:100%;vertical-align:middle}
+.mv6cscw .mv6csc{min-width:0}
+.mv6cscw .r64vb{display:inline-flex;align-items:center;justify-content:center;width:24px;height:20px;padding:0;border:0;border-radius:4px;line-height:1;box-sizing:border-box;cursor:pointer;flex:none;background:#c9a86c;color:#fff}
+.mv6cscw .r64vb svg{display:block;width:14px;height:14px}
+.mv6cscw .r64vb:active{transform:translateY(1px)}
+.mv6cscw .r64vb.off,.mv6cscw .r64vb[disabled]{background:var(--line-soft);border:0;color:var(--tx-faint);opacity:.62;cursor:not-allowed}
+.r6v .mv6ctop .mv6cscw{justify-self:start}
+.r6v table.mv6tbl td.mv6m .mv6cscw{gap:4px}
+.r6v table.mv6tbl td.mv6m .mv6cscw .r64vb{width:22px;height:18px}
+.r6v table.mv6tbl td.mv6m .mv6cscw .r64vb svg{width:13px;height:13px}
 .r6v .mv6ctop{grid-template-columns:auto auto minmax(0,1fr) 78px}
 .r6v .mv6ctop .r72slot{justify-self:end}
 /* 02 파티별 기준 버전 드롭다운 (기존 3.2이후만 버튼 자리) */
@@ -5546,7 +5558,7 @@ footer.pfoot .fanline{margin:2px 0 0;font-size:10.5px;line-height:1.5;color:var(
     <button type="button" class="r6vboss" id="r6v-bossbtn" aria-haspopup="dialog" aria-expanded="false"></button>
     <label class="mv6search"><span class="mv6slab">검색</span><input id="r6v-q" type="search" inputmode="search" autocomplete="off" spellcheck="false" placeholder="캐릭터 이름·별칭 검색 (예: 릴리아)"></label>
     <div class="mv6cards" id="r6v-bcards"></div>
-    <div class="mv6wrap"><table class="mv6tbl" id="r6v-btbl"><thead><tr><th>#</th><th>4인 조합</th><th>계열</th><th>점수</th><th>표본</th><th class="r6vthv">영상·사진</th></tr></thead><tbody id="r6v-bbody"></tbody></table></div>
+    <div class="mv6wrap"><table class="mv6tbl" id="r6v-btbl"><thead><tr><th>#</th><th>4인 조합</th><th>계열</th><th>점수</th><th>표본</th><th class="r6vthv">영상·딜 비중</th></tr></thead><tbody id="r6v-bbody"></tbody></table></div>
     <p class="r6vfoot">※ 자동·수동 기록을 나누지 않고 합쳐 점수 높은 순입니다. 점수 단위 = 만(10,000) · 표본 = 실측 표본 수.</p>
   </div>
 </section>
@@ -5880,7 +5892,7 @@ footer.pfoot .fanline{margin:2px 0 0;font-size:10.5px;line-height:1.5;color:var(
     </div>
     <div class="r6vac" id="r6v-pac" role="listbox" aria-label="캐릭터 이름·별칭 자동완성" hidden></div>
     <div class="mv6cards" id="r6v-pcards"></div>
-    <div class="mv6wrap"><table class="mv6tbl" id="r6v-ptbl"><thead><tr><th>#</th><th>4인 조합</th><th>계열</th><th>점수</th><th>표본</th><th class="r6vthv">영상·사진</th></tr></thead><tbody id="r6v-pbody"></tbody></table></div>
+    <div class="mv6wrap"><table class="mv6tbl" id="r6v-ptbl"><thead><tr><th>#</th><th>4인 조합</th><th>계열</th><th>점수</th><th>표본</th><th class="r6vthv">영상·딜 비중</th></tr></thead><tbody id="r6v-pbody"></tbody></table></div>
     <p class="r6vfoot">※ 파티(4인 조합) 1개 = 1줄의 최고 기록입니다. · 파티원을 고르면 그 캐릭터를 모두 포함하는 파티만 보입니다. · 자동·수동 기록을 나누지 않습니다.</p>
   </div>
 </section>

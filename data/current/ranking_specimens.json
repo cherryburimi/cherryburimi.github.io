@@ -72,7 +72,7 @@
   "수동"
  ],
  "evidence": {
-  "dir": "ranking_evidence/",
+  "dir": "ranking_evidence_disp/",
   "ext": ".webp",
   "name": "s<shot>.webp"
  },
