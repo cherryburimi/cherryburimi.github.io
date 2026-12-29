@@ -177138,7 +177138,7 @@
    "sample_type": "sampleData",
    "server": "GL",
    "server_basis": "TW/번체 중문 UI → GL",
-   "version": "S01",
+   "version": "3.05",
    "version_verification": "POST_DATE",
    "version_evidence": {
     "source_url": "https://www.youtube.com/watch?v=hiXBMeTveW0",
@@ -203797,7 +203797,7 @@
    "sample_type": "sampleData",
    "server": "GL",
    "server_basis": "TW/번체 중문 UI -> GL",
-   "version": "S01",
+   "version": "3.05",
    "version_verification": "CLEAR_TIME",
    "version_evidence": {
     "source_url": "https://www.youtube.com/watch?v=LGyDWkWmWvM",
@@ -232123,7 +232123,7 @@
    "sample_type": "sampleData",
    "server": "GL",
    "server_basis": "YouTube 영상 UI(GL 서버) + 제목/설명 메타데이터",
-   "version": "2.75",
+   "version": "3.05",
    "version_verification": "CLEAR_TIME",
    "version_evidence": {
     "source_url": "https://www.youtube.com/watch?v=3P-ql-NRLPg",
@@ -232410,7 +232410,7 @@
    "sample_type": "sampleData",
    "server": "GL",
    "server_basis": "YouTube 영상 UI(GL 서버) + 제목/설명 메타데이터",
-   "version": "2.75",
+   "version": "3.05",
    "version_verification": "CLEAR_TIME",
    "version_evidence": {
     "source_url": "https://www.youtube.com/watch?v=3P-ql-NRLPg",
@@ -232697,7 +232697,7 @@
    "sample_type": "sampleData",
    "server": "GL",
    "server_basis": "YouTube 영상 UI(GL 서버) + 제목/설명 메타데이터",
-   "version": "2.75",
+   "version": "3.05",
    "version_verification": "CLEAR_TIME",
    "version_evidence": {
     "source_url": "https://www.youtube.com/watch?v=3P-ql-NRLPg",
@@ -249227,7 +249227,7 @@
    "boss_name": "속담 속의 기적",
    "server": "GL",
    "server_basis": "DEFAULT_GL (raw=)",
-   "version": "S01",
+   "version": "3.05",
    "version_basis": "CLEAR_TIME_IN_PERIOD (2025-08-24)",
    "version_evidence": "2025-08-24 17:17:37",
    "version_verification": "CLEAR_TIME",
@@ -281133,7 +281133,7 @@
    "boss_name": "속담 속의 기적",
    "server": "JP",
    "server_basis": "SOURCE_EXPLICIT (JP)",
-   "version": "S01",
+   "version": "3.05",
    "version_basis": "CLEAR_TIME_IN_PERIOD (2025-08-10)",
    "version_evidence": "2025-08-10 07:18:19",
    "version_verification": "CLEAR_TIME",
@@ -350738,7 +350738,7 @@
    "sample_type": "레이드",
    "server": "GL",
    "server_basis": "SOURCE_EXPLICIT (GL)",
-   "version": "S01",
+   "version": "3.05",
    "version_verification": "CLEAR_TIME",
    "version_evidence": {
     "clear_time": "2025-09-15 12:41:53",
@@ -352181,7 +352181,7 @@
    "sample_type": "레이드",
    "server": "GL",
    "server_basis": "SOURCE_EXPLICIT (GL)",
-   "version": "S01",
+   "version": "3.05",
    "version_verification": "CLEAR_TIME",
    "version_evidence": {
     "clear_time": "2025-08-09 11:32:23",
@@ -354078,7 +354078,7 @@
    "sample_type": "레이드",
    "server": "GL",
    "server_basis": "SOURCE_EXPLICIT (GL)",
-   "version": "S01",
+   "version": "3.05",
    "version_verification": "CLEAR_TIME",
    "version_evidence": {
     "clear_time": "2025-09-03 20:51:35",
@@ -354966,7 +354966,7 @@
    "sample_type": "레이드",
    "server": "CN",
    "server_basis": "SOURCE_EXPLICIT (CN)",
-   "version": "S01",
+   "version": "3.05",
    "version_verification": "CLEAR_TIME",
    "version_evidence": {
     "clear_time": "2025-08-15 00:38:28",
@@ -399258,7 +399258,7 @@
    "sample_type": "레이드",
    "server": "JP",
    "server_basis": "youtube_ui_language",
-   "version": "S01",
+   "version": "3.05",
    "version_verification": "CLEAR_TIME",
    "version_evidence": {
     "clear_time": "2025-08-09 21:30:22",
@@ -402925,7 +402925,7 @@
    "sample_type": "레이드",
    "server": "GL",
    "server_basis": "TW (youtube_ui_language)",
-   "version": "S01",
+   "version": "3.05",
    "version_verification": "CLEAR_TIME",
    "version_evidence": {
     "clear_time": "2025-08-11 20:16:37",
@@ -403143,7 +403143,7 @@
    "sample_type": "레이드",
    "server": "GL",
    "server_basis": "TW (youtube_ui_language)",
-   "version": "S01",
+   "version": "3.05",
    "version_verification": "CLEAR_TIME",
    "version_evidence": {
     "clear_time": "2025-08-11 18:54:57",
@@ -409252,7 +409252,7 @@
    "sample_type": "레이드",
    "server": "CN",
    "server_basis": "SOURCE_EXPLICIT (CN)",
-   "version": "S01",
+   "version": "3.05",
    "version_verification": "CLEAR_TIME",
    "version_evidence": {
     "clear_time": "2025-08-15 20:52:37",
@@ -409493,7 +409493,7 @@
    "sample_type": "레이드",
    "server": "CN",
    "server_basis": "SOURCE_EXPLICIT (CN)",
-   "version": "S01",
+   "version": "3.05",
    "version_verification": "CLEAR_TIME",
    "version_evidence": {
     "clear_time": "2025-08-14 15:44:59",
@@ -409731,7 +409731,7 @@
    "sample_type": "레이드",
    "server": "KR",
    "server_basis": "SOURCE_EXPLICIT (KR)",
-   "version": "S01",
+   "version": "3.05",
    "version_verification": "CLEAR_TIME",
    "version_evidence": {
     "clear_time": "2025-08-09 12:39:45",
@@ -456101,7 +456101,7 @@
    "party_id": "ag4_p108",
    "server": "GL",
    "server_basis": "글로벌(EN/번체 TW) 클라이언트 UI 및 보스·캐릭터명 직접 확인",
-   "version": "S01",
+   "version": "3.05",
    "boss_name": "속담 속의 기적",
    "mode": "수동",
    "total_damage": 3421139,
@@ -456468,7 +456468,7 @@
    "party_id": "ag4_p110",
    "server": "GL",
    "server_basis": "글로벌(EN/번체 TW) 클라이언트 UI 및 보스·캐릭터명 직접 확인",
-   "version": "S01",
+   "version": "3.05",
    "boss_name": "공포의 존함",
    "mode": "수동",
    "total_damage": 1981013,
@@ -458547,7 +458547,7 @@
    "party_id": "ag4_p124",
    "server": "GL",
    "server_basis": "글로벌(EN/번체 TW) 클라이언트 UI 및 보스·캐릭터명 직접 확인",
-   "version": "S01",
+   "version": "3.05",
    "boss_name": "속담 속의 기적",
    "mode": "수동",
    "total_damage": 2098844,
@@ -475063,7 +475063,7 @@
    "party_id": "ag4_p265",
    "server": "GL",
    "server_basis": "TW(번체 중문) 서버 → SOP v1.12 기준 GL 매핑",
-   "version": "S01",
+   "version": "3.05",
    "boss_name": "공포의 존함",
    "mode": "수동",
    "total_damage": 32953657,
@@ -505162,7 +505162,7 @@
    "party_id": "ag4_p494",
    "server": "GL",
    "server_basis": "영문(GL) UI/제목",
-   "version": "S01",
+   "version": "3.05",
    "boss_name": "속담 속의 기적",
    "mode": "수동",
    "total_damage": 853631,
@@ -542046,7 +542046,7 @@
    "sample_type": "레이드",
    "server": "CN",
    "server_basis": "recorded_as_CN_but_has_TC_UI_unverified_TW_vs_CN",
-   "version": "S01",
+   "version": "3.05",
    "version_verification": "CLEAR_TIME",
    "version_evidence": {
     "clear_time": "2025-08-29 10:36:51",
@@ -551057,7 +551057,7 @@
    "sample_type": "레이드",
    "server": "JP",
    "server_basis": "batch_source_record_with_clear_time",
-   "version": "S01",
+   "version": "3.05",
    "version_verification": "UNVERIFIED",
    "version_evidence": {
     "method": "UNVERIFIED",
@@ -551287,7 +551287,7 @@
    "sample_type": "레이드",
    "server": "JP",
    "server_basis": "batch_source_record_with_clear_time",
-   "version": "S01",
+   "version": "3.05",
    "version_verification": "UNVERIFIED",
    "version_evidence": {
     "method": "UNVERIFIED",
@@ -551544,7 +551544,7 @@
    "sample_type": "레이드",
    "server": "JP",
    "server_basis": "batch_source_record_with_clear_time",
-   "version": "S01",
+   "version": "3.05",
    "version_verification": "UNVERIFIED",
    "version_evidence": {
     "method": "UNVERIFIED",
@@ -552020,7 +552020,7 @@
    "sample_type": "레이드",
    "server": "JP",
    "server_basis": "batch_source_record_with_clear_time",
-   "version": "S01",
+   "version": "3.05",
    "version_verification": "UNVERIFIED",
    "version_evidence": {
     "method": "UNVERIFIED",
@@ -552255,7 +552255,7 @@
    "sample_type": "레이드",
    "server": "JP",
    "server_basis": "batch_source_record_with_clear_time",
-   "version": "S01",
+   "version": "3.05",
    "version_verification": "CLEAR_TIME",
    "version_evidence": {
     "method": "CLEAR_TIME_BACKFILL_20261229",
@@ -552450,7 +552450,7 @@
    "sample_type": "레이드",
    "server": "JP",
    "server_basis": "batch_source_record_with_clear_time",
-   "version": "S01",
+   "version": "3.05",
    "version_verification": "UNVERIFIED",
    "version_evidence": {
     "method": "UNVERIFIED",
@@ -573399,7 +573399,7 @@
    "sample_type": "레이드",
    "server": "CN",
    "server_basis": "batch_source_record_with_clear_time",
-   "version": "S01",
+   "version": "3.05",
    "version_verification": "CLEAR_TIME",
    "version_evidence": {
     "clear_time": "2025-08-09 15:18:49",
@@ -590499,7 +590499,7 @@
    "sample_type": "레이드",
    "server": "GL",
    "server_basis": "r39 에2 Wave02 — 원문 서버 표기(platform=youtube)",
-   "version": "S01",
+   "version": "3.05",
    "version_verification": "POST_DATE",
    "version_evidence": {
     "clear_time": null,
@@ -590666,7 +590666,7 @@
    "sample_type": "레이드",
    "server": "GL",
    "server_basis": "r39 에2 Wave02 — 원문 서버 표기(platform=youtube)",
-   "version": "S01",
+   "version": "3.05",
    "version_verification": "POST_DATE",
    "version_evidence": {
     "clear_time": null,
@@ -590862,7 +590862,7 @@
    "sample_type": "레이드",
    "server": "GL",
    "server_basis": "r39 에2 Wave02 — 원문 서버 표기(platform=youtube)",
-   "version": "S01",
+   "version": "3.05",
    "version_verification": "POST_DATE",
    "version_evidence": {
     "clear_time": null,
@@ -595851,7 +595851,7 @@
    "sample_type": "레이드",
    "server": "JP",
    "server_basis": "r41 muse44 감사 — 원문 서버 표기",
-   "version": "S01",
+   "version": "3.05",
    "version_verification": "UNVERIFIED",
    "version_evidence": {
     "method": "UNVERIFIED",
@@ -597280,7 +597280,7 @@
    "sample_type": "레이드",
    "server": "GL",
    "server_basis": "r41 muse47 감사 — 원문 서버 표기",
-   "version": "S01",
+   "version": "3.05",
    "version_verification": "UNVERIFIED",
    "version_evidence": {
     "method": "UNVERIFIED",
@@ -628592,7 +628592,7 @@
    "sample_type": "레이드",
    "server": "UNKNOWN",
    "server_basis": "2026-12-28 스테이징 w26w29_p1p2_b01 4/4 병합 정본",
-   "version": "S01",
+   "version": "3.05",
    "version_verification": "CLEAR_TIME",
    "version_evidence": {
     "method": "staged_merge",

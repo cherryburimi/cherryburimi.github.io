@@ -1928,7 +1928,7 @@
     },
     "2광상": {
      "available": true,
-     "version": "2.75",
+     "version": "3.05",
      "release_cn": "2025-08-07",
      "release_kr": "2025-08-07",
      "release_gl": "2025-08-07",
@@ -2049,7 +2049,7 @@
       "딜러"
      ],
      "status": "확정",
-     "version": "2.75"
+     "version": "3.05"
     }
    }
   },
@@ -4252,7 +4252,7 @@
     },
     "1광상": {
      "available": true,
-     "version": "2.75",
+     "version": "3.05",
      "release_cn": "2025-08-07",
      "release_kr": "2025-08-07",
      "release_gl": "2025-08-07",
@@ -4591,7 +4591,7 @@
     },
     "1광상": {
      "available": true,
-     "version": "2.75",
+     "version": "3.05",
      "release_cn": "2025-08-07",
      "release_kr": "2025-08-07",
      "release_gl": "2025-08-07",
@@ -12578,7 +12578,7 @@
    "star": 6,
    "attr": "천체",
    "attr_en": "Star",
-   "ver": "S01",
+   "ver": "3.05",
    "av": "콜라보 한정",
    "avnote": "콜라보 캐릭터(에지오/카산드라/쌍둥이/노라)",
    "roster": "BASELINE_139",
@@ -12736,7 +12736,7 @@
    "star": 6,
    "attr": "암석",
    "attr_en": "Mineral",
-   "ver": "S01",
+   "ver": "3.05",
    "av": "콜라보 한정",
    "avnote": "콜라보 캐릭터(에지오/카산드라/쌍둥이/노라)",
    "roster": "BASELINE_139",
@@ -21585,7 +21585,7 @@
    "zh": "诺格青枝",
    "ja": "",
    "jf": 0,
-   "star": 5,
+   "star": 6,
    "attr": "나무",
    "attr_en": "Plant",
    "ver": "4.2",
@@ -21655,7 +21655,9 @@
     "https://www.3839.com/a/136385.htm"
    ],
    "afflatus_status": "VERIFIED",
-   "roles": [],
+   "roles": [
+    "힐러"
+   ],
    "official": [],
    "p5": [],
    "main": [],
@@ -21707,7 +21709,7 @@
    "zh": "波泽蒂",
    "ja": "",
    "jf": 0,
-   "star": 4,
+   "star": 5,
    "attr": "암석",
    "attr_en": "Mineral",
    "ver": "4.2",
