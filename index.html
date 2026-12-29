@@ -5431,6 +5431,26 @@ footer.pfoot .fanline{margin:2px 0 0;font-size:10.5px;line-height:1.5;color:var(
   #panel-o .pcard .plbtn{padding:0 3px}
 }
 </style>
+<style id="r78css">
+/* r78 (2026-12-29 #66396 ■8) — 04 비고>MMR 미디어 슬롯을 01·02와 동일하게:
+   [순위][계열][점수 + 최고점 사진][YouTube|Bilibili|딜 비중 78px]
+   · 표(PC) 점수 칸에 최고점 사진(점수 바로 옆) · 영상 칸 88px(78px 슬롯 + 여백)
+   · 04 점수·순위·값·정렬 무변경(버튼 자리만 추가) */
+#mmr-v6 .mv6ctop{grid-template-columns:auto auto minmax(0,1fr) 78px}
+#mmr-v6 .mv6ctop .r72slot{justify-self:end}
+#mmr-v6 .mv6cscw .r64vb{display:inline-flex;align-items:center;justify-content:center;width:24px;height:20px;padding:0;border:0;border-radius:4px;line-height:1;box-sizing:border-box;cursor:pointer;flex:none;background:#c9a86c;color:#fff}
+#mmr-v6 .mv6cscw .r64vb svg{display:block;width:14px;height:14px}
+#mmr-v6 .mv6cscw .r64vb:active{transform:translateY(1px)}
+#mmr-v6 .mv6cscw .r64vb.off,#mmr-v6 .mv6cscw .r64vb[disabled]{background:var(--line-soft);border:0;color:var(--tx-faint);opacity:.62;cursor:not-allowed}
+#mmr-v6 table.mv6tbl th.mv6vh{width:88px;min-width:88px;text-align:right}
+#mmr-v6 table.mv6tbl td.mv6vcell{width:88px;min-width:88px}
+#mmr-v6 table.mv6tbl td.mv6m{white-space:nowrap}
+#mmr-v6 table.mv6tbl td.mv6m .mv6cscw{gap:4px}
+@media (max-width:400px){
+  #mmr-v6 .mv6ctop{gap:4px}
+  #mmr-v6 .mv6ctop .mv6cscw{gap:3px}
+}
+</style>
 <script id="r76deferboot">
 /* r76b (디자인팀 2번 · UI 0%) — data 스크립트 7개에 defer 를 걸고, 그 뒤에 오는 인라인 스크립트들은
    파싱 중 실행하지 않고(type="text/x-r76-deferred") DOMContentLoaded 에서 원래 순서대로 다시 실행한다.
@@ -21862,6 +21882,64 @@ try {
     try { if (window.R64V && window.R64V.html) return window.R64V.html(String(pk || '')); } catch (e) {}
     return '<span class="r64vslot"></span>';
   }
+  /* r78 (2026-12-29 #66396 ■8) — 04 비고>MMR 미디어 슬롯: 02 파티별·01 보유와 동일
+     (최고점 사진 + YouTube | Bilibili | 딜 비중). 같은 party_key를 02/01과 같은 함수
+     (__tab02v3.ownMedia = bestPhotoBtn + vidHtml, r72_media.js)로 그린다.
+     · r 묶음(r72_media.js·tab02v3.js)이 아직 없으면 같은 규격의 비활성 자리만 그리고,
+       ensure('r') 로드가 끝나면 m6RefreshMedia 가 자리만 실제 버튼으로 바꾼다.
+     · 04 점수·순위·값·정렬은 건드리지 않는다(버튼 자리만 추가). */
+  var _m6mHooked = 0;
+  function m6OwnIco(pl) {
+    if (pl === 'youtube') return '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8.6 6.6l9 5.4-9 5.4z" fill="currentColor"/></svg>';
+    if (pl === 'bilibili') return '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M7.2 3.2l2.9 2.9M16.8 3.2l-2.9 2.9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/><rect x="3" y="6.1" width="18" height="13" rx="3.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10.2 9.8l4.6 2.7-4.6 2.7z" fill="currentColor"/></svg>';
+    if (pl === 'best') return '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 4h8v4.6a4 4 0 0 1-8 0V4z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 5.4H5.2v1.4a2.6 2.6 0 0 0 2.6 2.6M16 5.4h2.8v1.4a2.6 2.6 0 0 1-2.6 2.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 12.6v4.6M8.6 19.6h6.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+    if (pl === 'ds') return '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M5.4 19V11.6M10.2 19V5.4M15 19V14M19.8 19V8.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
+    return '';
+  }
+  function m6MediaPlaceholder(pk) {
+    var tb = '최고점 사진 불러오는 중', ty = '유튜브 영상 불러오는 중', tbi = '비리비리 영상 불러오는 중', td = '딜 비중 불러오는 중';
+    var pkA = esc(pk);
+    return {
+      best: '<button type="button" class="r64vb photo r72bestb off" data-r78pending="1" data-r78kind="best" data-r72pk="' + pkA + '" disabled aria-disabled="true" title="' + tb + '" aria-label="' + tb + '">' + m6OwnIco('best') + '</button>',
+      slot: '<span class="r72slot" data-r78pending="1" data-r78kind="slot" data-r72pk="' + pkA + '">'
+        + '<button type="button" class="r64vb yt off" disabled aria-disabled="true" title="' + ty + '" aria-label="' + ty + '">' + m6OwnIco('youtube') + '</button>'
+        + '<button type="button" class="r64vb bili off" disabled aria-disabled="true" title="' + tbi + '" aria-label="' + tbi + '">' + m6OwnIco('bilibili') + '</button>'
+        + '<button type="button" class="r64vb ds off" disabled aria-disabled="true" title="' + td + '" aria-label="' + td + '">' + m6OwnIco('ds') + '</button>'
+        + '</span>'
+    };
+  }
+  function m6MediaHTML(pk) {
+    pk = String(pk || '');
+    try {
+      if (window.__tab02v3 && window.__tab02v3.ownMedia && window.R72MEDIA) {
+        var r = window.__tab02v3.ownMedia(pk);
+        if (r && r.slot) return { best: r.best || '', slot: r.slot };
+      }
+    } catch (e) {}
+    if (!_m6mHooked) {
+      _m6mHooked = 1;
+      try { if (window.__lazyTab && window.__lazyTab.ensure) window.__lazyTab.ensure('r', function () { try { m6RefreshMedia(); } catch (e0) {} }); } catch (e2) {}
+    }
+    return m6MediaPlaceholder(pk);
+  }
+  function m6RefreshMedia() {
+    try {
+      if (!(window.__tab02v3 && window.__tab02v3.ownMedia && window.R72MEDIA)) return;
+      var root = document.getElementById('mmr-v6'); if (!root) return;
+      var pend = root.querySelectorAll('[data-r78pending="1"]');
+      if (!pend.length) return;
+      var arr = [], cache = {};
+      for (var i = 0; i < pend.length; i++) arr.push(pend[i]);
+      for (var j = 0; j < arr.length; j++) {
+        var el = arr[j], pk = el.getAttribute('data-r72pk') || '';
+        var m = cache[pk] || (cache[pk] = window.__tab02v3.ownMedia(pk));
+        if (!m) continue;
+        var html = el.getAttribute('data-r78kind') === 'best' ? (m.best || '') : (m.slot || '');
+        if (html) { try { el.outerHTML = html; } catch (e1) {} }
+      }
+    } catch (e) {}
+  }
+  try { window.__r78MmrMediaRefresh = function () { try { m6RefreshMedia(); } catch (e) {} }; } catch (e) {}
   function m6Face(nm, dealer, role) {
     var f = m6FaceInfo(nm);
     var dcls = dealer ? ' dealer' : '';
@@ -21898,9 +21976,10 @@ try {
         + '<span class="mv6cfn' + (window.cardDispName(nm).length >= 8 ? ' lg' : '') + '" title="' + esc(nm) + '">' + esc(window.cardDispName(nm)) + '</span></span>';
     }
     var rk = (r.rank != null) ? r.rank : (r.unk_rank != null ? ('미' + r.unk_rank) : '—');
+    var mm = m6MediaHTML(r.party_key);   /* r78 ■8 — 01·02와 같은 미디어(최고점 사진 + YouTube|Bilibili|딜 비중) */
     var h = '<div class="mv6card" data-role="mv6card" data-combo="' + esc(r.party_key || '') + '" data-party-key="' + esc(r.party_key || '') + '" data-lcb="' + fx(r.lcb_pen) + '" data-badges="' + esc((r.badges || []).join(',')) + '">'
       + '<div class="mv6csum" title="' + esc(tip) + '">'
-      + '<span class="mv6ctop"><span class="mv6crk">' + rk + '</span>' + r64ArchHTML(r.party_key) + '<span class="mv6csc">' + scTxt + '</span>' + r64VidsHTML(r.party_key) + '</span>'
+      + '<span class="mv6ctop"><span class="mv6crk">' + rk + '</span>' + r64ArchHTML(r.party_key) + '<span class="mv6cscw"><span class="mv6csc">' + scTxt + '</span>' + mm.best + '</span>' + mm.slot + '</span>'
       + '<span class="mv6cfaces">' + faces + '</span>'
       + '</div>'
       + '</div>';
@@ -21958,13 +22037,14 @@ try {
         tf += m6Face(tn, tD, r64RoleOf(tn));
       }
       var rk = (r.rank != null) ? r.rank : (r.unk_rank != null ? ('미' + r.unk_rank) : '—');
+      var mm = m6MediaHTML(r.party_key);   /* r78 ■8 — 01·02와 같은 미디어(최고점 사진 + YouTube|Bilibili|딜 비중) */
       return '<tr data-role="mv6row" data-party-key="' + esc(r.party_key || '') + '" data-lcb="' + fx(r.lcb_pen) + '" data-badges="' + esc((r.badges || []).join(',')) + '" title="' + esc(tip) + '">'
         + '<td class="mv6rk">' + rk + '</td>'
         + '<td class="mv6cmb"><span class="mv6cmbin"><span class="mv6tfaces">' + tf + '</span><span class="mv6tnames">' + combo + '<span class="mv6dl">딜러 ' + esc(dk || '미상') + '</span></span></span></td>'
         + '<td class="mv6acell">' + r64ArchHTML(r.party_key) + '</td>'
-        + '<td class="mv6m">' + scTxt + '</td>'
+        + '<td class="mv6m"><span class="mv6cscw"><span>' + scTxt + '</span>' + mm.best + '</span></td>'
         + '<td>' + (r.n_samples == null ? '—' : r.n_samples) + '</td>'
-        + '<td class="mv6vcell">' + r64VidsHTML(r.party_key) + '</td>'
+        + '<td class="mv6vcell">' + mm.slot + '</td>'
         + '</tr>';
     }
     function cardsHtml(list) { return list.map(function (r) { return m6CardHtml(r, useUn); }).join(''); }

@@ -28,6 +28,7 @@
      · 02 파티별 기준 버전을 전 버전 드롭다운(#r6v-vmin · 기본 3.2 이후)으로 교체 — 파티 목록·점수·영상·사진·팝업 전부 연동
      · 명함만(ST.p0) ON이면 영상·사진·딜 비중도 명함(P0) 표본만 · rkRender 조기 반환 시 이어 그리기 관측 해제(r71b 잔존 2행 수정)
      · 데이터: data/inline/r72_media.js (window.R72MEDIA · 생성 스크립트 work/r72_local_ui_20261228/scripts/build_r72_media.py · 원장 무수정)
+   - r78 (2026-12-29 #66396 ■8 · #66438) — 04 MMR 미디어 슬롯(01·02와 같은 ownMedia 경로) 연동 · 최고점 사진 라이트박스에도 최고점 표본(data-r72sid)에 딜 비중 데이터가 있으면 함께 표시
    - 읽기 전용: 데이터 수정 없음. 제미나이 총괄 R1 조건부 → R2 "판정: 무결 · 설계 승인" 반영본.
 */
 (function () {
@@ -2018,7 +2019,23 @@
     try { document.documentElement.classList.remove('r64open'); } catch (e) {}
     try { var img = R72PLB.querySelector('#r72plb-img'); if (img) { img.onload = null; img.onerror = null; img.removeAttribute('src'); img.hidden = true; } } catch (e2) {}
   }
-  /* r74 — 최고점 증거사진 라이트박스 (그 점수 표본의 raid_record_disp 실사진 · 딜 비중 박스 숨김) */
+  /* r78 (#66438) — 딜 비중 막대 목록 HTML (r72OpenPhoto·r72OpenBestPhoto 공용 · 완전히 같은 양식) */
+  function r72DsLiHtml(items) {
+    var lh = '';
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i], p = it.p;
+      var w = (p == null) ? 0 : Math.max(0, Math.min(100, Number(p) || 0));
+      var pt = (p == null) ? '—' : (Math.round(Number(p) * 10) / 10).toLocaleString('ko-KR') + '%';
+      lh += '<li><span class="r72dsno">' + (it.i >= 0 ? (it.i + 1) + '번' : '—') + '</span>'
+        + '<span class="r72dsn" title="' + esc(it.n) + '">' + esc(dispName(it.n)) + '</span>'
+        + '<span class="r72dsb" aria-hidden="true"><i style="width:' + w.toFixed(1) + '%"></i></span>'
+        + '<b class="r72dsp' + (p == null ? ' none' : '') + '">' + pt + '</b></li>';
+    }
+    return lh;
+  }
+  /* r74 — 최고점 증거사진 라이트박스 (그 점수 표본의 raid_record_disp 실사진)
+     r78 (#66438) — 최고점 표본(data-r72sid)에 딜 비중 데이터(r72DsList에서 sid 일치)가 있으면
+       r72OpenPhoto와 완전히 같은 양식(#r72plb-ds / #r72plb-list)으로 딜 비중을 함께 표시. 없으면 기존처럼 숨김. */
   function r72OpenBestPhoto(el) {
     if (!el) return;
     var src = el.getAttribute('data-r72im') || '', fb = el.getAttribute('data-r72fb') || '';
@@ -2042,11 +2059,29 @@
     ol.innerHTML = ''; dsBox.hidden = true;
     var ver = el.getAttribute('data-r72ver') || '', sid = el.getAttribute('data-r72sid') || '';
     var sc = Number(el.getAttribute('data-r72sc'));
+    /* r78 (#66438) — 최고점 표본과 같은 sid의 딜 비중 데이터가 있으면 r72OpenPhoto와 같은 양식으로 함께 표시 */
+    var dsCap = '';
+    if (sid) {
+      var pkB = el.getAttribute('data-r72pk') || '';
+      var isPartyB = curTab() === 'n' || !!(el.closest && (el.closest('#own-parties') || el.closest('#panel-x')));
+      var dsl = r72DsList(pkB, el.getAttribute('data-r72boss') || null, isPartyB);
+      var dsHit = null;
+      for (var di = 0; di < dsl.length; di++) { if (dsl[di].sid === sid) { dsHit = dsl[di]; break; } }
+      if (dsHit) {
+        var dkB = dsGet(dsHit.sid);
+        var itemsB = dkB ? shareItems(nm, { d: dkB }) : [];
+        if (itemsB.length) {
+          ol.innerHTML = r72DsLiHtml(itemsB); dsBox.hidden = false;
+          dsCap = '딜 비중 · ' + esc(dsHit.v) + ' · ' + esc(dsHit.sv || '') + ' · ' + esc(r72ScoreTxt(dsHit.s));
+        }
+      }
+    }
     var cap = '최고점 증거사진';
     if (ver) cap += ' · v' + ver;
     if (isFinite(sc)) cap += ' · ' + r72ScoreTxt(sc);
     if (sid) cap += ' · ' + sid;
-    d.querySelector('#r72plb-cap').textContent = cap;
+    if (dsCap) d.querySelector('#r72plb-cap').innerHTML = esc(cap) + '<br>' + dsCap;
+    else d.querySelector('#r72plb-cap').textContent = cap;
     d.hidden = false;
     try { document.documentElement.classList.add('r64open'); } catch (e2) {}
   }
@@ -2079,19 +2114,8 @@
     var dsBox = d.querySelector('#r72plb-ds'), ol = d.querySelector('#r72plb-list');
     var dk = ds ? dsGet(ds.sid) : null;
     var items = dk ? shareItems(nm, { d: dk }) : [];
-    if (items.length) {
-      var lh = '';
-      for (var i = 0; i < items.length; i++) {
-        var it = items[i], p = it.p;
-        var w = (p == null) ? 0 : Math.max(0, Math.min(100, Number(p) || 0));
-        var pt = (p == null) ? '—' : (Math.round(Number(p) * 10) / 10).toLocaleString('ko-KR') + '%';
-        lh += '<li><span class="r72dsno">' + (it.i >= 0 ? (it.i + 1) + '번' : '—') + '</span>'
-          + '<span class="r72dsn" title="' + esc(it.n) + '">' + esc(dispName(it.n)) + '</span>'
-          + '<span class="r72dsb" aria-hidden="true"><i style="width:' + w.toFixed(1) + '%"></i></span>'
-          + '<b class="r72dsp' + (p == null ? ' none' : '') + '">' + pt + '</b></li>';
-      }
-      ol.innerHTML = lh; dsBox.hidden = false;
-    } else { ol.innerHTML = ''; dsBox.hidden = true; }
+    if (items.length) { ol.innerHTML = r72DsLiHtml(items); dsBox.hidden = false; }
+    else { ol.innerHTML = ''; dsBox.hidden = true; }
     /* 캡션: 사진 출처 · 딜 비중 표본 */
     var caps = [];
     if (rk) caps.push('레이드 랭킹 근거 · ' + esc(rk.v) + ' · ' + esc(rk.b) + ' · ' + rk.r + '위 · ' + esc(r72ScoreTxt(rk.s)));
@@ -2153,14 +2177,14 @@
       /* r72 — 우상단 3칸 슬롯: 영상은 1건이어도 목록 팝업 먼저 · 사진은 사진+딜 비중 라이트박스 */
       var vb72 = t.closest('[data-r72vids]');
       if (vb72) {
-        r72OpenVids(vb72.getAttribute('data-r72vids'), vb72.getAttribute('data-r72pk'), vb72.getAttribute('data-r72boss'), curTab() === 'n' || !!vb72.closest('#own-parties'));
+        r72OpenVids(vb72.getAttribute('data-r72vids'), vb72.getAttribute('data-r72pk'), vb72.getAttribute('data-r72boss'), curTab() === 'n' || !!vb72.closest('#own-parties') || !!vb72.closest('#panel-x'));
         return;
       }
       var bb72 = t.closest('[data-r72best]');
       if (bb72) { r72OpenBestPhoto(bb72); return; }
       var pb72 = t.closest('[data-r72photo2]');
       if (pb72) {
-        r72OpenPhoto(pb72.getAttribute('data-r72pk'), pb72.getAttribute('data-r72boss'), curTab() === 'n' || !!pb72.closest('#own-parties'));
+        r72OpenPhoto(pb72.getAttribute('data-r72pk'), pb72.getAttribute('data-r72boss'), curTab() === 'n' || !!pb72.closest('#own-parties') || !!pb72.closest('#panel-x'));
         return;
       }
       var bb = t.closest('#r6v-bossbtn');
