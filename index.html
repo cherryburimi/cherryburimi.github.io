@@ -602,8 +602,6 @@ label.search:not(.fsearch), button.onlyfav, button.star{display:none !important}
 .apw{border:1px solid var(--line-soft);background:var(--panel3);padding:9px 10px;margin:0 0 10px}
 
 .apw-det{border:1px solid var(--line-soft);background:var(--panel3);margin:0 0 10px}
-.apw-sum{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-height:26px;padding:0 10px;
-  font-size:12px;font-weight:700;color:var(--gold-hi);cursor:pointer;list-style:none}
 .apw-sum::-webkit-details-marker{display:none}
 .apw-sum::before{content:'▸';font-size:10px;color:var(--gold)}
 .apw-det[open]>.apw-sum::before{content:'▾'}
@@ -620,26 +618,14 @@ label.search:not(.fsearch), button.onlyfav, button.star{display:none !important}
 .apwh b{font-size:11.5px;font-weight:700;color:var(--gold-hi)}
 .apwh em{font-style:normal;font-size:9px;color:var(--tx-faint);line-height:1.4}
 .apw table{width:100%;border-collapse:collapse;margin-top:6px}
-.apw th{font-family:var(--f-mono);font-size:7.5px;font-weight:400;letter-spacing:.04em;color:var(--tx-faint);
-  text-align:right;padding:0 0 3px;border-bottom:1px solid var(--line-soft)}
 .apw th:first-child{text-align:left}
-.apw td{font-family:var(--f-mono);font-size:9.5px;color:var(--tx-dim);text-align:right;padding:3px 0;
-  border-bottom:1px dashed rgba(255,255,255,.04)}
-.apw td.nm{font-family:var(--f-body);font-size:10px;color:var(--tx);text-align:left;line-height:1.3;
-  white-space:normal;word-break:keep-all}
 .apw td.pct{color:var(--gold-hi);font-size:11px}
 .apw tr[data-off="1"] td{color:var(--tx-faint)}
 .apwn{margin:6px 0 0;font-size:9.5px;line-height:1.55;color:var(--tx-faint)}
 
-.aplov{display:block;width:100%;margin-top:6px;padding:6px 8px;border:1px solid var(--line-soft);
-  background:var(--panel3);color:var(--tx-dim);font-size:11px;text-align:left}
 .aplov[aria-pressed="true"]{color:var(--sel-fg);background:var(--sel-bg);border-color:var(--sel-bg);font-weight:700}
-.apnone{margin:10px 0;padding:14px 12px;border:1px dashed var(--line-soft);border-radius:8px;
-  font-size:11px;line-height:1.6;color:var(--tx-dim);text-align:center}
 
 .aplist{display:flex;flex-direction:column;gap:1px;background:var(--line-soft);border:1px solid var(--line-soft)}
-.apl{display:grid;grid-template-columns:20px auto minmax(0,1fr) auto;
-  align-items:center;gap:2px 8px;background:var(--panel3);padding:7px 9px;min-width:0}
 .apl[data-top="1"]{background:linear-gradient(90deg,rgba(201,168,108,.12),rgba(201,168,108,0) 62%),var(--panel3)}
 .apl[data-na="1"]{opacity:.72}
 .aplr{grid-column:1;grid-row:1;font-family:var(--f-mono);font-size:13px;color:var(--tx-dim);text-align:center;line-height:1}
@@ -647,31 +633,14 @@ label.search:not(.fsearch), button.onlyfav, button.star{display:none !important}
 
 .aplf{grid-column:2;grid-row:1;display:flex;gap:5px;min-width:0;overflow:visible;padding:9px 0}
 .aplf .gface{width:44px;height:44px;--fs:44px;border-radius:4px;position:relative;overflow:visible;flex:none}
-.aplf .gface .geuph,.aplf .gface .gcmb{font-size:9px;padding:0 2px;border-radius:5px;line-height:1.2;
-  background:rgba(11,14,20,.92);position:absolute;z-index:4}
 .aplf .gface .geuph{right:-4px;top:-9px}
 .aplf .gface .gcmb{left:-4px;bottom:-9px}
 
 .apln{grid-column:3;grid-row:1;display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:wrap;overflow:hidden}
 .aplname{font-size:13px;font-weight:600;color:var(--tx);line-height:1.3;white-space:normal;word-break:keep-all}
-.apln .apver{font-style:normal;font-family:var(--f-mono);font-size:8.5px;line-height:1.6;padding:0 4px;flex:none;
-  border:1px solid var(--line-soft);border-radius:3px;color:var(--tx-faint);white-space:nowrap}
-.apls{grid-column:4;grid-row:1;display:flex;flex-direction:column;align-items:stretch;gap:3px;min-width:0;
-  width:140px;box-sizing:border-box}
 
-.apltop{display:grid;grid-template-columns:minmax(34px,max-content) minmax(44px,max-content) minmax(22px,max-content) 24px;
-  justify-content:end;align-items:baseline;column-gap:3px;line-height:1;width:100%}
-.apltop b{justify-self:end;text-align:right;font-family:var(--f-mono);font-size:20px;font-weight:400;
-  color:var(--gold-hi);letter-spacing:-.03em}
 .apltop b.apl-na{color:var(--tx-faint)}
-.apltop em{justify-self:end;font-style:normal;font-family:var(--f-mono);font-size:8.5px;color:var(--tx-faint);
-  width:22px;overflow:hidden;white-space:nowrap;text-align:right}
-.apltop .pg{justify-self:end;margin:0;width:24px;min-width:24px;box-sizing:border-box;padding:0 2px;
-  font-family:var(--f-mono);font-size:9px;line-height:1.5;text-align:center}
 
-.apltop .apws{grid-column:1;grid-row:1;justify-self:center;align-self:center;width:auto;min-width:34px;max-width:100%;
-  box-sizing:border-box;padding:0 3px;text-align:center;white-space:normal;overflow-wrap:anywhere;font-style:normal;
-  font-family:var(--f-body);font-size:8px;line-height:1.5;border-radius:6px;visibility:hidden}
 .apltop .apws.on{visibility:visible}
 
 .apltop.hasbadge{grid-template-columns:minmax(33px,max-content) minmax(42px,max-content) minmax(18px,max-content) 22px;column-gap:2px}
@@ -699,10 +668,6 @@ label.search:not(.fsearch), button.onlyfav, button.star{display:none !important}
 .apltop b.apl-phidden{color:var(--tx-faint);font-size:15px;letter-spacing:0}
 .apl.aplref[data-ref-hidden="1"]{background:rgba(201,168,108,.03)}
 
-.apltop .aprw{font-style:normal;font-family:var(--f-body);font-size:8.5px;color:var(--amber);
-  border:1px solid rgba(213,118,74,.45);border-radius:6px;padding:0 3px;line-height:1.4;white-space:nowrap}
-.aplsub{display:flex;align-items:baseline;gap:4px;font-family:var(--f-mono);font-size:11px;color:var(--tx-dim);
-  white-space:nowrap;width:100%;justify-content:flex-end;overflow:hidden}
 .aplsub i{font-style:normal;font-size:9px;color:var(--tx-faint);font-family:var(--f-body)}
 .aplsub b{font-weight:400;color:var(--tx)}
 .aplsub i.na{color:var(--amber);font-family:var(--f-body);font-size:10px}
@@ -716,9 +681,6 @@ label.search:not(.fsearch), button.onlyfav, button.star{display:none !important}
 .ap-unrev-hd em{font-style:normal;font-family:var(--f-mono);font-size:9px;color:var(--tx-faint)}
 .ap-unrev-hd i{font-style:normal;font-family:var(--f-body);font-size:9px;color:var(--tx-faint);flex:1 1 100%}
 .apltop b.apl-na{font-size:13px;font-weight:500;color:var(--tx-faint);letter-spacing:-.01em}
-.aplsub i.na.unreview{display:inline-block;padding:1px 5px;border:1px dashed rgba(168,176,190,.45);
-  border-radius:3px;background:rgba(168,176,190,.08);color:#b6beca;font-family:var(--f-body);
-  font-size:10px;line-height:1.35;font-style:normal}
 .aplsub u.ap-ref-rk{margin-left:5px;font-size:10px;color:var(--tx-faint);text-decoration:none}
 
 .badge-unrev{display:inline-block;padding:1px 5px;font-family:var(--f-body);font-size:10px;line-height:1.35;
@@ -730,23 +692,12 @@ label.search:not(.fsearch), button.onlyfav, button.star{display:none !important}
 .p-card-unrev-bar i{font-style:normal;font-size:9.5px;color:var(--tx-faint)}
 .psbtn.unrev{border-style:dashed;color:var(--tx-faint)}
 
-.apmeta{flex:1 1 100%;display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:-1px;min-width:0;
-  font-family:var(--f-body);font-size:9.5px;line-height:1.3;color:var(--tx-faint)}
-.apmeta .apdl{font-family:var(--f-mono);font-size:9.5px;color:var(--gold-hi);padding:0 4px;line-height:1.5;
-  border:1px solid rgba(201,168,108,.34);border-radius:8px;white-space:nowrap}
-.apmeta .apsr{font-family:var(--f-mono);font-size:9.5px;color:var(--clr-normal);padding:0 4px;line-height:1.5;
-  border:1px solid rgba(120,200,180,.32);border-radius:8px;white-space:nowrap}
 .apmeta u{text-decoration:none;color:var(--tx-faint)}
 
-.apgh{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;margin:9px 0 2px;padding:5px 9px;
-  background:linear-gradient(90deg,rgba(201,168,108,.15),rgba(201,168,108,.02));
-  border-left:2px solid var(--gold);border-radius:0 6px 6px 0}
 .apgh b{font-family:var(--f-mono);font-size:11.5px;font-weight:400;color:var(--gold-hi)}
 .apgh em{font-style:normal;font-size:9.5px;color:var(--tx-dim)}
 .apgh i{font-style:normal;font-family:var(--f-mono);font-size:9px;color:var(--tx-faint)}
 .apgrp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:6px}
-.apgrp .apg2{padding:7px 3px 6px;border:1px solid var(--line-soft);background:var(--panel3);color:var(--tx-dim);
-  font-size:11px;line-height:1.2;text-align:center;min-width:0}
 .apgrp .apg2[aria-pressed="true"]{border-color:var(--sel-bg);background:var(--sel-bg);color:var(--sel-fg);font-weight:700}
 
 @media (max-width:430px){
@@ -761,8 +712,6 @@ label.search:not(.fsearch), button.onlyfav, button.star{display:none !important}
 }
 
 @media (max-width:520px){
-  .apl{grid-template-columns:20px minmax(0,1fr) auto;
-    grid-template-areas:"r f s" "r n n";align-items:start;gap:2px 8px}
   .aplr{grid-area:r;align-self:center}
   .aplf{grid-area:f;padding:5px 0 0}
   .apln{grid-area:n;padding-top:3px;gap:5px;overflow:visible}
@@ -771,8 +720,6 @@ label.search:not(.fsearch), button.onlyfav, button.star{display:none !important}
 
 .apratio2{margin:0 0 4px}
 .apr-btns{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
-.apr{min-height:28px;padding:3px 3px 4px;border:1px solid var(--line-soft);background:var(--panel3);color:var(--tx-dim);
-  font-size:11px;line-height:1.2;text-align:center;min-width:0}
 .apr small{display:block;font-family:var(--f-mono);font-size:8px;color:var(--tx-faint);margin-top:2px}
 .apr[aria-pressed="true"]{border-color:var(--sel-bg);background:var(--sel-bg);color:var(--sel-fg);font-weight:700}
 .apr[aria-pressed="true"] small{color:var(--sel-fg);opacity:.78}
@@ -2307,32 +2254,6 @@ details.scand>div{padding:0 9px 10px}
 
 
 
-.candbox{border:1px solid var(--line-soft);background:var(--panel3);margin:12px 0 0}
-.candbox>summary{min-height:28px;display:flex;align-items:center;gap:6px;padding:5px 9px;font-size:12.5px;color:var(--tx);cursor:pointer}
-.candbox>summary b{font-weight:700;color:var(--gold-hi)}
-.candbox>summary em{font-style:normal;font-family:var(--f-mono);font-size:10.5px;color:var(--tx-dim)}
-.candwrap{padding:0 9px 9px}
-.candctl{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 6px}
-.candnote{font-size:10.5px;color:var(--tx-faint);line-height:1.45}
-.candlist{display:flex;flex-direction:column;gap:1px;background:var(--line-soft);border:1px solid var(--line-soft)}
-.cnd{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 8px;align-items:center;background:var(--panel);padding:6px 8px;min-width:0}
-.cndf{display:flex;gap:3px;flex:none}
-.cndface{width:30px;height:30px;display:inline-block;position:relative;border-radius:4px;overflow:hidden;background:var(--panel2);border:1px solid var(--line-soft)}
-.cndface.unk{display:grid;place-items:center;font-size:10px;color:var(--tx-faint)}
-.cndface .ig{position:absolute;inset:0;background-repeat:no-repeat}
-.cndb{min-width:0}
-.cndb b{display:block;font-size:11.5px;line-height:1.35;color:var(--tx);overflow-wrap:anywhere}
-.cndb span{display:block;font-size:10.5px;line-height:1.4;color:var(--tx-dim);margin-top:2px}
-
-.cndb span.cndpsy{font-size:10px;line-height:1.4;color:var(--tx-faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cndb span.cndpsy.none{opacity:.8}
-.cndn{font-family:var(--f-mono);font-size:11px;color:var(--gold);text-align:right;white-space:nowrap}
-.cndn em{display:block;font-style:normal;font-size:9px;color:var(--tx-faint)}
-@media (max-width:420px){
-  .cnd{grid-template-columns:auto minmax(0,1fr);padding:5px 7px}
-  .cndn{grid-column:2;text-align:left}
-  .cndface{width:26px;height:26px}
-}
 </style>
 
 <style id="v98css">
@@ -2662,44 +2583,6 @@ body[data-view="graphinline"] #v85-list,body[data-view="graphinline"] .v85auto,b
 #vt07 .vt07-next span{display:inline-block;margin-right:6px;font-family:var(--f-mono);font-size:8.5px;letter-spacing:.05em;color:var(--gold)}
 @media (min-width:640px){#vt07 .vt07-cond{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
-  <style id="v4mmr-css">
-#v4mmr{margin:14px 0 6px;border:1px solid var(--line-hard);border-radius:10px;background:var(--panel3);overflow:hidden}
-#v4mmr>summary{display:flex;flex-wrap:wrap;align-items:center;gap:5px 8px;padding:9px 12px;cursor:pointer;list-style:none;font-size:11.5px;line-height:1.5;color:var(--tx)}
-#v4mmr>summary::-webkit-details-marker{display:none}
-#v4mmr>summary::after{content:"▾";margin-left:auto;font-family:var(--f-mono);font-size:10px;color:var(--tx-dim);transition:transform .15s}
-#v4mmr[open]>summary::after{transform:rotate(180deg)}
-#v4mmr .v4b{font-family:var(--f-mono);font-size:8.5px;font-weight:700;letter-spacing:.06em;padding:1px 6px;border:1px solid currentColor;border-radius:4px;color:var(--mint);background:rgba(0,0,0,.10);flex:none}
-#v4mmr .v4sum{font-family:var(--f-mono);font-size:9.5px;color:var(--tx-dim);line-height:1.6;min-width:0;word-break:break-word}
-#v4mmr .v4body{padding:2px 12px 12px;border-top:1px solid var(--line-soft)}
-#v4mmr .v4note{margin:9px 0 6px;font-size:10px;line-height:1.65;color:var(--tx-faint);word-break:keep-all;overflow-wrap:anywhere}
-#v4mmr .v4note b{color:var(--tx-dim)}
-#v4mmr .v4gate{display:grid;grid-template-columns:1fr 1fr;gap:4px 6px;margin:6px 0 8px;padding:7px 9px;border:1px solid var(--line-soft);border-radius:6px;background:rgba(0,0,0,.10);font-family:var(--f-mono);font-size:9px;line-height:1.55;color:var(--tx-dim)}
-#v4mmr .v4gate b{color:var(--tx);font-weight:700}
-#v4mmr .v4gate i{font-style:normal;color:var(--mint);font-weight:700}
-#v4mmr .v4gate .wide{grid-column:1 / -1}
-@media (min-width:640px){#v4mmr .v4gate{grid-template-columns:repeat(4,minmax(0,1fr))}}
-#v4mmr h3.v4h{margin:12px 0 4px;font-size:11px;line-height:1.5;color:var(--tx);font-weight:700}
-#v4mmr h3.v4h span{margin-left:6px;font-family:var(--f-mono);font-size:8.5px;font-weight:400;color:var(--tx-faint)}
-#v4mmr .v4sub{margin:2px 0 5px;font-size:9.5px;line-height:1.6;color:var(--tx-faint);word-break:keep-all;overflow-wrap:anywhere}
-#v4mmr .v4wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line-soft);border-radius:6px}
-#v4mmr table.v4tbl{width:100%;min-width:560px;border-collapse:collapse;font-family:var(--f-mono);font-size:10px;font-variant-numeric:tabular-nums}
-#v4mmr table.v4tbl th,#v4mmr table.v4tbl td{padding:4px 5px;border-bottom:1px solid var(--line-soft);text-align:right;white-space:nowrap}
-#v4mmr table.v4tbl th{position:sticky;top:0;font-size:8px;font-weight:400;letter-spacing:.03em;color:var(--tx-faint);background:var(--panel3)}
-#v4mmr table.v4tbl th:nth-child(1),#v4mmr table.v4tbl td:nth-child(1){text-align:right;width:26px;color:var(--tx-faint)}
-#v4mmr table.v4tbl th:nth-child(2),#v4mmr table.v4tbl td:nth-child(2){text-align:left;white-space:normal;font-family:var(--f-body);font-size:10px;color:var(--tx);min-width:150px}
-#v4mmr table.v4tbl td.v4m{font-weight:700;color:var(--gold-hi)}
-#v4mmr table.v4tbl td.v4bg{text-align:left;font-size:8px;color:var(--tx-dim);white-space:normal;min-width:96px}
-#v4mmr table.v4tbl tr.t2 td{color:var(--tx-dim)}
-#v4mmr .v4tag{display:inline-block;margin-left:4px;padding:0 4px;border:1px solid var(--line-hard);border-radius:3px;font-family:var(--f-mono);font-size:7.5px;color:var(--tx-faint)}
-#v4mmr .v4foot{margin:8px 0 0;font-size:9px;line-height:1.65;color:var(--tx-faint);word-break:keep-all;overflow-wrap:anywhere}
-#v4mmr .v4warn{margin:6px 0 8px;padding:6px 8px;border:1px solid rgba(213,118,74,.45);border-radius:6px;background:rgba(213,118,74,.08);font-size:9.5px;line-height:1.65;color:var(--tx-dim);word-break:keep-all;overflow-wrap:anywhere}
-#v4mmr .v4warn b{color:var(--amber);font-weight:700}
-#v4mmr .v4common{color:var(--tx-dim)}
-#v4mmr table.v4tbl.v4t3{min-width:660px}
-#v4mmr table.v4tbl.v4t3 td.v4smp{display:block;margin-top:2px;font-family:var(--f-mono);font-size:7.5px;color:var(--tx-faint);white-space:normal}
-#v4mmr table.v4tbl tr.t3 td{color:var(--tx-dim)}
-#v4mmr table.v4tbl tr.t3 td.v4m{color:var(--gold-hi)}
-  </style>
 <style id="jtankcss">
 /* J(1광상) 탱커 병행 카드 — 표시 전용. 선택자는 전부 #jtank 안으로 스코프. */
 #jtank{margin:12px 0 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel3);overflow:hidden}
@@ -3168,8 +3051,6 @@ button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible,
 /* 2026-12-14 사이트 통합 수정 — 제미나이 R1 승인안
    A-2 03 눈금 360px 이하 2,000 간격  /  A-4 07 안내문 숫자 nowrap
    B-4 탭별 자료 기준 배지  /  B-5 푸터 데이터·배포 줄  /  C-4 06 표본 행 4인 초상화(20px) */
-.apmeta{margin:2px 0 9px;font-family:var(--f-mono);font-size:9px;line-height:1.6;
-  letter-spacing:.05em;color:var(--tx-faint);word-break:keep-all}
 /* 2026-12-16 (샤드2 A3) — 04 탭 판본 제외 기준을 접힘 밖 화면에 한 줄로 드러낸다 */
 .apsub{margin:-4px 0 9px;font-family:var(--f-body);font-size:9.5px;line-height:1.55;
   color:var(--tx-faint);word-break:keep-all}
@@ -3277,9 +3158,6 @@ button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible,
   background:linear-gradient(to left,var(--panel) 0%,rgba(0,0,0,0) 100%)}
 .xsc-ovl::after{content:"\2192";position:absolute;right:3px;top:6px;font-family:var(--f-mono);font-size:13px;
   line-height:1;color:var(--gold-hi);text-shadow:0 0 4px var(--panel),0 0 2px var(--panel)}
-/* 07 v4tbl 첫 열(#) 가로 스크롤 중 고정 — 04 .icetbl 첫 열 고정 규칙은 그대로 유지 */
-#v4mmr table.v4tbl th:first-child,#v4mmr table.v4tbl td:first-child{position:sticky;left:0;z-index:2;background:var(--panel3)}
-#v4mmr table.v4tbl th:first-child{z-index:3}
 /* 3) 홈 정적 요약 파티명 원문 표기 */
 .seotb .orig{display:block;font-style:normal;font-weight:400;font-size:9px;color:var(--tx-faint);line-height:1.35}
 /* 6) 11px 보조 글자 대비 보정 — 라이트에서만 rgb(125,90,33)(4.38) → #75551f (4.5+) */
@@ -3544,7 +3422,6 @@ button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible,
 #mmr-v6 .mv6bg.un{color:var(--amber);border-color:var(--amber-soft);font-weight:700}
 #mmr-v6 .mv6bg.miss{color:var(--amber);border-color:var(--amber-soft)}
 #mmr-v6 .mv6bg.low{color:var(--gold-dim);border-color:var(--line-hard)}
-.mv6legacy{margin:14px 0 4px;padding:6px 9px;border-left:2px solid var(--line-hard);background:rgba(0,0,0,.08);font-size:10px;line-height:1.6;color:var(--tx-dim)}
 </style>
 <style id="r43v6_01css">
 /* r43 v6 — 01 파티 자동완성 (MMR v6 416 / 1,471 · `명함 제한 없음` 전역 토글) */
@@ -3962,14 +3839,6 @@ html.r6sheet-open,html.r6sheet-open body{overflow:hidden}
 #mmr-v6 .mv6ccode code{font-family:var(--f-mono);font-size:11px;color:var(--tx-dim)}
 #mmr-v6 .mv6csrc{margin:3px 0 0;font-size:11px;line-height:1.5;color:var(--tx-faint)}
 
-/* 07 MMR v5(레거시 접기) — 글자 ≥11px + 모바일 블록형 */
-#v4mmr .v4b,#v4mmr .v4sum,#v4mmr .v4note,#v4mmr .v4gate,#v4mmr h3.v4h span,#v4mmr .v4sub,
-#v4mmr .v4foot,#v4mmr .v4warn,#v4mmr .v4tag,#v4mmr .v4smp,#v4mmr .v4tbl th,#v4mmr .v4tbl td{font-size:11px}
-#v4mmr h3.v4h{font-size:12px}
-#v4mmr table.v4tbl,#v4mmr table.v4tbl.v4t3{font-size:11.5px}
-#v4mmr table.v4tbl th:nth-child(2),#v4mmr table.v4tbl td:nth-child(2){font-size:11.5px}
-#v4mmr table.v4tbl td.v4bg{font-size:11px;min-width:110px}
-#v4mmr .v4tag{margin-left:3px;white-space:nowrap}
 #panel-x #vt07 .vt07-badge,#panel-x #vt07 .vt07-sum,#panel-x #vt07 .vt07-note,#panel-x #vt07 .vt07-note code,
 #panel-x #vt07 .vt07-def,#panel-x #vt07 .vt07-verdict,#panel-x #vt07 .vt07-cond li,#panel-x #vt07 .vt07-cond b,
 #panel-x #vt07 .vt07-cond i,#panel-x #vt07 .vt07-link,#panel-x #vt07 .vt07-foot,#panel-x #vt07 .vt07-excl,
@@ -3980,23 +3849,6 @@ html.r6sheet-open,html.r6sheet-open body{overflow:hidden}
   /* 07 — 표 대신 카드(가로 스크롤 0) */
   #mmr-v6 .mv6cards{display:block}
   #mmr-v6 .mv6wrap{display:none}
-  /* 07 v5 — 표를 블록형 카드로 */
-  #v4mmr .v4wrap{overflow-x:visible;border:0;border-radius:0}
-  #v4mmr table.v4tbl,#v4mmr table.v4tbl.v4t3{display:block;width:100%;min-width:0}
-  #v4mmr table.v4tbl thead{display:none}
-  #v4mmr table.v4tbl tbody{display:block}
-  #v4mmr table.v4tbl tr{display:block;border:1px solid var(--line-soft);border-radius:7px;background:var(--panel);padding:7px 8px;margin:0 0 5px}
-  #v4mmr table.v4tbl td{display:inline-block;padding:1px 6px 1px 0;border:0;text-align:left;white-space:normal;vertical-align:baseline}
-  #v4mmr table.v4tbl td::before{content:attr(data-label) " ";font-family:var(--f-mono);font-size:11px;color:var(--tx-faint);font-weight:400}
-  #v4mmr table.v4tbl td[data-label=""]::before,#v4mmr table.v4tbl td:not([data-label])::before{display:none}
-  #v4mmr table.v4tbl td.v4rk{display:inline-block;margin-right:2px;color:var(--tx-faint);font-weight:700}
-  #v4mmr table.v4tbl td.v4rk::before{display:none}
-  #v4mmr table.v4tbl td.v4nm{display:inline;font-family:var(--f-body);font-size:12.5px;font-weight:700;color:var(--tx);white-space:normal}
-  #v4mmr table.v4tbl td.v4nm::before{display:none}
-  #v4mmr table.v4tbl td.v4ver{font-family:var(--f-mono);color:var(--tx-dim)}
-  #v4mmr table.v4tbl td.v4bg{display:block;margin:2px 0;min-width:0}
-  #v4mmr table.v4tbl td.v4m{font-weight:700;color:var(--gold-hi)}
-  #v4mmr table.v4tbl td.v4smp{display:block;margin-top:2px}
   /* 07 vt07 표도 블록형 */
   #panel-x #vt07 .vt07-st,#panel-x #vt07 .vt07-st tbody,#panel-x #vt07 .vt07-st tr,#panel-x #vt07 .vt07-st td{display:block;width:auto}
   #panel-x #vt07 .vt07-st thead{display:none}
@@ -4117,7 +3969,7 @@ html.r6sheet-open,html.r6sheet-open body{overflow:hidden}
 <style id="r44b">
 /* r44b — 07·06·04 글자 최소 10.5~11px 보정 (PC·모바일 공통 · #panel-x/#panel-n/#panel-a 스코프) */
 #panel-x .sec span,#panel-x .tag,#panel-x .apmeta,#panel-x .apmeta u,#panel-x .apnum,
-#panel-x .sechint,#panel-x .tnote,#panel-x .mv6legacy,#panel-x .aprev,#panel-x .snote{font-size:11px}
+#panel-x .sechint,#panel-x .tnote,#panel-x .aprev,#panel-x .snote{font-size:11px}
 #panel-x .aplsub,#panel-x .aplsub i,#panel-x .aplsub b,#panel-x .aplsub u,#panel-x .aplsub i.na,#panel-x .aplsub u.ap-ref-rk{font-size:11px}
 #panel-x .apln .apver{font-size:11px}
 #panel-x .apltop em{font-size:10.5px;width:auto;max-width:38px;overflow:visible}
@@ -4125,7 +3977,6 @@ html.r6sheet-open,html.r6sheet-open body{overflow:hidden}
 #panel-x .apwn small,#panel-x .apr small{font-size:11px}
 #panel-x .apltop .apws{font-size:10.5px}
 #panel-x .aplf .gface .geuph,#panel-x .aplf .gface .gcmb{font-size:10.5px}
-#panel-x .cndpsy,#panel-x .cndn em,#panel-x .cndn b{font-size:11px}
 #panel-x .apw th,#panel-x .apw td,#panel-x .apw td.nm,#panel-x .apwn,#panel-x .apwh em,#panel-x .apw-sum em{font-size:11px}
 #panel-x .foot li{font-size:11px}
 #panel-x .ap-unrev-hd b,#panel-x .ap-unrev-hd em,#panel-x .ap-unrev-hd i,#panel-x .badge-unrev{font-size:11px}
@@ -4299,7 +4150,7 @@ footer.pfoot .sig,.pfoot .sigmeta{font-size:11px}
   #panel-a .dmode-slot .dmode{margin:2px 0 4px}
 }
 /* r45b — 남은 10.5px 이하 보이는 글자 ≥11px */
-#panel-x #cand07-n,#panel-x details.foot>summary{font-size:11px}
+#panel-x details.foot>summary{font-size:11px}
 #panel-a .count,#panel-a .count span{font-size:11px}
 #panel-a .gwhead .gk{font-size:11px}
 #panel-a .gax span,#panel-a .gax.gtop span,#panel-a .gax.gbot span{font-size:11px}
@@ -5451,6 +5302,75 @@ footer.pfoot .fanline{margin:2px 0 0;font-size:10.5px;line-height:1.5;color:var(
   #mmr-v6 .mv6ctop .mv6cscw{gap:3px}
 }
 </style>
+<style id="r79css">
+/* r79 (2026-12-30) — 사진 목록 고정칸(칸 폭 고정 · 빈 칸 투명 · 구분선/테두리 없음) · 딜 비중 뱃지 · 04 MMR 더 보기 */
+.r79list{display:flex;flex-direction:column;gap:4px}
+.r79row,.r79lab{display:grid;grid-template-columns:42px 50px 60px 58px 42px 30px 20px 30px;gap:2px;align-items:center;width:100%;box-sizing:border-box;padding:5px 5px;border-radius:6px;text-align:left;font-family:var(--f-mono);font-size:9.5px;line-height:1.3;font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+.r79row{background:var(--panel3);color:var(--tx);border:0;cursor:pointer}
+.r79row:active{background:var(--panel2)}
+.r79row>span,.r79lab>span{min-width:0;display:block;white-space:normal;word-break:break-word;overflow-wrap:anywhere}
+.r79row .c1,.r79lab .c1{font-weight:700;color:var(--gold-hi)}
+.r79row .c3,.r79lab .c3{text-align:right;font-weight:700;color:var(--clr-raid)}
+.r79row .c4{font-size:8.5px;color:var(--tx-dim)}
+.r79row .c7,.r79lab .c7{text-align:center}
+.r79row .c8,.r79lab .c8{text-align:center}
+.r79dsb{display:inline-block;padding:0 2px;border:1px solid var(--gold);border-radius:3px;font-size:8px;font-weight:700;color:var(--gold-hi);white-space:nowrap}
+.r79lab{margin:0;padding:5px 5px;border:1px solid rgba(206,176,118,.28);background:rgba(19,24,34,.94);color:#e9e3d6}
+.r79lab .c1,.r79lab .c3{color:#f0d79e}
+.r79lab .c4{font-size:8.5px;color:#c9c0ae}
+.r79lab .r79dsb{color:#f0d79e;border-color:rgba(206,176,118,.55)}
+.r79shc{margin:0 0 2px;font-family:var(--f-mono);font-size:10.5px;color:var(--tx-dim)}
+#mv6-more-wrap{margin:6px 0 2px;text-align:center}
+#mv6-more-wrap[hidden]{display:none}
+#mv6-more{min-height:34px;padding:6px 14px;border:1px solid var(--line-hard);border-radius:8px;background:var(--panel);color:var(--tx);font-family:var(--f-body);font-size:12px;cursor:pointer}
+#mv6-more:active{transform:translateY(1px)}
+</style>
+<style id="r79bcss">
+/* r79b (2026-12-30) — ① 팝업·시트 배경 완전 불투명(뒷글자 비침 0) ② 보스명 1줄(고정칸 정렬 유지) ③ 개발자 말투 문구 제거 */
+#r79plb.r72plb{background:#0b0e14}
+#r79plb .r72plb-body{background:#0b0e14;border-radius:8px}
+#r79sheet .r64bd{background:rgba(6,8,12,.97)}
+#r79sheet .r64sh{background:var(--panel);box-shadow:0 -12px 34px -14px #000}
+#r79plb .r72plb-cap:empty,#r79plb .r72plb-cap[hidden]{display:none}
+#r79sheet .r79shc:empty,#r79sheet .r79shc[hidden]{display:none}
+#r79sheet .r79row{grid-template-columns:52px 96px 58px 88px 60px 50px 32px 36px;min-width:500px}
+#r79sheet .r79row>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;word-break:keep-all;overflow-wrap:normal}
+#r79sheet .r79row .c2{font-size:10px;letter-spacing:-.2px}
+#r79sheet .r79row .c4{letter-spacing:-.15px}
+/* 팝업 라벨 — 8칸 고정 그리드는 390px 에서 오른쪽 칸이 잘리므로, 팝업 안에서만 줄바꿈 배치(모든 값이 보이게) */
+#r79plb .r79lab{display:flex;flex-wrap:wrap;align-items:center;gap:3px 9px;padding:7px 9px}
+#r79plb .r79lab>span{display:inline-block;width:auto;min-width:0;white-space:nowrap;overflow:visible;text-overflow:clip}
+#r79plb .r79lab .c1{font-weight:700;color:#f0d79e}
+#r79plb .r79lab .c3{text-align:left;font-weight:700;color:#f0d79e}
+#r79plb .r79lab .c4{font-size:9.5px;color:#c9c0ae}
+</style>
+<style id="r79ccss">
+/* r79c (2026-12-30) — 사진 목록 줄 = 영상 목록(.r72vrow) 앞 4칸과 같은 모양 + 사진 전용 3칸 · 390px 7칸 완결 · 클리어 시간/광상 표기 0 */
+#r79sheet .r79row{display:grid;grid-template-columns:54px minmax(0,1fr) 62px 32px 22px 42px;gap:6px;align-items:center;width:100%;min-width:0;box-sizing:border-box;min-height:32px;padding:4px 6px;border:1px solid var(--line-soft);border-radius:8px;background:var(--panel3);color:var(--tx);font-family:var(--f-mono);font-size:11px;line-height:1.2;text-align:left;cursor:pointer;font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+#r79sheet .r79row:active{transform:translateY(1px);border-color:var(--gold)}
+#r79sheet .r79row>span{min-width:0;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;word-break:keep-all;overflow-wrap:normal}
+#r79sheet .r79row .c1{font-size:10.5px;font-weight:700;color:var(--gold-hi)}
+#r79sheet .r79row .c2{display:flex;align-items:center;gap:4px;min-width:0}
+#r79sheet .r79row .c2 i{width:16px;height:16px;flex:none;border-radius:3px;border:1px solid var(--line-soft);background:var(--panel2) center/cover no-repeat}
+#r79sheet .r79row .c2 .r79bn{min-width:0;flex:1 1 auto;font-family:var(--f-body);font-size:11.5px;font-weight:600;color:var(--tx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#r79sheet .r79row .c3{text-align:right;font-size:11.5px;font-weight:700;color:var(--clr-raid);font-family:var(--f-mono)}
+#r79sheet .r79row .c4,#r79sheet .r79row .c5{font-size:9.5px;color:var(--tx-dim);text-align:center}
+#r79sheet .r79row .c6{text-align:center;overflow:visible}
+#r79sheet .r79row .r79dsb{font-size:8.5px}
+@media (max-width:360px){#r79sheet .r79row{grid-template-columns:50px minmax(0,1fr) 58px 28px 20px 38px;gap:4px}}
+/* 팝업 라벨 — 같은 6칸(서버 버전·보스·점수·명함/풀형상·자동/수동·딜 비중)을 유연 줄바꿈으로 · 클리어 시간·광상 없음 */
+#r79plb .r79lab>span{display:inline-block;width:auto;min-width:0;white-space:nowrap;overflow:visible;text-overflow:clip}
+#r79plb .r79lab .c4,#r79plb .r79lab .c5{font-size:9.5px;color:#c9c0ae}
+#r79plb .r79lab .c6{align-items:center}
+</style>
+<style id="r79dcss">
+/* r79d (2026-12-30) — 딜 비중 칸 [랭킹] 배지(같은 높이·패딩·라운드 · 테두리/글자 톤만 --clr-raid 로 구분) · 점수↔명함/풀형상 간격 7→11px */
+.r79dsb.rk{border-color:var(--clr-raid);color:var(--clr-raid)}
+#r79plb .r79lab .r79dsb.rk{color:#ffb59c;border-color:rgba(255,146,112,.65)}
+#r79sheet .r79row{grid-template-columns:54px minmax(0,1fr) 56px 40px 22px 40px}
+@media (max-width:360px){#r79sheet .r79row{grid-template-columns:50px minmax(0,1fr) 52px 36px 20px 38px;gap:4px}}
+</style>
+
 <script id="r76deferboot">
 /* r76b (디자인팀 2번 · UI 0%) — data 스크립트 7개에 defer 를 걸고, 그 뒤에 오는 인라인 스크립트들은
    파싱 중 실행하지 않고(type="text/x-r76-deferred") DOMContentLoaded 에서 원래 순서대로 다시 실행한다.
@@ -5977,33 +5897,14 @@ document.addEventListener('DOMContentLoaded', function () {
 <!-- ───────── 08 비고 — 공식명칭 대조 (v8.8 · 2026-12-11) ───────── -->
 <section class="panel" id="panel-x" role="tabpanel" aria-labelledby="tab-x">
   <div class="block">
-    <h2 class="sec">4인 고정 파티 MMR <em class="apnum">순위</em></h2>
-    <p class="m7sum" id="m7-sum">MMR v6.2 · 1,000 기준 · <b id="m7-sum-n">427</b>조합</p>
-    <details class="m7guide" id="m7-guide">
-      <summary>설명</summary>
-      <div class="m7guidebody">
-  <p class="phead"><span class="tag gold">4인 고정 파티</span>버전 3보스 합산 Z-score MMR · 1,000 기준<span class="tag normal">수동·자동 비율</span></p>
-    <p class="apmeta">자료 기준 — 2026-12-17</p>
-    <p class="sechint">실제 레이드 수동·자동 기록과 이론 DPR 5종을 <b>4단계로 보정</b>해, 버전마다 세 보스를 1:1:1로 합친 상대 위치(Z-score)로 점수를 매깁니다. 오른쪽 위가 합산 MMR·등급, 아래가 자동·수동 MMR입니다.</p>
-    <p class="sechint apcap"><b>자동 MMR · 수동 MMR</b> 괄호 = 유추값 ｜ <b>합산 MMR</b> = 1,000 + r수동(수동−1,000) + r자동(자동−1,000)</p>
-    <p class="sechint apcap" id="ap-incl"><b>표시·포함 기준</b> — 정식 98팀과 <b>검토불가</b>·<b>4.2 참고</b>(예: 갈라보나 2광상) 행을 함께 보여 주지만, 순위·등급 컷은 정식 98팀으로만 매깁니다. 자동 MMR이 0건인 행은 합산 대신 <b>수동만</b>, 수동이 0건이면 <b>자동만</b>으로 적습니다.</p>
-    <p class="sechint apcap"><b>전면 유추(이 축 실측 0건)</b> = 이 목록의 버전×보스 칸에 실측 기록이 없다는 뜻입니다. 바로 옆 <b>표본 N건</b>은 같은 4인 구성의 레이드 실측 표본으로, 이 목록의 칸 기준과 달라 서로 다른 지표입니다.</p>
-    <p class="tnote" id="ap-def">※ <b>칸</b> = 버전×보스 셀 수(최대 15칸) · <b>건(표본)</b> = 그 축의 실측 기록 건수입니다. 칸이 같아도 건수가 다를 수 있습니다(한 칸에 여러 건).</p>
-<p class="mv6legacy">아래는 <b>참고 · 레거시</b> — v14 정식 98팀(불변 보존)과 MMR v5 검증 구간입니다. 새 기본 보기는 위의 <b>MMR v6.2</b>입니다.</p>
-    <p class="mv6sub" id="mv6-sub">명함 제한 없음 · 1,548조합 (+ 광상 미확인 6) · valid06 4,024표본</p>
-      </div>
-    </details>
 <div id="mmr-v6" data-mv6="on">
-  <div class="mv6head">
-    <h3 class="mv6h"><span class="mv6b">MMR v6.2</span>순수 4인 파티 MMR</h3>
-  </div>
-  <p class="mv6cnt" id="mv6-count">—</p>
   <label class="mv6search"><span class="mv6slab">검색</span><input id="mv6-q" type="search" inputmode="search" autocomplete="off" spellcheck="false" placeholder="파티 · 캐릭터 이름 검색 (예: 릴리아)"></label>
   <div class="mv6cards" id="mv6-cards"></div>
   <div class="mv6wrap"><table class="mv6tbl" id="mv6-tbl">
     <thead><tr><th>#</th><th>4인 조합</th><th class="mv6ah" title="파티 계열 — 01 보유 탭 파티 카드와 같은 분류">계열</th><th title="1,000점 만점 환산 점수 — 엔진 최저 0점·최고 1,000점 선형 환산 (순위·정렬은 원래 신뢰 하한 점수 기준으로 불변)">점수</th><th title="이 조합의 유효 표본 수">표본</th><th class="mv6vh">영상</th></tr></thead>
     <tbody id="mv6-body"></tbody>
   </table></div>
+  <div class="mv6morewrap" id="mv6-more-wrap" hidden><button type="button" id="mv6-more">더 보기</button></div>
   <details class="mv6sec" id="mv6-unk" data-unk-closed="1">
     <summary id="mv6-unk-sum">광상 미확인 — 순위 미집계 (별도)</summary>
     <div class="mv6cards" id="mv6-unk-cards"></div>
@@ -6013,117 +5914,8 @@ document.addEventListener('DOMContentLoaded', function () {
     </table></div>
   </details>
 </div>
-<details id="vt07" aria-label="MMR 랭킹 기준 안내">
-  <summary>
-    <span class="vt07-badge" id="vt07-flag">안내</span>
-    <span class="vt07-h">MMR 랭킹 기준</span>
-  </summary>
-  <div class="vt07-body">
-    <p class="vt07-note">실측이 있는 칸은 그 조건의 <b>실측 최고점</b>을 앵커(A)로 쓰고, 없는 칸은 이론·유추값입니다. 다른 파티로 합쳐진 1건은 표시·순위에서 뺐습니다.</p>
-  </div>
-</details>
-    <div id="apw-host"><div class="apw" id="ap-weights"></div></div>
     <div class="dmode-slot" data-slot="x"></div>
-    <div class="apctl" id="ap-ctl"></div>
-    <p class="aprev" id="ap-rev">실측 반영 <b>90/108파티</b> (N≥5 51파티) · 실측이 있는 칸은 해당 조건(버전·보스·모드)의 <b>실측 최고점을 앵커(A)로</b> 사용하여 산출합니다 · 실측 0칸 축은 그 축 실측 최고의 98% 상한을 적용합니다</p>
-    <div class="aplist" id="ap-rank"></div>
-    <p class="tnote" id="ap-caveat"></p>
-    <p class="tnote" id="ap-bias">※ 실측이 없는 칸은 이론·유추 산식을 씁니다. 보스·방별 실측 대비 편향 범위는 0.90~1.40배입니다(그룹 N≥5 24개 기준).</p>
-    <p class="tnote" id="ap-diff06">※ 이 목록은 최고점 기반의 앵커(A)와 98% 상한(ρ)을 기준으로 합니다.</p>
-    <p class="tnote" id="ap-censored">※ 본 셀의 앵커는 상한 표본으로 구성되어 있습니다 — <b>수동 4.0 탄환의 겨울</b> · <b>수동 4.1 지난날의 영광</b> · <b>수동 4.1 괴멸의 궤도</b> (3셀).</p>
-    <p class="tnote" id="ap-merged">※ 다른 파티로 합쳐진 파티 1건은 표시·순위에서 제외했습니다(값 계산에는 남아 있습니다).</p>
-    <p class="tnote" id="ap-hist">※ 2026-12-13 데이터 정정 — 울리히 파티의 딜러 표기를 브룸에서 울리히(1광상)로 바로잡고, 그에 맞춰 수동 기준점을 다시 연결했습니다(수동 앵커 재바인딩·딜러 앵커 보정). 점수 <span class="nw">832.5 → 878.7 (87 → 82위)</span>.</p>
-    <p class="tnote" id="cand07-hint">※ 하단에서 실측 데이터 기반 추천 파티 조합 42선(N≥3)을 확인할 수 있습니다. 본 42선은 특정 보스와의 직접 비교가 불가하며, 개별 파티의 <b>최고점 실측 기준</b>으로 산출된 추천 조합입니다.</p>
-
-    <details class="candbox" id="cand07">
-      <summary><b>실측 기반 추천 파티 조합</b><em id="cand07-n">42개</em></summary>
-      <div class="candwrap">
-        <div class="candctl">
-          <button type="button" class="fbtn" id="cand07-n5" aria-pressed="false">N≥5만 보기</button>
-          <span class="candnote" id="cand07-note">MMR 목록에 없는 4인 조합 · 표본 N↓ · 중앙값↓ 순</span>
-        </div>
-        <div class="candlist" id="cand07-list"></div>
-        <p class="tnote">※ 실측 표본의 원본 점수를 중앙값으로 요약한 것입니다. MMR·등급은 새로 계산하지 않습니다(등급은 위 MMR 표에만 있습니다).</p>
-      </div>
-    </details>
   </div>
-
-  <details id="v4mmr" aria-label="07 MMR v5 하이브리드">
-    <summary><span class="v4b" id="v4mmr-badge">v5 검증</span><b id="v4mmr-title">07 MMR v5 (Prior–Empirical Hybrid) — TIER1 이론 앵커 검증 구간 · TIER2 실측 참고 구간 · TIER3 실측 확장 참고 44</b><span class="v4sum" id="v4mmr-sum">TIER1 이론 앵커 51 · TIER2 실측 참고 47 · TIER3 실측 확장 44 · MAE 46.735 · 적중 41/51(80.39%) · ρ +0.8933 · 유지 PASS</span></summary>
-    <div class="v4body" id="v4mmr-body-v5"></div>
-  </details>
-  <script>/* 07 MMR v5 렌더러 — window.MMRV5 만 읽어 v5 단일 보기 표시 (r39: v4 전환 토글 제거). 정식 98 순위(v14)는 건드리지 않는다. */
-(function(){
-  function fmt(x){ return (x==null||isNaN(x))? '—' : (Math.round(x*10)/10).toFixed(1); }
-  function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
-  var LBL={VERIFIED_C1_CONFORMAL:'검증 C1 80%',UNEST_NO_THEORY:'이론 없음',UNKNOWN_NULL:'광상 미확인',FALLBACK_T1_SAME_TAG:'같은 계열 대체',FALLBACK_T2_SAME_VER:'같은 판 대체',LOW_N_ANCHOR:'앵커 부족',PRIOR_ANCHOR:'이론 앵커',PRIOR_ANCHOR_PENDING_EMPIRICAL:'이론 앵커 / 실측 표본 대기',PRIOR_LED:'Prior 주도',W_FIXED_1_00:'w=1.00',TIER2_REFERENCE:'TIER2 참고',EMPIRICAL_ONLY:'실측 단독',HOLD_NO_SAMPLE:'HOLD / 실측 표본 부족',EMP_SMALL_SAMPLE:'표본 극소 참고',EXT_EMPIRICAL:'실측확장',NO_THEORY:'이론치미보유',SMALL_SAMPLE:'표본극소참고',STALE_OLD:'구버전',EUPH_UNKNOWN:'광상미확인',TAG_IMPUTED:'태그추정'};
-  var LBL_TIP={EXT_EMPIRICAL:'실측 확장 참고 — 정식 98팀 순위·등급과 분리된 TIER3 구간',NO_THEORY:'이론 DPR 앵커 미보유 — w=0 순수 실측 추론',SMALL_SAMPLE:'유효 표본 n_eff 1.0 이상 3.0 미만 — 표본이 적어 참고 수준',STALE_OLD:'n_eff < 0.5 — 구버전 편중 조합(λ=0.30 버전 감쇠)',EUPH_UNKNOWN:'검증된 광상 서명이 없는 조합',TAG_IMPUTED:'파티명에 태그가 없어 딜러·구성원 태그를 상속한 추정 태그'};
-  function badge(s){
-    return String(s||'').split(';').filter(Boolean).map(function(b){
-      var lbl = LBL[b] || b;
-      return '<span class="v4tag" title="'+esc(LBL_TIP[b] || b)+'">'+esc(lbl)+'</span>';
-    }).join('');
-  }
-  function neffTxt(r){
-    var v=(r.neff_raw!=null? Number(r.neff_raw) : Number(r.neff));
-    if(isNaN(v)) return '—';
-    return (v>0 && v<0.01) ? v.toFixed(4) : v.toFixed(2);
-  }
-  function renderV5(){
-    var V = window.MMRV5; var host = document.getElementById('v4mmr-body-v5'); if(!V||!host) return;
-    var m = V.final_metrics_tier1, g = V.maintain_gate, t2 = V.final_metrics_tier2;
-    var h = '';
-    h += '<p class="v4note"><b>07 MMR v5 (Prior–Empirical Hybrid)</b>는 <b>TIER1 51</b>에 이론 앵커(μ_theory_cal = C1 mmr2 actual-masked 이론-only LOO)를, 실측 보정은 v2e 앙상블 LOO(μ_emp)로 두는 제미나이 총괄 R1·R1b 확정 설계의 스테이징 결과입니다. R1b-FIX 실측 신뢰도 게이트에서 TIER1은 실측 혼합이 LOO MAE를 악화시켜 <b>w=1.00(μ_post = μ_theory_cal)</b>으로 고정되어 기존 v4 기준선을 100% 보존합니다. <b>TIER2 47</b>은 이론이 없어 w=0(μ_post = μ_emp · 실측 참고 구간)이며, <b>n_eff&lt;1</b> 팀은 HOLD(비노출)입니다. <b>정식 98팀 순위(v14)는 그대로</b>이며 이 블록은 검증·참고 구역입니다. 상태: 실배포 완료 (제미나이 총괄 R2 FINAL APPROVED).</p>';
-    h += '<div class="v4gate">'
-      + '<span>MAE <b>'+fmt(m.mae)+'</b> ≤ 46.735 <i>'+(g.mae_le_46_735?'✓':'✗')+'</i></span>'
-      + '<span>적중률 <b>'+fmt(m.coverage_pct)+'%</b> ('+m.covered+'/'+m.n+') ≥ 41/51 <i>'+(g.covered_ge_41_51?'✓':'✗')+'</i></span>'
-      + '<span>ρ <b>+'+m.spearman_rho.toFixed(4)+'</b> ≥ 0.8933 <i>'+(g.spearman_ge_0_8933?'✓':'✗')+'</i></span>'
-      + '<span>min n_anchor <b>'+m.min_n_anchor+'</b> ≥ 3 <i>'+(g.min_anchor_ge_3?'✓':'✗')+'</i></span>'
-      + '<span class="wide">평균 구간 폭 <b>'+fmt(m.mean_width)+'</b> ('+fmt(m.mean_width_pct)+'%) ≤ 125.621 <i>'+(g.mean_width_le_125_621?'✓':'✗')+'</i> · 유지 게이트 <b>'+(g.all_pass?'ALL PASS':'FAIL')+'</b> · 개선 PASS 미충족(참고, R1b 허용) · (n0,λ)=('+V.method.selected_n0+', '+fmt(V.method.selected_lambda)+') · ICC '+V.method.ICC+'</span>'
-      + '</div>';
-    h += '<p class="v4sub v4common">※ <b>표본(n) 우열 아님</b> — 표본 수 n이 많다고 더 우월하다는 뜻이 아닙니다. TIER1 = 이론 앵커 구간 · TIER2 = 이론 없음 · 실측 참고 구간(정식 순위와 혼합 금지). w=이론 앵커 가중치, n_eff=셀 반복 할인(ICC 0.5)과 버전 감쇠(Δv=max(0,4.2−v)×10, λ) 반영 유효 표본수.</p>';
-    h += '<p class="v4warn"><b>n_eff&lt;1 정책</b> — TIER1 '+V.tier1.filter(function(r){return String(r.badge||'').indexOf('PRIOR_ANCHOR_PENDING_EMPIRICAL')>=0;}).length+'팀은 <b>[이론 앵커 / 실측 표본 대기]</b> 배지로 계속 표시(숨김 없음 · w=1.00) · TIER2 '+V.tiert2_hold_ids.length+'팀('+esc(V.tiert2_hold_ids.join(', '))+')은 <b>HOLD(비노출)</b>입니다. 버전 감쇠 및 표본 수 부족으로 유효 표본(n_eff)이 1.0 미만인 팀은 신뢰성 확보를 위해 구간 산출이 보류(HOLD)되었습니다. 광상 미확인은 「광상 미확인」 배지로 유지합니다(null≠BASE).</p>';
-    h += '<h3 class="v4h">TIER1 — 이론 앵커 검증 구간 · 이론 보유 '+V.tier1.length+'파티 <span>L 하한 · M 추정 · U 상한 · Conformal 80% · L 내림차순 · w=1.00 · 표본(n) 우열 아님</span></h3>';
-    h += '<div class="v4wrap"><table class="v4tbl" id="v5-t1"><thead><tr><th>#</th><th>파티</th><th>판</th><th>배지</th><th>L</th><th>M</th><th>U</th><th>앵커</th><th>w</th><th>n_eff</th></tr></thead><tbody>';
-    V.tier1.forEach(function(r){
-      h += '<tr><td class="v4rk">'+r.i+'</td><td class="v4nm">'+esc(r.name)+' <span class="v4tag">'+esc(r.tag||'')+'</span></td><td class="v4ver" data-label="판">'+esc(r.ver)+'</td><td class="v4bg" data-label="배지">'+badge(r.badge)+'</td><td class="v4m" data-label="L">'+fmt(r.L)+'</td><td data-label="M">'+fmt(r.M)+'</td><td data-label="U">'+fmt(r.U)+'</td><td data-label="앵커">'+r.n+'</td><td data-label="w">'+Number(r.w).toFixed(2)+'</td><td data-label="n_eff">'+fmt(r.neff)+'</td></tr>';
-    });
-    h += '</tbody></table></div>';
-    h += '<h3 class="v4h">TIER2 — 이론 없음 · 실측 참고 구간 · 이론 미보유 '+V.tier2.length+'파티 <span>w=0 · μ_post=μ_emp · HOLD '+V.tiert2_hold_ids.length+'팀 비노출 · 정식 순위와 혼합 금지</span></h3>';
-    h += '<div class="v4wrap"><table class="v4tbl" id="v5-t2"><thead><tr><th>#</th><th>파티</th><th>판</th><th>배지</th><th>L</th><th>M</th><th>U</th><th>앵커</th><th>w</th><th>n_eff</th></tr></thead><tbody>';
-    V.tier2.forEach(function(r){
-      h += '<tr class="t2"><td class="v4rk">'+r.i+'</td><td class="v4nm">'+esc(r.name)+' <span class="v4tag">'+esc(r.tag||'')+'</span></td><td class="v4ver" data-label="판">'+esc(r.ver)+'</td><td class="v4bg" data-label="배지">'+badge(r.badge)+'</td><td class="v4m" data-label="L">'+fmt(r.L)+'</td><td data-label="M">'+fmt(r.M)+'</td><td data-label="U">'+fmt(r.U)+'</td><td data-label="앵커">'+r.n+'</td><td data-label="w">'+Number(r.w).toFixed(2)+'</td><td data-label="n_eff">'+fmt(r.neff)+'</td></tr>';
-    });
-    h += '</tbody></table></div>';
-    h += '<p class="v4foot">※ TIER1 '+V.tier1.length+'파티 · TIER2 '+V.tier2.length+'파티(그중 HOLD '+V.tiert2_hold_ids.length+') = 정식 98팀입니다. TIER2 비-HOLD '+t2.n+'팀: MAE '+fmt(t2.mae)+' · 적중률 '+fmt(t2.coverage_pct)+'% · 평균 폭 '+fmt(t2.mean_width)+' · ρ '+(t2.spearman_rho>0?'+':'')+t2.spearman_rho.toFixed(4)+'. v4 기준선(유지 PASS): MAE 46.735 · 적중률 80.39%(41/51) · ρ +0.8933 · 평균 폭 125.621. 빌드 '+esc(V.built)+' · '+esc(V.rev)+' · 산식 prior_empirical_hybrid_R1b_FIX.</p>';
-    var T3 = window.MMRV5_T3;
-    if(T3 && T3.tier3 && T3.tier3.length){
-      var nStale=0, nSmall=0, nImp=0, nEu=0, nHc=0;
-      T3.tier3.forEach(function(r){ if(r.stale) nStale++; if(1.0<=r.neff && r.neff<3.0) nSmall++; if(r.tag_imputed) nImp++; if(r.euph_unknown) nEu++; if(r.high_conf) nHc++; });
-      h += '<h3 class="v4h">TIER3 — 실측 확장 참고 구간 · 신규 '+T3.tier3.length+'조합 <span>정식 98팀 순위·등급과 무관 · v2e 동결 추론 · M 내림차순 · 상위 % = 44조합 내 순위</span></h3>';
-      h += '<p class="v4sub v4common">※ 실측 명함(P0) 표본 중 기존 108종에 없는 신규 4인 조합 — <b>Gate-A(고유 셀≥3 ∧ 표본≥3) '+T3.tier3.length+'조합</b>입니다. μ_emp = v2e 동결 앙상블(0.20 ridge + 0.30 KRR + 0.50 hier kNN)을 <b>정식 98팀에만 피팅</b>하고 신규는 Inference만 수행(w=0) · SE = '+T3.method.sigma_pool+' / √max(n_eff, 1.0) · L/U = M ± 1.96·SE. 정식 98 순위·등급과 섞지 않으며 등급을 부여하지 않습니다. 고신뢰('+nHc+') = 셀≥5 ∧ n≥5 ∧ n_eff≥3.</p>';
-      h += '<div class="v4wrap"><table class="v4tbl v4t3" id="v5-t3"><thead><tr><th>#</th><th>파티</th><th>판</th><th>배지</th><th>L</th><th>M</th><th>U</th><th>앵커</th><th>w</th><th>n_eff</th><th>상위 %</th></tr></thead><tbody>';
-      T3.tier3.forEach(function(r){
-        h += '<tr class="t3"><td class="v4rk">'+r.i+'</td><td class="v4nm">'+esc(r.name)+' <span class="v4tag">'+esc(r.tag||'')+'</span><span class="v4smp">표본 '+r.n_raw+' · '+r.c_raw+'셀</span></td><td class="v4ver" data-label="판">'+esc(r.ver)+'</td><td class="v4bg" data-label="배지">'+badge(r.badge)+'</td><td class="v4m" data-label="L">'+fmt(r.L)+'</td><td data-label="M">'+fmt(r.M)+'</td><td data-label="U">'+fmt(r.U)+'</td><td data-label="앵커" title="v2e kNN 앵커 '+r.n+'개 · 표본 '+r.n_raw+'건 · 고유 셀 '+r.c_raw+'">'+r.n+'</td><td data-label="w">0.00</td><td data-label="n_eff">'+neffTxt(r)+'</td><td data-label="상위 %">'+r.top_pct+'%</td></tr>';
-      });
-      h += '</tbody></table></div>';
-      h += '<p class="v4warn"><b>TIER3 배지</b> — [실측확장]·[이론치미보유] 전원 · [표본극소참고] 1≤n_eff&lt;3 '+nSmall+' · [구버전] n_eff&lt;0.5 '+nStale+'(중복 표기) · [태그추정] '+nImp+' · [광상미확인] '+nEu+'. HOLD(235조합: n=1 218 + 단일셀 17)는 07·01 모두 미편입입니다. TIER3 44조합은 01 파티 조합 추천 확장 83조합(Gate-B)에 포함됩니다.</p>';
-      h += '<p class="v4foot">※ TIER3 '+T3.tier3.length+'조합 · 정식 98팀(v14) 순위·등급 절대 불변 · v2e LOO 재현 max|ΔM| '+esc(String(T3.validation? T3.validation.v2e_loo_max_abs_diff : ''))+' · 빌드 '+esc(T3.built||'')+' · '+esc(T3.rev||'')+' · 산식 v5.1_empirical_tier3_inference. 07 참고 324행(C안) 참고 풀은 별도 유지.</p>';
-    }
-    host.innerHTML = h;
-  }
-  function init(){
-    renderV5();
-    var sm=document.getElementById('v4mmr-sum'), bd=document.getElementById('v4mmr-badge'), tt=document.getElementById('v4mmr-title');
-    var V=window.MMRV5;
-    if(bd) bd.textContent='v5 검증';
-    if(tt) tt.textContent='07 MMR v5 (Prior–Empirical Hybrid) — TIER1 이론 앵커 검증 구간 · TIER2 실측 참고 구간 · TIER3 실측 확장 참고 44';
-    if(sm&&V){ var mm=V.final_metrics_tier1; var _T3=window.MMRV5_T3; sm.textContent='TIER1 이론 앵커 '+V.tier1.length+' · TIER2 실측 참고 '+V.tier2.length+' (HOLD '+V.tiert2_hold_ids.length+') · TIER3 실측 확장 '+(_T3&&_T3.tier3?_T3.tier3.length:0)+' · MAE '+fmt(mm.mae)+' · 적중 '+mm.covered+'/'+mm.n+'('+fmt(mm.coverage_pct)+'%) · ρ +'+mm.spearman_rho.toFixed(4)+' · 유지 PASS'; }
-  }
-  /* r67 (2026-12-27 성능 A-1): mmr_v5.js·mmr_v5_1.js 는 04 비고 첫 진입 때 지연 로드 → 로드 완료 뒤 __lazyTab 이 이 init 을 다시 부른다. */
-  try{ window.__mmrV5Init = init; }catch(e){}
-  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', init); else init();
-})();</script>
   <details class="foot"><summary>출처 · 판본</summary><ul id="foot-x"></ul></details>
 </section>
 
@@ -6547,7 +6339,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
 <footer class="pfoot">
   <p class="sig">Reverse : 1999 · DPR Archive</p>
-  <p class="sigmeta" id="deploy-meta">데이터 v10.6-r43 · MMR v6.2 · 콘텐츠 커밋 d62e054 · 화면 갱신 2026-12-29 16:23</p>
+  <p class="sigmeta" id="deploy-meta">데이터 v10.6-r43 · MMR v6.3 D · 화면 r79f · 콘텐츠 커밋 PENDING_SHA · 화면 갱신 2026-12-30 21:20</p>
   <p class="fanline">비공식 팬 도구 · 리버스: 1999의 이미지·명칭에 대한 권리는 Bluepoch에 있습니다.</p>
 </footer>
 
@@ -6556,7 +6348,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <!-- r67(성능 A-1 2026-12-27): 01 첫 화면에 필요 없는 외부 JS 17개는 해당 탭 첫 진입 때 동적 로드한다(아래 #r67lazyjs).
      · 02 레이드(r/n/rk): sample.js · damage_share_map.js · ranking_specimens.js · tab02v3.js
      · 03 이론(b/a/d): v85.js
-     · 04 비고(x/m): sample.js · r26_ref.js · v14_mmr.js · mmr_v5.js · mmr_v5_1.js · note.js · raidindex.js · cand07.js · exsample.js
+     · 04 비고(x/m): sample.js · r26_ref.js · v14_mmr.js · note.js · raidindex.js · exsample.js
      · 공통: partynames.js
      mmr_v4.js 는 window.MMRV4 참조 0회(죽은 데이터)라 요청하지 않는다(파일은 보존, 제미나이 R1 지침 1-2). -->
 <!-- SSOT1: 단일 원천(08 정본 + 후지위키 공식 초상화) -->
@@ -6666,7 +6458,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <script type="text/x-r76-deferred" data-r76defer="1" id="r68lazyjs">
 /* r68 (2026-12-27 #57562 · #57583) — 04 첫 진입 즉시 렌더 · 02 유휴 프리로드 · 지연 묶음 세분화.
    · 04 비고 MMR(x)은 의존 0인 MMR v6 표·카드 첫 40행을 클릭 즉시 그리고(setTab → window.__m6Go),
-     지연 묶음은 핵심(m: v14_mmr · cand07)만 먼저 받는다. 나머지(mv: mmr_v5·mmr_v5_1 / s: sample /
+     지연 묶음은 핵심(m: v14_mmr)만 먼저 받는다. 나머지(s: sample /
      mn: r26_ref·note·raidindex·exsample)는 이어 그리기가 끝난 뒤 쉬는 시간에 백그라운드로 받는다.
    · 02 레이드(r: sample·damage_share_map·ranking_specimens·tab02v3)는 01 보유 그리드(142카드)가
      완전히 그려진 뒤에만 requestIdleCallback(폴백 setTimeout)으로 백그라운드 프리로드한다(그 전 요청 0).
@@ -6676,10 +6468,9 @@ document.addEventListener('DOMContentLoaded', function () {
   'use strict';
   var BASE = 'data/inline/';
   var GROUPS = {
-    r: ['sample.js', 'damage_share_map.js', 'ranking_specimens.js', 'r72_media.js', 'tab02v3.js'],
+    r: ['sample.js', 'damage_share_map.js', 'ranking_specimens.js', 'r72_media.js', 'r79_photo.js', 'tab02v3.js'],
     b: ['v85.js'],
-    m: ['v14_mmr.js', 'cand07.js'],
-    mv: ['mmr_v5.js', 'mmr_v5_1.js'],
+    m: ['v14_mmr.js'],
     s: ['sample.js'],
     mn: ['r26_ref.js', 'note.js', 'raidindex.js', 'exsample.js']
   };
@@ -6707,18 +6498,14 @@ document.addEventListener('DOMContentLoaded', function () {
        (지연 로드로 DCL 의 wireDom 재작성 시점을 놓쳤을 때). #data 는 ssot.js 가 이미 1회 완료 → 무작업. */
     try { if (window.SSOT && SSOT.wireDom) SSOT.wireDom(); } catch (e) {}
     if (group === 'm') {
-      /* v14 MMR 오버라이드: 로드 직후 #data 공유 캐시(window.__D__)에 적용한다(이 뒤 renderX 가 07 순위 표를 그린다). */
+      /* v14 MMR 오버라이드: 로드 직후 #data 공유 캐시(window.__D__)에 적용한다. */
       try { if (window.V14Apply && window.__D__) window.V14Apply(window.__D__); } catch (e) {}
-    } else if (group === 'mv') {
-      /* 07 MMR v5 상세 블록(DCL init 이 MMRV5 부재로 비어 있음)을 다시 그린다. */
-      try { if (typeof window.__mmrV5Init === 'function') window.__mmrV5Init(); } catch (e) {}
     } else if (group === 'mn') {
       /* 미채택 표본 목록(exsample.js)이 이미 펼쳐져 있으면 지연 로드 후 다시 그린다. */
       try { if (typeof window.__exRe === 'function') window.__exRe(); } catch (e) {}
     } else if (group === 's') {
       /* r68 — sample.js(#sampleData)가 뒤늦게 도착하면 07 순위 표의 (표본 N건) 배지를 다시 그려 최종 DOM 을 같게 맞춘다. */
-      try { if (typeof window.__apRe === 'function') window.__apRe(); } catch (e) {}
-    } else if (group === 'r') {
+      } else if (group === 'r') {
       /* r76b — 01 보유 파티 카드 미디어(r72_media·tab02v3)가 도착하면 01 카드의 비활성 슬롯을 다시 그린다. */
       try { if (typeof window.__r76OwnMediaRefresh === 'function') window.__r76OwnMediaRefresh(); } catch (e) {}
     }
@@ -6746,7 +6533,6 @@ document.addEventListener('DOMContentLoaded', function () {
   var bgStarted = 0;
   function schedBg(){
     if (bgStarted) return; bgStarted = 1;
-    idle(function(){ ensure('mv', null); }, 1500);
     idle(function(){ ensure('s', null); ensure('mn', null); }, 2500);
   }
   /* r68 (#57583-1) — 02 유휴 프리로드는 01 보유 그리드(142카드)가 완전히 그려진 뒤에만 시작한다.
@@ -7146,7 +6932,6 @@ function setProf(p){
   try{ apApplyProfilePreset(); }catch(e){}
   try{ renderOwn(); }catch(e){}
   try{ reapplyAll(); }catch(e){}
-  try{ if($('#panel-x') && $('#panel-x').getAttribute('data-active')==='1') renderX(); }catch(e){}
   return PROF;
 }
 function bindProf(){
@@ -15485,7 +15270,7 @@ function ownCardHTML(c, stage, si, out){
   s+='<button class="lov" data-lov-id="'+esc(c.id)+'" aria-pressed="'+(lv?'true':'false')+'" aria-label="'+esc(nm)+' 애정캐">♥</button>';
   s+='<div class="owncard'+(lv?' loved':'')+(free?' free':'')+(lk?' locked':'')+(out?' outfilter':'')+'" role="button" tabindex="0" data-own-id="'+esc(c.id)+'" data-own-stage="'+stg+'"'
     +(free? ' data-free="1" title="배포 캐릭터 — 항상 보유"':'')+' aria-pressed="'+(on?'true':'false')+'">';
-  if(ai) s+='<img class="affi" src="'+ai+'" alt="'+esc((c.attr||[]).join('/'))+'" title="'+esc((c.attr||[]).join('·'))+'" draggable="false">';
+  if(ai) s+='<img class="affi" src="'+ai+'" alt="'+esc((c.attr||[]).join('/'))+'" title="'+esc((c.attr||[]).join('·'))+'" width="13" height="13" draggable="false">';
   var stBadge='';
   if(stg) stBadge='<i class="oeuph v61st '+v61StageCls(stg)+'" data-oeuph="'+stg+'" title="'+esc(nm+' — '+stg+'광상'+(si&&si.def_basis? ' · '+si.def_basis : '')+' · 보유 1개 체크 = 1광상·2광상 모두 보유')+'">'+esc(v61StageLabel(stg))+'</i>';
   s+='<span class="ophw"><span class="oph'+(bg?'':' unk')+'">'+(bg? ('<span class="ig" style="'+bg+'"></span>') : ('<i>'+esc(nm.charAt(0))+'</i>'))+'</span>'+stBadge+'</span>';
@@ -17289,22 +17074,11 @@ function apRatioParse(s){
   return {m:50, a:50};
 }
 var AP_R=(function(){ try{ return apRatioParse(REC && REC.ap); }catch(e){ return {m:50, a:50}; } })();
-function apRatioText(){ return '자동 '+AP_R.a+'% : 수동 '+AP_R.m+'%'; }
-function apRatioSave(){
-  try{ REC.ap=AP_R.m+':'+AP_R.a; recSave(); }catch(e){}
+/* r79b — 04 '내 보유 기반 MMR' 제거 후에도 프로필 전환 시 비율·필터바만 조용히 동기한다(화면 컨트롤 없음). */
+function apApplyProfilePreset(){
+  try{ AP_R=apRatioParse(REC && REC.ap); }catch(e){}
+  try{ syncFBars(); }catch(e2){}
 }
-function apRatioSet(mode){
-  if(mode==='amax'){ AP_R={m:0, a:100}; }
-  else if(mode==='aminus'){ AP_R={m:Math.max(0, AP_R.m-5), a:Math.min(100, AP_R.a+5)}; }
-  else if(mode==='base'){ AP_R={m:50, a:50}; }
-  else if(mode==='mminus'){ AP_R={m:Math.min(100, AP_R.m+5), a:Math.max(0, AP_R.a-5)}; }
-  else if(mode==='mmax'){ AP_R={m:100, a:0}; }
-  
-  if(AP_R.m+AP_R.a!==100){ AP_R.a=100-AP_R.m; }
-  apRatioSave();
-  renderX();
-}
-
 function apValM(p){
   if(p && p.mmrEstRef){ var e=(p.mmrEst||{}).manual; return (e==null || isNaN(e))? null : Number(e); }
   var v=(p && p.mmrM); return (v==null || isNaN(v))? null : Number(v); }
@@ -17390,16 +17164,6 @@ function apRows(){
   sorted.forEach(function(r){ AP_ROW_BY[r.p.id||r.p.name]=r; });
   return sorted;
 }
-function apRowsLovOnly(rows){
-  if(!AP_LOVONLY) return rows;
-  var ids=lovIdsInOrder();
-  if(!ids.length) return [];
-  return rows.filter(function(r){
-    return (r.p.members||[]).some(function(n){ var id=lovIdOfAny(n); return ids.indexOf(id)>=0; });
-  });
-}
-
-
 function apDlTxt(p){
   if(!p) return '—';
   var d=p.dlk || p.dl || '';
@@ -17444,448 +17208,10 @@ function vbBadge(p){
 }
 
 var _SMPEV=null;
-function apCoverBadge(p){
-  var cm=0, ca=0, i;
-  for(i in (p.cellM||{})){ if(p.cellM[i]===1) cm++; }
-  for(i in (p.cellA||{})){ if(p.cellA[i]===1) ca++; }
-  var n=0;
-  try{
-    if(_SMPEV===null){
-      _SMPEV={};
-      var sd=document.getElementById('sampleData');
-      if(sd){ var S=JSON.parse(sd.textContent); _SMPEV=(S&&S.evid)||{}; }
-    }
-    var e=_SMPEV[p.id]; if(e){ n=((e.m&&e.m[0])||0)+((e.a&&e.a[0])||0); }
-  }catch(e){}
-  var out='';
-  if(cm+ca>0){
-    out='<i class="revid cov mmrc" title="MMR 실측 칸 — 이 파티의 버전×레이드 칸 중 실측 기록이 있는 칸 수(나머지 칸은 이론·유추)">MMR 실측 칸 · 수동 '+cm+'칸·자동 '+ca+'칸'+(n? ' (표본 '+n+'건)':'')+'</i>';
-  }else{
-    out='<i class="revid inf" title="이 축(버전×보스 칸)들은 실측 기록이 없어 이론·유추값입니다 — 옆의 06 구성 N건은 같은 4인 구성의 레이드 실측 표본이라 축이 다릅니다">전면 유추(이 축 실측 0건)</i>';
-  }
-  if(p.mmrClipM){
-    out+='<i class="revid clip" title="실측 0칸 축에 그 축 실측 최고의 98% 상한을 적용했습니다">유추 상한 보정 · 원값 '+Math.round(p.mmrMOrig)+'</i>';
-  }
-  return out;
-}
-function apRowHTML(r,i){
-  var p=r.p, h='';
-  var _rk=(r.rank!=null)? Number(r.rank) : null;
-  h+='<div class="apl"'+((_rk!=null && _rk<=3)? ' data-top="1"' : '')+(r.na? ' data-na="1" data-unreview="1"':'')+'>';
-  h+='<span class="aplr">'+(r.na? '—' : _rk)+'</span>';
-  h+='<span class="aplf">'+gFacesHTML(p.members||[], {ver:(p.partyVer||p.ver), euphState:p.euphState, np:!!p.un})+'</span>';
-  h+='<span class="apln"><b class="aplname">'+(window.SSOTD? SSOTD : function(x){return x;})(p.name)+'</b>'
-    +(p.partyVer||p.ver? '<i class="apver" title="구성 기준 버전(4인 출시·활성 광상 중 가장 최근) · 판본 '+esc(p.ver||'')+'">'+esc(verLab(p.partyVer||p.ver))+'</i>' : '')
-    +apMetaHTML(p)
-    +apCoverBadge(p)
-    +(window.sampleBadge06? window.sampleBadge06(p):'')
-    +'</span>';
-  var _rev=r.na? '' : apReviewTxt(p);
-  
-  var _est=(p.mmrEst && p.mmrEst.total!=null)? Number(p.mmrEst.total) : null;
-  var _r42=!!(p && p.mmrEstRef);
-  var _tot=(r.refTotal || 107);
-  h+='<span class="apls">';
-  if(r.na){
-    var _estTxt=(_est!=null)? apNum(_est) : '—';
-    var _badge=_r42? '4.2 참고' : '검토불가';
-    var _btitle=_r42
-      ? ('4.2 레이드 방이 없어 02 수동일반 실측('+Number((p.mmrEst&&p.mmrEst.basisGen)||552)+'만)으로 추정한 참고값입니다 — 순위·등급에 넣지 않습니다')
-      : '05 풀형상 상성 총딜을 06 눈금으로 환산한 참고값입니다 — 순위·등급에 넣지 않습니다';
-    h+='<span class="apltop hasbadge"><i class="apws on '+(_r42?'r42':'unr')+'" title="'+esc(_btitle)+'">'+esc(_badge)+'</i>'
-      +'<b class="apl-na">'+esc(_estTxt)+'</b><em>'+(_r42?'합산':'참고')+'</em>'
-      +'<i class="pg" data-g="?">?</i></span>';
-    if(_r42){
-      h+='<span class="aplsub"><u class="ap-ref-rk">참고 '+(r.refRank106||'—')+'위/'+_tot+'</u><u>·</u><i>자동</i><b>—</b></span>';
-    }else{
-      h+='<span class="aplsub">'+(r.refRank106? '<u class="ap-ref-rk">(참고 '+r.refRank106+'위/'+_tot+')</u>' : '')+'</span>';
-    }
-  }else{
-    
-    var _stip=(r.m==null)? '수동 MMR이 없어 자동 MMR만으로 합산했습니다 — 50:50 혼합이 아닙니다'
-      : ((r.a==null)? '자동 MMR이 없어 수동 MMR만으로 합산했습니다 — 50:50 혼합이 아닙니다' : '');
-    /* 2026-12-16 (샤드2 A6) — 자동 0건인 행은 "수동만", 수동 0건인 행은 "자동만"으로 눈에 보이게 적는다(점수·순위 불변) */
-    var _emTxt=(r.m==null)? '자동만' : ((r.a==null)? '수동만' : '합산');
-    var _emTip=_stip || '합산 = 1,000 + r수동×(수동 MMR−1,000) + r자동×(자동 MMR−1,000) — 위에서 고른 비율 기준';
-    var _bTxt=apReviewBadge(p);
-    h+='<span class="apltop'+(_bTxt? ' hasbadge':'')+'"'+( _rev? ' title="'+esc(_rev)+'"' : '')+'>'
-      +'<i class="apws rv'+( _bTxt? ' on':'')+'"'+( _bTxt? ' title="'+esc(_rev||'검토 지표')+'"':'')+'>'+esc(_bTxt)+'</i>'
-      +'<b>'+apFmt(r.val)+'</b><em title="'+esc(_emTip)+'">'+esc(_emTxt)+'</em>'
-      +'<i class="pg" data-g="'+esc(r.grade)+'">'+esc(r.grade)+'</i></span>';
-    h+='<span class="aplsub"><i>자동</i><b>'+apMark(r.a, r.infA)+'</b><u>·</u><i>수동</i><b>'+apMark(r.m, r.infM)+'</b></span>';
-  }
-  h+='</span></div>';
-  return h;
-}
 
-function apVAt(k){
-  var x=String(k||'').split('|');
-  return x.length===2? (x[0]+' '+(x[1]==='M'?'수동':'자동')) : String(k||'');
-}
-function apReviewTxt(p){
-  var d=p.mmrDRatio, v=p.mmrVRatio||{}, out=[];
-  if(d!=null) out.push('검토 합산 실측비 '+Number(d).toFixed(2)+'배');
-  if(v.max!=null) out.push('검토 버전 최고 '+Number(v.max).toFixed(2)+'배 ('+apVAt(v.at)+')');
-  if(!out.length) return '';
-  var over=[];
-  if(v.all){ for(var k in v.all){ if(v.all[k]>1.2) over.push(apVAt(k)+' '+Number(v.all[k]).toFixed(2)+'배'); } }
-  return out.join(' · ')+(over.length? ' — 1.2배 초과: '+over.join(', ') : '')
-    +' (점수에는 쓰지 않는 검토 값입니다)';
-}
-function apReviewBadge(p){
-  
-  var d=p.mmrDRatio, v=(p.mmrVRatio||{}).max, top=null;
-  if(d!=null) top=d;
-  if(v!=null && (top==null || v>top)) top=v;
-  if(top==null || top<=1.2) return '';
-  /* 2026-12-15 (B4) — 배지에 '검토' 지표임을 명시(값은 툴팁·아래 설명에). 판정 기준 1.2배 초과는 apwn 설명과 같다. */
-  return '검토';
-}
-function apRefData(){ try{ return (window.R26_REF && window.R26_REF.rows07) ? window.R26_REF : null; }catch(e){ return null; } }
-function apRefEuph(u){
-  var eu=u.eu||{}, one=[], doub=[], all=[];
-  Object.keys(eu).forEach(function(nm){
-    var s=eu[nm]; all.push(nm+' '+(s||'무광상'));
-    if(s==='1광상') one.push(nm);
-    else if(s==='2광상'){ one.push(nm); doub.push(nm); }
-  });
-  var n=one.length, lbl;
-  function nm2(x){ return x + (doub.indexOf(x)>=0 ? '(2)' : ''); }
-  if(!n) lbl='무광상';
-  else if(n===1) lbl='광상·'+nm2(one[0]);
-  else if(n===2) lbl='광상 2인·'+one.map(nm2).join('·');
-  else lbl='광상 '+n+'인';
-  return {t:lbl, tip:'광상 상태 — '+all.join(' · ')+(u.mixed ? ' · 표본 간 광상 구성 상이' : '')};
-}
-function apRefRowHTML(u){
-  var eu=apRefEuph(u), t=u.t, is2=(t===2);
-  var lab=is2 ? '2순위 참고 (같은 4인 · 광상 다름)' : (t? (t+'순위 참고') : '참고 MMR 없음');
-  var euOpt={}; Object.keys(u.eu||{}).forEach(function(nm){ var s=u.eu[nm]; euOpt[nm]=(s==='1광상'?'1':(s==='2광상'?'2':'')); });
-  var ridx=-1; try{ ridx=(window.R26_REF&&window.R26_REF.rows07)? window.R26_REF.rows07.indexOf(u) : -1; }catch(e){}
-  var rid=(ridx>=0)? ('R07-'+('000'+(ridx+1)).slice(-3)) : '';
-  var isNone=(u.p==null);
-  var hideNow=(u.p!=null && AP_PROXY_HIDE);
-  var h='<div class="apl aplref" data-ref-tier="'+(t||'none')+'" data-ref-proxy="'+(u.p!=null?'1':'0')+'" data-ref-n="'+u.n+'" data-ref-idx="'+ridx+'"'+(rid? ' data-ref-id="'+rid+'"':'')+' data-ref-hidden="'+(hideNow?'1':'0')+'"'+(isNone? ' data-ref-match="NO_PARENT_MATCH"':'')+'>';
-  h+='<span class="aplr"><span class="apref-rank">—</span><i class="apref-eu" title="'+esc(eu.tip)+'">'+esc(eu.t)+'</i></span>';
-  h+='<span class="aplf">'+gFacesHTML(u.m||[], {euphState:euOpt, np:false})+'</span>';
-  h+='<span class="apln"><b class="aplname">'+esc(lab)+'</b>'
-    +(u.dl? '<span class="apmeta"><u>딜러</u><b class="apdl">'+esc(u.dl)+'</b></span>' : '')
-    +'<i class="revid s06" title="같은 4인 구성의 06 실측 표본 수(이상치 제외)">06 구성 '+u.n+'건</i></span>';
-  if(u.p!=null){
-    if(hideNow){
-      h+='<span class="apls"><span class="apltop ref"><b class="apl-phidden" title="대리값 숨김(C안) — 숨김 토글을 끄면 원래 대리값이 그대로 복원됩니다">숨김</b><em>대리값 숨김</em><i class="pg" data-g="참고">참고</i></span>'
-        +'<span class="aplsub"><i>'+(t? (t+'순위 참고') : '참고')+'</i><u>·</u><b>대리값 숨김</b></span></span>';
-    }else{
-      h+='<span class="apls"><span class="apltop ref"><b>'+apFmt(u.p)+'</b><em title="대리 proxy — 정본 엔진 산출 전에는 대리 값입니다">대리</em><i class="pg" data-g="참고">참고</i></span>'
-        +'<span class="aplsub"><i>'+(t? (t+'순위 참고') : '참고')+'</i><u>·</u><b>대리('+(t||'')+'순위)</b></span></span>';
-    }
-  }else{
-    h+='<span class="apls"><span class="apltop ref"><b class="apl-na">—</b><em></em><i class="pg" data-g="참고">참고</i></span>'
-      +'<span class="aplsub"><i>참고 MMR 없음</i><u>·</u><b>NO_PARENT_MATCH</b></span></span>';
-  }
-  h+='</div>';
-  return h;
-}
-function apRefBarHTML(d){
-  var c=d.counts07||{}, rows=(d.rows07||[]);
-  var proxyLen=rows.filter(function(u){ return u.p!=null; }).length;
-  var h='<div class="aprefbar" id="aprefbar">';
-  h+='<div class="aprefsum"><b>참고 MMR 포함 보기 ON</b> <span>건수만 — 참고 '+rows.length+'행 (2순위 '+(c.t2||0)+' · 3순위 '+(c.t3||0)+' · 4순위 '+(c.t4||0)+' · 값 없음 '+(c.none||0)+')</span></div>';
-  h+='<div class="aprefchips">'
-    +'<button type="button" class="aprefchip" data-reftier="2" aria-pressed="'+(AP_REF_FOLD[2]?'true':'false')+'">2순위 '+(c.t2||0)+'</button>'
-    +'<button type="button" class="aprefchip" data-reftier="3" aria-pressed="'+(AP_REF_FOLD[3]?'true':'false')+'">3순위 '+(c.t3||0)+'</button>'
-    +'<button type="button" class="aprefchip" data-reftier="4" aria-pressed="'+(AP_REF_FOLD[4]?'true':'false')+'">4순위 '+(c.t4||0)+'</button>'
-    +'<button type="button" class="aprefchip aprefall" data-refall="1">전체 펼치기</button>'
-    +'<button type="button" class="aprefchip aprefhide" id="apref-proxy-toggle" aria-pressed="'+(AP_PROXY_HIDE?'true':'false')+'">'+(AP_PROXY_HIDE?'☑':'☐')+' 대리값 숨김 (C안)</button>'
-    +'</div>';
-  h+='<p class="aprefnote" id="apref-canote"><b>「대리값 숨김 · 순위 그룹 내 참고 순서」</b> — '
-    + (AP_PROXY_HIDE
-        ? ('대리값 p 보유 '+proxyLen+'행은 수치를 숨겼습니다. 행 수 '+rows.length+' 유지(2순위 '+(c.t2||0)+' · 3순위 '+(c.t3||0)+' · 4순위 '+(c.t4||0)+' · 값없음 '+(c.none||0)+' · 값없음 5행 NO_PARENT_MATCH 격리) · 각 순위 그룹 내 기존 순서를 그대로 둡니다(재정렬 없음). 숨김 토글을 끄면 원래 대리값과 순서가 그대로 복원됩니다.')
-        : '대리값 표시 복원 상태입니다 — 숨김 토글을 켜기 전의 원래 대리값과 순서가 그대로 복원되었습니다.')
-    + (proxyLen>0
-      ? ' 참고 MMR은 지금 대리 값입니다 — 정본 엔진 산출값으로 바뀌면 값과 순서가 달라질 수 있습니다.'
-      : ' 참고 MMR은 정본 엔진 산출값입니다.')+'</p>';
-  h+='</div>';
-  return h;
-}
-function apRefPickRows(d){
-  var out=[], none=[];
-  if(!d) return {rows:out, none:none};
-  var ids=(AP_LOVONLY? lovIdsInOrder(): []);
-  (d.rows07||[]).forEach(function(u){
-    if(AP_LOVONLY){
-      if(!ids.length) return;
-      var ok=(u.m||[]).some(function(n){ var id=lovIdOfAny(n); return ids.indexOf(id)>=0; });
-      if(!ok) return;
-    }
-    if(u.p==null){ if(u.eligibleNone) none.push(u); return; }
-    if(!AP_REF_FOLD[u.t]) return;
-    out.push(u);
-  });
-  return {rows:out, none:none};
-}
-function apListHTML(){
-  var all=apRows(), rows=apRowsLovOnly(all), h='';
-  var d=AP_REFON ? apRefData() : null;
-  var rp=AP_REFON ? apRefPickRows(d) : {rows:[], none:[]};
-  var refRows=rp.rows, refNone=rp.none;
-  if(AP_REFON && d) h+=apRefBarHTML(d);
-  if(!AP_GROUP){
-    if(!AP_REFON){
-      rows.forEach(function(r){ h+=apRowHTML(r, (r.dispRank||1)-1); });
-    }else{
-      var ri=0, out=[];
-      rows.forEach(function(r){
-        var fv=r.na ? (((r.p.mmrEst&&r.p.mmrEst.total)!=null)? Number(r.p.mmrEst.total) : -1e9)
-                    : (r.val==null? -1e9 : Number(r.val));
-        while(ri<refRows.length && refRows[ri].p > fv){ out.push(apRefRowHTML(refRows[ri])); ri++; }
-        out.push(apRowHTML(r, (r.dispRank||1)-1));
-      });
-      while(ri<refRows.length){ out.push(apRefRowHTML(refRows[ri])); ri++; }
-      h+=out.join('');
-    }
-  }else{
-    var keyOf=function(r){ var p=r.p; return (AP_GROUP==='dl')? (p.dlk||'딜러 미지정') : (p.sr||'계열 미지정'); };
-    var order=[], map={};
-    rows.forEach(function(r){ var k=keyOf(r); if(!map[k]){ map[k]=[]; order.push(k); } map[k].push(r); });
-    order.forEach(function(k){
-      var arr=map[k], extra='';
-      if(AP_GROUP==='dl'){
-        var ss=[]; arr.forEach(function(r){ var s=r.p.sr; if(s && ss.indexOf(s)<0) ss.push(s); });
-        extra=ss.length? '계열 '+ss.slice(0,3).join('·')+(ss.length>3? ' 외 '+(ss.length-3) : '') : '';
-      }else{
-        var ds=[]; arr.forEach(function(r){ var d=r.p.dlk; if(d && ds.indexOf(d)<0) ds.push(d); });
-        extra=ds.length? '딜러 '+ds.length+'명' : '';
-      }
-      h+='<div class="apgh"><b>'+esc(k)+'</b><em>'+arr.length+'파티</em>'+(extra? '<i>· '+esc(extra)+'</i>' : '')+'</div>';
-      arr.forEach(function(r){ h+=apRowHTML(r, (r.dispRank||1)-1); });
-    });
-    if(AP_REFON && refRows.length){
-      var gmap={}, gorder=[];
-      refRows.forEach(function(u){
-        var k=(AP_GROUP==='dl')? (u.dl||'딜러 미지정') : '계열 미지정';
-        if(!gmap[k]){ gmap[k]=[]; gorder.push(k); } gmap[k].push(u);
-      });
-      gorder.forEach(function(k){
-        h+='<div class="apgh"><b>'+esc(k)+'</b><em>'+gmap[k].length+'단위 · 참고</em><i>· 요구 2 신규 편입 참고 행</i></div>';
-        gmap[k].forEach(function(u){ h+=apRefRowHTML(u); });
-      });
-    }
-  }
-  if(AP_REFON && refNone.length){
-    h+='<div class="aprefnone"><div class="apgh"><b>참고 MMR 없음</b><em>'+refNone.length+'단위</em><i>· 값 — · 정렬 제외</i></div>';
-    refNone.forEach(function(u){ h+=apRefRowHTML(u); });
-    h+='</div>';
-  }
-  if(!rows.length && AP_LOVONLY && !refRows.length && !refNone.length){
-    h+='<p class="apnone">♥ 애정캐가 없습니다. 01 보유 캐릭터에서 하트(♥)를 눌러 애정캐를 정해 주세요.</p>';
-  }
-  return h;
-}
-var AP_LOVONLY=false;
-var AP_REFON=false;                        /* r26 — 참고 MMR 포함 보기: 기본 OFF · 새로고침 시 OFF(저장 안 함) */
-var AP_PROXY_HIDE=true;                    /* C안 — 대리값 숨김 기본 ON. 끄면 원래 대리값·순서 그대로 복원 */
-var AP_REF_FOLD={2:true,3:false,4:false};  /* 첫 화면 2순위 펼침 · 3·4순위 접힘(접힌 군 DOM 미생성) */
-var AP_LOVONLY=false;      
-
-var AP_GROUP=(function(){ try{ var g=REC && REC.apg; return (g==='dl'||g==='sr')? g : ''; }catch(e){ return ''; } })();
-function apGroupSet(g){
-  AP_GROUP=(g==='dl'||g==='sr')? g : '';
-  try{ REC.apg=AP_GROUP; recSave(); }catch(e){}
-  apAfterChange();
-  var ctl=document.getElementById('ap-grp');
-  if(ctl){
-    var bs=ctl.querySelectorAll('button');
-    for(var i=0;i<bs.length;i++) bs[i].setAttribute('aria-pressed', bs[i].getAttribute('data-g')===AP_GROUP? 'true':'false');
-  }
-}
-
-function apRatioHTML(){
-  var h='<div class="apratio2">';
-  h+='<div class="apr-btns" role="group" aria-label="자동·수동 비율">';
-  [['amax','자동 최대','100:0','자동 100% · 수동 0%'], ['aminus','자동 +5%','+5%','자동 +5%p'],
-   ['base','기본','50:50','자동 50% · 수동 50%'], ['mminus','수동 +5%','+5%','수동 +5%p'],
-   ['mmax','수동 최대','0:100','수동 100% · 자동 0%']].forEach(function(b){
-    var on=(b[0]==='base' && AP_R.m===50) || (b[0]==='amax' && AP_R.a===100) || (b[0]==='mmax' && AP_R.m===100);
-    h+='<button type="button" class="apr" data-r="'+b[0]+'" aria-pressed="'+(on?'true':'false')+'" aria-label="'+esc(b[3])+'" title="'+esc(b[3])+'">'
-      +esc(b[1])+'<small>'+esc(b[2])+'</small></button>';
-  });
-  h+='</div>';
-  h+='<p class="apr-now" id="ap-ratio-now">현재 <b>'+apRatioText()+'</b></p>';
-  h+='</div>';
-  return h;
-}
-
-function apWeightHTML(){
-  var m=apModel(), bs=m.bosses||[], st=m.bossStats||{}, vs=m.vers||[];
-  var nm=0, na=0;
-  if(vs.length){ vs.forEach(function(v){ var s=st[v]||{}; nm+=(s.nM||0); na+=(s.nA||0); }); }
-  else { bs.forEach(function(b){ var s=st[b.id]||{}; nm+=(s.nM||0); na+=(s.nA||0); }); }
-  var h='<details class="apw-det"><summary class="apw-sum"><b>계산 근거</b><em>'+(vs.length? ('버전 '+vs.length+'개(3보스 합산) · 수동 실측 '+nm+'곳 · 자동 실측 '+na+'곳') : ('보스 '+bs.length+'곳 · 수동 실측 '+nm+'칸 · 자동 실측 '+na+'칸'))+'</em></summary><div class="apw" id="ap-weights">';
-  h+='<p class="apwn">유효 지표 5종 — 실제 수동 레이드 · 실제 자동 레이드 · 02 수동레이드(이론) · 03 레이드 4.1~(이론) · 03 레이드 ~4.0(이론). '
-    +'빈 칸은 4단계 보정(이론↔이론 → 이론↔수동 → 자동→수동 → 실측 가중치 재산출)으로 채웁니다. '
-    +'4.1 수동 실측이 한 칸도 없는 파티는 그 원시예측을 03 수동 레이드 표(10턴 종합 대단일)의 <b>비율만</b> 빌려 현실화합니다 — '
-    +'절대값은 쓰지 않고, 실측값·앵커는 그대로 둡니다. 별도의 수수료·표본 수축·상한 보정은 쓰지 않습니다.</p>';
-  var ex=(m.excluded||[]);
-  if(ex.length){
-    h+='<p class="apwn">제외 지표는 본 MMR 뒤 교집합 표본이 많은 순서로 추정합니다 — '
-      +ex.map(function(e){ return apExLabel(e.key)+'('+e.inter+')'; }).join(' · ')+'. 05 풀형상은 언제나 마지막입니다.</p>';
-  }
-  h+='<p class="apwn">'+(vs.length?
-      ('셀 = (버전 × 레이드 × 딜러 × 계열). 그룹에 그 버전·방의 실측이 있으면 <b>실측 최고가 앵커</b>이고, '
-     +'비실측 파티는 level(그 버전·그 축의 실측)^0.6 × (예측/앵커)^0.4 가 1을 넘을 때만 <b>실측 최고의 98% 이하</b>로 천장을 둡니다(그 아래면 비율 그대로). '
-     +'그 셀에 그룹 실측이 없으면 교차 딜러 자유(천장 없음)입니다. '
-     +'버전 합산과 합산 단계에는 상한이 없고, 실측이 한 칸도 없는 파티의 축 MMR 만 그 딜러 실측 축 최고의 99%를 넘지 않습니다. '
-     +'버전마다 세 보스(b1·b2·b3)를 보스 평균으로 정규화해 1:1:1로 합산하고, 수동·자동을 합친 분포의 평균·표준편차로 '
-     +'Δ = 200×(합산값−평균)/표준편차 를 매긴 뒤 최신성 감쇠 λ(최신 4.1 기준 한 단계마다 0.25배)와 '
-     +'신뢰도 κ(그 버전 실측 칸 ÷ 그 버전 방 수, 0.78~1.0)를 곱해 가중평균해 수동 MMR·자동 MMR(1,000 기준)을 냅니다.'
-     +' 수동 축은 실측이 있는 3.9·4.0·4.1 세 버전만 쓰고 3.8·3.85 는 비웁니다(null).')
-    : ('보스마다 확정 수동·자동을 합친 분포의 평균·표준편차로 Δ = 200×(값−평균)/표준편차 를 매기고, '
-     +'기록이 있는 보스를 같은 비중으로 평균해 수동 MMR·자동 MMR(1,000 기준)을 냅니다.'))+'</p>';
-  h+='<p class="apwn">검토 지표(점수 미개입) — 합산 옆 <b>검토 ×</b> 배지는 합산 MMR을 그 딜러 실측 파티 합산 최저로 나눈 값(d_ratio), '
-    +'버전 지표는 그 버전·축 합산값을 그 딜러 실측 최고로 나눈 값(v_ratio)입니다. '
-    +'1.2배를 넘는 것만 표시하고, 합산 숫자를 길게 누르면(툴팁) 전체 값이 보입니다 — 순위·등급·점수는 바꾸지 않는 참고값입니다.</p>';
-  h+='<p class="apwn">03·04 목록은 실측 본표만 보여 주며, 02~05 탭에는 가상으로 채운 행을 넣지 않습니다. 이 MMR에는 실측 표와 06 실측만 반영됩니다.</p>';
-  
-  var _naAll=apRows().filter(function(r){ return r.na; });
-  var _nUn=_naAll.filter(function(r){ return !r.p.mmrEstRef; }).length;
-  var _n42=_naAll.filter(function(r){ return !!r.p.mmrEstRef; }).length;
-  var _gen42=[]; _naAll.forEach(function(r){ if(r.p.mmrEstRef){ var g=Number((r.p.mmrEst||{}).basisGen)||552; if(_gen42.indexOf(g)<0) _gen42.push(g); } });
-  _gen42.sort(function(a,b){ return b-a; });
-  h+='<p class="apwn"><b>검토불가 '+_nUn+'팀 + 4.2 참고 '+_n42+'팀</b> — 04 풀형상 상성 총딜('+_nUn+'팀)과 02 수동일반 실측(4.2, '+(_gen42.join('만·')||'552')+'만)을 06 눈금으로 환산한 <b>참고 점수</b>입니다. '
-    +'같은 딜러 실측 최솟값 ×0.88과 탱커리스 상한(1,140 초과분 0.18)을 적용했고, '
-    +'이 '+_nUn+'팀은 정식 98팀의 순위·등급 컷·평균에 넣지 않고(`—`·참고 순위로만), '
-    +'01·02·03의 수치와 06 사진 저장에서도 빠집니다. '
-    +'05 파티 조합 추천에는 걸리지만 `검토불가`·`4.2 참고` 표시와 참고 점수로만 쓰입니다.</p>';
-  h+=apGradeLegendHTML();
-  h+='</div></details>';
-  return h;
-}
-
-function apGradeLegendHTML(){
-  var vals=apRows().filter(function(r){ return !r.na; }).map(function(r){ return r.val; });
-  var cuts=apGradeCuts(vals), out=[];
-  
-  var _nOf=function(x){ return Math.min(x[1], vals.length); };
-  AP_GRADE_N.forEach(function(x){
-    for(var i=0;i<cuts.length;i++){
-      if(cuts[i][0]===x[0]) out.push('<b>'+esc(x[0])+'</b> ≥ '+fmt(cuts[i][1])+' <small>('+_nOf(x)+'위)</small>');
-    }
-  });
-  var _cutTxt=AP_GRADE_N.map(_nOf).join('/');
-  var h='<p class="apwn"><b>등급 커트라인</b>(현재 '+vals.length+'파티 분포) — '+out.join(' · ')
-    +' · 나머지 <b>C</b>. 순위 컷('+_cutTxt+'위 — 모수 '+vals.length+') 고정, 분포 변동 시 점수도 변동.</p>'
-    +'<p class="apwn apnote">— 등급 컷은 각 등급의 최저값 기준입니다'
-    +( (function(){ for(var _bi=0;_bi<cuts.length;_bi++){ if(cuts[_bi][0]==='B' && cuts[_bi][1]>-1e8) return '(예: <b>B</b> ≥ '+fmt(cuts[_bi][1])+'은 B등급 최하위 '+_nOf(['B',105])+'위의 값)'; } return ''; })() )+'.</p>';
-  h+='<p class="apwn"><b>계약</b> = 파티에 <b>안조 날라</b>가 실제로 포함된 경우입니다 — 계약 배지는 그 파티에만 붙고, 브룸이 함께 있으면 브룸에게 답니다.</p>';
-  return h;
-}
-function apExLabel(k){
-  return {e02auto:'03 자동', e02gen:'03 수동일반', e03mid41:'04 일반 4.1~', e03mid40:'04 일반 ~4.0', e04:'05 풀형상'}[k] || k;
-}
-function apControlsHTML(){
-  var h='<div class="apctl2">';
-  h+=apRatioHTML();
-  
-  h+='<div class="apgrp" id="ap-grp" role="group" aria-label="파티 묶어보기">';
-  [['','묶지 않음'], ['dl','딜러별'], ['sr','계열별']].forEach(function(b){
-    h+='<button type="button" class="apg2" data-g="'+b[0]+'" aria-pressed="'+(AP_GROUP===b[0]?'true':'false')+'">'+esc(b[1])+'</button>';
-  });
-  h+='</div>';
-  h+='<button type="button" class="aplov" id="ap-lovonly" aria-pressed="'+(AP_LOVONLY?'true':'false')+'">'
-    +(AP_LOVONLY?'☑':'☐')+' ♥ 애정캐 포함만</button>';
-  h+='<button type="button" class="aplov" id="ap-ref-only" aria-pressed="'+(AP_REFON?'true':'false')+'">'
-    +(AP_REFON?'☑':'☐')+' 참고 MMR 포함 보기 (2~4순위 · 요구 2 신규 편입)</button>';
-  h+='</div>';
-  return h;
-}
-function apAfterChange(){
-  var tb=$('#ap-rank'); if(tb) tb.innerHTML=apListHTML();
-  
-  if(document.getElementById('own-parties')){ try{ partyHTML(); }catch(e){} }
-}
-function apApplyProfilePreset(){
-  
-  try{ AP_R=apRatioParse(REC && REC.ap); }catch(e){}
-  try{ var _g=(REC && REC.apg); AP_GROUP=(_g==='dl'||_g==='sr')? _g : ''; }catch(e){}
-  
-  try{ syncFBars(); }catch(e){}
-  try{ if($('#panel-x') && $('#panel-x').getAttribute('data-active')==='1') renderX(); }catch(e){}
-}
 /* v9.2 최적화 (2026-12-12 · 제미나이 총괄 조건부 승인 B2) — 07 탭은 들어올 때마다 컨트롤·107행 목록을
    통째로 다시 그렸다. 입력 상태(프로필·수동/자동 비율·묶음·애정캐 포함만·보유/애정캐/즐겨찾기)가
    그대로면 다시 그리지 않는다. 상태가 하나라도 바뀌면 지문이 달라져 종전대로 전체 재생성된다. */
-var AP_SIG='';
-function apSig(){
-  var o=REC.o||{}, l=REC.l||{}, f=REC.f||{};
-  return PROF+'|'+AP_R.m+'|'+AP_R.a+'|'+(AP_GROUP||'-')+'|'+(AP_LOVONLY?1:0)+'|'+(AP_REFON?1:0)+'-'+(AP_REF_FOLD[2]?1:0)+(AP_REF_FOLD[3]?1:0)+(AP_REF_FOLD[4]?1:0)+'|'+(AP_PROXY_HIDE?1:0)
-    +'|'+Object.keys(o).sort().join(',')+'|'+Object.keys(l).sort().join(',')+'|'+Object.keys(f).sort().join(',');
-}
-function renderX(){
-  var tbNow=$('#ap-rank'), sig=apSig();
-  if(tbNow && tbNow.children.length && sig===AP_SIG) return;   
-  AP_SIG=sig;
-  var ctl=$('#ap-ctl'); if(ctl) ctl.innerHTML=apControlsHTML();
-  var host=$('#apw-host'); if(host) host.innerHTML=apWeightHTML();
-  apBindControls();
-  var tb=$('#ap-rank'); if(tb) tb.innerHTML=apListHTML();
-  var rv=$('#ap-rev'); if(rv) rv.style.display=AP_REFON?'none':'';
-  var cv=$('#ap-caveat');
-  if(cv) cv.textContent='합산 MMR = 1,000 + r수동×(수동 MMR−1,000) + r자동×(자동 MMR−1,000) — 위 5개 버튼으로 비율을 정하면 이 기기에 저장됩니다. '
-    +'유추값으로 구한 수동·자동 MMR 은 괄호로 표시하고, 합산 MMR 에는 괄호를 치지 않습니다. '
-    +'추정할 근거가 하나도 없는 항목은 점수 위치에 그대로 끼워 넣고 `검토불가` 배지와 참고 점수만 달며(순위 칸 `—`), 정식 98팀의 순위·등급 컷은 건드리지 않습니다.';
-  var ft=$('#foot-x');
-  if(ft) ft.innerHTML=['자료 — 02 레이드 합산랭킹(3.8~4.1) · 暴雨科算日记(10턴 수동·15턴 자동) · 샤오홍슈 Icehood(일반·레이드 DPR 판본 23개 · 오늘자 4.1) · 麒麟Kt(풀형상)',
-    '4인 고정 파티 단위 · 4단계 결측 보정 · 셀 앵커 비율 · 버전 3보스 합산 Z-score(K=200) · 최신성 λ 0.25 · 신뢰도 κ MMR (MMR v6.1 · 2026-12-09 체리부리미님 사양)',
-    '수동·자동 비율은 보유 기록과 같은 기기 저장소에 남습니다 — 앱을 다시 열어도 유지됩니다.'].map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('');
-}
-/* r68 (2026-12-27 #57562) — sample.js(#sampleData)가 지연 로드로 뒤늦게 도착하면 07 순위 표(apCoverBadge 표본 수)를 다시 그린다.
-   한 번 그린 표가 있을 때만(04 MMR 을 연 적이 있을 때만) 다시 그리며, 최종 DOM 은 sample.js 가 먼저 있던 경우와 같다. */
-try { window.__apRe = function () { try { var tb=document.getElementById('ap-rank'); if (tb && tb.children.length) { _SMPEV=null; AP_SIG=''; renderX(); } } catch (e) {} }; } catch (e) {}
-function apBindControls(){
-  var lo=document.getElementById('ap-lovonly');
-  if(lo) lo.onclick=function(){
-    AP_LOVONLY=!AP_LOVONLY;
-    lo.setAttribute('aria-pressed', AP_LOVONLY?'true':'false');
-    lo.textContent=(AP_LOVONLY?'☑':'☐')+' ♥ 애정캐 포함만';
-    var tb=$('#ap-rank'); if(tb) tb.innerHTML=apListHTML();
-  };
-  var ro=document.getElementById('ap-ref-only');
-  if(ro) ro.onclick=function(){
-    AP_REFON=!AP_REFON;
-    if(AP_REFON){ AP_REF_FOLD={2:true,3:false,4:false}; }
-    ro.setAttribute('aria-pressed', AP_REFON?'true':'false');
-    ro.textContent=(AP_REFON?'☑':'☐')+' 참고 MMR 포함 보기 (2~4순위 · 요구 2 신규 편입)';
-    var tb=$('#ap-rank'); if(tb) tb.innerHTML=apListHTML();
-    var rv=$('#ap-rev'); if(rv) rv.style.display=AP_REFON?'none':'';
-  };
-  var rk=$('#ap-rank');
-  if(rk && rk.getAttribute('data-refb')!=='1'){
-    rk.setAttribute('data-refb','1');
-    rk.addEventListener('click', function(e){
-      var b=e.target && e.target.closest ? e.target.closest('[data-reftier],[data-refall],#apref-proxy-toggle') : null;
-      if(!b) return;
-      if(b.id==='apref-proxy-toggle'){ AP_PROXY_HIDE=!AP_PROXY_HIDE; AP_SIG=''; }
-      else if(b.hasAttribute('data-refall')){ AP_REF_FOLD={2:true,3:true,4:true}; }
-      else { var t=Number(b.getAttribute('data-reftier')); AP_REF_FOLD[t]=!AP_REF_FOLD[t]; }
-      var tb2=$('#ap-rank'); if(tb2) tb2.innerHTML=apListHTML();
-    });
-  }
-  var btns=document.querySelectorAll('#ap-ctl .apr');
-  for(var i=0;i<btns.length;i++){
-    btns[i].onclick=(function(b){
-      return function(){ apRatioSet(b.getAttribute('data-r')); };
-    })(btns[i]);
-  }
-  var gbtns=document.querySelectorAll('#ap-ctl .apg2');
-  for(var j=0;j<gbtns.length;j++){
-    gbtns[j].onclick=(function(b){
-      return function(){ apGroupSet(b.getAttribute('data-g')); };
-    })(gbtns[j]);
-  }
-}
-
-
 var VT_ON=false;   /* 2026-12-23 — 02~05 가상값 토글 제거 · 항상 false 고정 */
 var VSORT=sget('virt_sort','tab');          
 var VT_BTN={bm:'02gen', br:'02raid'};
@@ -18443,9 +17769,7 @@ function hashQueryOf(id){
       add('sd',_S.dedup); add('so',_S.sort); if(_S.sort==='score') add('si',_S.dir); add('sp',_S.plat); add('sk',_S.card); add('sc',_S.ch.filter(Boolean).join(','));
     } }catch(e){} }
     if(id==='x'){ try{
-      if(typeof AP_GROUP!=='undefined' && AP_GROUP) add('apg', AP_GROUP);
-      if(typeof AP_LOVONLY!=='undefined' && AP_LOVONLY) add('apl','1');
-    }catch(e){} }
+            }catch(e){} }
     if(modeTabs(id)) add('dm', dmEff());
     if(rvVirtual() && id==='r') add('rv','1');
   }catch(e){}
@@ -18507,9 +17831,7 @@ function applyHashParams(p, id){
       if(_ch && typeof window.__sel06sync==='function'){ window.__sel06sync(); did=true; }
     }catch(e){} }
     if(id==='x'){ try{
-      if(p.apg!=null && typeof apGroupSet==='function'){ var _g=(p.apg==='dl'||p.apg==='sr')? p.apg : ''; if(_g!==AP_GROUP){ apGroupSet(_g); did=true; } }
-      if(p.apl!=null){ var _l=(p.apl==='1'); if(_l!==AP_LOVONLY){ AP_LOVONLY=_l; apAfterChange(); did=true; } }
-    }catch(e){} }
+        }catch(e){} }
     if(p.dm && modeTabs(id)){ var _dm=hashPick(p.dm, ['simple','detail','graph'], dmEff()); if(_dm!==dmEff()){ setDetail(_dm); did=true; } }
     /* 2026-12-23 — 02~05 가상값 토글 제거: 주소의 vt=1 도 읽지 않는다(VT_ON 고정 false) */
     if(id==='r' && p.rv==='1' && !rvVirtual()){ try{ REC.rv=1; recSave(); }catch(e){} reapplyAll(); did=true; }
@@ -18658,8 +17980,6 @@ function setTab(id, quiet, opt){
   /* r68 (2026-12-27 #57562) — 04 MMR(x)은 지연 모듈 의존이 0인 MMR v6 표·카드 첫 40행을 클릭 즉시 그린다. */
   if(id==='x'){
     try{ if(typeof window.__m6Go==='function') window.__m6Go(); }catch(e){}
-    /* r68 — 핵심 모듈(v14_mmr·cand07)을 기다리는 동안 07 순위 표 자리에 상태 안내를 둔다(빈 화면 방지). renderX 가 채우면 사라진다. */
-    if(_lzDelay){ try{ var _ar=document.getElementById('ap-rank'); if(_ar && !_ar.children.length) _ar.innerHTML='<p class="tnote" id="ap-loading" role="status">07 MMR 순위를 불러오는 중입니다…</p>'; }catch(e){} }
   }
   CURTAB=id;
   try{ document.body.setAttribute('data-curtab', id); }catch(e){}
@@ -18684,7 +18004,6 @@ function setTab(id, quiet, opt){
   if(id==='r'){ syncSeg(); renderRaidBanner(); renderRaidBody(); try{ if(window.RAIDV6 && typeof window.RAIDV6.onShow==='function') window.RAIDV6.onShow(); }catch(e){} }
   /* r69 — 01 상태가 그대로면(OWN_DIRTY=0) 돌아올 때 다시 그리지 않는다. 상태가 바뀌었거나 그리드가 비어 있으면 종전대로 renderOwn(). */
   if(id==='o'){ try{ ownUndoExpire(); }catch(e){} if(OWN_DIRTY || !document.getElementById('own-grid').children.length) renderOwn(); else { try{ ownUndoToggle(); }catch(e){} } }
-  if(id==='x'){ renderX(); }
   if(id==='n' && window.renderSample){ window.renderSample(); }
   if(id==='m' && window.renderNotes){ window.renderNotes(); }
   }
@@ -18704,7 +18023,7 @@ function setTab(id, quiet, opt){
   HASH_LOCK=_lockPrev;
   if(!_lzDelay){
     try{ if(window.__tabHook) window.__tabHook(id); }catch(e){}
-    /* r67 — 탭 진입 훅 목록(04 MMR 지연 렌더·cand07 등록용) */
+    /* r67 — 탭 진입 훅 목록(04 MMR 지연 렌더용) */
     try{ var _ths=window.__tabHooks; if(_ths && _ths.length){ for(var _thi=0;_thi<_ths.length;_thi++){ try{ _ths[_thi](id); }catch(e2){} } } }catch(e){}
   }
   try{ syncHash(); }catch(e){}
@@ -18834,11 +18153,11 @@ function tabPhotoRows(){
   if(CURTAB==='m') return {title:(window.notePhotoTitle? window.notePhotoTitle():'08 비고 · 공식명칭'), rows:(window.notePhotoRows? window.notePhotoRows():[])};
   if(CURTAB==='n') return {title:(window.samplePhotoTitle? window.samplePhotoTitle():'06 실측 표본'), rows:(window.samplePhotoRows? window.samplePhotoRows():[])};
   if(CURTAB==='o') return {title:'01 보유 캐릭터', rows:[]};
-  if(CURTAB==='x') return {title:'07 MMR 부록 · 4인 고정 파티 MMR — '+apRatioText(), rows:apRows().filter(function(r){ return !r.na; }).map(function(r){
+  if(CURTAB==='x') return {title:'4인 고정 파티 MMR · 1,000 기준', rows:apRows().filter(function(r){ return !r.na; }).map(function(r){
     var p=r.p, nums=[];
     nums.push('자동 MMR '+apMark(r.a, r.infA)+' · 수동 MMR '+apMark(r.m, r.infM));
     if(p.mmrN) nums.push('기록 보스 '+p.mmrN+'곳'+(p.mmrExcl? ' · 제외 지표로 추정':''));
-    return {name:p.name, sub:verLab(p.partyVer||p.ver||'')+' · 딜러 '+apDlTxt(p)+' · '+(p.sr||'—')+((AP_GROUP==='dl')?' · 딜러별':(AP_GROUP==='sr'?' · 계열별':'')),
+    return {name:p.name, sub:verLab(p.partyVer||p.ver||'')+' · 딜러 '+apDlTxt(p)+' · '+(p.sr||'—'),
       score:(r.val==null? 0 : r.val), unit:'합산 MMR · 1,000 기준', share:null, rounds:null, t:p,
       mem:p.members, ver:(p.partyVer||p.ver), np:!!p.un, euphState:p.euphState, nums:nums, ap:r};
   })};
@@ -18883,22 +18202,17 @@ function apPhotoCanvas(page){
   var HGAP=GAP, HH=36;                        
   
   function pOf(r){ return r.p || r.t || {}; }
-  function keyOf(r){ var p=pOf(r); return (AP_GROUP==='dl')? (p.dlk||'딜러 미지정') : (p.sr||'계열 미지정'); }
+  function keyOf(r){ var p=pOf(r); return p.sr||'계열 미지정'; }
   var blk=[];
-  if(!AP_GROUP){
+  if(true){
     rows.forEach(function(r){ blk.push({t:'r', row:r}); });
   }else{
     var order=[], map={};
     rows.forEach(function(r){ var k=keyOf(r); if(!map[k]){ map[k]=[]; order.push(k); } map[k].push(r); });
     order.forEach(function(k){
       var arr=map[k], extra='';
-      if(AP_GROUP==='dl'){
-        var ss=[]; arr.forEach(function(r){ var s=pOf(r).sr; if(s && ss.indexOf(s)<0) ss.push(s); });
-        extra=ss.length? '계열 '+ss.slice(0,3).join('·')+(ss.length>3? ' 외 '+(ss.length-3) : '') : '';
-      }else{
-        var ds=[]; arr.forEach(function(r){ var d=pOf(r).dlk; if(d && ds.indexOf(d)<0) ds.push(d); });
-        extra=ds.length? '딜러 '+ds.length+'명' : '';
-      }
+      var ds=[]; arr.forEach(function(r){ var d=pOf(r).dlk; if(d && ds.indexOf(d)<0) ds.push(d); });
+      extra=ds.length? '딜러 '+ds.length+'명' : '';
       blk.push({t:'h', grp:k, n:arr.length, extra:extra});
       arr.forEach(function(r){ blk.push({t:'r', row:r}); });
     });
@@ -18939,7 +18253,7 @@ function apPhotoCanvas(page){
   g.textAlign='left'; g.textBaseline='alphabetic';
   g.fillStyle=GOLD; g.font='700 38px '+FONT; g.fillText('07 부록 · 4인 고정 파티 MMR', PAD, PAD+36);
   g.fillStyle=DIM; g.font='500 20px '+FONT;
-  g.fillText(apRatioText()+' · 버전 3보스 합산 Z-score(K=200) · 1,000 기준'+(AP_GROUP==='dl'?' · 딜러별':(AP_GROUP==='sr'?' · 계열별':'')), PAD, PAD+72);
+  g.fillText('4인 고정 파티 MMR · 1,000 기준', PAD, PAD+72);
   g.fillStyle=FAINT; g.font='400 17px '+MONO; g.textAlign='right';
   g.fillText(ownPhotoDate(), W-PAD, PAD+36); g.textAlign='left';
   g.strokeStyle=LINE; g.lineWidth=1; g.beginPath(); g.moveTo(PAD,PAD+102); g.lineTo(W-PAD,PAD+102); g.stroke();
@@ -20253,7 +19567,7 @@ try {
 
 })();
 </script>
-<!-- r67(성능 A-1 2026-12-27): note.js · raidindex.js · cand07.js 는 04 비고(x/m) 첫 진입 때 window.__lazyTab 이 동적 로드한다 -->
+<!-- r67(성능 A-1 2026-12-27): note.js · raidindex.js 는 04 비고(x/m) 첫 진입 때 window.__lazyTab 이 동적 로드한다 -->
 <!-- r36 R1 Q5(A) — dataset_p1~p7(약 26MB)은 첫 로드에서 빼고 06 하단 #snew 를 처음 펼칠 때 순서대로 동적 로드한다. -->
 <script type="text/x-r76-deferred" data-r76defer="1">
 /* r66 — 06 실측 표본 렌더러는 02 파티별로 통합. 외부에 노출되던 전역은 null-safe stub 으로 유지(제미나이 R1 권장 2). */
@@ -20357,7 +19671,6 @@ try {
     var bg = null;
     /*SSOT1-note08*/
     try { if (window.SSOT && SSOT.bg) bg = SSOT.bg(nm); } catch (e) { bg = null; }
-    if (!bg) { try { bg = (typeof window.__faceBg === 'function') ? window.__faceBg(nm) : null; } catch (e) { bg = null; } }
     return bg ? '<span class="nimg"><i class="ig" style="' + bg + '"></i></span>'
               : '<span class="nimg na">' + esc(String(nm || '?').charAt(0)) + '</span>';
   }
@@ -20544,91 +19857,6 @@ try {
 
 </script>
 
-<script type="text/x-r76-deferred" data-r76defer="1">
-
-(function(){
-  'use strict';
-  var host=document.getElementById('cand07-list');
-  if(!host) return;
-  var data=null, onlyN5=false;
-  function esc(x){ return String(x==null?'':x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
-  function fmt1(v){ return (v==null)?'—':Number(v).toLocaleString('ko-KR',{minimumFractionDigits:1,maximumFractionDigits:1}); }
-  /* r67 (2026-12-27 성능 A-1/A-2): cand07.js 는 04 비고 첫 진입 때 로드 → 그 전에는 #cand07Data 가 없다(빈 결과를 캐시하지 않는다).
-     #data 해석은 ssot.js 가 1회 해석한 공유 캐시(window.__D__ / __getData)를 쓴다. */
-  function load(){ if(data) return data; try{ var el=document.getElementById('cand07Data'); if(!el) return []; data=JSON.parse(el.textContent); }catch(e){ data=[]; } return data; }
-  var FD=null;
-  function fdata(){ if(FD) return FD; try{ FD=(window.__getData && window.__getData()) || JSON.parse(document.getElementById('data').textContent); if(window.V14Apply) window.V14Apply(FD); }catch(e){ FD={faces:{}}; } return FD; }
-  function faceBG(name){
-    /*SSOT1-cand07*/ try{ if(window.SSOT && SSOT.bg){ var _b=SSOT.bg(name); if(_b) return _b; } }catch(e){}
-    try{
-      var D=fdata(), F=D.faces||{}, raw=String(name||''), bare=raw.replace(/\*$/,'').trim();
-      bare=bare.replace(/\([^)]*\)/g,'').replace(/\s+/g,' ').trim();
-      var tries=[raw,bare], sp=bare.split(' ');
-      if(sp.length>1){ var rest=sp.slice(1).join(' '); tries.push(rest); if(rest.indexOf('광상 ')===0) tries.push(rest.slice(3).trim()); }
-      var ko2en=D.own&&D.own.ko2en;
-      for(var i=0;i<tries.length;i++){
-        var t=tries[i]; if(!t) continue;
-        var f=F[t]||(ko2en&&ko2en[t]&&F[ko2en[t]])||(D.ko&&D.ko[t]&&F[D.ko[t]]);
-        if(f){
-          var cols=f.cols||1, rows=f.rows||1;
-          var px=cols>1? (f.c*100/(cols-1)) : 0, py=rows>1? (f.r*100/(rows-1)) : 0;
-          return 'background-image:url(portraits/p'+f.s+'.webp);background-size:'+(cols*100)+'% '+(rows*100)+'%;background-position:'+px.toFixed(2)+'% '+py.toFixed(2)+'%;';
-        }
-      }
-      return null;
-    }catch(e){ return null; }
-  }
-  
-  function psyText(o){
-    var arr=o.ps||[], any=false, parts=[], tips=[], i, x;
-    for(i=0;i<o.p.length;i++){
-      x=arr[i];
-      if(x){ any=true; parts.push((x.n||x.cn||'')+(x.k==='하'?'(추정)':''));
-        tips.push(o.p[i]+' — '+(x.n||'')+(x.cn&&x.cn!==x.n?'('+x.cn+')':'')+' · 신뢰도 '+x.k); }
-      else { parts.push('미확인'); tips.push(o.p[i]+' — 의지 미확인'); }
-    }
-    if(!any) return '<span class="cndpsy none" title="'+esc(tips.join(' · '))+'">의지 미확인 — 3.9 가이드에 자료 없음</span>';
-    return '<span class="cndpsy" title="'+esc(tips.join(' · '))+'">의지 '+esc(parts.join(' · '))+'</span>';
-  }
-  var CAND_GEN=0, CAND_DONE=0;
-  function itemHtml(o){
-    var faces=o.p.map(function(nm){
-      var bg=faceBG(nm);
-      return bg? '<span class="cndface"><i class="ig" style="'+bg+'"></i></span>'
-               : '<span class="cndface unk">'+esc(String(nm).charAt(0))+'</span>';
-    }).join('');
-    var b=o.best||{};
-    return '<div class="cnd"><span class="cndf">'+faces+'</span><span class="cndb"><b>'+esc(o.p.join(' · '))+'</b>'
-      +'<span>수동 '+o.m+' · 자동 '+o.a+' · 중앙 <b>'+fmt1(o.med)+'</b>만 · 최고 '+fmt1(o.max)+'만'
-      +(b.v? ' ('+esc(b.v)+' '+esc(b.boss)+' '+esc(b.mode)+')' : '')+'</span>'+psyText(o)+'</span>'
-      +'<span class="cndn">'+o.n+'<em>표본</em></span></div>';
-  }
-  /* r67 (2026-12-27 성능 A-3) — 42선을 한 번에 넣지 않고 12개씩 나눠 그린다(최종 DOM 동일). */
-  function render(){
-    var all=load(), list=onlyN5? all.filter(function(o){ return o.n>=5; }) : all;
-    document.getElementById('cand07-n').textContent=list.length+'개';
-    var n5=document.getElementById('cand07-n5');
-    if(n5) n5.setAttribute('aria-pressed', onlyN5?'true':'false');
-    var gen=++CAND_GEN;
-    if(!list.length){ host.innerHTML='<div class="cnd"><span class="cndb"><b>조건에 맞는 조합이 없습니다.</b></span></div>'; return; }
-    host.innerHTML='';
-    var i=0;
-    (function step(){
-      if(gen!==CAND_GEN) return;
-      var e=Math.min(list.length, i+12), h='';
-      for(; i<e; i++) h+=itemHtml(list[i]);
-      host.insertAdjacentHTML('beforeend', h);
-      if(i<list.length) setTimeout(step, 0);
-    })();
-  }
-  var btn=document.getElementById('cand07-n5');
-  if(btn) btn.onclick=function(){ onlyN5=!onlyN5; render(); };
-  window.__faceBg=faceBG;
-  /* r67 (2026-12-27 성능 A-3) — 로드 즉시 render() 하지 않는다. 04 비고(MMR) 첫 진입 때 __tabHooks → __cand07Ensure 가 그린다. */
-  window.__cand07Ensure=function(){ if(CAND_DONE) return; CAND_DONE=1; render(); };
-  try{ window.__cand07 = function(){ return { gen: CAND_GEN, n: host.children.length }; }; }catch(e){}
-})();
-</script>
 <script type="text/x-r76-deferred" data-r76defer="1">
 /* v9.2 (2026-12-12 · 제미나이 총괄 지정 '발전' 과제) — 모바일 가로 넘침 자동 감지 가드레일.
    평소에는 아무 일도 하지 않는다. 주소 끝에 #ovf 를 붙여 열면 지금 화면에서 뷰포트를 넘는
@@ -21060,10 +20288,10 @@ try {
 (function () {
   'use strict';
   /* r69 (2026-12-27 조작 반응 성능) — document.body 전체 MutationObserver(문서가 20만 노드가 되면
-     매 변경마다 전체 재탐색)를 끊는다. 지금 화면에 보이는 패널(03 'a' → panel-a · 02 'n' → panel-n ·
-     04 'x' → #v4mmr)의 표 영역만 보고, 탭을 떼나면 관측을 끊은 뒤 돌아올 때만 다시 본다.
-     04 는 1,516행 목록(#mv6-cards·#mv6-body, 약 10만 노드)을 빼고 MMR v5 블록(#v4mmr) 안만 본다. */
-  var LSEL = '.icetblwrap, .basis26-body, .iceshape, .sidwrap, .sgtwrap, .v4wrap';
+     매 변경마다 전체 재탐색)를 끊는다. 지금 화면에 보이는 패널(03 'a' → panel-a · 02 'n' → panel-n)의
+     표 영역만 보고, 탭을 떼나면 관측을 끊은 뒤 돌아올 때만 다시 본다.
+     (r79e 2026-12-30: 04 'x'의 MMR v5 블록(#v4mmr) 삭제 → 'x' 관측 대상 없음) */
+  var LSEL = '.icetblwrap, .basis26-body, .iceshape, .sidwrap, .sgtwrap';
   var HINT = '좌우로 밀어서 보기 \u2192';
   function visible(el) { return el.clientWidth > 0 && el.offsetParent !== null; }
   function update(el) {
@@ -21126,7 +20354,6 @@ try {
     var id = curTabId();
     if (id === 'a') { var pa = document.getElementById('panel-a'); return pa ? [pa] : []; }
     if (id === 'n') { var pn = document.getElementById('panel-n'); return pn ? [pn] : []; }
-    if (id === 'x') { var v5 = document.getElementById('v4mmr'); return v5 ? [v5] : []; }
     return [];
   }
   var tmr = 0, _mo = null, _obsTab = null;
@@ -21821,6 +21048,23 @@ try {
 
 /* ════════════════════════════ 07 MMR v6 (MMRV6 / MMRV6_UN) ════════════════════════════ */
   var M6 = { q: '' };   /* r55 — 04 MMR은 항상 명함 제한 없음(전체 표본 mmr_v61_unrestricted) 전용 */
+  /* r79 (2026-12-30) — 04 MMR 렉 개선: 보이는 만큼만 렌더(보이는 쪽 하나만 · 30조합씩 더 보기) */
+  var M6S = { gen: 0, list: [], narrow: false, shown: 0, append: null };
+  var M6_PAGE = 30;
+  function m6Narrow() {
+    try { if (window.matchMedia) return window.matchMedia('(max-width: 640px)').matches; } catch (e) {}
+    try { return (window.innerWidth || 9999) <= 640; } catch (e2) { return false; }
+  }
+  function m6MoreSync() {
+    var wrap = document.getElementById('mv6-more-wrap'), btn = document.getElementById('mv6-more');
+    if (!wrap || !btn) return;
+    var left = Math.max(0, (M6S.list || []).length - M6S.shown);
+    if (!left) { wrap.hidden = true; return; }
+    wrap.hidden = false;
+    btn.textContent = '더 보기 — ' + left.toLocaleString('ko-KR') + '조합 남음 (' + M6S.shown.toLocaleString('ko-KR') + ' / ' + M6S.list.length.toLocaleString('ko-KR') + ')';
+  }
+  function m6More() { try { if (M6S.append) M6S.append(); } catch (e) {} }
+
 
   function m6BadgeHtml(b) {
     var cls = 'mv6bg';
@@ -21997,14 +21241,15 @@ try {
   function m6Clear() {
     var host = document.getElementById('mv6-body'), cardHost = document.getElementById('mv6-cards');
     var ub = document.getElementById('mv6-unk-body'), uc = document.getElementById('mv6-unk-cards');
-    var apr = document.getElementById('ap-rank');   /* 07 MMR 순위 목록(약 3천 노드) — 비우면 돌아올 때 setTab → renderX 가 children.length 0 을 보고 다시 그린다 */
     var had = false;
-    var els = [host, cardHost, ub, uc, apr];
+    var els = [host, cardHost, ub, uc];
     for (var i = 0; i < els.length; i++) { if (els[i] && els[i].firstChild) { els[i].innerHTML = ''; had = true; } }
     if (M6_IDLE) { try { clearTimeout(M6_IDLE); } catch (e) {} M6_IDLE = 0; }
+    M6S.shown = 0; M6S.list = []; M6S.append = null;
+    try { var mw0 = document.getElementById('mv6-more-wrap'); if (mw0) mw0.hidden = true; } catch (e1) {}
     if (had || M6_DONE || M6_RENDERED_SEQ) { M6_GEN++; M6_DONE = 0; M6_RENDERED_SEQ = 0; }
   }
-  try { window.__m6 = function () { return { gen: M6_GEN, seq: M6_RENDERED_SEQ, done: (M6_GEN > 0 && M6_RENDERED_SEQ === M6_GEN), idle: !!M6_IDLE }; }; } catch (e) {}
+  try { window.__m6 = function () { return { gen: M6_GEN, seq: M6_RENDERED_SEQ, done: (M6_GEN > 0 && M6_RENDERED_SEQ === M6_GEN), idle: !!M6_IDLE, shown: M6S.shown, total: (M6S.list || []).length, narrow: M6S.narrow }; }; } catch (e) {}
   /* r68 (2026-12-27 #57562) — 04 MMR 첫 40행 즉시 렌더 진입점(setTab → __m6Go). 지연 모듈 의존 0. */
   try { window.__m6Go = function () { try { ensureM6(); } catch (e) {} }; } catch (e) {}
 
@@ -22086,51 +21331,39 @@ try {
       ? ('검색 결과 ' + nTxt + '조합 / 전체 ' + nAll + '조합')
       : ('전체 ' + nAll + '조합 (+ 광상 미확인 ' + nUnk + ') · 점수 높은 순');
 
-    /* 빈 목록 안내(기존과 같은 innerHTML) */
-    if (!rowsAll.length) {
-      host.innerHTML = '<tr class="mv6none"><td colspan="6">' + (toks.length ? '검색과 일치하는 파티가 없습니다.' : '표시할 조합이 없습니다.') + '</td></tr>';
-      if (cardHost) cardHost.innerHTML = '<p class="mv6empty">' + (toks.length ? '검색과 일치하는 파티가 없습니다.' : '표시할 조합이 없습니다.') + '</p>';
-    } else {
-      host.innerHTML = '';
-      if (cardHost) cardHost.innerHTML = '';
-    }
+    /* r79 (2026-12-30) — 04 MMR 렉 개선: 1,548행×2(표+카드 · 약 14.8만 노드)를 한 번에 만들지 않는다.
+       · 지금 보이는 쪽만(640px 이하 = 카드 / 초과 = 표) · "더 보기"로 30조합씩 이어서 그린다.
+       · 점수·순위·문구·데이터는 그대로 — 목록 DOM 만 보이는 만큼만 만든다. */
+    var narrow = m6Narrow();
+    var blank = toks.length ? '검색과 일치하는 파티가 없습니다.' : '표시할 조합이 없습니다.';
+    if (host) host.innerHTML = rowsAll.length ? '' : '<tr class="mv6none"><td colspan="6">' + blank + '</td></tr>';
+    if (cardHost) cardHost.innerHTML = rowsAll.length ? '' : '<p class="mv6empty">' + blank + '</p>';
     if (ub) ub.innerHTML = unkRows.length ? '' : '<tr class="mv6none"><td colspan="6">해당 조합이 없습니다.</td></tr>';
     if (uc) uc.innerHTML = unkRows.length ? '' : '<p class="mv6empty">해당 조합이 없습니다.</p>';
-
-    /* r67 (2026-12-27 성능 A-3) — 04 MMR·07 MMR v6 의 1,516행×2(표+카드) + 광상 미확인 행을
-       한 번에 innerHTML 로 넣지 않고 청크(행 40개)로 나눠 그린다(04 비고 첫 진입 멈춤 방지).
-       최종 DOM 은 한 번에 넣던 결과와 동일(innerHTML 문자열 일치). */
-    var ri = 0, ui = 0, firstChunk = true;
-    function chunkStep() {
-      if (gen !== M6_GEN) return;
-      if (ri < rowsAll.length) {
-        var e = Math.min(rowsAll.length, ri + M6_CHUNK);
-        host.insertAdjacentHTML('beforeend', rowsAll.slice(ri, e).map(rowHtml).join(''));
-        if (cardHost) cardHost.insertAdjacentHTML('beforeend', cardsHtml(rowsAll.slice(ri, e)));
-        ri = e;
-      } else if (ui < unkRows.length) {
-        var e2 = Math.min(unkRows.length, ui + M6_CHUNK);
-        if (ub) ub.insertAdjacentHTML('beforeend', unkRows.slice(ui, e2).map(rowHtml).join(''));
-        if (uc) uc.insertAdjacentHTML('beforeend', cardsHtml(unkRows.slice(ui, e2)));
-        ui = e2;
-      }
-      if (ri < rowsAll.length || ui < unkRows.length) {
-        /* r69 (2026-12-27 조작 반응 성능) — 첫 40행(동기)이 화면에 페인트된 뒤에 이어 그리기를 시작한다.
-           전에는 청크를 setTimeout(0)으로 바로 이어 돌려 첫 페인트가 밀렸다. 이어 그리기 자체는 종전과 같다. */
-        if (firstChunk) { firstChunk = false; M6_IDLE = setTimeout(function () { M6_IDLE = setTimeout(chunkStep, 0); }, 120); }
-        else M6_IDLE = setTimeout(chunkStep, 0);
-        return;
-      }
-      M6_IDLE = 0;
-      M6_RENDERED_SEQ = gen;
-      /* r68 (#57562) — 이어 그리기 완료 → 보조 묶음(mv·s·mn)을 쉬는 시간에 백그라운드로 받는다. */
-      try { if (window.__lazyTab && window.__lazyTab.schedBg) window.__lazyTab.schedBg(); } catch (e) {}
+    if (unkRows.length) {   /* 광상 미확인 6조합 — 작아서 한 번에(보이는 쪽만) */
+      if (narrow) { if (uc) uc.insertAdjacentHTML('beforeend', cardsHtml(unkRows)); }
+      else if (ub) ub.insertAdjacentHTML('beforeend', unkRows.map(rowHtml).join(''));
     }
-    if (rowsAll.length || unkRows.length) chunkStep();
-    else { M6_RENDERED_SEQ = gen; try { if (window.__lazyTab && window.__lazyTab.schedBg) window.__lazyTab.schedBg(); } catch (e) {} }
+    M6S.gen = gen; M6S.list = rowsAll; M6S.narrow = narrow; M6S.shown = 0;
+    M6S.append = function () {
+      if (M6S.gen !== M6_GEN) return;
+      var total = M6S.list.length; if (!total) { m6MoreSync(); return; }
+      var e = Math.min(total, M6S.shown + M6_PAGE);
+      if (e <= M6S.shown) { m6MoreSync(); return; }
+      var part = M6S.list.slice(M6S.shown, e);
+      if (M6S.narrow) { if (cardHost) cardHost.insertAdjacentHTML('beforeend', cardsHtml(part)); }
+      else { host.insertAdjacentHTML('beforeend', part.map(rowHtml).join('')); }
+      M6S.shown = e;
+      m6MoreSync();
+    };
+    if (rowsAll.length) M6S.append();
+    M6_RENDERED_SEQ = gen;
+    try { if (window.__lazyTab && window.__lazyTab.schedBg) window.__lazyTab.schedBg(); } catch (e) {}
   }
 
   function m6Bind() {
+    var mb = document.getElementById('mv6-more');
+    if (mb) mb.addEventListener('click', m6More);
     var qi = document.getElementById('mv6-q');
     if (qi) {
       var qtm = null;
@@ -22148,6 +21381,19 @@ try {
     r6Bind();
     r6Render();
     m6Bind();
+    /* r79 — 04 MMR 보이는 쪽(카드/표) 전환: 640px 경계를 넘나들면 다시 그린다 */
+    try {
+      if (window.matchMedia) {
+        var _q6 = window.matchMedia('(max-width: 640px)'), _w6 = _q6.matches;
+        var _h6 = function () {
+          if (_q6.matches === _w6) return;
+          _w6 = _q6.matches;
+          if (m6Active() && M6_DONE) { try { m6Render(); } catch (e6) {} }
+        };
+        if (_q6.addEventListener) _q6.addEventListener('change', _h6);
+        else if (_q6.addListener) _q6.addListener(_h6);
+      }
+    } catch (e6) {}
     /* r67 (2026-12-27 성능 A-3) — DOMContentLoaded 에서 m6Render(7.15MB innerHTML)를 즉시 실행하지 않는다.
        04 비고(MMR)를 처음 열 때 __tabHooks → ensureM6() 가 나눠 그린다(01 첫 화면 독립 동작).
        init 시점에 이미 04 가 열려 있으면(직접 진입 등) 그때만 바로 그린다. */
@@ -22157,7 +21403,6 @@ try {
     window.__tabHooks.push(function (id) {
       if (id !== 'x') { try { m6Clear(); } catch (e0) {} return; }   /* r69 — 04 를 떠나면 큰 목록 DOM 을 비운다 */
       try { ensureM6(); } catch (e) {}
-      try { if (typeof window.__cand07Ensure === 'function') window.__cand07Ensure(); } catch (e) {}
     });
     /* r69 — setTab 이 새 탭을 그리기 전에 호출하는 떠나는-탭 훅(04 를 떠나면 먼저 비운다 → 다음 탭 레이아웃이 작은 문서에서 돈다). */
     try { (window.__tabLeave = window.__tabLeave || []).push(function (prev, next) { if (next !== 'x') m6Clear(); }); } catch (e5) {}
