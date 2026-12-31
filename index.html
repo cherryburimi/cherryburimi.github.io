@@ -5390,6 +5390,94 @@ document.addEventListener('DOMContentLoaded', function () {
   } catch (e) { try { console.error('[r76defer]', e); } catch (e2) {} }
 });
 </script>
+<style id="ui1css">
+/* ═══════════════════════════════════════════════════════════════════════════
+   ui1 (2026-12-31) — 로컬 스테이징 사본 전용 화면 수정
+   ④ 03 이론 390px 이름 잘림 0 + 역할·% 글씨 확대
+   ⑥ 02 보스별 딜러별 묶기 · 02 보스별 선택창(1·2·3 나란히 + 보스 이미지) · 02 랭킹 보스 이미지 · 점수 잘림 0
+   ui2 (2027-01-01 #71628) — ⑤ 탭·버튼 크기 확대 전면 원복(bc4951f 원본) · 사진 버튼 목록 점수 잘림 0
+     · PC 딜러별 묶기 머리 왼쪽 정렬 · 랭킹 반영 행 표본 수(flag=0 카드 수)
+   데이터·점수·MMR 계산 무수정 */
+/* ── ui2: ⑤ 탭·버튼·아이콘 크기 확대 원복 — 라이브 bc4951f 원본 CSS 수치를 그대로 쓴다(덮어쓰기 없음) ── */
+/* 점수 잘림 0 — 점수 요소는 말줄임 없이 끝까지 보인다 */
+.r6v .mv6csc,.mv6cscw .mv6csc,.rkrow .rksc,.r6v table.mv6tbl td.mv6m,.mv6cscw{overflow:visible;text-overflow:clip;white-space:nowrap}
+.r6v .mv6cscw{flex:none}
+/* 02 점수 칸: 점수는 내용 폭만큼 보장, 4번째 칸(아이콘 슬롯)은 라이브 원본 78px */
+.r6v .mv6ctop{grid-template-columns:auto auto minmax(max-content,1fr) 78px}
+/* ui2 — 사진 버튼 목록(#r79sheet): 점수 칸 확장 + 말줄임 제거(끝자리까지 100% 보이게) */
+#r79sheet .r79row{grid-template-columns:50px minmax(0,1fr) 72px 40px 22px 40px}
+#r79sheet .r79row .c3{overflow:visible;text-overflow:clip}
+@media (max-width:360px){
+  #r79sheet .r79row{grid-template-columns:44px minmax(0,1fr) 72px 34px 22px 36px;gap:3px}
+}
+/* ui2 — 02 카드(모바일) 표본 수 표시 */
+.r6v .mv6cscnt{font-family:var(--f-mono);font-size:10px;font-weight:400;line-height:1;color:var(--tx-faint);white-space:nowrap;margin-left:2px}
+/* ── ④ 03 이론: 이름 잘림 0 + 역할 라벨·퍼센트 글씨 확대 ── */
+.ifc{max-width:84px}
+#panel-a .ifr{font-size:12px;line-height:15px;padding:0 5px}
+#panel-a .ifs{font-size:12px}
+#panel-a .ifn{font-size:11.5px}
+@media (max-width:560px){
+  #panel-a .icecard .ifaces{flex-wrap:wrap;row-gap:6px}
+  #panel-a .icecard .ifc{flex:0 0 calc(50% - 3px);max-width:120px}
+  #panel-a .icecard .ifn{font-size:12px;white-space:normal;overflow:visible;text-overflow:clip;word-break:keep-all;overflow-wrap:anywhere;line-height:1.25}
+  #panel-a .icecard .ifr{font-size:12.5px;line-height:17px;padding:0 6px}
+  #panel-a .icecard .ifs{font-size:12.5px}
+}
+@media (max-width:640px){
+  #panel-a table.icetbl td.fc .ifc{width:auto;max-width:none;flex:1 1 0;min-width:56px}
+  #panel-a table.icetbl td.fc .ifn{font-size:12px;white-space:normal;overflow:visible;text-overflow:clip;word-break:keep-all}
+  #panel-a table.icetbl td.fc .ifr{font-size:12px;line-height:15px}
+  #panel-a table.icetbl td.fc .ifs{font-size:12px}
+}
+/* 표 보기 PC: 초상화 칸 이름 폭 확보 */
+.icetbl .ifc{max-width:84px}
+.icetbl .ifn{white-space:normal;overflow:visible;text-overflow:clip;word-break:keep-all;overflow-wrap:anywhere}
+/* ── ⑥ 02 보스별 딜러별 묶기 묶음 머리 ── */
+.r6vgh td{background:var(--panel3);border-bottom:1px solid var(--line-soft);padding:7px 8px;text-align:left;white-space:normal}
+/* ui2 — PC 표 보기: tr.r6vgh > td 가 라이브 규칙(.r6v table.mv6tbl td{text-align:right})보다 우선하도록 명시 */
+.r6v table.mv6tbl tr.r6vgh>td{text-align:left;white-space:normal}
+.r6vgh-card{display:flex;align-items:center;gap:6px;margin:9px 0 4px;padding:6px 10px;border:1px solid var(--line-hard);border-radius:7px;background:var(--panel3);font-family:var(--f-body);font-size:12px;color:var(--tx)}
+.r6vgh-nm{font-weight:700;color:var(--gold-hi);font-size:12.5px}
+.r6vgh-st{font-family:var(--f-mono);font-size:10.5px;line-height:1.5;padding:0 5px;border:1px solid var(--line-hard);border-radius:4px;color:var(--tx-dim);white-space:nowrap}
+.r6vgh-meta{margin-left:auto;font-family:var(--f-mono);font-size:11px;color:var(--tx-faint);white-space:nowrap}
+.r6vgh-meta b{color:var(--tx);font-weight:700}
+/* ── 02 보스별 보기 선택창: [버전][1번방][2번방][3번방] 나란히 + 보스 이미지 ── */
+.r6vs-row{display:flex;align-items:center;gap:8px;margin:0 0 6px;padding:6px 8px;border:1px solid var(--line-soft);border-radius:8px;background:var(--panel)}
+.r6vs-row .rkvs-v{flex:0 0 42px;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:1px;padding-right:6px;border-right:1px solid var(--line-soft)}
+.r6vs-row .rkvs-v b{font-family:var(--f-mono);font-size:14px;font-weight:700;line-height:1.1;color:var(--gold-hi);white-space:nowrap}
+.r6vs-row .rkvs-v small{font-size:9.5px;line-height:1.1;color:var(--tx-faint);white-space:nowrap}
+.r6vs-row .rkvs-rooms{flex:1 1 auto;min-width:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.r6vs-row .rkvs-rm{min-width:0;display:flex;align-items:center;gap:4px}
+.r6vs-row .rkvs-boss{min-width:0;padding:4px 5px;border:1px solid var(--line-soft);border-radius:7px;background:var(--panel2);color:var(--tx);text-align:left;cursor:pointer;font-family:var(--f-body)}
+.r6vs-row .rkvs-boss[aria-pressed="true"]{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold);background:var(--panel)}
+.r6vs-row .rkvs-boss .rkvs-th{width:30px;height:30px;border-radius:6px;border:1px solid var(--line-soft);background:var(--panel2) center/cover no-repeat;flex:none}
+.r6vs-row .rkvs-boss .rkvs-th.empty{border-style:dashed;background:transparent}
+.r6vs-row .rkvs-tx{min-width:0;display:flex;flex-direction:column;gap:1px}
+.r6vs-row .rkvs-no{display:flex;align-items:center;gap:3px;font-style:normal;font-family:var(--f-mono);font-size:9px;font-weight:700;line-height:1.15;color:var(--tx-faint);white-space:nowrap}
+.r6vs-row .rkvs-nm{display:block;min-width:0;font-size:11px;font-weight:600;line-height:1.22;color:var(--tx);word-break:keep-all;overflow-wrap:anywhere;white-space:normal}
+.r6vs-row .rkvs-nm.lg{font-size:10px;letter-spacing:-.01em}
+.r6vs-row .rkvs-cnt{display:block;font-family:var(--f-mono);font-size:9.5px;color:var(--tx-faint);line-height:1.2}
+@media (max-width:420px){
+  .r6vs-row{gap:5px;padding:5px 6px}
+  .r6vs-row .rkvs-v{flex-basis:34px}
+  .r6vs-row .rkvs-rooms{gap:3px}
+  .r6vs-row .rkvs-boss{gap:3px;padding:3px 4px}
+  .r6vs-row .rkvs-boss .rkvs-th{width:26px;height:26px}
+  .r6vs-row .rkvs-no{font-size:8.5px}
+  .r6vs-row .rkvs-nm{font-size:10px}
+  .r6vs-row .rkvs-nm.lg{font-size:9px}
+  .r6vs-row .rkvs-cnt{font-size:8.5px}
+}
+/* ── 02 버전별 레이드 랭킹: 보스 3버튼에 보스 이미지 ── */
+.rkbbtn .rkbi{width:26px;height:26px;flex:none;border-radius:5px;border:1px solid var(--line-soft);background:var(--panel2) center/cover no-repeat}
+.rkbbtn .rkbi.empty{border-style:dashed;background:transparent}
+.rkbbtn .rkbtxt{min-width:0;display:flex;flex-direction:column}
+.rkbbtn .rkbn{min-width:0;white-space:normal;word-break:keep-all;overflow:visible;text-overflow:clip;line-height:1.18}
+@media (max-width:420px){
+  .rkbbtn .rkbi{width:22px;height:22px}
+}
+</style>
 </head>
 <body>
 <noscript><h2>리버스 1999 파티 조합 추천 · 레이드 랭킹</h2><p>보유 캐릭터로 파티를 자동 완성하고, 버전·보스별 명함 레이드 랭킹과 점수를 확인하는 리버스 1999 파티 편성기입니다. 이 사이트를 이용하려면 자바스크립트를 켜주세요.</p><p>자료 범위: 레이드 보스별·파티별 실측 기록, 버전별 레이드 랭킹(993장), 명함 DPR(暴雨科算日记), 명함 수동(Icehood), 풀형상 수동(麒麟Kt), 4인 고정 파티 MMR v6.2, 캐릭터·레이드 도감입니다.</p><h2>탭별로 보여 주는 것</h2><ul><li><b>01 보유</b> — 가진 캐릭터를 체크하면 만들 수 있는 4인 파티를 계열별 점수(1,000점 환산) 순으로 완성합니다. 본계·부계·테스트 프로필.</li><li><b>02 레이드</b> — 보스별·파티별 실측 기록과 버전별 레이드 랭킹(명함 자동·명함 수동·풀형상 수동). 내 캐릭터만·명함만·버전 필터.</li><li><b>03 이론</b> — 명함(수동일반·수동레이드·자동·구간 DPR), 명함 수동(Icehood), 풀형상 수동(麒麟Kt) DPR 표와 그래프.</li><li><b>04 비고</b> — MMR(4인 고정 파티 MMR v6.2), 도감(캐릭터·레이드 명칭 대조), 안내(사용법·FAQ·출처·용어 범례).</li></ul><p>정적 페이지로 파티별 DPR 순위(<a href="https://cherryburimi.github.io/dpr/">/dpr/</a>) · 레이드 보스별 추천 파티(<a href="https://cherryburimi.github.io/raid/">/raid/</a>) · 4인 고정 파티 MMR 순위(<a href="https://cherryburimi.github.io/mmr/">/mmr/</a>) · 예시 화면(<a href="https://cherryburimi.github.io/samples/">/samples/</a>)를 따로 두었습니다.</p></noscript>
@@ -5532,6 +5620,7 @@ document.addEventListener('DOMContentLoaded', function () {
     <div class="r6vbar" role="group" aria-label="필터 · 사진 저장">
       <button type="button" class="r6sw" data-r6f="own" aria-pressed="false">내 캐릭터만</button>
       <button type="button" class="r6sw" data-r6f="p0" aria-pressed="false">명함만</button>
+      <button type="button" class="r6sw" data-r6f="grp" aria-pressed="false">딜러별 묶기</button>
       <button type="button" class="r6sw r6vphoto" data-r6photo="boss">사진 저장</button>
     </div>
     <p class="r6vnote" hidden>01 보유에서 내 캐릭터를 선택하면 만들 수 있는 파티를 골라 드려요</p>
@@ -6362,6 +6451,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <script defer src="data/inline/mmr_v62.js"></script>
 <script defer src="data/inline/mmr_v62_unrestricted.js"></script>
 <script defer src="data/inline/tab02_v61.js"></script>
+<script defer src="data/inline/ui_stage1_20261231.js"></script>
 <script defer src="data/inline/party_archetypes_v61.js"></script>
 <script defer src="data/inline/r64_videos.js"></script>
 <script type="text/x-r76-deferred" data-r76defer="1" id="r64vidjs">

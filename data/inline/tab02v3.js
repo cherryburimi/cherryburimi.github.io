@@ -146,7 +146,8 @@
     return h + '</span>';
   }
   /* r74 — 최고점 증거사진 버튼(점수 바로 옆): 그 점수의 표본 raid_record_disp 사진. 없으면 레이드 랭킹 근거 사진 1회 폴백, 둘 다 없으면 disabled. */
-  function bestPhotoBtn(pk, boss, isParty, sid, im, ver, score) {
+  function bestPhotoBtn(pk, boss, isParty, sid, im, ver, score, srcUrl) {
+    var srcU = srcUrl ? ' data-r72url="' + esc(String(srcUrl)) + '"' : '';
     pk = String(pk || ''); boss = boss == null ? null : String(boss);
     /* r79 — 04(비고·MMR)는 필터 없음: 최고점 버튼 대상 = 04 사진 목록의 맨 위 표본(q=1) */
     if (curTab() === 'x' && r79M()) {
@@ -167,7 +168,7 @@
     if (src) {
       var t = '최고점 증거사진 — ' + (ver ? 'v' + ver + ' · ' : '') + scT + (sid ? ' (' + sid + ')' : '');
       return '<button type="button" class="r64vb photo r72bestb' + (rk ? ' fb' : '') + '" data-r72best="1" data-r72pk="' + esc(pk) + '" data-r72boss="' + esc(boss == null ? '' : boss) + '"'
-        + ' data-r72im="' + esc(src) + '" data-r72fb="' + esc(fb) + '" data-r72sid="' + esc(sid || '') + '" data-r72ver="' + esc(ver || '') + '" data-r72sc="' + esc(String(score == null ? '' : score)) + '"'
+        + ' data-r72im="' + esc(src) + '" data-r72fb="' + esc(fb) + '" data-r72sid="' + esc(sid || '') + '" data-r72ver="' + esc(ver || '') + '" data-r72sc="' + esc(String(score == null ? '' : score)) + '"' + srcU
         + ' title="' + esc(t) + '" aria-label="' + esc(t) + '">' + r72Ico('best') + '</button>';
     }
     var t0 = '최고점 사진 없음';
@@ -238,6 +239,7 @@
   var ST = {
     own: lsGet('r6v_own', '0') === '1',
     p0: lsGet('r6v_p0', '0') === '1',
+    grp: lsGet('r6v_grp', '0') === '1',   /* ui1 — 02 보스별 '딜러별 묶기' 토글 */
     /* r72 — 02 파티별 기준 버전 드롭다운(전체는 '' · 기본 '3.2' — 기존 r69b '3.2이후만' 기본 ON 을 그대로 이어받음) */
     vmin: (function () { var v = lsGet('r6v_vmin', null); if (v !== null) return String(v); return lsGet('r6v_v32', '1') === '1' ? '3.2' : ''; })(),
     boss: lsGet('r6v_boss', ''),
@@ -365,7 +367,7 @@
     try { var b = window.R6Bridge; if (b && b.ownedIds) { var a = b.ownedIds() || []; if (!a.length) return '0'; return a.length + ':' + a.slice().sort().join(','); } } catch (e) {}
     return '0';
   }
-  function bossCacheKey() { return [ST.p0 ? 1 : 0, ST.own ? 1 : 0, ST.own ? ownedSig() : '', ST.boss || '', ST.q || ''].join('\u0002'); }
+  function bossCacheKey() { return [ST.p0 ? 1 : 0, ST.own ? 1 : 0, ST.own ? ownedSig() : '', ST.boss || '', ST.q || '', ST.grp ? 1 : 0].join('\u0002'); }
   function partyAllKey() { return [ST.p0 ? 1 : 0, ST.own ? 1 : 0, ST.own ? ownedSig() : '', ST.psel.join('\u0001'), ST.vmin || ''].join('\u0002'); }
   function partyCacheKey() { return partyAllKey() + '\u0002' + (ST.pq || ''); }
   function rkCacheKey() { return [ST.rver, ST.rmode, ST.rsel.map(function (x) { return x ? 1 : 0; }).join('')].join('\u0002'); }
@@ -658,6 +660,52 @@
     var d = DV[pk];
     return (d && d.dealer) ? String(d.dealer) : '';
   }
+  /* ══════════ ui1 (2026-12-31) — 랭킹(ranking_specimens flag=0) 반영 · final2 대표 딜러 ══════════
+     · 데이터: data/inline/ui_stage1_20261231.js (window.UI_STAGE1) — ranking_specimens.json flag=0 확정 1,652장에서
+       (보스+4인 파티)별 최고점 1건 + final2(representative_dealer_final2.csv) 파티키(광상 표기)·대표 딜러 1명.
+     · 02 보스별·파티별: 기존 valid06 행에 겹치면 랭킹 점수가 더 높을 때만 점수·버전·모드·근거사진을 교체,
+       없으면 랭킹 행을 추가한다. flag≠0(충돌·HOLD·비순위)은 데이터에 들어오지 않는다. */
+  var U1 = null, U1I = null;
+  function u1() { if (U1 === null) { try { U1 = window.UI_STAGE1 || false; } catch (e) { U1 = false; } } return U1 || null; }
+  function u1Idx() {
+    if (U1I) return U1I;
+    var U = u1(), idx = { byBoss: {} };
+    if (U && U.ranking) {
+      for (var k in U.ranking) if (Object.prototype.hasOwnProperty.call(U.ranking, k)) {
+        var i = k.indexOf('\u0002'); if (i < 0) continue;
+        var boss = k.slice(0, i), base = k.slice(i + 1);
+        (idx.byBoss[boss] = idx.byBoss[boss] || []).push({ base: base, e: U.ranking[k] });
+      }
+    }
+    U1I = idx; return idx;
+  }
+  function rkAllowed(e) { return !ST.p0 || !/풀형상/.test(String((e && e.mode) || '')); }   /* 명함만 ON → 풀형상 수동 랭킹 제외 */
+  function finalDealer(pk) {
+    var U = u1(), d = (U && U.dealers) ? U.dealers[String(pk || '')] : null;
+    if (d && d[0]) return { name: String(d[0]), stage: String(d[1] || '') };
+    var o = dealerOf(pk);
+    return o ? { name: o, stage: '' } : { name: '', stage: '' };
+  }
+  function rkEvidenceUrl(e) { if (e && e.ev) return EV_DIR_DISP + String(e.ev); return EV_DIR_DISP + 's' + e.shot + '.webp'; }
+  /* 랭킹 행 공통 필드(새 행 추가용) — 4칸 순서는 02 표본 정본 순서(sampleOrder) */
+  function rkRowOf(e) {
+    var names = (e.names && e.names.length) ? e.names.slice() : parseKey(e.pk).names;
+    var stages = (e.stages && e.stages.length) ? e.stages.slice() : parseKey(e.pk).stages;
+    var nm = sampleOrder(names, baseKey(names)), stg = stagesFor(nm, names, stages);
+    var fd = finalDealer(e.pk);
+    return { pk: e.pk, names: nm, stages: stg, arch: ARCH[e.pk] || ARCH[baseKey(nm)] || '',
+      score: Number(e.score) || 0, sid: '', ver: e.ver, mode: e.mode,
+      dealer: fd.name || e.dealer || '', dstage: fd.stage || e.dstage || '',
+      video: '', url: e.url || '', miss: 0, missIdx: [], im: rkEvidenceUrl(e), rksrc: 1, rkshot: e.shot, rkn: Number(e.rn) || 0 };
+  }
+  /* ui2 (2027-01-01 #71628) — 표본 수: 기존 valid06 실측 표본 수(sampleCount) 그대로, 0인 랭킹 반영 행만
+     확정 랭킹 카드 수(flag=0 건수 · UI_STAGE1.ranking[k].rn)로 표시한다. */
+  function sampleTxt(x, isParty) {
+    var n = sampleCount(x.names, isParty ? null : ST.boss);
+    if (n > 0) return { n: n, rk: false };
+    if (x.rksrc && x.rkn) return { n: x.rkn, rk: true };
+    return { n: n, rk: false };
+  }
   var MB = {};
   function merged(pool) {
     if (MB[pool]) return MB[pool];
@@ -674,8 +722,22 @@
     return out;
   }
   function bossList(pool) {
-    var m = {}, out = [];
-    merged(pool).forEach(function (x) { m[x.boss] = (m[x.boss] || 0) + 1; });
+    var m = {}, seen = {}, out = [];
+    merged(pool).forEach(function (x) {
+      m[x.boss] = (m[x.boss] || 0) + 1;
+      seen[x.boss + '\u0002' + baseKey(parseKey(x.pk).names)] = 1;
+    });
+    /* ui1 — 랭킹으로 추가되는 (보스+파티)도 파티 수에 포함 */
+    var rk = u1Idx().byBoss;
+    for (var bn in rk) if (Object.prototype.hasOwnProperty.call(rk, bn)) {
+      var list = rk[bn];
+      for (var j = 0; j < list.length; j++) {
+        if (!rkAllowed(list[j].e)) continue;
+        var sk = bn + '\u0002' + list[j].base;
+        if (seen[sk]) continue;
+        seen[sk] = 1; m[bn] = (m[bn] || 0) + 1;
+      }
+    }
     for (var k in m) if (Object.prototype.hasOwnProperty.call(m, k)) out.push({ name: k, n: m[k] });
     out.sort(function (a, b) { return (b.n - a.n) || (a.name < b.name ? -1 : 1); });
     return out;
@@ -688,6 +750,8 @@
       var list = (window.SSOT && window.SSOT.bosses) ? window.SSOT.bosses() : [];
       for (var i = 0; i < list.length; i++) {
         var b = list[i], nm = b && b.ko; if (!nm) continue;
+        /* ui1 — 3.9 공동보도(8인 협동) 보스는 정규 3보스 편성에서 제외 (3.9 는 통상 1·2·3번방 3개) */
+        if (b.joint || /공동/.test(String(b.room || ''))) continue;
         var e = BM[nm] || (BM[nm] = { name: nm, vers: [], img: '' });
         var vv = String(b.v == null ? '' : b.v);
         if (vv) e.vers.push(vv);
@@ -789,7 +853,7 @@
     var pool = ST.p0 ? 'off' : 'on';
     var own = ownedInfo(), useOwn = ST.own && own.size > 0;
     var list = merged(pool).filter(function (x) { return x.boss === ST.boss; });
-    var rows = [];
+    var rows = [], byPk = {};
     for (var i = 0; i < list.length; i++) {
       var x = list[i], p = parseKey(x.pk);
       /* r66i — 4칸 순서 = 파티 표본 정본 슬롯 순서(#sampleData r[8] 다수 순서) · stages 도 같은 순서로 */
@@ -797,17 +861,65 @@
       var miss = 0, missIdx = [];
       if (useOwn) { for (var j = 0; j < nm.length; j++) if (!own.has(nm[j])) { miss++; missIdx.push(j); } if (miss > 1) continue; }
       if (!matchQ(nm, ST.q)) continue;
-      rows.push({
+      var fd0 = finalDealer(x.pk);
+      var row0 = {
         pk: x.pk, names: nm, stages: stg, arch: ARCH[x.pk] || x.b.archetype || '',
         score: Number(x.s.score_10k) || 0, sid: x.s.sample_id, ver: x.s.version, mode: x.mode,
-        dealer: dealerOf(x.pk), video: x.s.video_url || '', url: x.s.source_url || '', miss: miss, missIdx: missIdx,
+        dealer: fd0.name || dealerOf(x.pk), dstage: fd0.stage || '',
+        video: x.s.video_url || '', url: x.s.source_url || '', miss: miss, missIdx: missIdx,
         im: x.s.im || ''
-      });
+      };
+      rows.push(row0); byPk[x.pk] = row0;
+    }
+    /* ui1 — 랭킹 반영: 겹치면 더 높은 점수만 교체, 없으면 랭킹 행 추가 (flag=0 확정만 · final2 광상 표기) */
+    var rk = u1Idx().byBoss[ST.boss] || [];
+    for (var ri = 0; ri < rk.length; ri++) {
+      var e = rk[ri].e;
+      if (!rkAllowed(e)) continue;
+      /* 파티 동일성 = final2 파티키(pk) 정확 일치 — 광상(1광상/2광상/미상)이 다르면 별개 파티로 본다 */
+      var cur = byPk[e.pk];
+      if (cur) {
+        if ((Number(e.score) || 0) > cur.score + 1e-9) {
+          cur.score = Number(e.score) || 0; cur.ver = e.ver; cur.mode = e.mode; cur.sid = '';
+          cur.url = e.url || cur.url; cur.video = ''; cur.im = rkEvidenceUrl(e); cur.rksrc = 1; cur.rkshot = e.shot; cur.rkn = Number(e.rn) || 0;
+          var fdE = finalDealer(cur.pk);
+          if (e.dealer) cur.dealer = fdE.name || e.dealer;
+          if (fdE.stage || e.dstage) cur.dstage = fdE.stage || e.dstage;
+        }
+        continue;
+      }
+      var nr = rkRowOf(e);
+      if (useOwn) { for (var j2 = 0; j2 < nr.names.length; j2++) if (!own.has(nr.names[j2])) { nr.miss++; nr.missIdx.push(j2); } if (nr.miss > 1) continue; }
+      if (!matchQ(nr.names, ST.q)) continue;
+      rows.push(nr); byPk[e.pk] = nr;
     }
     rows.sort(function (a, b) { return (b.score - a.score) || (a.pk < b.pk ? -1 : 1); });
     for (var k = 0; k < rows.length; k++) rows[k].rk = k + 1;
+    if (ST.grp) rows = groupByDealer(rows);
     RC.boss = { key: _ck, rows: rows };
     return rows;
+  }
+  /* ui1 — '딜러별 묶기': 같은 보스 안에서 final2 대표 딜러(이름+광상 라벨)별로 묶는다.
+     묶음 순서 = 그 묶음의 최고점 순(rows 가 이미 점수 내림차순) · 묶음 안도 점수순 그대로. */
+  function groupByDealer(rows) {
+    var gmap = {}, order = [];
+    for (var i = 0; i < rows.length; i++) {
+      var r = rows[i], key = (r.dealer || '') + '\u0003' + (r.dstage || '');
+      var g = gmap[key];
+      if (!g) { g = gmap[key] = { grp: 1, key: key, dealer: r.dealer || '', dstage: r.dstage || '', cnt: 0, best: r.score, bestVer: r.ver, bestMode: r.mode, rows: [] }; order.push(g); }
+      g.rows.push(r); g.cnt++;
+    }
+    var out = [];
+    for (var gi = 0; gi < order.length; gi++) { var gg = order[gi]; out.push(gg); for (var j = 0; j < gg.rows.length; j++) out.push(gg.rows[j]); }
+    return out;
+  }
+  function grpHeadHtml(g, isTable) {
+    var dn = dispName(g.dealer || '미상');
+    var st = g.dstage ? '<span class="r6vgh-st">' + esc(g.dstage) + '</span>' : '';
+    var txt = '<span class="r6vgh-nm">' + esc(dn) + '</span>' + st
+      + '<span class="r6vgh-meta"><b>' + g.cnt + '</b>개 파티 · 최고 <b>' + n1(g.best) + '만</b></span>';
+    if (isTable) return '<tr class="r6vgh"><td colspan="6">' + txt + '</td></tr>';
+    return '<div class="r6vgh-card">' + txt + '</div>';
   }
 
   /* ── 파티별 행 (파티별 최고 기록 · 3보스 합산 병기) ── */
@@ -834,8 +946,29 @@
     for (var i = 0; i < list.length; i++) {
       var x = list[i], e = map[x.pk] || (map[x.pk] = { pk: x.pk, bosses: {}, best: null });
       var sc = Number(x.s.score_10k) || 0;
+      var fdX = finalDealer(x.pk);
       e.bosses[x.boss] = { sc: sc, sid: x.s.sample_id, ver: x.s.version, mode: x.mode, video: x.s.video_url || '', url: x.s.source_url || '', im: x.s.im || '' };
-      if (!e.best || sc > e.best.sc) e.best = { sc: sc, boss: x.boss, sid: x.s.sample_id, ver: x.s.version, mode: x.mode, dealer: dealerOf(x.pk), video: x.s.video_url || '', url: x.s.source_url || '', im: x.s.im || '' };
+      if (!e.best || sc > e.best.sc) e.best = { sc: sc, boss: x.boss, sid: x.s.sample_id, ver: x.s.version, mode: x.mode, dealer: fdX.name || dealerOf(x.pk), dstage: fdX.stage || '', video: x.s.video_url || '', url: x.s.source_url || '', im: x.s.im || '' };
+    }
+    /* ui1 — 랭킹 반영: 같은 파티키에 랭킹이 더 높으면 교체, 없으면 파티 추가 (flag=0 확정만 · final2 광상 표기) */
+    var U = u1();
+    if (U && U.ranking) {
+      for (var uk in U.ranking) if (Object.prototype.hasOwnProperty.call(U.ranking, uk)) {
+        var ui = uk.indexOf('\u0002'); if (ui < 0) continue;
+        var uboss = uk.slice(0, ui), ue = U.ranking[uk];
+        if (!rkAllowed(ue)) continue;
+        var upk = String(ue.pk || '');
+        if (!upk) continue;
+        var um = map[upk] || (map[upk] = { pk: upk, bosses: {}, best: null });
+        var usc = Number(ue.score) || 0;
+        if (!um.bosses[uboss] || usc > um.bosses[uboss].sc) {
+          um.bosses[uboss] = { sc: usc, sid: '', ver: ue.ver, mode: ue.mode, video: '', url: ue.url || '', im: rkEvidenceUrl(ue), rksrc: 1, rkshot: ue.shot, rkn: Number(ue.rn) || 0 };
+        }
+        if (!um.best || usc > um.best.sc) {
+          um.best = { sc: usc, boss: uboss, sid: '', ver: ue.ver, mode: ue.mode, dealer: ue.dealer || '', dstage: ue.dstage || '',
+            video: '', url: ue.url || '', im: rkEvidenceUrl(ue), rksrc: 1, rkshot: ue.shot, rkn: Number(ue.rn) || 0 };
+        }
+      }
     }
     var rows = [];
     for (var pk in map) {
@@ -852,12 +985,14 @@
       var bset = [], tot = 0;
       for (var bn in r.bosses) if (Object.prototype.hasOwnProperty.call(r.bosses, bn)) { bset.push(bn); tot += r.bosses[bn].sc; }
       bset.sort(function (a, b) { return r.bosses[b].sc - r.bosses[a].sc; });
+      var fdP = finalDealer(pk);
       rows.push({
         pk: pk, names: nm, stages: stg, arch: ARCH[pk] || '', best: r.best,
         score: r.best.sc, bosscnt: bset.length, bsum: Math.round(tot * 10) / 10,
-        dealer: r.best.dealer, ver: r.best.ver, mode: r.best.mode,
+        dealer: fdP.name || r.best.dealer, dstage: fdP.stage || r.best.dstage || '',
+        ver: r.best.ver, mode: r.best.mode, rksrc: r.best.rksrc || 0, rkn: r.best.rkn || 0,
         topBoss: bset.slice(0, 3).map(function (bn) { return { boss: bn, sc: r.bosses[bn].sc }; }),
-        video: r.best.video, url: r.best.url, miss: miss, missIdx: missIdx
+        video: r.best.video, url: r.best.url, miss: miss, missIdx: missIdx, im: r.best.im || ''
       });
     }
     rows.sort(function (a, b) { return (b.score - a.score) || (a.pk < b.pk ? -1 : 1); });
@@ -881,16 +1016,19 @@
       faces += '<span class="mv6cch' + (isD ? ' dealer' : '') + (isMiss ? ' miss' : '') + '"><span class="mv6cf">' + faceHtml(nm) + stageOv(x.stages[c]) + '</span><span class="mv6cfn' + (dn.length >= 8 ? ' lg' : '') + '" title="' + esc(nm) + '">' + esc(dn) + '</span></span>';
     }
     var _bs = isParty ? (x.best || {}) : x;
-    var _bbtn = bestPhotoBtn(x.pk, isParty ? null : ST.boss, isParty, _bs.sid || x.sid || '', _bs.im || x.im || '', _bs.ver || x.ver || '', x.score);
+    var _bbtn = bestPhotoBtn(x.pk, isParty ? null : ST.boss, isParty, _bs.sid || x.sid || '', _bs.im || x.im || '', _bs.ver || x.ver || '', x.score, (_bs.url || x.url || ''));
+    var _sc = sampleTxt(x, isParty);
+    var _sct = _sc.n ? '<span class="mv6cscnt"' + (_sc.rk ? ' title="확정 랭킹 카드 ' + _sc.n + '장"' : '') + '>표본 ' + _sc.n + '</span>' : '';
     return '<div class="mv6card" data-role="r6vcard" data-party-key="' + esc(x.pk) + '">'
       + '<div class="mv6csum">'
       + '<div class="mv6ctop"><span class="mv6crk">' + x.rk + '</span>' + archHtml(x.arch)
-      + '<span class="mv6cscw"><span class="mv6csc">' + n1(x.score) + '만</span>' + _bbtn + '</span>' + vidHtml(x.pk, isParty ? null : ST.boss, isParty) + '</div>'
+      + '<span class="mv6cscw"><span class="mv6csc">' + n1(x.score) + '만</span>' + _bbtn + _sct + '</span>' + vidHtml(x.pk, isParty ? null : ST.boss, isParty) + '</div>'
       + '<div class="mv6cfaces">' + faces + '</div>'
       + '</div></div>';
   }
   function rowHtml(x, isParty) {
-    var scnt = sampleCount(x.names, isParty ? null : ST.boss);
+    var _sci = sampleTxt(x, isParty), scnt = _sci.n;
+    var _sctd = _sci.rk ? ' title="확정 랭킹 카드 ' + scnt + '장"' : '';
     var faces = '', fn = '';
     for (var c = 0; c < x.names.length; c++) {
       var nm = x.names[c]; if (!nm) continue;
@@ -898,18 +1036,18 @@
       faces += faceHtml(nm, im);
       fn += (fn ? ' · ' : '') + '<span class="mv6nmx' + (im ? ' miss' : '') + '">' + esc(nm) + stageSpan(nm, x.stages[c]) + '</span>';
     }
-    var sub = '딜러 ' + (x.dealer || '미상') + ' · ' + (isParty
+    var sub = '딜러 ' + (dispName(x.dealer || '미상') + (x.dstage && x.dstage !== '미광상' ? ' (' + x.dstage + ')' : '')) + ' · ' + (isParty
       ? (esc(x.best.boss) + ' · v' + esc(x.best.ver || '') + (x.bosscnt > 1 ? ' · 보스 ' + x.bosscnt + '곳 기록' : ''))
       : ('v' + esc(x.ver || '') + (x.mode ? ' · ' + esc(x.mode) : '')));
     var _bs = isParty ? (x.best || {}) : x;
-    var _bbtn = bestPhotoBtn(x.pk, isParty ? null : ST.boss, isParty, _bs.sid || x.sid || '', _bs.im || x.im || '', _bs.ver || x.ver || '', x.score);
+    var _bbtn = bestPhotoBtn(x.pk, isParty ? null : ST.boss, isParty, _bs.sid || x.sid || '', _bs.im || x.im || '', _bs.ver || x.ver || '', x.score, (_bs.url || x.url || ''));
     return '<tr data-rk="' + x.rk + '" data-party-key="' + esc(x.pk) + '">'
       + '<td class="mv6rk">' + x.rk + '</td>'
       + '<td class="mv6cmb"><span class="mv6cmbin"><span class="mv6tfaces">' + faces + '</span><span class="mv6tnames">'
       + fn + missChip(x) + '<span class="mv6dl">' + sub + '</span></span></span></td>'
       + '<td class="mv6bgs">' + archHtml(x.arch) + '</td>'
       + '<td class="mv6m"><span class="mv6cscw"><span>' + n1(x.score) + '<small>만</small></span>' + _bbtn + '</span></td>'
-      + '<td>' + scnt + '</td>'
+      + '<td' + _sctd + '>' + scnt + '</td>'
       + '<td class="r6vvcell">' + vidHtml(x.pk, isParty ? null : ST.boss, isParty) + '</td></tr>';
   }
   function renderRows(rows, bodyEl, cardsEl, useOwn) {
@@ -963,7 +1101,7 @@
     var isParty = key === 'party';
     st.append = function (n) {
       var end = Math.min(rows.length, st.shown + n), h = '';
-      for (var i = st.shown; i < end; i++) h += (narrow ? cardHtml(rows[i], isParty) : rowHtml(rows[i], isParty));
+      for (var i = st.shown; i < end; i++) h += rows[i].grp ? grpHeadHtml(rows[i], !narrow) : (narrow ? cardHtml(rows[i], isParty) : rowHtml(rows[i], isParty));
       if (st.shown === 0) visEl.innerHTML = h; else visEl.insertAdjacentHTML('beforeend', h);
       st.shown = end;
     };
@@ -990,7 +1128,7 @@
   function bossBtnHtml() {
     var el = $('r6v-bossbtn'); if (!el) return;
     var ver = bossVer(ST.boss), img = bossImgOf(ST.boss), n = 0;
-    try { n = merged(ST.p0 ? 'off' : 'on').filter(function (x) { return x.boss === ST.boss; }).length; } catch (e) {}
+    try { var blc = bossList(ST.p0 ? 'off' : 'on'); for (var bc = 0; bc < blc.length; bc++) if (blc[bc].name === ST.boss) { n = blc[bc].n; break; } } catch (e) {}
     el.innerHTML = '<span class="r6vbi"' + (img ? ' style="background-image:url(' + esc(img) + ')"' : '') + '></span>'
       + '<span class="r6vbn">' + esc(ST.boss || '보스 선택') + '</span>'
       + '<span class="r6vbc">' + n + '개 파티</span>'
@@ -1311,8 +1449,11 @@
       var h3 = '';
       for (var b = 0; b < 3; b++) {
         var bn = s.bosses[b] || ('보스 ' + (b + 1));
+        var bi3 = '';
+        try { bi3 = bossImgVer(s.ver, bn) || bossImgOf(bn) || ''; } catch (e3) { bi3 = ''; }
         h3 += '<button type="button" class="rkbbtn" data-rkb="' + b + '" aria-pressed="' + (ST.rsel[b] ? 'true' : 'false') + '" title="' + esc(bn) + '">'
           + '<span class="rkbo" style="background-color:' + BOSS3COL[b] + '"></span>'
+          + '<span class="rkbi' + (bi3 ? '' : ' empty') + '"' + (bi3 ? ' style="background-image:url(' + esc(bi3) + ')"' : '') + ' aria-hidden="true"></span>'
           + '<span class="rkbtxt"><span class="rkbno">' + (b + 1) + '번방</span><span class="rkbn">' + esc(bn) + '</span></span></button>';
       }
       b3.innerHTML = h3;
@@ -1396,7 +1537,8 @@
     img.removeAttribute('src');
     img.style.opacity = '0';
     img.alt = cur.x.pk + ' · ' + s.bosses[bossIdx] + ' 근거';
-    var evFile = 's' + shot + '.webp';
+    /* 2f Stage3 — 카드 8번째 요소(복구 파일명 4.0_자동_999~1001.webp 등) 우선 읽기 */
+    var evFile = (cur.c && cur.c.length > 7 && cur.c[7]) ? String(cur.c[7]) : ('s' + shot + '.webp');
     img.onload = function () { try { img.style.opacity = '1'; } catch (e) {} };
     /* r74 (#64599) — 원본 ranking_evidence/ 저장소 제거 · 경량본(ranking_evidence_disp/)만 로드(폴백 없음). */
     img.onerror = function () { try { img.style.opacity = '1'; } catch (e) {} };
@@ -1565,7 +1707,7 @@
   function listPhotoCanvas(page) {
     var K = kit(); if (!K) return null;
     var isParty = curTab() === 'n';
-    var rows = isParty ? partyRows() : bossRows();
+    var rows = (isParty ? partyRows() : bossRows()).filter(function (r) { return !r.grp; });
     if (!rows.length) return null;
     var counts = split12(rows.length), pages = counts.length;
     K.setPages(pages);
@@ -1878,6 +2020,26 @@
   }
   /* r66e — 버전 섹션마다 그 판의 실제 편성 보스 전부: 같은 보스가 여러 판에 나와도 data-sheetboss 는 같은 보스 이름
      r66f (#57040) — 상시 로테이션 10종은 넣지 않고 정규 편성만 (v4.2 3 · v4.1 3 · v4.0 3 · v3.9 5) */
+  /* ui1 (2026-12-31) — 02 보스별 보기 선택창: 버전별 레이드 랭킹 시트와 같은 1·2·3 나란히 배치 + 보스 이미지.
+     · 각 버전 묶음 = [버전][1번방][2번방][3번방] 한 줄. 줄마다 버전 태그를 다시 붙이지 않는다(묶음 제목과 겹침 0).
+     · 방 순서는 SSOT bosses() room(1·2·3번방) → 랭킹 보드 bosses 배열 순서를 정본으로 쓰고, 가나다순으로 정렬하지 않는다.
+     · 3.9 공동보도(공동 1~3번방, 8인 협동)는 bossMeta 에서 이미 빠져 3.9 = 1·2·3번방 3보스다. */
+  function bossRoomOrder(v) {
+    var out = {}, k = 0;
+    try {
+      var list = (window.SSOT && SSOT.bosses) ? SSOT.bosses() : [];
+      for (var i = 0; i < list.length; i++) {
+        var b = list[i]; if (!b || b.v !== v || !b.ko) continue;
+        if (b.joint || /공동/.test(String(b.room || ''))) continue;
+        var m = /^(\d+)\s*번방/.exec(String(b.room || ''));
+        if (m) out[b.ko] = Number(m[1]);
+      }
+    } catch (e) {}
+    if (!Object.keys(out).length) {
+      try { var rb = (RS && RS.bosses && RS.bosses[v]) || []; for (var j = 0; j < rb.length; j++) out[rb[j]] = j + 1; } catch (e2) {}
+    }
+    return out;
+  }
   function openBossSheet() {
     var d = sheetEnsure(), bl = bossList(ST.p0 ? 'off' : 'on');
     var groups = {}, order = [];
@@ -1900,16 +2062,28 @@
     });
     var h = '';
     order.forEach(function (v) {
-      var arr = groups[v].arr;
-      arr.sort(function (a, b) { return (b.n - a.n) || (a.name < b.name ? -1 : 1); });
-      h += '<div class="r6vs-g">v' + esc(v) + ' · ' + arr.length + '개 보스</div>';
-      arr.forEach(function (x) {
-        var img = bossImgVer(v, x.name);
-        h += '<button type="button" class="r6vs-it" data-sheetboss="' + esc(x.name) + '" data-sheetver="' + esc(v) + '" aria-pressed="' + (x.name === ST.boss ? 'true' : 'false') + '">'
-          + '<span class="th"' + (img ? ' style="background-image:url(' + esc(img) + ')"' : '') + '></span>'
-          + '<span class="nm">' + esc(x.name) + '<span class="n">' + x.n + '개 파티</span></span>'
-          + '<span class="v">v' + esc(v) + '</span></button>';
+      var arr = groups[v].arr, rm = bossRoomOrder(v);
+      arr.sort(function (a, b) {
+        var ra = rm[a.name] || 99, rb2 = rm[b.name] || 99;
+        return (ra - rb2) || (b.n - a.n) || (a.name < b.name ? -1 : 1);
       });
+      var rooms = arr.slice(0, 3);
+      h += '<div class="r6vs-row" data-sheetver="' + esc(v) + '">'
+        + '<span class="rkvs-v"><b>' + esc(v) + '</b><small>버전</small></span>'
+        + '<span class="rkvs-rooms">';
+      for (var i = 0; i < 3; i++) {
+        var x = rooms[i];
+        if (!x) { h += '<span class="rkvs-rm rkvs-none" aria-hidden="true"></span>'; continue; }
+        var img = bossImgVer(v, x.name) || bossImgOf(x.name);
+        var pressed = x.name === ST.boss;
+        var nmHtml = esc(x.name).split(' ').map(function (w) { return '<span class="rkvs-w">' + w + '</span>'; }).join(' ');
+        h += '<button type="button" class="rkvs-rm rkvs-boss s' + i + '" data-sheetboss="' + esc(x.name) + '" data-sheetver="' + esc(v) + '" aria-pressed="' + (pressed ? 'true' : 'false') + '" title="' + esc((i + 1) + '번방 · ' + x.name + ' · ' + x.n + '개 파티') + '">'
+          + '<span class="rkvs-th' + (img ? '' : ' empty') + '"' + (img ? ' style="background-image:url(' + esc(img) + ')"' : '') + '></span>'
+          + '<span class="rkvs-tx"><i class="rkvs-no"><span class="rkvs-dot" aria-hidden="true"></span>' + (i + 1) + '번방</i>'
+          + '<span class="rkvs-nm' + (x.name.length >= 9 ? ' lg' : '') + '">' + nmHtml + '</span>'
+          + '<span class="rkvs-cnt">' + x.n + '개 파티</span></span></button>';
+      }
+      h += '</span></div>';
     });
     $('r6v-sheet-t').textContent = '보스 선택';
     $('r6v-sheet-n').textContent = ' · ' + bl.length + '개 보스';
@@ -2111,8 +2285,12 @@
     var cap = '';
     if (isFinite(sc)) cap = r72ScoreTxt(sc);
     if (sid) d.setAttribute('data-r72sid', sid);
-    if (dsCap) d.querySelector('#r72plb-cap').innerHTML = (cap ? esc(cap) + '<br>' : '') + dsCap;
-    else d.querySelector('#r72plb-cap').textContent = cap;
+    /* ui1 — 랭킹 반영 행: 근거 사진 캡션에 원본(출처) 영상 링크 유지 */
+    var uurl = el.getAttribute('data-r72url') || '';
+    var linkHtml = uurl ? '<a href="' + esc(uurl) + '" target="_blank" rel="noopener noreferrer">랭킹 원본 영상 ↗</a>' : '';
+    var capHtml = (cap ? esc(cap) : '') + (dsCap ? '<br>' + dsCap : '') + (linkHtml ? '<br>' + linkHtml : '');
+    if (capHtml) d.querySelector('#r72plb-cap').innerHTML = capHtml;
+    else d.querySelector('#r72plb-cap').textContent = '';
     d.hidden = false;
     try { document.documentElement.classList.add('r64open'); } catch (e2) {}
   }
@@ -2173,7 +2351,7 @@
   var _TG = null;
   function syncToggles() {
     var ct = curTab();
-    if (!_TG) _TG = { t: document.querySelectorAll('.r6vt'), own: document.querySelectorAll('[data-r6f="own"]'), p0: document.querySelectorAll('[data-r6f="p0"]') };
+    if (!_TG) _TG = { t: document.querySelectorAll('.r6vt'), own: document.querySelectorAll('[data-r6f="own"]'), p0: document.querySelectorAll('[data-r6f="p0"]'), grp: document.querySelectorAll('[data-r6f="grp"]') };
     var ts = _TG.t;
     for (var i = 0; i < ts.length; i++) {
       var on = ts[i].getAttribute('data-r6v') === ct;
@@ -2182,6 +2360,7 @@
     }
     var ows = _TG.own; for (var j = 0; j < ows.length; j++) ows[j].setAttribute('aria-pressed', ST.own ? 'true' : 'false');
     var p0s = _TG.p0; for (var k = 0; k < p0s.length; k++) p0s[k].setAttribute('aria-pressed', ST.p0 ? 'true' : 'false');
+    var grps = _TG.grp; for (var g2 = 0; g2 < grps.length; g2++) grps[g2].setAttribute('aria-pressed', ST.grp ? 'true' : 'false');
   }
   function renderCurrent() {
     var ct = curTab();
@@ -2201,6 +2380,7 @@
         var f = fb.getAttribute('data-r6f');
         if (f === 'own') { ST.own = !ST.own; lsSet('r6v_own', ST.own ? '1' : '0'); }
         else if (f === 'p0') { ST.p0 = !ST.p0; lsSet('r6v_p0', ST.p0 ? '1' : '0'); }
+        else if (f === 'grp') { ST.grp = !ST.grp; lsSet('r6v_grp', ST.grp ? '1' : '0'); }
         syncToggles(); renderCurrent(); return;
       }
       var ph = t.closest('[data-r6photo]');
@@ -2419,14 +2599,15 @@
       + '<span class="c6">' + r79BadgeHtml(r) + '</span>'
       + '</button>';
   }
-  /* r79c — 영상 목록 r72FitBossNames 와 같은 규칙: 보스명이 한 줄을 넘치면 글자 크기를 9px까지 줄여 맞춘다(줄꺾임 금지) */
+  /* r79c — 영상 목록 r72FitBossNames 와 같은 규칙: 보스명이 한 줄을 넘치면 글자 크기를 9px까지 줄여 맞춘다(줄꺾임 금지)
+     ui2 (#71628) — 점수 칸을 넓히느라 보스명 칸이 좁아진 만큼 최소 8px까지 줄여 보스명 말줌임 0 유지 */
   function r79FitBossNames(root) {
     try {
       var els = root.querySelectorAll('.r79bn');
       for (var i = 0; i < els.length; i++) {
         var el = els[i], fs = 11.5;
         el.style.fontSize = fs + 'px';
-        while (el.scrollWidth > el.clientWidth + 0.5 && fs > 9) { fs -= 0.5; el.style.fontSize = fs + 'px'; }
+        while (el.scrollWidth > el.clientWidth + 0.5 && fs > 8) { fs -= 0.5; el.style.fontSize = fs + 'px'; }
       }
     } catch (e) {}
   }
@@ -2536,6 +2717,7 @@
   }
 
   window.__tab02v3 = { render: renderCurrent, state: ST, rkList: rkList, bossRows: bossRows, partyRows: partyRows, shareFor: shareFor,
+    ui1: u1, ui1Idx: u1Idx, finalDealer: finalDealer, openBossSheet: openBossSheet,
     rkOrderMembers: rkOrderMembers, sampleOrder: sampleOrder,
     media: function (pk, boss, isParty) { return { y: r72VidList(pk, 'y', boss, isParty), b: r72VidList(pk, 'b', boss, isParty), d: r72DsList(pk, boss, isParty), r: r72RkList(pk, boss, isParty), names: r72Names(pk) }; },
     openVids: r72OpenVids, openPhoto: r72OpenPhoto, openBestPhoto: r72OpenBestPhoto,
